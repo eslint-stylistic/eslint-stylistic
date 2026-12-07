@@ -136,6 +136,28 @@ function createNeverStylePattern(markers: string[]) {
 
 type Style = 'block' | 'line'
 
+interface SpacedCommentCacheEntry {
+  requireSpace: boolean
+  balanced: boolean
+  blockMarkers: string[]
+  blockExceptions: string[]
+  lineMarkers: string[]
+  lineExceptions: string[]
+  rules: { [key in Style]: StyleRuleRegExp }
+}
+
+let lastSpacedCommentCache: SpacedCommentCacheEntry | undefined
+
+function sameStringArray(a: readonly string[], b: readonly string[]): boolean {
+  if (a.length !== b.length)
+    return false
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i])
+      return false
+  }
+  return true
+}
+
 interface StyleRuleRegExp {
   beginRegex: RegExp
   endRegex: RegExp
@@ -227,6 +249,9 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create(context, [style, config = {}]) {
     const sourceCode = context.sourceCode
+    const comments = sourceCode.getAllComments()
+    if (comments.length === 0)
+      return {}
 
     const requireSpace = style !== 'never'
 
@@ -235,29 +260,60 @@ export default createRule<RuleOptions, MessageIds>({
      * If markers don't include `"*"`, it's added automatically for JSDoc
      * comments.
      */
-    const balanced = config.block && config.block.balanced
+    const balanced = Boolean(config.block && config.block.balanced)
 
-    const styleRules = ['block', 'line'].reduce((rule, type: string) => {
-      const nodeType = type as Style
-      const markers = parseMarkersOption(config[nodeType] && config[nodeType]?.markers || config.markers || [])
-      const exceptions = config[nodeType] && config[nodeType]?.exceptions || config.exceptions || []
-      const endNeverPattern = '[ \t]+$'
+    const blockMarkersRaw = (config.block && config.block.markers) || config.markers || []
+    const blockExceptionsRaw = (config.block && config.block.exceptions) || config.exceptions || []
+    const lineMarkersRaw = (config.line && config.line.markers) || config.markers || []
+    const lineExceptionsRaw = (config.line && config.line.exceptions) || config.exceptions || []
 
-      // Create RegExp object for valid patterns.
-      rule[nodeType] = {
-        beginRegex: requireSpace
-          ? createAlwaysStylePattern(markers, exceptions)
-          : createNeverStylePattern(markers),
-        endRegex: balanced && requireSpace
-          ? new RegExp(`${createExceptionsPattern(exceptions)}$`, 'u')
-          : new RegExp(endNeverPattern, 'u'),
-        hasExceptions: exceptions.length > 0,
-        captureMarker: new RegExp(`^(${markers.map(escape).join('|')})`, 'u'),
-        markers: new Set(markers),
+    let styleRules: { [key in Style]: StyleRuleRegExp }
+    if (
+      lastSpacedCommentCache
+      && lastSpacedCommentCache.requireSpace === requireSpace
+      && lastSpacedCommentCache.balanced === balanced
+      && sameStringArray(lastSpacedCommentCache.blockMarkers, blockMarkersRaw)
+      && sameStringArray(lastSpacedCommentCache.blockExceptions, blockExceptionsRaw)
+      && sameStringArray(lastSpacedCommentCache.lineMarkers, lineMarkersRaw)
+      && sameStringArray(lastSpacedCommentCache.lineExceptions, lineExceptionsRaw)
+    ) {
+      styleRules = lastSpacedCommentCache.rules
+    }
+    else {
+      const rawByType: Record<Style, { markers: string[], exceptions: string[] }> = {
+        block: { markers: blockMarkersRaw, exceptions: blockExceptionsRaw },
+        line: { markers: lineMarkersRaw, exceptions: lineExceptionsRaw },
       }
+      styleRules = (['block', 'line'] as const).reduce((rule, nodeType) => {
+        const markers = parseMarkersOption(rawByType[nodeType].markers)
+        const exceptions = rawByType[nodeType].exceptions
+        const endNeverPattern = '[ \t]+$'
 
-      return rule
-    }, {} as { [key in Style]: StyleRuleRegExp; })
+        // Create RegExp object for valid patterns.
+        rule[nodeType] = {
+          beginRegex: requireSpace
+            ? createAlwaysStylePattern(markers, exceptions)
+            : createNeverStylePattern(markers),
+          endRegex: balanced && requireSpace
+            ? new RegExp(`${createExceptionsPattern(exceptions)}$`, 'u')
+            : new RegExp(endNeverPattern, 'u'),
+          hasExceptions: exceptions.length > 0,
+          captureMarker: new RegExp(`^(${markers.map(escape).join('|')})`, 'u'),
+          markers: new Set(markers),
+        }
+
+        return rule
+      }, {} as { [key in Style]: StyleRuleRegExp })
+      lastSpacedCommentCache = {
+        requireSpace,
+        balanced,
+        blockMarkers: blockMarkersRaw.slice(),
+        blockExceptions: blockExceptionsRaw.slice(),
+        lineMarkers: lineMarkersRaw.slice(),
+        lineExceptions: lineExceptionsRaw.slice(),
+        rules: styleRules,
+      }
+    }
 
     /**
      * Reports a beginning spacing error with an appropriate message.
@@ -338,7 +394,6 @@ export default createRule<RuleOptions, MessageIds>({
         return
 
       const beginMatch = rule.beginRegex.exec(node.value)
-      const endMatch = rule.endRegex.exec(node.value)
 
       // Checks.
       if (requireSpace) {
@@ -354,7 +409,7 @@ export default createRule<RuleOptions, MessageIds>({
             reportBegin(node, 'expectedSpaceAfter', hasMarker, marker)
         }
 
-        if (balanced && type === 'block' && !endMatch)
+        if (balanced && type === 'block' && !rule.endRegex.exec(node.value))
           reportEnd(node, 'expectedSpaceBefore', null)
       }
       else {
@@ -365,19 +420,21 @@ export default createRule<RuleOptions, MessageIds>({
             reportBegin(node, 'unexpectedSpaceAfterMarker', beginMatch, beginMatch[1])
         }
 
-        if (balanced && type === 'block' && endMatch)
-          reportEnd(node, 'unexpectedSpaceBefore', endMatch)
+        if (balanced && type === 'block') {
+          const endMatch = rule.endRegex.exec(node.value)
+          if (endMatch)
+            reportEnd(node, 'unexpectedSpaceBefore', endMatch)
+        }
       }
     }
 
     return {
       Program() {
-        const comments = sourceCode.getAllComments()
-
-        comments.forEach((comment) => {
+        for (let i = 0; i < comments.length; i++) {
+          const comment = comments[i]
           if (!isHashbangComment(comment))
             checkCommentForSpace(comment)
-        })
+        }
       },
     }
   },

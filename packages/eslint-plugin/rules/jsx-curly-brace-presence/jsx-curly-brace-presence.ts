@@ -378,10 +378,28 @@ export default createRule<RuleOptions, MessageIds>({
       return areRuleConditionsSatisfied(parent, 'always')
     }
 
+    function checkJSXChildren(node: Tree.JSXElement | Tree.JSXFragment) {
+      const nodeChildren = node.children
+      for (let i = 0; i < nodeChildren.length; i++) {
+        const child = nodeChildren[i]
+        if ((child.type === 'JSXText' || (child as any).type === 'Literal') && shouldCheckForMissingCurly(child as any))
+          reportMissingCurly(child as any)
+      }
+    }
+
     return {
-      'JSXAttribute > JSXExpressionContainer > JSXElement': function (node: Tree.JSXElement) {
-        if (propElementValues === 'never')
-          reportUnnecessaryCurly(node.parent as Tree.JSXExpressionContainer)
+      JSXAttribute(node) {
+        const val = node.value
+        if (!val)
+          return
+
+        if (val.type === 'JSXExpressionContainer' && val.expression.type === 'JSXElement') {
+          if (propElementValues === 'never')
+            reportUnnecessaryCurly(val)
+        }
+        else if ((val.type === 'JSXElement' || val.type === 'Literal') && shouldCheckForMissingCurly(val as any)) {
+          reportMissingCurly(val as any)
+        }
       },
 
       JSXExpressionContainer(node) {
@@ -389,10 +407,8 @@ export default createRule<RuleOptions, MessageIds>({
           lintUnnecessaryCurly(node)
       },
 
-      'JSXAttribute > JSXElement, Literal, JSXText': function (node: Tree.Literal | Tree.JSXText | Tree.JSXElement) {
-        if (shouldCheckForMissingCurly(node))
-          reportMissingCurly(node)
-      },
+      JSXElement: checkJSXChildren,
+      JSXFragment: checkJSXChildren,
     }
   },
 })

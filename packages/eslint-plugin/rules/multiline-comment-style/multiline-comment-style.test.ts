@@ -10,6 +10,7 @@ run<RuleOptions, MessageIds>({
   name: 'multiline-comment-style',
   rule,
   valid: [
+    'var a = 1;',
     `
             /*
              * this is

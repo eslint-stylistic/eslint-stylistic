@@ -15,22 +15,40 @@ const allConfigsIgnore = [
   /^curly-newline$/,
 ]
 
-const all = /* @__PURE__ */ createAllConfigs(plugin, '@stylistic', name => !allConfigsIgnore.some(re => re.test(name))) as Linter.Config
-const recommended = /* #__PURE__ */ customize()
+let _all: Linter.Config | undefined
+let _recommended: Linter.Config | undefined
 
-export const configs = new Proxy<Configs>({
+function getAll(): Linter.Config {
+  return _all ??= createAllConfigs(plugin, '@stylistic', name => !allConfigsIgnore.some(re => re.test(name))) as Linter.Config
+}
+
+function getRecommended(): Linter.Config {
+  return _recommended ??= customize()
+}
+
+const target = {
   'disable-legacy': disableLegacy,
   'customize': customize,
-  'recommended': recommended,
-  'recommended-flat': recommended,
-  'all': all,
-  'all-flat': all,
-}, {
-  get(target, p, receiver) {
+  get 'recommended'() {
+    return getRecommended()
+  },
+  get 'recommended-flat'() {
+    return getRecommended()
+  },
+  get 'all'() {
+    return getAll()
+  },
+  get 'all-flat'() {
+    return getAll()
+  },
+} as Configs
+
+export const configs = new Proxy<Configs>(target, {
+  get(t, p, receiver) {
     const prop = p.toString()
     if (prop.endsWith('-flat'))
       warnDeprecation(`config("${prop}")`, `"${prop.replace('-flat', '')}"`)
 
-    return Reflect.get(target, p, receiver)
+    return Reflect.get(t, p, receiver)
   },
 })

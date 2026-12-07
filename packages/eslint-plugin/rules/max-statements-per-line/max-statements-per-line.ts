@@ -7,6 +7,19 @@ import type { ASTNode } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { isClosingBraceToken, isNotSemicolonToken, isSemicolonToken } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex } from '#utils/token-index'
+
+const SINGLE_CHILD_ALLOWED_SET = new Set([
+  'DoWhileStatement',
+  'ForStatement',
+  'ForInStatement',
+  'ForOfStatement',
+  'IfStatement',
+  'LabeledStatement',
+  'WhileStatement',
+  'ExportDefaultDeclaration',
+  'ExportNamedDeclaration',
+])
 
 const listeningNodes = [
   'BreakStatement',
@@ -75,12 +88,11 @@ export default createRule<RuleOptions, MessageIds>({
     } = options!
 
     const sourceCode = context.sourceCode
+    const tokenIndex = getTokenIndex(sourceCode)
 
     let lastStatementLine = 0
     let numberOfStatementsOnThisLine = 0
     let firstExtraStatement: ASTNode | null = null
-
-    const SINGLE_CHILD_ALLOWED = /^(?:(?:DoWhile|For|ForIn|ForOf|If|Labeled|While)Statement|Export(?:Default|Named)Declaration)$/u
 
     /**
      * Reports with the first extra statement, and clears it.
@@ -121,15 +133,6 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
-     * Gets the actual last token of a given node.
-     * @param node A node to get. This is a node except EmptyStatement.
-     * @returns The actual last token.
-     */
-    function getActualLastToken(node: ASTNode) {
-      return sourceCode.getLastToken(node, isNotSemicolonToken)
-    }
-
-    /**
      * Addresses a given node.
      * It updates the state of this rule, then reports the node if the node violated this rule.
      * @param node A node to check.
@@ -143,7 +146,7 @@ export default createRule<RuleOptions, MessageIds>({
        * But `if (a) foo(); else foo();` should be counted as 2.
        */
       if (node.parent
-        && SINGLE_CHILD_ALLOWED.test(node.parent.type)
+        && SINGLE_CHILD_ALLOWED_SET.has(node.parent.type)
         && (!('alternate' in node.parent) || node.parent.alternate !== node)) {
         return
       }
@@ -168,7 +171,9 @@ export default createRule<RuleOptions, MessageIds>({
      * @param node A node to check.
      */
     function leaveStatement(node: ASTNode) {
-      const line = getActualLastToken(node)!.loc.end.line
+      const line = node.loc.start.line === node.loc.end.line
+        ? node.loc.end.line
+        : tokenIndex.getLastTokenMatching(node, isNotSemicolonToken)!.loc.end.line
 
       // Update state.
       if (line !== lastStatementLine) {

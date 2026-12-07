@@ -1,16 +1,15 @@
 import type { ASTNode, SourceCode, Token, Tree } from '#types'
+import type { FastTokenIndex } from '#utils/token-index'
 import type { RuleOptions } from '../types'
 import type { OffsetStorage } from './offset-storage'
 import type { TokenInfo } from './token-info'
 import {
   AST_NODE_TYPES,
-  createGlobalLinebreakMatcher,
   isClosingBraceToken,
   isClosingBracketToken,
   isClosingParenToken,
   isColonToken,
   isEqToken,
-  isNotClosingParenToken,
   isNotOpeningParenToken,
   isOpeningBraceToken,
   isOpeningBracketToken,
@@ -22,6 +21,7 @@ import {
   skipChainExpression,
   STATEMENT_LIST_PARENTS,
 } from '#utils/ast'
+import { lowerBoundToken } from '#utils/token-index'
 
 type IndentOptions = NonNullable<RuleOptions[1]>
 type BaseIndentConfig = {
@@ -35,9 +35,10 @@ export type IndentConfig = BaseIndentConfig & {
 
 export interface IndentContext {
   sourceCode: SourceCode
+  tokenIndex: FastTokenIndex
   offsets: OffsetStorage
   tokenInfo: TokenInfo
-  parameterParens: WeakSet<Token>
+  parameterParens: Set<Token>
   indentSize: number
   indentType: 'space' | 'tab'
   options: IndentConfig
@@ -55,7 +56,7 @@ export function isOuterIIFE(node: ASTNode) {
   let statement = node.parent && node.parent.parent
 
   while (
-    statement.type === 'UnaryExpression' && ['!', '~', '+', '-'].includes(statement.operator)
+    (statement.type === 'UnaryExpression' && (statement.operator === '!' || statement.operator === '~' || statement.operator === '+' || statement.operator === '-'))
     || statement.type === 'AssignmentExpression'
     || statement.type === 'LogicalExpression'
     || statement.type === 'SequenceExpression'
@@ -67,19 +68,35 @@ export function isOuterIIFE(node: ASTNode) {
   return (statement.type === 'ExpressionStatement' || statement.type === 'VariableDeclaration') && statement.parent.type === 'Program'
 }
 
+const TRAILING_WHITESPACE_RE = /\s*$/u
+const LINEBREAK_GLOBAL_RE = /\r\n|[\r\n\u2028\u2029]/gu
+
 /**
  * Counts the number of linebreaks that follow the last non-whitespace character in a string
  * @param string The string to check
  * @returns The number of JavaScript linebreaks that follow the last non-whitespace character,
  * or the total number of linebreaks if the string is all whitespace.
  */
-export function countTrailingLinebreaks(string: string) {
-  const trailingWhitespace = string.match(/\s*$/u)![0]
-  const linebreakMatches = trailingWhitespace.match(createGlobalLinebreakMatcher())
+export function countTrailingLinebreaks(string: string): number {
+  // Fast path: 99.9% of tokens do not end with whitespace or a line terminator
+  const lastCh = string.charCodeAt(string.length - 1)
+  if (lastCh > 32 && lastCh < 0xA0)
+    return 0
+
+  const trailingWhitespace = string.match(TRAILING_WHITESPACE_RE)![0]
+  const linebreakMatches = trailingWhitespace.match(LINEBREAK_GLOBAL_RE)
 
   return linebreakMatches === null
     ? 0
     : linebreakMatches.length
+}
+
+function getFirstTokenWithLeadingParens(tokenIndex: FastTokenIndex, element: ASTNode, startToken: Token): Token {
+  const tokens = tokenIndex.tokens
+  let idx = lowerBoundToken(tokens, element.range[0]) - 1
+  while (idx >= 0 && tokens[idx] !== startToken && isOpeningParenToken(tokens[idx]))
+    idx--
+  return tokens[idx + 1]
 }
 
 /**
@@ -96,21 +113,12 @@ export function addElementListIndent(
   endToken: Token,
   offset: ElementListOffset,
 ) {
-  const { sourceCode, offsets, tokenInfo } = ctx
+  const { tokenIndex, offsets, tokenInfo } = ctx
 
   if (isTokenOnSameLine(startToken, endToken)) {
     // A token after the list can be offset from the end token, e.g. `.baz` in `.bar().baz(`
     offsets.setDesiredOffset(endToken, startToken, 0)
     return
-  }
-
-  function getFirstToken(element: ASTNode) {
-    let token: Token = sourceCode.getTokenBefore(element)!
-
-    while (isOpeningParenToken(token) && token !== startToken)
-      token = sourceCode.getTokenBefore(token)!
-
-    return sourceCode.getTokenAfter(token)!
   }
 
   // Run through all the tokens in the list, and offset them by one indent level (mainly for comments, other things will end up overridden)
@@ -123,44 +131,51 @@ export function addElementListIndent(
   )
   offsets.setDesiredOffset(endToken, startToken, 0)
 
-  // If the preference is "first" but there is no first element (e.g. sparse arrays w/ empty first slot), fall back to 1 level.
-  if (offset === 'first' && elements.length && !elements[0])
+  const len = elements.length
+  if (len === 0)
     return
 
-  elements
-    .forEach((element, index) => {
-      if (!element) {
-        // Skip holes in arrays
-        return
-      }
-      if (offset === 'off') {
-        // Ignore the first token of every element if the "off" option is used
-        offsets.ignoreToken(getFirstToken(element))
-      }
+  // If the preference is "first" but there is no first element (e.g. sparse arrays w/ empty first slot), fall back to 1 level.
+  if (offset === 'first' && !elements[0])
+    return
 
-      // Offset the following elements correctly relative to the first element
-      if (index === 0)
-        return
+  const firstElementToken = offset === 'first'
+    ? getFirstTokenWithLeadingParens(tokenIndex, elements[0]!, startToken)
+    : null
 
-      if (offset === 'first' && tokenInfo.isFirstTokenOfLine(getFirstToken(element))) {
-        offsets.matchOffsetOf(getFirstToken(elements[0]!), getFirstToken(element))
-      }
-      else {
-        const previousElement = elements[index - 1]!
-        const firstTokenOfPreviousElement = previousElement && getFirstToken(previousElement)!
-        const previousElementLastToken = previousElement && sourceCode.getLastToken(previousElement)!
+  for (let index = 0; index < len; index++) {
+    const element = elements[index]
+    if (!element)
+      continue
 
-        if (
-          previousElement && previousElementLastToken.loc.end.line - countTrailingLinebreaks(previousElementLastToken.value) > startToken.loc.end.line
-        ) {
-          offsets.setDesiredOffsets(
-            [previousElement.range[1], element.range[1]],
-            firstTokenOfPreviousElement,
-            0,
-          )
-        }
+    if (offset === 'off')
+      offsets.ignoreToken(getFirstTokenWithLeadingParens(tokenIndex, element, startToken))
+
+    // Offset the following elements correctly relative to the first element
+    if (index === 0)
+      continue
+
+    if (offset === 'first') {
+      const elementFirstToken = getFirstTokenWithLeadingParens(tokenIndex, element, startToken)
+      if (tokenInfo.isFirstTokenOfLine(elementFirstToken)) {
+        offsets.matchOffsetOf(firstElementToken!, elementFirstToken)
+        continue
       }
-    })
+    }
+
+    const previousElement = elements[index - 1]
+    if (previousElement) {
+      const previousElementLastToken = tokenIndex.getLastToken(previousElement)!
+      if (previousElementLastToken.loc.end.line - countTrailingLinebreaks(previousElementLastToken.value) > startToken.loc.end.line) {
+        const firstTokenOfPreviousElement = getFirstTokenWithLeadingParens(tokenIndex, previousElement, startToken)
+        offsets.setDesiredOffsets(
+          [previousElement.range[1], element.range[1]],
+          firstTokenOfPreviousElement,
+          0,
+        )
+      }
+    }
+  }
 }
 
 /**
@@ -169,24 +184,30 @@ export function addElementListIndent(
  * @param node node to examine
  */
 export function addBlocklessNodeIndent(ctx: IndentContext, node: ASTNode) {
-  const { sourceCode, offsets } = ctx
+  if (node.type === 'BlockStatement')
+    return
 
-  if (node.type !== 'BlockStatement') {
-    const lastParentToken = sourceCode.getTokenBefore(node, isNotOpeningParenToken)!
+  const { tokenIndex, offsets } = ctx
+  const tokens = tokenIndex.tokens
+  let firstIdx = lowerBoundToken(tokens, node.range[0])
+  let lastIdx = lowerBoundToken(tokens, node.range[1]) - 1
 
-    let firstBodyToken = sourceCode.getFirstToken(node)!
-    let lastBodyToken = sourceCode.getLastToken(node)!
+  let parentIdx = firstIdx - 1
+  while (parentIdx >= 0 && isOpeningParenToken(tokens[parentIdx]))
+    parentIdx--
+  const lastParentToken = tokens[parentIdx]
 
-    while (
-      isOpeningParenToken(sourceCode.getTokenBefore(firstBodyToken)!)
-      && isClosingParenToken(sourceCode.getTokenAfter(lastBodyToken)!)
-    ) {
-      firstBodyToken = sourceCode.getTokenBefore(firstBodyToken)!
-      lastBodyToken = sourceCode.getTokenAfter(lastBodyToken)!
-    }
-
-    offsets.setDesiredOffsets([firstBodyToken.range[0], lastBodyToken.range[1]], lastParentToken, 1)
+  while (
+    firstIdx > 0
+    && lastIdx + 1 < tokens.length
+    && isOpeningParenToken(tokens[firstIdx - 1])
+    && isClosingParenToken(tokens[lastIdx + 1])
+  ) {
+    firstIdx--
+    lastIdx++
   }
+
+  offsets.setDesiredOffsets([tokens[firstIdx].range[0], tokens[lastIdx].range[1]], lastParentToken, 1)
 }
 
 /**
@@ -194,20 +215,20 @@ export function addBlocklessNodeIndent(ctx: IndentContext, node: ASTNode) {
  * @param node A CallExpression or NewExpression node
  */
 export function addFunctionCallIndent(ctx: IndentContext, node: Tree.CallExpression | Tree.NewExpression) {
-  const { sourceCode, offsets, parameterParens, options } = ctx
-  let openingParen
+  const { tokenIndex, offsets, parameterParens, options } = ctx
+  let openingParen: Token
 
   if (node.arguments.length) {
-    openingParen = sourceCode.getTokenAfter(
+    openingParen = tokenIndex.getTokenAfterMatching(
       node.typeArguments ?? node.callee,
       isOpeningParenToken,
     )!
   }
   else {
-    openingParen = sourceCode.getLastToken(node, 1)!
+    openingParen = tokenIndex.getLastToken(node, 1)!
   }
 
-  const closingParen = sourceCode.getLastToken(node)!
+  const closingParen = tokenIndex.getLastToken(node)!
 
   parameterParens.add(openingParen)
   parameterParens.add(closingParen)
@@ -217,12 +238,19 @@ export function addFunctionCallIndent(ctx: IndentContext, node: Tree.CallExpress
    * This logic is copied from `MemberExpression`'s.
    */
   if ('optional' in node && node.optional) {
-    const dotToken = sourceCode.getTokenAfter(node.callee, isOptionalChainPunctuator)!
-    const calleeParenCount = sourceCode.getTokensBetween(node.callee, dotToken, { filter: isClosingParenToken }).length
+    const tokens = tokenIndex.tokens
+    let dotIdx = lowerBoundToken(tokens, node.callee.range[1])
+    let calleeParenCount = 0
+    while (dotIdx < tokens.length && !isOptionalChainPunctuator(tokens[dotIdx])) {
+      if (isClosingParenToken(tokens[dotIdx]))
+        calleeParenCount++
+      dotIdx++
+    }
+    const dotToken = tokens[dotIdx]
     const firstTokenOfCallee = calleeParenCount
-      ? sourceCode.getTokenBefore(node.callee, { skip: calleeParenCount - 1 })!
-      : sourceCode.getFirstToken(node.callee)!
-    const lastTokenOfCallee = sourceCode.getTokenBefore(dotToken)!
+      ? tokenIndex.getTokenBefore(node.callee, calleeParenCount - 1)!
+      : tokenIndex.getFirstToken(node.callee)!
+    const lastTokenOfCallee = tokens[dotIdx - 1]
     const offsetBase = isTokenOnSameLine(lastTokenOfCallee, openingParen)
       ? lastTokenOfCallee
       : firstTokenOfCallee
@@ -231,9 +259,9 @@ export function addFunctionCallIndent(ctx: IndentContext, node: Tree.CallExpress
   }
 
   const offsetAfterToken = node.callee.type === 'TaggedTemplateExpression'
-    ? sourceCode.getFirstToken(node.callee.quasi)!
+    ? tokenIndex.getFirstToken(node.callee.quasi)!
     : node.typeArguments ?? openingParen
-  const offsetToken = sourceCode.getTokenBefore(offsetAfterToken)!
+  const offsetToken = tokenIndex.getTokenBefore(offsetAfterToken)!
 
   offsets.setDesiredOffset(openingParen, offsetToken, 0)
 
@@ -244,42 +272,56 @@ export function addFunctionCallIndent(ctx: IndentContext, node: Tree.CallExpress
  * Checks the indentation of parenthesized values, given a list of tokens in a program
  * @param tokens A list of tokens
  */
-export function addParensIndent(ctx: IndentContext, tokens: Token[]) {
-  const { sourceCode, offsets, parameterParens } = ctx
-  const parenStack = []
-  const parenPairs = []
+export function addParensIndent(ctx: IndentContext, tokens: readonly Token[]) {
+  const { offsets, parameterParens } = ctx
+  const parenStack: number[] = []
+  const parenLeftIndices: number[] = []
+  const parenRightIndices: number[] = []
 
-  for (let i = 0; i < tokens.length; i++) {
+  const len = tokens.length
+  for (let i = 0; i < len; i++) {
     const nextToken = tokens[i]
-
-    if (isOpeningParenToken(nextToken)) {
-      parenStack.push(nextToken)
-    }
-    else if (isClosingParenToken(nextToken)) {
-      parenPairs.push({
-        left: parenStack.pop(),
-        right: nextToken,
-      })
+    if (nextToken.type === 'Punctuator') {
+      const val = nextToken.value
+      if (val === '(') {
+        parenStack.push(i)
+      }
+      else if (val === ')') {
+        parenLeftIndices.push(parenStack.pop()!)
+        parenRightIndices.push(i)
+      }
     }
   }
 
-  for (let i = parenPairs.length - 1; i >= 0; i--) {
-    const leftParen = parenPairs[i].left!
-    const rightParen = parenPairs[i].right!
+  for (let i = parenLeftIndices.length - 1; i >= 0; i--) {
+    const leftIdx = parenLeftIndices[i]
+    const rightIdx = parenRightIndices[i]
+    const leftParen = tokens[leftIdx]
+    const rightParen = tokens[rightIdx]
 
-    if (isTokenOnSameLine(leftParen, rightParen))
+    if (leftParen.loc.end.line === rightParen.loc.start.line)
       continue
 
     // We only want to handle parens around expressions, so exclude parentheses that are in function parameters and function call arguments.
     if (!parameterParens.has(leftParen) && !parameterParens.has(rightParen)) {
-      const parenthesizedTokens: Set<Token> = new Set(sourceCode.getTokensBetween(leftParen, rightParen))
+      const minStart = leftParen.range[1]
+      const maxEnd = rightParen.range[0]
 
-      parenthesizedTokens.forEach((token) => {
+      for (let j = leftIdx + 1; j < rightIdx; j++) {
+        const token = tokens[j]
         const dependency = offsets.getFirstDependency(token)
 
-        if (!dependency || !parenthesizedTokens.has(dependency))
+        // `dependency` is in `parenthesizedTokens` iff it is a non-comment token strictly between leftParen and rightParen
+        if (
+          !dependency
+          || dependency.range[0] < minStart
+          || dependency.range[1] > maxEnd
+          || dependency.type === 'Line'
+          || dependency.type === 'Block'
+        ) {
           offsets.setDesiredOffset(token, leftParen, 1)
-      })
+        }
+      }
     }
 
     offsets.setDesiredOffset(rightParen, leftParen, 0)
@@ -292,13 +334,21 @@ export function addParensIndent(ctx: IndentContext, tokens: Token[]) {
  * @param node Unknown Node
  */
 export function ignoreNode(ctx: IndentContext, node: ASTNode) {
-  const { sourceCode, offsets, tokenInfo } = ctx
-  const unknownNodeTokens: Set<Token> = new Set(sourceCode.getTokens(node, { includeComments: true }))
+  const { tokenIndex, offsets, tokenInfo } = ctx
+  const allTokens = tokenIndex.tokensAndComments
+  const minStart = node.range[0]
+  const maxEnd = node.range[1]
+  const startIdx = lowerBoundToken(allTokens, minStart)
+  const len = allTokens.length
 
-  unknownNodeTokens.forEach((token) => {
+  for (let i = startIdx; i < len; i++) {
+    const token = allTokens[i]
+    if (token.range[1] > maxEnd)
+      break
+
     const dependency = offsets.getFirstDependency(token)
 
-    if (!dependency || !unknownNodeTokens.has(dependency)) {
+    if (!dependency || dependency.range[0] < minStart || dependency.range[1] > maxEnd) {
       const firstTokenOfLine = tokenInfo.getFirstTokenOfLine(token)!
 
       if (token === firstTokenOfLine)
@@ -306,7 +356,7 @@ export function ignoreNode(ctx: IndentContext, node: ASTNode) {
       else
         offsets.setDesiredOffset(token, firstTokenOfLine, 0)
     }
-  })
+  }
 }
 
 /**
@@ -330,9 +380,11 @@ export function isOnFirstLineOfStatement(token: Token, leafNode: ASTNode): boole
  * Check indentation for assignment operator and its right-hand side
  */
 export function checkAssignmentOperator(ctx: IndentContext, operator: Token) {
-  const { sourceCode, offsets, options } = ctx
-  const left = sourceCode.getTokenBefore(operator)!
-  const right = sourceCode.getTokenAfter(operator)!
+  const { tokenIndex, offsets, options } = ctx
+  const tokens = tokenIndex.tokens
+  const idx = lowerBoundToken(tokens, operator.range[0])
+  const left = tokens[idx - 1]
+  const right = tokens[idx + 1]
 
   if (typeof options.assignmentOperator === 'number') {
     offsets.setDesiredOffset(operator, left, options.assignmentOperator)
@@ -348,12 +400,21 @@ export function checkAssignmentOperator(ctx: IndentContext, operator: Token) {
  * Check indentation for array-like nodes (ArrayExpression, ArrayPattern, TSTupleType)
  */
 export function checkArrayLikeNode(ctx: IndentContext, node: Tree.ArrayExpression | Tree.ArrayPattern | Tree.TSTupleType) {
-  const { sourceCode, options } = ctx
+  const { tokenIndex, options } = ctx
   const elementList = node.type === AST_NODE_TYPES.TSTupleType
     ? node.elementTypes
     : node.elements
-  const openingBracket = sourceCode.getFirstToken(node)!
-  const closingBracket = sourceCode.getTokenAfter([...elementList].reverse().find(_ => _) || openingBracket, isClosingBracketToken)!
+  const openingBracket = tokenIndex.getFirstToken(node)!
+
+  let lastElement: ASTNode | null = null
+  for (let i = elementList.length - 1; i >= 0; i--) {
+    if (elementList[i]) {
+      lastElement = elementList[i]
+      break
+    }
+  }
+
+  const closingBracket = tokenIndex.getTokenAfterMatching(lastElement || openingBracket, isClosingBracketToken)!
 
   addElementListIndent(ctx, elementList, openingBracket, closingBracket, options.ArrayExpression)
 }
@@ -362,9 +423,9 @@ export function checkArrayLikeNode(ctx: IndentContext, node: Tree.ArrayExpressio
  * Check indentation for object-like nodes (ObjectExpression, ObjectPattern, TSEnumDeclaration, TSTypeLiteral)
  */
 export function checkObjectLikeNode(ctx: IndentContext, node: Tree.ObjectExpression | Tree.ObjectPattern | Tree.TSEnumDeclaration | Tree.TSTypeLiteral, properties: ASTNode[]) {
-  const { sourceCode, options } = ctx
-  const openingCurly = sourceCode.getFirstToken(node, isOpeningBraceToken)!
-  const closingCurly = sourceCode.getTokenAfter(
+  const { tokenIndex, options } = ctx
+  const openingCurly = tokenIndex.getFirstTokenMatching(node, isOpeningBraceToken)!
+  const closingCurly = tokenIndex.getTokenAfterMatching(
     properties.length
       ? properties[properties.length - 1]
       : openingCurly,
@@ -384,7 +445,7 @@ export function checkConditionalNode(
   consequent: ASTNode,
   alternate: ASTNode,
 ) {
-  const { sourceCode, offsets, options } = ctx
+  const { tokenIndex, offsets, options } = ctx
   const ternaryOptions: false | Partial<Record<string, boolean>> = options.offsetTernaryExpressions !== false
     ? {
         CallExpression: true,
@@ -395,20 +456,11 @@ export function checkConditionalNode(
           : options.offsetTernaryExpressions,
       }
     : false
-  const firstToken = sourceCode.getFirstToken(node)!
+  const firstToken = tokenIndex.getFirstToken(node)!
 
-  // `flatTernaryExpressions` option is for the following style:
-  // var a =
-  //     foo > 0 ? bar :
-  //     foo < 0 ? baz :
-  //     /*else*/ qiz ;
   if (options.flatTernaryExpressions && isTokenOnSameLine(test, consequent) && !isOnFirstLineOfStatement(firstToken, node))
     return
 
-  // A conditional type chained in the alternate of another conditional type
-  // and written compactly (`test ? consequent` on one line) is a single
-  // continuation level. Its `?:` align with the enclosing chain rather than
-  // indenting further, matching how dprint formats unions of conditional types.
   const alignsWithEnclosingConditionalTypeChain
     = node.type === AST_NODE_TYPES.TSConditionalType
       && node.parent.type === AST_NODE_TYPES.TSConditionalType
@@ -420,9 +472,8 @@ export function checkConditionalNode(
     if (!alignsWithEnclosingConditionalTypeChain && ternaryOptions) {
       const branchType = skipChainExpression(branch).type
 
-      if (branchFirstToken.type === 'Punctuator' || ternaryOptions[branchType]) {
+      if (branchFirstToken.type === 'Punctuator' || ternaryOptions[branchType])
         offset = 2
-      }
     }
 
     offsets.setDesiredOffset(
@@ -432,12 +483,15 @@ export function checkConditionalNode(
     )
   }
 
-  const questionMarkToken = sourceCode.getFirstTokenBetween(test, consequent, isQuestionToken)!
-  const colonToken = sourceCode.getFirstTokenBetween(consequent, alternate, isColonToken)!
+  const tokens = tokenIndex.tokens
+  const questionMarkToken = tokenIndex.getFirstTokenBetweenMatching(test, consequent, isQuestionToken)!
+  const colonToken = tokenIndex.getFirstTokenBetweenMatching(consequent, alternate, isColonToken)!
 
-  const firstConsequentToken = sourceCode.getTokenAfter(questionMarkToken)!
-  const lastConsequentToken = sourceCode.getTokenBefore(colonToken)!
-  const firstAlternateToken = sourceCode.getTokenAfter(colonToken)!
+  const qIdx = lowerBoundToken(tokens, questionMarkToken.range[0])
+  const cIdx = lowerBoundToken(tokens, colonToken.range[0])
+  const firstConsequentToken = tokens[qIdx + 1]
+  const lastConsequentToken = tokens[cIdx - 1]
+  const firstAlternateToken = tokens[cIdx + 1]
 
   const operatorOffset = alignsWithEnclosingConditionalTypeChain ? 0 : 1
   offsets.setDesiredOffset(questionMarkToken, firstToken, operatorOffset)
@@ -445,47 +499,25 @@ export function checkConditionalNode(
 
   checkBranch(consequent, firstConsequentToken)
 
-  /**
-   * The alternate and the consequent should usually have the same indentation.
-   * If they share part of a line, align the alternate against the first token of the consequent.
-   * This allows the alternate to be indented correctly in cases like this:
-   * foo ? (
-   *   bar
-   * ) : ( // this '(' is aligned with the '(' above, so it's considered to be aligned with `foo`
-   *   baz // as a result, `baz` is offset by 1 rather than 2
-   * )
-   */
-  if (isTokenOnSameLine(lastConsequentToken, firstAlternateToken)) {
+  if (isTokenOnSameLine(lastConsequentToken, firstAlternateToken))
     offsets.setDesiredOffset(firstAlternateToken, firstConsequentToken, 0)
-  }
-  else {
-    /**
-     * If the alternate and consequent do not share part of a line, offset the alternate from the first
-     * token of the conditional expression. For example:
-     * foo ? bar
-     *   : baz
-     *
-     * If `baz` were aligned with `bar` rather than being offset by 1 from `foo`, `baz` would end up
-     * having no expected indentation.
-     */
+  else
     checkBranch(alternate, firstAlternateToken)
-  }
 }
 
 /**
  * Check indentation for binary/logical operator tokens
  */
 export function checkOperatorToken(ctx: IndentContext, left: ASTNode, right: ASTNode, operator: string) {
-  const { sourceCode, offsets } = ctx
-  const operatorToken = sourceCode.getFirstTokenBetween(left, right, token => token.value === operator)!
+  const { tokenIndex, offsets } = ctx
+  const tokens = tokenIndex.tokens
+  const end = right.range[0]
+  let idx = lowerBoundToken(tokens, left.range[1])
+  while (idx < tokens.length && tokens[idx].range[1] <= end && tokens[idx].value !== operator)
+    idx++
 
-  /**
-   * For backwards compatibility, don't check BinaryExpression indents, e.g.
-   * var foo = bar &&
-   *                   baz;
-   */
-
-  const tokenAfterOperator = sourceCode.getTokenAfter(operatorToken)!
+  const operatorToken = tokens[idx]
+  const tokenAfterOperator = tokens[idx + 1]
   offsets.ignoreToken(operatorToken)
   offsets.ignoreToken(tokenAfterOperator)
   offsets.setDesiredOffset(tokenAfterOperator, operatorToken, 0)
@@ -501,52 +533,50 @@ export function checkMemberExpression(
   property: ASTNode,
   computed = false,
 ) {
-  const { sourceCode, offsets, options } = ctx
-  const firstNonObjectToken = sourceCode.getFirstTokenBetween(object, property, isNotClosingParenToken)!
-  const secondNonObjectToken = sourceCode.getTokenAfter(firstNonObjectToken)!
+  const { tokenIndex, offsets, options } = ctx
+  const tokens = tokenIndex.tokens
+  const propStart = property.range[0]
 
-  const objectParenCount = sourceCode.getTokensBetween(object, property, { filter: isClosingParenToken }).length
+  // Single scan between `object` and `property`: finds firstNonObjectToken AND counts closing parens
+  const idx = lowerBoundToken(tokens, object.range[1])
+  let objectParenCount = 0
+  let firstNonObjectIdx = -1
+  for (let i = idx; i < tokens.length && tokens[i].range[1] <= propStart; i++) {
+    const t = tokens[i]
+    if (isClosingParenToken(t)) {
+      objectParenCount++
+    }
+    else if (firstNonObjectIdx === -1) {
+      firstNonObjectIdx = i
+    }
+  }
+
+  const firstNonObjectToken = tokens[firstNonObjectIdx]
+  const secondNonObjectToken = tokens[firstNonObjectIdx + 1]
+  const lastObjectToken = tokens[firstNonObjectIdx - 1]
   const firstObjectToken = objectParenCount
-    ? sourceCode.getTokenBefore(object, { skip: objectParenCount - 1 })!
-    : sourceCode.getFirstToken(object)!
-  const lastObjectToken = sourceCode.getTokenBefore(firstNonObjectToken)!
+    ? tokenIndex.getTokenBefore(object, objectParenCount - 1)!
+    : tokenIndex.getFirstToken(object)!
   const firstPropertyToken = computed ? firstNonObjectToken : secondNonObjectToken
 
   if (computed) {
     // For computed MemberExpressions, match the closing bracket with the opening bracket.
-    offsets.setDesiredOffset(sourceCode.getLastToken(node)!, firstNonObjectToken, 0)
+    offsets.setDesiredOffset(tokenIndex.getLastToken(node)!, firstNonObjectToken, 0)
     offsets.setDesiredOffsets(property.range, firstNonObjectToken, 1)
   }
 
-  /**
-   * If the object ends on the same line that the property starts, match against the last token
-   * of the object, to ensure that the MemberExpression is not indented.
-   *
-   * Otherwise, match against the first token of the object, e.g.
-   * foo
-   *   .bar
-   *   .baz // <-- offset by 1 from `foo`
-   */
   const offsetBase = isTokenOnSameLine(lastObjectToken, firstPropertyToken)
     ? lastObjectToken
     : firstObjectToken
 
   if (typeof options.MemberExpression === 'number') {
-    // Match the dot (for non-computed properties) or the opening bracket (for computed properties) against the object.
     offsets.setDesiredOffset(firstNonObjectToken, offsetBase, options.MemberExpression)
-
-    /**
-     * For computed MemberExpressions, match the first token of the property against the opening bracket.
-     * Otherwise, match the first token of the property against the object.
-     */
     offsets.setDesiredOffset(secondNonObjectToken, computed ? firstNonObjectToken : offsetBase, options.MemberExpression)
   }
   else {
-    // If the MemberExpression option is off, ignore the dot and the first token of the property.
     offsets.ignoreToken(firstNonObjectToken)
     offsets.ignoreToken(secondNonObjectToken)
 
-    // To ignore the property indentation, ensure that the property tokens depend on the ignored tokens.
     offsets.setDesiredOffset(firstNonObjectToken, offsetBase, 0)
     offsets.setDesiredOffset(secondNonObjectToken, firstNonObjectToken, 0)
   }
@@ -556,7 +586,7 @@ export function checkMemberExpression(
  * Check indentation for block-like nodes (BlockStatement, ClassBody, TSInterfaceBody, TSEnumBody, TSModuleBlock)
  */
 export function checkBlockLikeNode(ctx: IndentContext, node: Tree.BlockStatement | Tree.ClassBody | Tree.TSInterfaceBody | Tree.TSEnumBody | Tree.TSModuleBlock) {
-  const { sourceCode, offsets, options } = ctx
+  const { tokenIndex, offsets, options } = ctx
   let blockIndentLevel
 
   if (node.parent && isOuterIIFE(node.parent))
@@ -568,20 +598,18 @@ export function checkBlockLikeNode(ctx: IndentContext, node: Tree.BlockStatement
   else
     blockIndentLevel = 1
 
-  /**
-   * For blocks that aren't lone statements, ensure that the opening curly brace
-   * is aligned with the parent.
-   */
+  const firstToken = tokenIndex.getFirstToken(node)!
+
   if (!STATEMENT_LIST_PARENTS.has(node.parent.type))
-    offsets.setDesiredOffset(sourceCode.getFirstToken(node)!, sourceCode.getFirstToken(node.parent)!, 0)
+    offsets.setDesiredOffset(firstToken, tokenIndex.getFirstToken(node.parent)!, 0)
 
   addElementListIndent(
     ctx,
     node.type === AST_NODE_TYPES.TSEnumBody
       ? node.members
       : node.body,
-    sourceCode.getFirstToken(node)!,
-    sourceCode.getLastToken(node)!,
+    firstToken,
+    tokenIndex.getLastToken(node)!,
     blockIndentLevel,
   )
 }
@@ -590,9 +618,9 @@ export function checkBlockLikeNode(ctx: IndentContext, node: Tree.BlockStatement
  * Check indentation for class/interface heritage clauses
  */
 export function checkHeritages(ctx: IndentContext, node: Tree.ClassDeclaration | Tree.ClassExpression | Tree.TSInterfaceDeclaration, heritages: ASTNode[]) {
-  const { sourceCode, offsets } = ctx
-  const classToken = sourceCode.getFirstToken(node)!
-  const extendsToken = sourceCode.getTokenBefore(heritages[0], isNotOpeningParenToken)!
+  const { tokenIndex, offsets } = ctx
+  const classToken = tokenIndex.getFirstToken(node)!
+  const extendsToken = tokenIndex.getTokenBeforeMatching(heritages[0], isNotOpeningParenToken)!
 
   offsets.setDesiredOffsets([extendsToken.range[0], node.body.range[0]], classToken, 1)
 }
@@ -601,15 +629,15 @@ export function checkHeritages(ctx: IndentContext, node: Tree.ClassDeclaration |
  * Check indentation for class properties
  */
 export function checkClassProperty(ctx: IndentContext, node: Tree.PropertyDefinition | Tree.AccessorProperty | Tree.TSAbstractPropertyDefinition | Tree.TSAbstractAccessorProperty) {
-  const { sourceCode, offsets } = ctx
-  const firstToken = sourceCode.getFirstToken(node)!
-  const lastToken = sourceCode.getLastToken(node)!
+  const { tokenIndex, offsets } = ctx
+  const firstToken = tokenIndex.getFirstToken(node)!
+  const lastToken = tokenIndex.getLastToken(node)!
   let keyLastToken: Token
 
   // Indent key.
   if (node.computed) {
-    const bracketTokenL = sourceCode.getTokenBefore(node.key, isOpeningBracketToken)!
-    const bracketTokenR = keyLastToken = sourceCode.getTokenAfter(node.key, isClosingBracketToken)!
+    const bracketTokenL = tokenIndex.getTokenBeforeMatching(node.key, isOpeningBracketToken)!
+    const bracketTokenR = keyLastToken = tokenIndex.getTokenAfterMatching(node.key, isClosingBracketToken)!
     const keyRange: [number, number] = [bracketTokenL.range[1], bracketTokenR.range[0]]
 
     if (bracketTokenL !== firstToken)
@@ -619,7 +647,7 @@ export function checkClassProperty(ctx: IndentContext, node: Tree.PropertyDefini
     offsets.setDesiredOffset(bracketTokenR, bracketTokenL, 0)
   }
   else {
-    const idToken = keyLastToken = sourceCode.getFirstToken(node.key)!
+    const idToken = keyLastToken = tokenIndex.getFirstToken(node.key)!
 
     if (!node.decorators?.length && idToken !== firstToken)
       offsets.setDesiredOffset(idToken, firstToken, 1)
@@ -627,14 +655,13 @@ export function checkClassProperty(ctx: IndentContext, node: Tree.PropertyDefini
 
   // Indent initializer.
   if (node.value) {
-    const operator = sourceCode.getTokenBefore(node.value, isEqToken)!
+    const operator = tokenIndex.getTokenBeforeMatching(node.value, isEqToken)!
     checkAssignmentOperator(ctx, operator)
 
     if (isSemicolonToken(lastToken))
       offsets.setDesiredOffset(lastToken, operator, 1)
   }
   else if (isSemicolonToken(lastToken)) {
-    // TODO: ignore like `VariableDeclaration`
     offsets.setDesiredOffset(lastToken, keyLastToken, 1)
   }
 }

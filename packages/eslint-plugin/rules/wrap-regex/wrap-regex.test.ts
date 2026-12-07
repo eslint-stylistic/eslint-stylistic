@@ -15,6 +15,7 @@ run<RuleOptions, MessageIds>({
     '(/foo/ig).test(bar);',
     '/foo/;',
     'var f = 0;',
+    'var f = 0 / 1;',
     'a[/b/];',
   ],
   invalid: [

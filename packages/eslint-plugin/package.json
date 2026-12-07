@@ -1,7 +1,7 @@
 {
   "name": "@stylistic/eslint-plugin",
   "type": "module",
-  "version": "6.0.2",
+  "version": "6.1.0",
   "author": "Anthony Fu <anthonyfu117@hotmail.com>",
   "license": "MIT",
   "homepage": "https://github.com/eslint-stylistic/eslint-stylistic#readme",
@@ -60,7 +60,6 @@
     "picomatch": "catalog:prod"
   },
   "inlinedDependencies": {
-    "@typescript-eslint/utils": "8.74.0",
     "escape-string-regexp": "5.0.0"
   }
 }

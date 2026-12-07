@@ -575,10 +575,26 @@ export default createRule<RuleOptions, MessageIds>({
      * @returns Whitespace before and after the property's colon.
      */
     function getPropertyWhitespace(property: Tree.Property | Tree.ImportAttribute) {
-      const whitespace = /(\s*):(\s*)/u.exec(sourceCode.getText().slice(
-        property.key.range[1],
-        property.value.range[0],
-      ))
+      const text = sourceCode.text
+      const start = property.key.range[1]
+      const end = property.value.range[0]
+
+      // Fast path for the 95%+ case: `": "` or `":"` between key and value
+      const diff = end - start
+      if (diff === 2 && text.charCodeAt(start) === 58 && text.charCodeAt(start + 1) === 32) {
+        return {
+          beforeColon: '',
+          afterColon: ' ',
+        }
+      }
+      if (diff === 1 && text.charCodeAt(start) === 58) {
+        return {
+          beforeColon: '',
+          afterColon: '',
+        }
+      }
+
+      const whitespace = /(\s*):(\s*)/u.exec(text.slice(start, end))
 
       if (whitespace) {
         return {

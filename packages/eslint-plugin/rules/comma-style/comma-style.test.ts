@@ -13,6 +13,8 @@ run<RuleOptions, MessageIds>({
 
   valid: [
     'var foo = 1, bar = 3;',
+    'var foo = [\n  ,\n  ,\n];',
+    'var foo = [\n  , , 1,\n  2\n];',
     'var foo = {\'a\': 1, \'b\': 2};',
     'var foo = [1, 2];',
     'var foo = [, 2];',

@@ -15,6 +15,7 @@ run<RuleOptions, MessageIds>({
   name: 'no-floating-decimal',
   rule,
   valid: [
+    'var x = 2;',
     'var x = 2.5;',
     'var x = "2.5";',
   ],

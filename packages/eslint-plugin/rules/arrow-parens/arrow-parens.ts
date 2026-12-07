@@ -111,7 +111,9 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     return {
-      'ArrowFunctionExpression[params.length=1]': function (node: Tree.ArrowFunctionExpression) {
+      ArrowFunctionExpression(node: Tree.ArrowFunctionExpression) {
+        if (node.params.length !== 1)
+          return
         const shouldHaveParens = !asNeeded || requireForBlockBody && hasBlockBody(node)
         const openingParen = findOpeningParenOfParams(node)
         const hasParens = openingParen !== null

@@ -4,8 +4,20 @@
  * @author Greg Cochard
  */
 
+import type { RuleListener, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { createRule } from '#utils/create-rule'
+
+function isLineNonEmpty(line: string): boolean {
+  const len = line.length
+  if (len === 0)
+    return false
+  // Fast path: check last char first (most code lines end with visible ASCII)
+  const lastCh = line.charCodeAt(len - 1)
+  if (lastCh > 32 && lastCh < 0xA0)
+    return true
+  return line.trim().length > 0
+}
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'no-multiple-empty-lines',
@@ -53,87 +65,87 @@ export default createRule<RuleOptions, MessageIds>({
     } = options!
 
     const sourceCode = context.sourceCode
-
+    const rawLines = sourceCode.lines
     // Swallow the final newline, as some editors add it automatically and we don't want it to cause an issue
-    const allLines = sourceCode.lines[sourceCode.lines.length - 1] === ''
-      ? sourceCode.lines.slice(0, -1)
-      : sourceCode.lines
-    const templateLiteralLines = new Set()
+    const lineCount = rawLines[rawLines.length - 1] === ''
+      ? rawLines.length - 1
+      : rawLines.length
+    const hasBackticks = sourceCode.text.includes('`')
+    const templateLiteralLines = hasBackticks
+      ? new Set<number>()
+      : null
 
-    return {
-      TemplateLiteral(node) {
-        node.quasis.forEach((literalPart) => {
-          // Empty lines have a semantic meaning if they're inside template literals. Don't count these as empty lines.
-          for (let ignoredLine = literalPart.loc.start.line; ignoredLine < literalPart.loc.end.line; ignoredLine++)
-            templateLiteralLines.add(ignoredLine)
-        })
-      },
+    function reportRange(node: Tree.Program, lastLineNumber: number, lineNumber: number, maxAllowed: number, messageId: MessageIds) {
+      context.report({
+        node,
+        loc: {
+          start: { line: lastLineNumber + maxAllowed + 1, column: 0 },
+          end: { line: lineNumber, column: 0 },
+        },
+        messageId,
+        data: {
+          max: maxAllowed,
+          pluralizedLines: maxAllowed === 1
+            ? 'line'
+            : 'lines',
+        },
+        fix(fixer) {
+          const rangeStart = sourceCode.getIndexFromLoc({ line: lastLineNumber + 1, column: 0 })
+          const lineNumberAfterRemovedLines = lineNumber - maxAllowed
+          const rangeEnd = lineNumberAfterRemovedLines <= lineCount
+            ? sourceCode.getIndexFromLoc({ line: lineNumberAfterRemovedLines, column: 0 })
+            : sourceCode.text.length
+
+          return fixer.removeRange([rangeStart, rangeEnd])
+        },
+      })
+    }
+
+    const listeners: RuleListener = {
       'Program:exit': function (node) {
-        return allLines
+        const hasTemplateLines = templateLiteralLines !== null && templateLiteralLines.size > 0
+        let lastLineNumber = 0
 
-        // Given a list of lines, first get a list of line numbers that are non-empty.
-          .reduce<number[]>((nonEmptyLineNumbers, line, index) => {
-            if (line.trim() || templateLiteralLines.has(index + 1))
-              nonEmptyLineNumbers.push(index + 1)
-
-            return nonEmptyLineNumbers
-          }, [])
-
-        // Add a value at the end to allow trailing empty lines to be checked.
-          .concat(allLines.length + 1)
-
-        // Given two line numbers of non-empty lines, report the lines between if the difference is too large.
-          .reduce((lastLineNumber, lineNumber) => {
-            let messageId: MessageIds, maxAllowed: number
-
-            if (lastLineNumber === 0) {
-              messageId = 'blankBeginningOfFile'
-              maxAllowed = maxBOF
-            }
-            else if (lineNumber === allLines.length + 1) {
-              messageId = 'blankEndOfFile'
-              maxAllowed = maxEOF
-            }
-            else {
-              messageId = 'consecutiveBlank'
-              maxAllowed = max
-            }
-
+        for (let i = 0; i < lineCount; i++) {
+          const lineNumber = i + 1
+          if (isLineNonEmpty(rawLines[i]) || (hasTemplateLines && templateLiteralLines!.has(lineNumber))) {
+            const maxAllowed = lastLineNumber === 0
+              ? maxBOF
+              : max
             if (lineNumber - lastLineNumber - 1 > maxAllowed) {
-              context.report({
-                node,
-                loc: {
-                  start: { line: lastLineNumber + maxAllowed + 1, column: 0 },
-                  end: { line: lineNumber, column: 0 },
-                },
-                messageId,
-                data: {
-                  max: maxAllowed,
-                  pluralizedLines: maxAllowed === 1
-                    ? 'line'
-                    : 'lines',
-                },
-                fix(fixer) {
-                  const rangeStart = sourceCode.getIndexFromLoc({ line: lastLineNumber + 1, column: 0 })
-
-                  /**
-                   * The end of the removal range is usually the start index of the next line.
-                   * However, at the end of the file there is no next line, so the end of the
-                   * range is just the length of the text.
-                   */
-                  const lineNumberAfterRemovedLines = lineNumber - maxAllowed
-                  const rangeEnd = lineNumberAfterRemovedLines <= allLines.length
-                    ? sourceCode.getIndexFromLoc({ line: lineNumberAfterRemovedLines, column: 0 })
-                    : sourceCode.text.length
-
-                  return fixer.removeRange([rangeStart, rangeEnd])
-                },
-              })
+              reportRange(node, lastLineNumber, lineNumber, maxAllowed, lastLineNumber === 0
+                ? 'blankBeginningOfFile'
+                : 'consecutiveBlank')
             }
 
-            return lineNumber
-          }, 0)
+            lastLineNumber = lineNumber
+          }
+        }
+
+        // Check trailing empty lines at EOF
+        const eofLineNumber = lineCount + 1
+        const maxAllowed = lastLineNumber === 0
+          ? maxBOF
+          : maxEOF
+        if (eofLineNumber - lastLineNumber - 1 > maxAllowed) {
+          reportRange(node, lastLineNumber, eofLineNumber, maxAllowed, lastLineNumber === 0
+            ? 'blankBeginningOfFile'
+            : 'blankEndOfFile')
+        }
       },
     }
+
+    if (hasBackticks) {
+      listeners.TemplateLiteral = (node) => {
+        const quasis = node.quasis
+        for (let q = 0; q < quasis.length; q++) {
+          const literalPart = quasis[q]
+          for (let ignoredLine = literalPart.loc.start.line; ignoredLine < literalPart.loc.end.line; ignoredLine++)
+            templateLiteralLines!.add(ignoredLine)
+        }
+      }
+    }
+
+    return listeners
   },
 })

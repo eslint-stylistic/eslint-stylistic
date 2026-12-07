@@ -7,6 +7,7 @@ import type { ASTNode, ReportFixFunction, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { AST_TOKEN_TYPES, createGlobalLinebreakMatcher, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex } from '#utils/token-index'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'operator-linebreak',
@@ -65,6 +66,8 @@ export default createRule<RuleOptions, MessageIds>({
       styleOverrides[':'] = 'before'
 
     const sourceCode = context.sourceCode
+    const tokenIndex = getTokenIndex(sourceCode)
+    const allTokens = tokenIndex.tokens
 
     /**
      * Gets a fixer function to fix rule issues
@@ -144,30 +147,32 @@ export default createRule<RuleOptions, MessageIds>({
      * @private
      */
     function validateNode(node: ASTNode, rightSide: ASTNode, operator: string) {
-      /**
-       * Find the operator token by searching from the right side, because between the left side and the operator
-       * there could be additional tokens from type annotations. Search specifically for the token which
-       * value equals the operator, in order to skip possible opening parentheses before the right side node.
-       */
-      const operatorToken = sourceCode.getTokenBefore(rightSide, token => token.value === operator)!
-      const leftToken = sourceCode.getTokenBefore(operatorToken)!
-      const rightToken = sourceCode.getTokenAfter(operatorToken)!
+      if (node.loc.start.line === node.loc.end.line && node.loc.end.line === rightSide.loc.end.line)
+        return
+
+      let opIdx = tokenIndex.lowerBound(rightSide.range[0]) - 1
+      while (opIdx >= 0 && allTokens[opIdx].value !== operator)
+        opIdx--
+
+      const operatorToken = allTokens[opIdx]
+      const leftToken = allTokens[opIdx - 1]
+      const rightToken = allTokens[opIdx + 1]
+
+      // Fast path: single-line operator placement
+      if (leftToken.loc.end.line === operatorToken.loc.start.line && operatorToken.loc.end.line === rightToken.loc.start.line)
+        return
+
       const operatorStyleOverride = styleOverrides[operator]
       let style = operatorStyleOverride || globalStyle
       // Keep the type alias `=` next to its leading `|`/`&`, unless the
       // operator is explicitly configured as `before` through `overrides`.
       if (operatorStyleOverride !== 'before' && style !== 'ignore' && node.type === 'TSTypeAliasDeclaration' && (rightToken.value === '|' || rightToken.value === '&'))
         style = 'after'
-      const fix = getFixer(operatorToken, style)
 
-      // if single line
-      if (isTokenOnSameLine(leftToken, operatorToken) && isTokenOnSameLine(operatorToken, rightToken)) {
-        // do nothing.
-      }
-      else if (
+      if (
         operatorStyleOverride !== 'ignore'
-        && !isTokenOnSameLine(leftToken, operatorToken)
-        && !isTokenOnSameLine(operatorToken, rightToken)
+        && leftToken.loc.end.line !== operatorToken.loc.start.line
+        && operatorToken.loc.end.line !== rightToken.loc.start.line
       ) {
         // lone operator
         context.report({
@@ -177,10 +182,10 @@ export default createRule<RuleOptions, MessageIds>({
           data: {
             operator,
           },
-          fix,
+          fix: getFixer(operatorToken, style),
         })
       }
-      else if (style === 'before' && isTokenOnSameLine(leftToken, operatorToken)) {
+      else if (style === 'before' && leftToken.loc.end.line === operatorToken.loc.start.line) {
         context.report({
           node,
           loc: operatorToken.loc,
@@ -188,10 +193,10 @@ export default createRule<RuleOptions, MessageIds>({
           data: {
             operator,
           },
-          fix,
+          fix: getFixer(operatorToken, style),
         })
       }
-      else if (style === 'after' && isTokenOnSameLine(operatorToken, rightToken)) {
+      else if (style === 'after' && operatorToken.loc.end.line === rightToken.loc.start.line) {
         context.report({
           node,
           loc: operatorToken.loc,
@@ -199,7 +204,7 @@ export default createRule<RuleOptions, MessageIds>({
           data: {
             operator,
           },
-          fix,
+          fix: getFixer(operatorToken, style),
         })
       }
       else if (style === 'none') {
@@ -210,7 +215,7 @@ export default createRule<RuleOptions, MessageIds>({
           data: {
             operator,
           },
-          fix,
+          fix: getFixer(operatorToken, style),
         })
       }
     }
