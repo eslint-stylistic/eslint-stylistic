@@ -1,4 +1,4 @@
-import type { JSONSchema, RuleListener, Token, Tree } from '#types'
+import type { JSONSchema, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { isCommentToken, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
@@ -68,8 +68,6 @@ enum Specialization {
   WithStatement = 'WithStatement',
 
   // typescript
-  TSEnumBody = 'TSEnumBody',
-  TSInterfaceBody = 'TSInterfaceBody',
   TSModuleBlock = 'TSModuleBlock',
 };
 
@@ -107,7 +105,9 @@ function normalizeOptions(options: any): {
   return Object.fromEntries(
     Object.entries(Specialization).map(([k]) => [
       k,
-      typeof options === 'object' && options != null && k in options ? normalizeOptionValue(options[k]) : value,
+      typeof options === 'object' && options != null && k in options
+        ? normalizeOptionValue(options[k])
+        : value,
     ]),
   ) as any
 }
@@ -138,6 +138,8 @@ export default createRule<RuleOptions, MessageIds>({
         ],
       },
     ],
+    // eslint-disable-next-line eslint-plugin/require-meta-default-options
+    defaultOptions: [],
     messages: {
       unexpectedLinebreakBeforeClosingBrace: 'Unexpected line break before this closing brace.',
       unexpectedLinebreakAfterOpeningBrace: 'Unexpected line break after this opening brace.',
@@ -145,23 +147,16 @@ export default createRule<RuleOptions, MessageIds>({
       expectedLinebreakAfterOpeningBrace: 'Expected a line break after this opening brace.',
     },
   },
-
-  create(context) {
+  create(context, [options]) {
     const sourceCode = context.sourceCode
-    const normalizedOptions = normalizeOptions(context.options[0])
+    const normalizedOptions = normalizeOptions(options)
 
-    /**
-     * Reports a given node if it violated this rule.
-     * @param node A node to check. This is an ObjectExpression, ObjectPattern, ImportDeclaration, ExportNamedDeclaration, TSTypeLiteral or TSInterfaceBody node.
-     */
     function check(
       node:
         | Tree.BlockStatement
         | Tree.ClassBody
         | Tree.StaticBlock
         | Tree.SwitchStatement
-        | Tree.TSEnumBody
-        | Tree.TSInterfaceBody
         | Tree.TSModuleBlock,
       specialization: keyof typeof Specialization,
     ) {
@@ -182,11 +177,6 @@ export default createRule<RuleOptions, MessageIds>({
           closeBrace = sourceCode.getLastToken(node)!
           elementCount = node.body.length
           break
-        case 'TSEnumBody':
-          openBrace = sourceCode.getFirstToken(node)!
-          closeBrace = sourceCode.getLastToken(node)!
-          elementCount = node.members.length
-          break
         default:
           openBrace = sourceCode.getFirstToken(node)!
           closeBrace = sourceCode.getLastToken(node)!
@@ -197,7 +187,7 @@ export default createRule<RuleOptions, MessageIds>({
       let last = sourceCode.getTokenBefore(closeBrace, { includeComments: true })!
 
       const needsLineBreaks = elementCount >= options.minElements
-        || (options.multiline && elementCount > 0 && first.loc.start.line !== last.loc.end.line)
+        || (options.multiline && elementCount > 0 && !isTokenOnSameLine(last, first))
 
       const hasCommentsFirstToken = isCommentToken(first)
       const hasCommentsLastToken = isCommentToken(last)
@@ -292,14 +282,12 @@ export default createRule<RuleOptions, MessageIds>({
         | Tree.SwitchStatement
         | Tree.ClassBody
         | Tree.StaticBlock
-        | Tree.TSEnumBody
-        | Tree.TSInterfaceBody
         | Tree.TSModuleBlock,
     ) {
       check(node, node.type)
     }
 
-    return <RuleListener>{
+    return {
       BlockStatement(node) {
         const { parent } = node
 
@@ -360,8 +348,6 @@ export default createRule<RuleOptions, MessageIds>({
       SwitchStatement: checkBlockLike,
       ClassBody: checkBlockLike,
       StaticBlock: checkBlockLike,
-      TSEnumBody: checkBlockLike,
-      TSInterfaceBody: checkBlockLike,
       TSModuleBlock: checkBlockLike,
     }
   },

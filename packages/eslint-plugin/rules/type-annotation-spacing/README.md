@@ -1,12 +1,13 @@
 ---
 description: Require consistent spacing around type annotations.
+related_rules:
+  - key-spacing
 ---
 
 # type-annotation-spacing
 
 Spacing around type annotations improves the readability of the code. Although the most commonly used style guideline for type annotations in TypeScript prescribes adding a space after the colon, but not before it, it is subjective to the preferences of a project. For example:
 
-<!-- prettier-ignore -->
 ```ts
 // with space after, but not before (default if no option is specified)
 let foo: string = "bar";
@@ -19,18 +20,6 @@ let foo : string = "bar";
 
 // with space before, but not after
 let foo :string = "bar";
-
-// with spaces before and after the fat arrow (default if no option is specified)
-type Foo = (string: name) => string;
-
-// with no spaces between the fat arrow
-type Foo = (string: name)=>string;
-
-// with space after, but not before the fat arrow
-type Foo = (string: name)=> string;
-
-// with space before, but not after the fat arrow
-type Foo = (string: name) =>string;
 ```
 
 ## Examples
@@ -42,7 +31,7 @@ This rule aims to enforce specific spacing patterns around type annotations and 
 ::: incorrect
 
 ```ts
-/*eslint @stylistic/ts/type-annotation-spacing: "error"*/
+/* eslint @stylistic/type-annotation-spacing: "error" */
 
 let foo:string = "bar";
 let foo :string = "bar";
@@ -63,10 +52,6 @@ class Foo {
 class Foo {
     name : string;
 }
-
-type Foo = ()=>{};
-type Foo = () =>{};
-type Foo = ()=> {};
 ```
 
 :::
@@ -74,7 +59,7 @@ type Foo = ()=> {};
 ::: correct
 
 ```ts
-/*eslint @stylistic/ts/type-annotation-spacing: "error"*/
+/* eslint @stylistic/type-annotation-spacing: "error" */
 
 let foo: string = "bar";
 
@@ -83,8 +68,6 @@ function foo(): string {}
 class Foo {
     name: string;
 }
-
-type Foo = () => {};
 ```
 
 :::
@@ -100,7 +83,7 @@ Examples of **incorrect** code for this rule with the `{ "before": false, "after
 ::: incorrect
 
 ```ts
-/*eslint @stylistic/ts/type-annotation-spacing: ["error", { "before": false, "after": true }]*/
+/* eslint @stylistic/type-annotation-spacing: ["error", { "before": false, "after": true }] */
 
 let foo:string = "bar";
 let foo :string = "bar";
@@ -121,10 +104,6 @@ class Foo {
 class Foo {
     name : string;
 }
-
-type Foo = ()=>{};
-type Foo = () =>{};
-type Foo = () => {};
 ```
 
 :::
@@ -134,7 +113,7 @@ Examples of **correct** code for this rule with the `{ "before": false, "after":
 ::: correct
 
 ```ts
-/*eslint @stylistic/ts/type-annotation-spacing: ["error", { "before": false, "after": true }]*/
+/* eslint @stylistic/type-annotation-spacing: ["error", { "before": false, "after": true }] */
 
 let foo: string = "bar";
 
@@ -143,8 +122,6 @@ function foo(): string {}
 class Foo {
     name: string;
 }
-
-type Foo = ()=> {};
 ```
 
 :::
@@ -158,7 +135,7 @@ Examples of **incorrect** code for this rule with the `{ "before": true, "after"
 ::: incorrect
 
 ```ts
-/*eslint @stylistic/ts/type-annotation-spacing: ["error", { "before": true, "after": true }]*/
+/* eslint @stylistic/type-annotation-spacing: ["error", { "before": true, "after": true }] */
 
 let foo: string = "bar";
 let foo:string = "bar";
@@ -179,10 +156,6 @@ class Foo {
 class Foo {
     name :string;
 }
-
-type Foo = ()=>{};
-type Foo = () =>{};
-type Foo = ()=> {};
 ```
 
 :::
@@ -192,7 +165,7 @@ Examples of **correct** code for this rule with the `{ "before": true, "after": 
 ::: correct
 
 ```ts
-/*eslint @stylistic/ts/type-annotation-spacing: ["error", { "before": true, "after": true }]*/
+/* eslint @stylistic/type-annotation-spacing: ["error", { "before": true, "after": true }] */
 
 let foo : string = "bar";
 
@@ -201,22 +174,33 @@ function foo() : string {}
 class Foo {
     name : string;
 }
-
-type Foo = () => {};
 ```
 
 :::
 
-### overrides - colon
+### overrides
+
+> [!TIP]
+>
+> Because for the [key-spacing](key-spacing) rule some alignment options require multiple spaces in properties of object literals and import attributes. You can set `property` to `"ignore"` to avoid the conflict.
+
+Spacing overrides can be customized using the options listed below. Most options accept an object format, `{ before: true, after: false }`, to set precise formatting rules. The configuration can also be set to `"ignore"` to bypass rule enforcement, with the exception of the `colon` option.
+
+- `colon` (no support `"ignore"` value)
+- `variable`
+- `parameter`
+- `property`
+- `returnType`
+- `questionMark`
+
+#### colon
 
 Examples of **incorrect** code for this rule with the `{ "before": false, "after": false, "overrides": { "colon": { "before": true, "after": true } } }` option:
-
-<!--tabs-->
 
 ::: incorrect
 
 ```ts
-/*eslint @stylistic/ts/type-annotation-spacing: ["error", { "before": false, "after": false, "overrides": { "colon": { "before": true, "after": true } } }]*/
+/* eslint @stylistic/type-annotation-spacing: ["error", { "before": false, "after": false, "overrides": { "colon": { "before": true, "after": true } } }] */
 
 let foo: string = "bar";
 let foo:string = "bar";
@@ -237,10 +221,6 @@ class Foo {
 class Foo {
     name :string;
 }
-
-type Foo = () =>{};
-type Foo = ()=> {};
-type Foo = () => {};
 ```
 
 :::
@@ -250,7 +230,7 @@ Examples of **correct** code for this rule with the `{ "before": false, "after":
 ::: correct
 
 ```ts
-/*eslint @stylistic/ts/type-annotation-spacing: ["error", { "before": false, "after": false, "overrides": { "colon": { "before": true, "after": true } } }]*/
+/* eslint @stylistic/type-annotation-spacing: ["error", { "before": false, "after": false, "overrides": { "colon": { "before": true, "after": true } } }] */
 
 let foo : string = "bar";
 
@@ -263,66 +243,92 @@ class Foo {
 type Foo = {
     name: (name : string)=>string;
 }
-
-type Foo = ()=>{};
 ```
 
 :::
 
-### overrides - arrow
+#### property
 
-Examples of **incorrect** code for this rule with the `{ "before": false, "after": false, "overrides": { "arrow": { "before": true, "after": true } } }` option:
-
-<!--tabs-->
+Examples of **incorrect** code for this rule with the `{ "before": false, "after": false, "overrides": { "property": { "before": true, "after": true } } }` option:
 
 ::: incorrect
 
 ```ts
-/*eslint @stylistic/ts/type-annotation-spacing: ["error", { "before": false, "after": false, "overrides": { "arrow": { "before": true, "after": true } } }]*/
-
-let foo: string = "bar";
-let foo : string = "bar";
-let foo :string = "bar";
-
-function foo(): string {}
-function foo():string {}
-function foo() :string {}
-
+/* eslint @stylistic/type-annotation-spacing: ["error", { "before": false, "after": false, "overrides": { "property": { "before": true, "after": true } } }] */
 class Foo {
-    name: string;
+    bar: string;
+    baz:string;
+    bat :string;
 }
+
+interface Foo {
+    bar: string;
+    baz:string;
+    bat :string;
+}
+```
+
+:::
+
+Examples of **correct** code for this rule with the `{ "before": false, "after": false, "overrides": { "property": { "before": true, "after": true } } }` option:
+
+::: correct
+
+```ts
+/* eslint @stylistic/type-annotation-spacing: ["error", { "before": false, "after": false, "overrides": { "property": { "before": true, "after": true } } }] */
 
 class Foo {
     name : string;
 }
 
-class Foo {
-    name :string;
+interface Foo {
+    name : string;
 }
 
-type Foo = ()=>{};
-type Foo = () =>{};
-type Foo = ()=> {};
+type Foo = {
+    name : (name:string)=>string;
+}
 ```
 
 :::
 
-Examples of **correct** code for this rule with the `{ "before": false, "after": false, "overrides": { "arrow": { "before": true, "after": true } } }` option:
+Examples of **correct** code for this rule with the `{ "before": false, "after": false, "overrides": { "property": "ignore" } }` option. Where no property type spacing is changed so it won't conflict with `key-spacing` or any spacing rule:
 
 ::: correct
 
 ```ts
-/*eslint @stylistic/ts/type-annotation-spacing: ["error", { "before": false, "after": false, "overrides": { "arrow": { "before": true, "after": true } } }]*/
-
-let foo:string = "bar";
-
-function foo():string {}
-
+/* eslint @stylistic/type-annotation-spacing: ["error", { "before": false, "after": false, "overrides": { "property": "ignore" } }] */
 class Foo {
-    name:string;
+    bar: string;
+    baz:string;
+    bat :string;
 }
 
-type Foo = () => {};
+interface Foo {
+    bar: string;
+    baz:string;
+    bat :string;
+}
+```
+
+:::
+
+#### questionMark
+
+Controls spacing around the `?` token of an optional type annotation. The `before` option sets the space before `?`, and the `after` option sets the space between `?` and `:`. If unset, the existing `before`/`after` defaults are kept and a space between `?` and `:` is disallowed.
+
+Examples of **correct** code for this rule with the `{ "overrides": { "questionMark": { "before": true, "after": true } } }` option:
+
+::: correct
+
+```ts
+/* eslint @stylistic/type-annotation-spacing: ["error", { "overrides": { "questionMark": { "before": true, "after": true } } }] */
+
+interface Example {
+    type ? : string;
+}
+
+function example(type ? : string): void {}
 ```
 
 :::

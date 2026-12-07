@@ -5,6 +5,7 @@
 
 import type { ReportFixFunction, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
+import { isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 interface Checker {
@@ -17,39 +18,45 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'function-call-argument-newline',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce line breaks between arguments of a function call',
     },
-
     fixable: 'whitespace',
-
+    deprecated: {
+      message: 'This rule is deprecated and replaced by list-style.',
+      replacedBy: [
+        {
+          plugin: { name: '@stylistic' },
+          rule: { name: 'list-style' },
+        },
+      ],
+      deprecatedSince: '6.0.0',
+    },
     schema: [
       {
         type: 'string',
         enum: ['always', 'never', 'consistent'],
       },
     ],
-
+    defaultOptions: ['always'],
     messages: {
       unexpectedLineBreak: 'There should be no line break here.',
       missingLineBreak: 'There should be a line break after this argument.',
     },
   },
-
-  create(context) {
+  create(context, [option]) {
     const sourceCode = context.sourceCode
 
     const checkers = {
       unexpected: {
         messageId: 'unexpectedLineBreak',
-        check: (prevToken, currentToken) => prevToken.loc.end.line !== currentToken.loc.start.line,
+        check: (prevToken, currentToken) => !isTokenOnSameLine(prevToken, currentToken),
         createFix: (token, tokenBefore) => fixer =>
           fixer.replaceTextRange([tokenBefore.range[1], token.range[0]], ' '),
       },
       missing: {
         messageId: 'missingLineBreak',
-        check: (prevToken, currentToken) => prevToken.loc.end.line === currentToken.loc.start.line,
+        check: (prevToken, currentToken) => isTokenOnSameLine(prevToken, currentToken),
         createFix: (token, tokenBefore) => fixer =>
           fixer.replaceTextRange([tokenBefore.range[1], token.range[0]], '\n'),
       },
@@ -82,7 +89,9 @@ export default createRule<RuleOptions, MessageIds>({
               end: currentArgToken.loc.start,
             },
             messageId: checker.messageId,
-            fix: hasLineCommentBefore ? null : checker.createFix(currentArgToken, tokenBefore),
+            fix: hasLineCommentBefore
+              ? null
+              : checker.createFix(currentArgToken, tokenBefore),
           })
         }
       }
@@ -97,8 +106,6 @@ export default createRule<RuleOptions, MessageIds>({
       if (argumentNodes.length < 2)
         return
 
-      const option = context.options[0] || 'always'
-
       if (option === 'never') {
         checkArguments(argumentNodes, checkers.unexpected)
       }
@@ -106,10 +113,10 @@ export default createRule<RuleOptions, MessageIds>({
         checkArguments(argumentNodes, checkers.missing)
       }
       else if (option === 'consistent') {
-        const firstArgToken = sourceCode.getLastToken(argumentNodes[0])
-        const secondArgToken = sourceCode.getFirstToken(argumentNodes[1])
+        const firstArgToken = sourceCode.getLastToken(argumentNodes[0])!
+        const secondArgToken = sourceCode.getFirstToken(argumentNodes[1])!
 
-        if (firstArgToken?.loc.end.line === secondArgToken?.loc.start.line)
+        if (isTokenOnSameLine(firstArgToken, secondArgToken))
           checkArguments(argumentNodes, checkers.unexpected)
         else
           checkArguments(argumentNodes, checkers.missing)

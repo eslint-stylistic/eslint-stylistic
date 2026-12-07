@@ -1,60 +1,32 @@
-import type { JSONSchema, Tree } from '#types'
-import type { TSESLint } from '@typescript-eslint/utils'
+import type { JSONSchema, ReportFixFunction, Token, Tree } from '#types'
+import type { DelimiterConfig, MessageIds, MultiLineOption, RuleOptions, SingleLineOption } from './types'
+import { AST_NODE_TYPES, isSingleLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 import { deepMerge } from '#utils/merge'
-import { AST_NODE_TYPES } from '@typescript-eslint/utils'
 
-type Delimiter = 'comma' | 'none' | 'semi'
-// need type's implicit index sig for deepMerge
-// eslint-disable-next-line ts/consistent-type-definitions
-type TypeOptions = {
-  delimiter?: Delimiter
-  requireLast?: boolean
-}
-type TypeOptionsWithType = TypeOptions & {
+type Delimiter = MultiLineOption | SingleLineOption
+
+type TypeOptionsWithType = (DelimiterConfig['multiline'] | DelimiterConfig['singleline']) & {
   type: string
 }
-// eslint-disable-next-line ts/consistent-type-definitions
-type BaseOptions = {
-  multiline?: TypeOptions
-  singleline?: TypeOptions
-}
-type Config = BaseOptions & {
-  overrides?: {
-    typeLiteral?: BaseOptions
-    interface?: BaseOptions
-  }
-  multilineDetection?: 'brackets' | 'last-member'
-}
-type Options = [Config]
-type MessageIds
-  = | 'expectedComma'
-    | 'expectedSemi'
-    | 'unexpectedComma'
-    | 'unexpectedSemi'
-type LastTokenType = Tree.Token
 
 interface MakeFixFunctionParams {
   optsNone: boolean
   optsSemi: boolean
-  lastToken: LastTokenType
-  commentsAfterLastToken: LastTokenType | undefined
+  lastToken: Token
+  commentsAfterLastToken: Token | undefined
   missingDelimiter: boolean
   lastTokenLine: string
   isSingleLine: boolean
 }
 
-type MakeFixFunctionReturnType
-  = | ((fixer: TSESLint.RuleFixer) => TSESLint.RuleFix)
-    | null
-
-function isLastTokenEndOfLine(token: LastTokenType, line: string): boolean {
+function isLastTokenEndOfLine(token: Token, line: string): boolean {
   const positionInLine = token.loc.start.column
 
   return positionInLine === line.length - 1
 }
 
-function isCommentsEndOfLine(token: LastTokenType, comments: LastTokenType | undefined, line: string): boolean {
+function isCommentsEndOfLine(token: Token, comments: Token | undefined, line: string): boolean {
   if (!comments)
     return false
 
@@ -74,7 +46,7 @@ function makeFixFunction({
   missingDelimiter,
   lastTokenLine,
   isSingleLine,
-}: MakeFixFunctionParams): MakeFixFunctionReturnType {
+}: MakeFixFunctionParams): ReportFixFunction | undefined {
   // if removing is the action but last token is not the end of the line
   if (
     optsNone
@@ -82,10 +54,10 @@ function makeFixFunction({
     && !isCommentsEndOfLine(lastToken, commentsAfterLastToken, lastTokenLine)
     && !isSingleLine
   ) {
-    return null
+    return
   }
 
-  return (fixer: TSESLint.RuleFixer): TSESLint.RuleFix => {
+  return (fixer) => {
     if (optsNone) {
       // remove the unneeded token
       return fixer.remove(lastToken)
@@ -126,7 +98,7 @@ const BASE_SCHEMA: JSONSchema.JSONSchema4 = {
   additionalProperties: false,
 }
 
-export default createRule<Options, MessageIds>({
+export default createRule<RuleOptions, MessageIds>({
   name: 'member-delimiter-style',
   meta: {
     type: 'layout',
@@ -135,12 +107,6 @@ export default createRule<Options, MessageIds>({
         'Require a specific member delimiter style for interfaces and type literals',
     },
     fixable: 'whitespace',
-    messages: {
-      unexpectedComma: 'Unexpected separator (,).',
-      unexpectedSemi: 'Unexpected separator (;).',
-      expectedComma: 'Expected a comma.',
-      expectedSemi: 'Expected a semicolon.',
-    },
     schema: [
       {
         $defs: {
@@ -179,31 +145,37 @@ export default createRule<Options, MessageIds>({
         additionalProperties: false,
       },
     ],
-  },
-  defaultOptions: [
-    {
-      multiline: {
-        delimiter: 'semi',
-        requireLast: true,
+    defaultOptions: [
+      {
+        multiline: {
+          delimiter: 'semi',
+          requireLast: true,
+        },
+        singleline: {
+          delimiter: 'semi',
+          requireLast: false,
+        },
+        multilineDetection: 'brackets',
       },
-      singleline: {
-        delimiter: 'semi',
-        requireLast: false,
-      },
-      multilineDetection: 'brackets',
+    ],
+    messages: {
+      unexpectedComma: 'Unexpected separator (,).',
+      unexpectedSemi: 'Unexpected separator (;).',
+      expectedComma: 'Expected a comma.',
+      expectedSemi: 'Expected a semicolon.',
     },
-  ],
+  },
   create(context, [options]) {
     const sourceCode = context.sourceCode
 
     // use the base options as the defaults for the cases
-    const baseOptions = options
+    const baseOptions = options!
     const overrides = baseOptions.overrides ?? {}
-    const interfaceOptions: BaseOptions = deepMerge(
+    const interfaceOptions: DelimiterConfig = deepMerge(
       baseOptions,
       overrides.interface,
     )
-    const typeLiteralOptions: BaseOptions = deepMerge(
+    const typeLiteralOptions: DelimiterConfig = deepMerge(
       baseOptions,
       overrides.typeLiteral,
     )
@@ -314,24 +286,26 @@ export default createRule<Options, MessageIds>({
     function checkMemberSeparatorStyle(
       node: Tree.TSInterfaceBody | Tree.TSTypeLiteral,
     ): void {
-      const members = node.type === AST_NODE_TYPES.TSInterfaceBody ? node.body : node.members
+      const members = node.type === AST_NODE_TYPES.TSInterfaceBody
+        ? node.body
+        : node.members
 
-      let isSingleLine = node.loc.start.line === node.loc.end.line
+      let _isSingleLine = isSingleLine(node)
       if (
-        options.multilineDetection === 'last-member'
-        && !isSingleLine
+        options!.multilineDetection === 'last-member'
+        && !_isSingleLine
         && members.length > 0
       ) {
         const lastMember = members[members.length - 1]
         if (lastMember.loc.end.line === node.loc.end.line)
-          isSingleLine = true
+          _isSingleLine = true
       }
 
       const typeOpts
         = node.type === AST_NODE_TYPES.TSInterfaceBody
           ? interfaceOptions
           : typeLiteralOptions
-      const opts = isSingleLine
+      const opts = _isSingleLine
         ? { ...typeOpts.singleline, type: 'single-line' }
         : { ...typeOpts.multiline, type: 'multi-line' }
 

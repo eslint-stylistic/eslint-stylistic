@@ -1,6 +1,4 @@
 ---
-title: function-call-spacing
-rule_type: layout
 related_rules:
   - no-spaced-func
 ---
@@ -40,7 +38,7 @@ Examples of **incorrect** code for this rule with the default `"never"` option:
 ::: incorrect
 
 ```js
-/*eslint function-call-spacing: ["error", "never"]*/
+/* eslint @stylistic/function-call-spacing: ["error", "never"] */
 
 fn ();
 
@@ -55,7 +53,7 @@ Examples of **correct** code for this rule with the default `"never"` option:
 ::: correct
 
 ```js
-/*eslint function-call-spacing: ["error", "never"]*/
+/* eslint @stylistic/function-call-spacing: ["error", "never"] */
 
 fn();
 ```
@@ -69,7 +67,7 @@ Examples of **incorrect** code for this rule with the `"always"` option:
 ::: incorrect
 
 ```js
-/*eslint function-call-spacing: ["error", "always"]*/
+/* eslint @stylistic/function-call-spacing: ["error", "always"] */
 
 fn();
 
@@ -84,7 +82,7 @@ Examples of **correct** code for this rule with the `"always"` option:
 ::: correct
 
 ```js
-/*eslint function-call-spacing: ["error", "always"]*/
+/* eslint @stylistic/function-call-spacing: ["error", "always"] */
 
 fn ();
 ```
@@ -100,7 +98,7 @@ Examples of **incorrect** code for this rule with `allowNewlines` option enabled
 ::: incorrect
 
 ```js
-/*eslint function-call-spacing: ["error", "always", { "allowNewlines": true }]*/
+/* eslint @stylistic/function-call-spacing: ["error", "always", { "allowNewlines": true }] */
 
 fn();
 ```
@@ -112,7 +110,7 @@ Examples of **correct** code for this rule with the `allowNewlines` option enabl
 ::: correct
 
 ```js
-/*eslint function-call-spacing: ["error", "always", { "allowNewlines": true }]*/
+/* eslint @stylistic/function-call-spacing: ["error", "always", { "allowNewlines": true }] */
 
 fn (); // Newlines are never required.
 

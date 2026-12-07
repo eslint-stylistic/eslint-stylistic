@@ -1,25 +1,47 @@
-// any is required to work around manipulating the AST in weird ways
-
-import type { ASTNode, Token, Tree } from '#types'
+import type { ASTNode, RuleFunction, RuleListener, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import {
+  AST_NODE_TYPES,
   canTokensBeAdjacent,
-  getPrecedence,
   getStaticPropertyName,
   isClosingParenToken,
   isDecimalInteger,
+  isJSDocComment,
+  isKeywordToken,
   isMixedLogicalAndCoalesceExpressions,
+  isNodeOfTypes,
   isNotClosingParenToken,
   isNotOpeningParenToken,
   isOpeningBraceToken,
   isOpeningBracketToken,
+  isOpeningParenToken,
   isParenthesized as isParenthesizedRaw,
+  isRegExpLiteral,
+  isSingleLine,
+  isTokenOnSameLine,
   isTopLevelExpressionStatement,
+  getPrecedence as precedence,
   skipChainExpression,
 } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
-import { AST_NODE_TYPES } from '@typescript-eslint/utils'
-import { isOpeningParenToken, isTypeAssertion } from '@typescript-eslint/utils/ast-utils'
+import { warnDeprecatedOptions } from '#utils/index'
+
+/**
+ * extends from https://github.com/typescript-eslint/typescript-eslint/blob/bd9e490eb76705ed4dec2f3f705eb18e4fe313e0/packages/utils/src/ast-utils/predicates.ts#L57
+ *
+ * Checks if a node is a type assertion:
+ *
+ * ``` ts
+ * x as foo
+ * <foo>x
+ * x satisfies foo
+ * ```
+ */
+const isTypeAssertion = isNodeOfTypes([
+  AST_NODE_TYPES.TSAsExpression,
+  AST_NODE_TYPES.TSSatisfiesExpression,
+  AST_NODE_TYPES.TSTypeAssertion,
+])
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'no-extra-parens',
@@ -56,13 +78,43 @@ export default createRule<RuleOptions, MessageIds>({
                 ternaryOperandBinaryExpressions: { type: 'boolean' },
                 nestedBinaryExpressions: { type: 'boolean' },
                 returnAssign: { type: 'boolean' },
-                ignoreJSX: { type: 'string', enum: ['none', 'all', 'single-line', 'multi-line'] },
+                ignoreJSX: {
+                  type: 'string',
+                  enum: [
+                    'none',
+                    'all',
+                    'single-line',
+                    'multi-line',
+                  ],
+                },
+                /** @deprecated */
                 enforceForArrowConditionals: { type: 'boolean' },
                 enforceForSequenceExpressions: { type: 'boolean' },
+                /** @deprecated */
                 enforceForNewInMemberExpressions: { type: 'boolean' },
                 enforceForFunctionPrototypeMethods: { type: 'boolean' },
                 allowParensAfterCommentPattern: { type: 'string' },
                 nestedConditionalExpressions: { type: 'boolean' },
+                /** @deprecated */
+                allowNodesInSpreadElement: {
+                  type: 'object',
+                  properties: {
+                    ConditionalExpression: { type: 'boolean' },
+                    LogicalExpression: { type: 'boolean' },
+                    AwaitExpression: { type: 'boolean' },
+                  },
+                  additionalProperties: false,
+                },
+                ignoredNodes: {
+                  type: 'array',
+                  items: {
+                    type: 'string',
+                    not: {
+                      type: 'string',
+                      pattern: ':exit$',
+                    },
+                  },
+                },
               },
               additionalProperties: false,
             },
@@ -72,44 +124,43 @@ export default createRule<RuleOptions, MessageIds>({
         },
       ],
     },
+    defaultOptions: ['all'],
     messages: {
       unexpected: 'Unnecessary parentheses around expression.',
     },
   },
-  defaultOptions: ['all'],
-  create(context) {
+  create(context, [nodes, options]) {
     const sourceCode = context.sourceCode
 
     const tokensToIgnore = new WeakSet()
-    const precedence = getPrecedence
-    const ALL_NODES = context.options[0] !== 'functions'
-    const EXCEPT_COND_ASSIGN = ALL_NODES && context.options[1]
-      && context.options[1].conditionalAssign === false
-    const EXCEPT_COND_TERNARY = ALL_NODES && context.options[1]
-      && context.options[1].ternaryOperandBinaryExpressions === false
-    const NESTED_BINARY = ALL_NODES && context.options[1]
-      && context.options[1].nestedBinaryExpressions === false
-    const EXCEPT_RETURN_ASSIGN = ALL_NODES && context.options[1]
-      && context.options[1].returnAssign === false
-    const IGNORE_JSX = ALL_NODES && context.options[1]
-      && context.options[1].ignoreJSX
-    const IGNORE_ARROW_CONDITIONALS = ALL_NODES && context.options[1]
-      && context.options[1].enforceForArrowConditionals === false
-    const IGNORE_SEQUENCE_EXPRESSIONS = ALL_NODES && context.options[1]
-      && context.options[1].enforceForSequenceExpressions === false
-    const IGNORE_NEW_IN_MEMBER_EXPR = ALL_NODES && context.options[1]
-      && context.options[1].enforceForNewInMemberExpressions === false
-    const IGNORE_FUNCTION_PROTOTYPE_METHODS = ALL_NODES && context.options[1]
-      && context.options[1].enforceForFunctionPrototypeMethods === false
-    const ALLOW_PARENS_AFTER_COMMENT_PATTERN = ALL_NODES && context.options[1]
-      && context.options[1].allowParensAfterCommentPattern
-    const ALLOW_NESTED_TERNARY = ALL_NODES && context.options[1]
-      && context.options[1].nestedConditionalExpressions === false
+    const ALL_NODES = nodes !== 'functions'
+    const EXCEPT_COND_ASSIGN = ALL_NODES && options?.conditionalAssign === false
+    const EXCEPT_COND_TERNARY = ALL_NODES && options?.ternaryOperandBinaryExpressions === false
+    const IGNORE_NESTED_BINARY = ALL_NODES && options?.nestedBinaryExpressions === false
+    const EXCEPT_RETURN_ASSIGN = ALL_NODES && options?.returnAssign === false
+    const IGNORE_JSX = ALL_NODES && options?.ignoreJSX
+    /** @deprecated */
+    const IGNORE_ARROW_CONDITIONALS = ALL_NODES && options?.enforceForArrowConditionals === false
+    const IGNORE_SEQUENCE_EXPRESSIONS = ALL_NODES && options?.enforceForSequenceExpressions === false
+    /** @deprecated */
+    const IGNORE_NEW_IN_MEMBER_EXPR = ALL_NODES && options?.enforceForNewInMemberExpressions === false
+    const IGNORE_FUNCTION_PROTOTYPE_METHODS = ALL_NODES && options?.enforceForFunctionPrototypeMethods === false
+    const ALLOW_PARENS_AFTER_COMMENT_PATTERN = ALL_NODES && options?.allowParensAfterCommentPattern
+    const ALLOW_NESTED_TERNARY = ALL_NODES && options?.nestedConditionalExpressions === false
+    /** @deprecated */
+    const ALLOW_NODES_IN_SPREAD = ALL_NODES && options
+      && new Set(Object.entries(options.allowNodesInSpreadElement || {}).filter(([_, value]) => value).map(([key]) => key))
 
-    // @ts-expect-error other properties are not used
-    const PRECEDENCE_OF_ASSIGNMENT_EXPR = precedence({ type: 'AssignmentExpression' })
-    // @ts-expect-error other properties are not used
-    const PRECEDENCE_OF_UPDATE_EXPR = precedence({ type: 'UpdateExpression' })
+    warnDeprecatedOptions(
+      options,
+      ['enforceForArrowConditionals', 'enforceForNewInMemberExpressions', 'allowNodesInSpreadElement'],
+      'ignoredNodes',
+      'no-extra-parens',
+    )
+
+    const PRECEDENCE_OF_ASSIGNMENT_EXPR = precedence({ type: 'AssignmentExpression' } as Tree.AssignmentExpression) as 1
+    const PRECEDENCE_OF_LOGICAL_EXPR = precedence({ type: 'LogicalExpression', operator: '||' } as Tree.LogicalExpression) as 4
+    const PRECEDENCE_OF_UPDATE_EXPR = precedence({ type: 'UpdateExpression' } as Tree.UpdateExpression) as 17
 
     type ReportsBuffer = {
       upper: ReportsBuffer
@@ -132,10 +183,8 @@ export default createRule<RuleOptions, MessageIds>({
       while (currentNode !== ancestor) {
         currentNode = currentNode.parent
 
-        /* c8 ignore start */
         if (currentNode === null || currentNode === undefined)
           throw new Error('Nodes are not in the ancestor-descendant relationship.')
-        /* c8 ignore stop */
 
         path.push(currentNode)
       }
@@ -265,8 +314,6 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function ruleApplies(node: ASTNode) {
       if (node.type === 'JSXElement' || node.type === 'JSXFragment') {
-        const isSingleLine = node.loc.start.line === node.loc.end.line
-
         switch (IGNORE_JSX) {
           // Exclude this JSX element from linting
           case 'all':
@@ -274,11 +321,11 @@ export default createRule<RuleOptions, MessageIds>({
 
           // Exclude this JSX element if it is multi-line element
           case 'multi-line':
-            return isSingleLine
+            return isSingleLine(node)
 
           // Exclude this JSX element if it is single-line element
           case 'single-line':
-            return !isSingleLine
+            return !isSingleLine(node)
 
           // Nothing special to be done for JSX elements
           case 'none':
@@ -294,7 +341,13 @@ export default createRule<RuleOptions, MessageIds>({
       if (isImmediateFunctionPrototypeMethodCall(node) && IGNORE_FUNCTION_PROTOTYPE_METHODS)
         return false
 
-      return ALL_NODES || node.type === 'FunctionExpression' || node.type === 'ArrowFunctionExpression'
+      if (node.type === 'FunctionExpression' || node.type === 'ArrowFunctionExpression')
+        return true
+
+      if (isTypeAssertion(node))
+        return true
+
+      return ALL_NODES
     }
 
     /**
@@ -304,7 +357,7 @@ export default createRule<RuleOptions, MessageIds>({
      * @private
      */
     function isParenthesised(node: ASTNode) {
-      return isParenthesizedRaw(node, sourceCode, 1)
+      return isParenthesizedRaw(1, node, sourceCode)
     }
 
     /**
@@ -314,7 +367,7 @@ export default createRule<RuleOptions, MessageIds>({
      * @private
      */
     function isParenthesisedTwice(node: ASTNode) {
-      return isParenthesizedRaw(node, sourceCode, 2)
+      return isParenthesizedRaw(2, node, sourceCode)
     }
 
     /**
@@ -349,15 +402,12 @@ export default createRule<RuleOptions, MessageIds>({
      * @private
      */
     function hasExcessParensWithPrecedence(node: ASTNode, precedenceLowerLimit: number) {
-      if (ruleApplies(node) && isParenthesised(node)) {
-        if (
+      return ruleApplies(node)
+        && (
           precedence(node) >= precedenceLowerLimit
-          || isParenthesisedTwice(node)
-        ) {
-          return true
-        }
-      }
-      return false
+            ? isParenthesised(node)
+            : isParenthesisedTwice(node)
+        )
     }
 
     /**
@@ -493,7 +543,7 @@ export default createRule<RuleOptions, MessageIds>({
      * @private
      */
     function hasExcessParensNoLineTerminator(token: Token, node: ASTNode) {
-      if (token.loc.end.line === node.loc.start.line)
+      if (isTokenOnSameLine(token, node))
         return hasExcessParens(node)
 
       return hasDoubleExcessParens(node)
@@ -610,13 +660,36 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
+     * Checks if the parentheses are allowed by a preceding comment directive,
+     * such as a JSDoc `@type` cast or a user-specified comment pattern.
+     */
+    function isAllowedByCommentDirective(leftParenToken: Token) {
+      const comments = sourceCode.getCommentsBefore(leftParenToken)
+      if (comments.length === 0)
+        return false
+
+      const lastComment = comments.at(-1)!
+
+      if (isJSDocComment(lastComment) && /@type\s*\{[^}]+\}/.test(lastComment.value))
+        return true
+
+      if (ALLOW_PARENS_AFTER_COMMENT_PATTERN) {
+        const ignorePattern = new RegExp(ALLOW_PARENS_AFTER_COMMENT_PATTERN, 'u')
+        if (ignorePattern.test(lastComment.value))
+          return true
+      }
+
+      return false
+    }
+
+    /**
      * Report the node
      * @param node node to evaluate
      * @private
      */
     function report(node: ASTNode) {
-      const leftParenToken = sourceCode.getTokenBefore(node)!
-      const rightParenToken = sourceCode.getTokenAfter(node)!
+      let leftParenToken = sourceCode.getTokenBefore(node)!
+      let rightParenToken = sourceCode.getTokenAfter(node)!
 
       if (!isParenthesisedTwice(node)) {
         if (tokensToIgnore.has(sourceCode.getFirstToken(node)!))
@@ -624,19 +697,15 @@ export default createRule<RuleOptions, MessageIds>({
 
         if (isIIFE(node) && !('callee' in node && isParenthesised(node.callee)))
           return
+      }
 
-        if (ALLOW_PARENS_AFTER_COMMENT_PATTERN) {
-          const commentsBeforeLeftParenToken = sourceCode.getCommentsBefore(leftParenToken)
-          const totalCommentsBeforeLeftParenTokenCount = commentsBeforeLeftParenToken.length
-          const ignorePattern = new RegExp(ALLOW_PARENS_AFTER_COMMENT_PATTERN, 'u')
-
-          if (
-            totalCommentsBeforeLeftParenTokenCount > 0
-            && ignorePattern.test(commentsBeforeLeftParenToken[totalCommentsBeforeLeftParenTokenCount - 1].value)
-          ) {
-            return
-          }
-        }
+      let parenLayers = 2
+      while (isAllowedByCommentDirective(leftParenToken)) {
+        if (!isParenthesizedRaw(parenLayers, node, sourceCode))
+          return
+        leftParenToken = sourceCode.getTokenBefore(leftParenToken, isOpeningParenToken)!
+        rightParenToken = sourceCode.getTokenAfter(rightParenToken, isClosingParenToken)!
+        parenLayers++
       }
 
       /**
@@ -650,12 +719,14 @@ export default createRule<RuleOptions, MessageIds>({
           messageId: 'unexpected',
           fix: isFixable(node)
             ? (fixer) => {
-                const parenthesizedSource = sourceCode.text.slice(leftParenToken.range[1], rightParenToken.range[0])
-
-                return fixer.replaceTextRange([
-                  leftParenToken.range[0],
-                  rightParenToken.range[1],
-                ], (requiresLeadingSpace(node) ? ' ' : '') + parenthesizedSource + (requiresTrailingSpace(node) ? ' ' : ''))
+                return [
+                  fixer.replaceText(leftParenToken, requiresLeadingSpace(node)
+                    ? ' '
+                    : ''),
+                  fixer.replaceText(rightParenToken, requiresTrailingSpace(node)
+                    ? ' '
+                    : ''),
+                ]
               }
             : null,
         })
@@ -685,139 +756,90 @@ export default createRule<RuleOptions, MessageIds>({
      * @private
      */
     function checkBinaryLogical(node: Tree.BinaryExpression | Tree.LogicalExpression) {
-      // makes the rule think it should skip the left or right
-      const isLeftTypeAssertion = isTypeAssertion(node.left)
-      const isRightTypeAssertion = isTypeAssertion(node.right)
-      if (isLeftTypeAssertion && isRightTypeAssertion)
-        return // ignore
+      function shouldSkip(expression: ASTNode) {
+        if (isTypeAssertion(expression))
+          return !hasDoubleExcessParens(expression)
 
-      const rule = (n: Tree.BinaryExpression | Tree.LogicalExpression) => {
-        const prec = precedence(n)
-        const leftPrecedence = precedence(n.left)
-        const rightPrecedence = precedence(n.right)
-        const isExponentiation = n.operator === '**'
-        const shouldSkipLeft = NESTED_BINARY && (n.left.type === 'BinaryExpression' || n.left.type === 'LogicalExpression')
-        const shouldSkipRight = NESTED_BINARY && (n.right.type === 'BinaryExpression' || n.right.type === 'LogicalExpression')
+        return (
+          IGNORE_NESTED_BINARY
+          && (expression.type === 'BinaryExpression' || expression.type === 'LogicalExpression')
+        )
+        || !hasExcessParens(expression)
+      }
 
-        if (!shouldSkipLeft && hasExcessParens(n.left)) {
-          if (
-            !(['AwaitExpression', 'UnaryExpression'].includes(n.left.type) && isExponentiation)
-            && !isMixedLogicalAndCoalesceExpressions(n.left, n)
-            // The parent is a ReturnStatement spanning multiple lines without parentheses
-            && !(n.parent.type === 'ReturnStatement' && n.parent.loc.start.line !== n.left.loc.start.line && !isParenthesised(n))
-            && (leftPrecedence > prec || (leftPrecedence === prec && !isExponentiation))
-            || isParenthesisedTwice(n.left)
-          ) {
-            report(n.left)
-          }
-        }
+      const nodePrecedence = precedence(node)
+      const isExponentiation = node.operator === '**'
 
-        if (!shouldSkipRight && hasExcessParens(n.right)) {
-          if (
-            !isMixedLogicalAndCoalesceExpressions(n.right, n)
-            && (rightPrecedence > prec || (rightPrecedence === prec && isExponentiation))
-            || isParenthesisedTwice(n.right)
-          ) {
-            report(n.right)
-          }
+      if (!shouldSkip(node.left)) {
+        const leftPrecedence = precedence(node.left)
+
+        if (
+          !(['AwaitExpression', 'UnaryExpression'].includes(node.left.type) && isExponentiation)
+          // The parent is a ReturnStatement spanning multiple lines without parentheses
+          && !(node.parent.type === 'ReturnStatement' && node.parent.loc.start.line !== node.left.loc.start.line && !isParenthesised(node))
+          && !isMixedLogicalAndCoalesceExpressions(node.left, node)
+          && (leftPrecedence > nodePrecedence || (leftPrecedence === nodePrecedence && !isExponentiation))
+          || isParenthesisedTwice(node.left)
+        ) {
+          report(node.left)
         }
       }
 
-      if (isLeftTypeAssertion) {
-        return rule({
-          ...node,
-          left: {
-            ...node.left,
-            type: AST_NODE_TYPES.SequenceExpression as any,
-          },
-        })
-      }
-      if (isRightTypeAssertion) {
-        return rule({
-          ...node,
-          right: {
-            ...node.right,
-            type: AST_NODE_TYPES.SequenceExpression as any,
-          },
-        })
-      }
+      if (!shouldSkip(node.right)) {
+        const rightPrecedence = precedence(node.right)
 
-      return rule(node)
+        if (
+          !isMixedLogicalAndCoalesceExpressions(node.right, node)
+          && (rightPrecedence > nodePrecedence || (rightPrecedence === nodePrecedence && isExponentiation))
+          || isParenthesisedTwice(node.right)
+        ) {
+          report(node.right)
+        }
+      }
     }
 
     function checkCallNew(
       node: Tree.CallExpression | Tree.NewExpression,
     ): void {
-      const rule = (node: Tree.CallExpression | Tree.NewExpression) => {
-        const callee = node.callee
+      const callee = node.callee
 
-        if (hasExcessParensWithPrecedence(callee, precedence(node))) {
-          if (
-            hasDoubleExcessParens(callee)
-            || !(
-              isIIFE(node)
-              // (new A)(); new (new A)();
-              || (
-                callee.type === 'NewExpression'
-                && !isNewExpressionWithParens(callee)
-                && !(
-                  node.type === 'NewExpression'
-                  && !isNewExpressionWithParens(node)
-                )
-              )
-
-              // new (a().b)(); new (a.b().c);
-              || (
+      if (hasExcessParensWithPrecedence(callee, precedence(node))) {
+        if (
+          hasDoubleExcessParens(callee)
+          || !(
+            isIIFE(node)
+            // (new A)(); new (new A)();
+            || (
+              callee.type === 'NewExpression'
+              && !isNewExpressionWithParens(callee)
+              && !(
                 node.type === 'NewExpression'
-                && callee.type === 'MemberExpression'
-                && doesMemberExpressionContainCallExpression(callee)
-              )
-
-              // (a?.b)(); (a?.())();
-              || (
-                (!('optional' in node) || !node.optional)
-                && callee.type === 'ChainExpression'
+                && !isNewExpressionWithParens(node)
               )
             )
-          ) {
-            report(node.callee)
-          }
+
+            // new (a().b)(); new (a.b().c);
+            || (
+              node.type === 'NewExpression'
+              && callee.type === 'MemberExpression'
+              && doesMemberExpressionContainCallExpression(callee)
+            )
+
+            // (a?.b)(); (a?.())();
+            || (
+              (!('optional' in node) || !node.optional)
+              && callee.type === 'ChainExpression'
+            )
+          )
+        ) {
+          report(node.callee)
         }
-        node.arguments
-          .filter(arg => hasExcessParensWithPrecedence(arg, PRECEDENCE_OF_ASSIGNMENT_EXPR))
-          .forEach(report)
       }
 
-      if (isTypeAssertion(node.callee)) {
-        // reduces the precedence of the node so the rule thinks it needs to be wrapped
-        return rule({
-          ...node,
-          callee: {
-            ...node.callee,
-            type: AST_NODE_TYPES.SequenceExpression as any,
-          },
-        })
-      }
-
-      if (
-        node.typeArguments
-        && node.arguments.length === 1
-        // is there any opening parenthesis in type arguments
-        && sourceCode.getTokenAfter(node.callee, isOpeningParenToken)
-        !== sourceCode.getTokenBefore(node.arguments[0], isOpeningParenToken)
-      ) {
-        return rule({
-          ...node,
-          arguments: [
-            {
-              ...node.arguments[0],
-              type: AST_NODE_TYPES.SequenceExpression as any,
-            },
-          ],
-        })
-      }
-
-      return rule(node)
+      node.arguments.forEach((arg) => {
+        if (hasExcessParensWithPrecedence(arg, PRECEDENCE_OF_ASSIGNMENT_EXPR))
+          report(arg)
+      })
     }
 
     /**
@@ -845,16 +867,22 @@ export default createRule<RuleOptions, MessageIds>({
      * @param node The ExpressionStatement.expression or ExportDefaultDeclaration.declaration node
      */
     function checkExpressionOrExportStatement(node: Tree.ExportDefaultDeclaration | Tree.ExpressionStatement | Tree.DefaultExportDeclarations) {
-      const firstToken = isParenthesised(node) ? sourceCode.getTokenBefore(node)! : sourceCode.getFirstToken(node)!
+      const firstToken = isParenthesised(node)
+        ? sourceCode.getTokenBefore(node)!
+        : sourceCode.getFirstToken(node)!
       const secondToken = sourceCode.getTokenAfter(firstToken, isNotOpeningParenToken)!
-      const thirdToken = secondToken ? sourceCode.getTokenAfter(secondToken) : null
-      const tokenAfterClosingParens = secondToken ? sourceCode.getTokenAfter(secondToken, isNotClosingParenToken) : null
+      const thirdToken = secondToken
+        ? sourceCode.getTokenAfter(secondToken)
+        : null
+      const tokenAfterClosingParens = secondToken
+        ? sourceCode.getTokenAfter(secondToken, isNotClosingParenToken)
+        : null
 
       if (
         isOpeningParenToken(firstToken)
         && (
           isOpeningBraceToken(secondToken)
-          || secondToken.type === 'Keyword' && (
+          || isKeywordToken(secondToken) && (
             secondToken.value === 'function'
             || secondToken.value === 'class'
             || secondToken.value === 'let'
@@ -864,7 +892,7 @@ export default createRule<RuleOptions, MessageIds>({
               || tokenAfterClosingParens.type === 'Identifier'
             )
           )
-          || secondToken && secondToken.type === 'Identifier' && secondToken.value === 'async' && thirdToken && thirdToken.type === 'Keyword' && thirdToken.value === 'function'
+          || secondToken && secondToken.type === 'Identifier' && secondToken.value === 'async' && isKeywordToken(thirdToken) && thirdToken.value === 'function'
         )
       ) {
         tokensToIgnore.add(secondToken)
@@ -878,40 +906,59 @@ export default createRule<RuleOptions, MessageIds>({
         report(node)
     }
 
-    function checkUnaryUpdate(
-      node: Tree.UnaryExpression | Tree.UpdateExpression,
-    ): void {
-      if (isTypeAssertion(node.argument)) {
-        // reduces the precedence of the node so the rule thinks it needs to be wrapped
-        return checkArgumentWithPrecedence({
-          ...node,
-          argument: {
-            ...node.argument,
-            type: AST_NODE_TYPES.SequenceExpression as any,
-          },
-        })
-      }
+    function checkClassProperty(node: Tree.PropertyDefinition | Tree.AccessorProperty) {
+      if (node.computed && hasExcessParensWithPrecedence(node.key, PRECEDENCE_OF_ASSIGNMENT_EXPR))
+        report(node.key)
 
-      return checkArgumentWithPrecedence(node)
+      if (node.value && hasExcessParensWithPrecedence(node.value, PRECEDENCE_OF_ASSIGNMENT_EXPR))
+        report(node.value)
     }
 
-    return {
+    function checkSpread(node: Tree.SpreadElement | Tree.JSXSpreadAttribute) {
+      if (isTypeAssertion(node.argument))
+        return
+
+      if (ALLOW_NODES_IN_SPREAD && ALLOW_NODES_IN_SPREAD.has(node.argument.type))
+        return
+
+      if (!hasExcessParensWithPrecedence(node.argument, PRECEDENCE_OF_ASSIGNMENT_EXPR))
+        return
+
+      report(node.argument)
+    }
+
+    function checkTSBinaryType(node: Tree.TSUnionType | Tree.TSIntersectionType) {
+      node.types.forEach((type) => {
+        const shouldReport = IGNORE_NESTED_BINARY && isNodeOfTypes([AST_NODE_TYPES.TSUnionType, AST_NODE_TYPES.TSIntersectionType])(type)
+          ? isParenthesisedTwice(type)
+          : hasExcessParensWithPrecedence(type, precedence(node))
+
+        if (shouldReport)
+          report(type)
+      })
+    }
+
+    // TODO: Maybe we can add `ignoreNodes` to `createRule`, so that every rule can specific AST Nodes to ignore.
+    const baseListeners: RuleListener = {
       ArrayExpression(node) {
-        node.elements
-          .map(element =>
-            isTypeAssertion(element)
-              ? { ...element, type: AST_NODE_TYPES.FunctionExpression as any }
-              : element,
-          )
-          .filter((e): e is NonNullable<typeof e> => !!e && hasExcessParensWithPrecedence(e, PRECEDENCE_OF_ASSIGNMENT_EXPR))
-          .forEach(report)
+        node.elements.forEach((ele) => {
+          if (!!ele && hasExcessParensWithPrecedence(ele, PRECEDENCE_OF_ASSIGNMENT_EXPR))
+            report(ele)
+        })
       },
       ArrayPattern(node) {
-        node.elements
-          .filter((e): e is NonNullable<typeof e> => !!e && canBeAssignmentTarget(e) && hasExcessParens(e))
-          .forEach(report)
+        node.elements.forEach((ele) => {
+          if (!!ele && canBeAssignmentTarget(ele) && hasExcessParens(ele))
+            report(ele)
+        })
       },
       ArrowFunctionExpression(node) {
+        const firstBodyToken = sourceCode.getFirstToken(node.body, isNotOpeningParenToken)!
+        const tokenBeforeFirst = sourceCode.getTokenBefore(firstBodyToken)!
+
+        if (isOpeningParenToken(tokenBeforeFirst) && isOpeningBraceToken(firstBodyToken))
+          tokensToIgnore.add(firstBodyToken)
+
         if (isTypeAssertion(node.body))
           return
 
@@ -927,12 +974,6 @@ export default createRule<RuleOptions, MessageIds>({
 
         if (node.body.type === 'BlockStatement')
           return
-
-        const firstBodyToken = sourceCode.getFirstToken(node.body, isNotOpeningParenToken)!
-        const tokenBeforeFirst = sourceCode.getTokenBefore(firstBodyToken)!
-
-        if (isOpeningParenToken(tokenBeforeFirst) && isOpeningBraceToken(firstBodyToken))
-          tokensToIgnore.add(firstBodyToken)
 
         if (hasExcessParensWithPrecedence(node.body, PRECEDENCE_OF_ASSIGNMENT_EXPR))
           report(node.body)
@@ -955,19 +996,7 @@ export default createRule<RuleOptions, MessageIds>({
         if (right && hasExcessParensWithPrecedence(right, PRECEDENCE_OF_ASSIGNMENT_EXPR))
           report(right)
       },
-      AwaitExpression(node) {
-        if (isTypeAssertion(node.argument)) {
-          // reduces the precedence of the node so the rule thinks it needs to be wrapped
-          return checkArgumentWithPrecedence({
-            ...node,
-            argument: {
-              ...node.argument,
-              type: AST_NODE_TYPES.SequenceExpression as any,
-            },
-          })
-        }
-        return checkArgumentWithPrecedence(node)
-      },
+      'AwaitExpression': checkArgumentWithPrecedence,
       BinaryExpression(node) {
         if (reportsBuffer && node.operator === 'in')
           reportsBuffer.inExpressionNodes.push(node)
@@ -975,92 +1004,45 @@ export default createRule<RuleOptions, MessageIds>({
         checkBinaryLogical(node)
       },
       'CallExpression': checkCallNew,
-      ClassDeclaration(node) {
-        if (node.superClass?.type === AST_NODE_TYPES.TSAsExpression) {
-          return checkClass({
-            ...node,
-            superClass: {
-              ...node.superClass,
-              type: AST_NODE_TYPES.SequenceExpression as any,
-            },
-          })
-        }
-        return checkClass(node)
-      },
-      ClassExpression(node) {
-        if (node.superClass?.type === AST_NODE_TYPES.TSAsExpression) {
-          return checkClass({
-            ...node,
-            superClass: {
-              ...node.superClass,
-              type: AST_NODE_TYPES.SequenceExpression as any,
-            },
-          })
-        }
-        return checkClass(node)
-      },
+      'ClassDeclaration': checkClass,
+      'ClassExpression': checkClass,
+
       ConditionalExpression(node) {
-        const rule = (node: Tree.ConditionalExpression) => {
-          if (isReturnAssignException(node))
-            return
+        if (isReturnAssignException(node))
+          return
 
-          const availableTypes = new Set(['BinaryExpression', 'LogicalExpression'])
+        const availableTypes = new Set(['BinaryExpression', 'LogicalExpression'])
 
-          if (
-            !(EXCEPT_COND_TERNARY && availableTypes.has(node.test.type))
-            && !(ALLOW_NESTED_TERNARY && ['ConditionalExpression'].includes(node.test.type))
-            && !isCondAssignException(node)
-            // @ts-expect-error other properties are not used
-            && hasExcessParensWithPrecedence(node.test, precedence({ type: 'LogicalExpression', operator: '||' }))
-          ) {
-            report(node.test)
-          }
-
-          if (
-            !(EXCEPT_COND_TERNARY && availableTypes.has(node.consequent.type))
-            && !(ALLOW_NESTED_TERNARY && ['ConditionalExpression'].includes(node.consequent.type))
-            && hasExcessParensWithPrecedence(node.consequent, PRECEDENCE_OF_ASSIGNMENT_EXPR)) {
-            report(node.consequent)
-          }
-
-          if (
-            !(EXCEPT_COND_TERNARY && availableTypes.has(node.alternate.type))
-            && !(ALLOW_NESTED_TERNARY && ['ConditionalExpression'].includes(node.alternate.type))
-            && hasExcessParensWithPrecedence(node.alternate, PRECEDENCE_OF_ASSIGNMENT_EXPR)) {
-            report(node.alternate)
-          }
+        function shouldCheck(expression: ASTNode, precedenceLimit: number) {
+          return isTypeAssertion(expression)
+            ? hasDoubleExcessParens(expression)
+            : hasExcessParensWithPrecedence(expression, precedenceLimit)
         }
 
-        // reduces the precedence of the node so the rule thinks it needs to be wrapped
-        if (isTypeAssertion(node.test)) {
-          return rule({
-            ...node,
-            test: {
-              ...node.test,
-              type: AST_NODE_TYPES.SequenceExpression as any,
-            },
-          })
+        if (
+          !(EXCEPT_COND_TERNARY && availableTypes.has(node.test.type))
+          && !(ALLOW_NESTED_TERNARY && ['ConditionalExpression'].includes(node.test.type))
+          && !isCondAssignException(node)
+          && shouldCheck(node.test, PRECEDENCE_OF_LOGICAL_EXPR)
+        ) {
+          report(node.test)
         }
-        if (isTypeAssertion(node.consequent)) {
-          return rule({
-            ...node,
-            consequent: {
-              ...node.consequent,
-              type: AST_NODE_TYPES.SequenceExpression as any,
-            },
-          })
+
+        if (
+          !(EXCEPT_COND_TERNARY && availableTypes.has(node.consequent.type))
+          && !(ALLOW_NESTED_TERNARY && ['ConditionalExpression'].includes(node.consequent.type))
+          && shouldCheck(node.consequent, PRECEDENCE_OF_ASSIGNMENT_EXPR)
+        ) {
+          report(node.consequent)
         }
-        if (isTypeAssertion(node.alternate)) {
-          // reduces the precedence of the node so the rule thinks it needs to be wrapped
-          return rule({
-            ...node,
-            alternate: {
-              ...node.alternate,
-              type: AST_NODE_TYPES.SequenceExpression as any,
-            },
-          })
+
+        if (
+          !(EXCEPT_COND_TERNARY && availableTypes.has(node.alternate.type))
+          && !(ALLOW_NESTED_TERNARY && ['ConditionalExpression'].includes(node.alternate.type))
+          && shouldCheck(node.alternate, PRECEDENCE_OF_ASSIGNMENT_EXPR)
+        ) {
+          report(node.alternate)
         }
-        return rule(node)
       },
       DoWhileStatement(node) {
         if (hasExcessParens(node.test) && !isCondAssignException(node))
@@ -1222,80 +1204,60 @@ export default createRule<RuleOptions, MessageIds>({
           report(source)
         }
       },
+      'JSXSpreadAttribute': checkSpread,
       'LogicalExpression': checkBinaryLogical,
       MemberExpression(node) {
-        const rule = (node: Tree.MemberExpression) => {
-          const shouldAllowWrapOnce = isMemberExpInNewCallee(node)
-            && doesMemberExpressionContainCallExpression(node)
-          const nodeObjHasExcessParens = shouldAllowWrapOnce
-            ? hasDoubleExcessParens(node.object)
-            : hasExcessParens(node.object)
+        const isObjectTypeAssertion = isTypeAssertion(node.object)
+        const shouldAllowWrapOnce = isObjectTypeAssertion
+          || (isMemberExpInNewCallee(node) && doesMemberExpressionContainCallExpression(node))
+        const nodeObjHasExcessParens = shouldAllowWrapOnce
+          ? hasDoubleExcessParens(node.object)
+          : (
+              hasExcessParens(node.object)
               && !(
                 isImmediateFunctionPrototypeMethodCall(node.parent)
                 && 'callee' in node.parent && node.parent.callee === node
                 && IGNORE_FUNCTION_PROTOTYPE_METHODS
               )
-
-          if (
-            nodeObjHasExcessParens
-            && precedence(node.object) >= precedence(node)
-            && (
-              node.computed
-              || !(
-                isDecimalInteger(node.object)
-                // RegExp literal is allowed to have parens (https://github.com/eslint/eslint/issues/1589)
-                || (node.object.type === 'Literal' && 'regex' in node.object && node.object.regex)
-              )
             )
-          ) {
-            report(node.object)
-          }
 
-          if (nodeObjHasExcessParens
-            && node.object.type === 'CallExpression'
-          ) {
-            report(node.object)
-          }
-
-          if (nodeObjHasExcessParens
-            && !IGNORE_NEW_IN_MEMBER_EXPR
-            && node.object.type === 'NewExpression'
-            && isNewExpressionWithParens(node.object)) {
-            report(node.object)
-          }
-
-          if (nodeObjHasExcessParens
-            && node.optional
-            && node.object.type === 'ChainExpression'
-          ) {
-            report(node.object)
-          }
-
-          if (node.computed && hasExcessParens(node.property))
-            report(node.property)
-        }
-        if (isTypeAssertion(node.object)) {
-          // reduces the precedence of the node so the rule thinks it needs to be wrapped
-          return rule({
-            ...node,
-            object: {
-              ...node.object,
-              type: AST_NODE_TYPES.SequenceExpression as any,
-            },
-          })
+        if (
+          nodeObjHasExcessParens
+          && precedence(node.object) >= precedence(node)
+          && (
+            node.computed
+            || !(
+              isDecimalInteger(node.object)
+              // RegExp literal is allowed to have parens (https://github.com/eslint/eslint/issues/1589)
+              || isRegExpLiteral(node.object)
+            )
+          )
+        ) {
+          report(node.object)
         }
 
-        if (isTypeAssertion(node.property)) {
-          return rule({
-            ...node,
-            property: ({
-              ...node.property,
-              type: AST_NODE_TYPES.FunctionExpression as any,
-            } as any),
-          })
+        if (
+          nodeObjHasExcessParens
+          && (isObjectTypeAssertion || node.object.type === 'CallExpression')
+        ) {
+          report(node.object)
         }
 
-        return rule(node)
+        if (nodeObjHasExcessParens
+          && !IGNORE_NEW_IN_MEMBER_EXPR
+          && node.object.type === 'NewExpression'
+          && isNewExpressionWithParens(node.object)) {
+          report(node.object)
+        }
+
+        if (nodeObjHasExcessParens
+          && node.optional
+          && node.object.type === 'ChainExpression') {
+          report(node.object)
+        }
+
+        if (node.computed && hasExcessParens(node.property))
+          report(node.property)
       },
       MethodDefinition(node) {
         if (!node.computed)
@@ -1305,18 +1267,26 @@ export default createRule<RuleOptions, MessageIds>({
       },
       'NewExpression': checkCallNew,
       ObjectExpression(node) {
-        node.properties
-          .filter((property): property is Tree.Property => property.type === 'Property' && property.value && hasExcessParensWithPrecedence(property.value, PRECEDENCE_OF_ASSIGNMENT_EXPR))
-          .forEach(property => report(property.value))
+        node.properties.forEach((property) => {
+          if (
+            property.type === 'Property'
+            && property.value
+            && hasExcessParensWithPrecedence(property.value, PRECEDENCE_OF_ASSIGNMENT_EXPR)
+          ) {
+            report(property.value)
+          }
+        })
       },
       ObjectPattern(node) {
-        node.properties
-          .filter((property) => {
-            const value = property.value
-
-            return value && canBeAssignmentTarget(value) && hasExcessParens(value)
-          })
-          .forEach(property => report(property.value!))
+        node.properties.forEach(({ value }) => {
+          if (
+            value
+            && canBeAssignmentTarget(value)
+            && hasExcessParens(value)
+          ) {
+            report(value)
+          }
+        })
       },
       Property(node) {
         if (node.computed) {
@@ -1326,13 +1296,8 @@ export default createRule<RuleOptions, MessageIds>({
             report(key)
         }
       },
-      PropertyDefinition(node) {
-        if (node.computed && hasExcessParensWithPrecedence(node.key, PRECEDENCE_OF_ASSIGNMENT_EXPR))
-          report(node.key)
-
-        if (node.value && hasExcessParensWithPrecedence(node.value, PRECEDENCE_OF_ASSIGNMENT_EXPR))
-          report(node.value)
-      },
+      'PropertyDefinition': checkClassProperty,
+      'AccessorProperty': checkClassProperty,
       RestElement(node) {
         const argument = node.argument
 
@@ -1350,7 +1315,7 @@ export default createRule<RuleOptions, MessageIds>({
           && returnToken
           && hasExcessParensNoLineTerminator(returnToken, node.argument)
           // RegExp literal is allowed to have parens (https://github.com/eslint/eslint/issues/1589)
-          && !(node.argument.type === 'Literal' && 'regex' in node.argument && node.argument.regex)
+          && !isRegExpLiteral(node.argument)
         ) {
           report(node.argument)
         }
@@ -1358,19 +1323,12 @@ export default createRule<RuleOptions, MessageIds>({
       SequenceExpression(node) {
         const precedenceOfNode = precedence(node)
 
-        node.expressions
-          .filter(e => hasExcessParensWithPrecedence(e, precedenceOfNode))
-          .forEach(report)
+        node.expressions.forEach((expression) => {
+          if (hasExcessParensWithPrecedence(expression, precedenceOfNode))
+            report(expression)
+        })
       },
-      SpreadElement(node) {
-        if (isTypeAssertion(node.argument))
-          return
-
-        if (!hasExcessParensWithPrecedence(node.argument, PRECEDENCE_OF_ASSIGNMENT_EXPR))
-          return
-
-        report(node.argument)
-      },
+      'SpreadElement': checkSpread,
       SwitchCase(node) {
         if (node.test && !isTypeAssertion(node.test) && hasExcessParens(node.test))
           report(node.test)
@@ -1380,9 +1338,10 @@ export default createRule<RuleOptions, MessageIds>({
           report(node.discriminant)
       },
       TemplateLiteral(node) {
-        node.expressions
-          .filter(e => e && hasExcessParens(e))
-          .forEach(report)
+        node.expressions.forEach((expression) => {
+          if (hasExcessParens(expression))
+            report(expression)
+        })
       },
       ThrowStatement(node) {
         if (!node.argument || isTypeAssertion(node.argument))
@@ -1395,12 +1354,8 @@ export default createRule<RuleOptions, MessageIds>({
         if (hasExcessParensNoLineTerminator(throwToken, node.argument))
           report(node.argument)
       },
-      'UnaryExpression': checkUnaryUpdate,
+      'UnaryExpression': checkArgumentWithPrecedence,
       UpdateExpression(node) {
-        if (isTypeAssertion(node.argument)) {
-          return checkUnaryUpdate(node)
-        }
-
         if (node.prefix) {
           checkArgumentWithPrecedence(node)
         }
@@ -1408,7 +1363,7 @@ export default createRule<RuleOptions, MessageIds>({
           const { argument } = node
           const operatorToken = sourceCode.getLastToken(node)!
 
-          if (argument.loc.end.line === operatorToken.loc.start.line) {
+          if (isTokenOnSameLine(argument, operatorToken)) {
             checkArgumentWithPrecedence(node)
           }
           else {
@@ -1418,27 +1373,14 @@ export default createRule<RuleOptions, MessageIds>({
         }
       },
       VariableDeclarator(node) {
-        const rule = (node: Tree.VariableDeclarator) => {
-          if (
-            node.init && hasExcessParensWithPrecedence(node.init, PRECEDENCE_OF_ASSIGNMENT_EXPR)
-            // RegExp literal is allowed to have parens (https://github.com/eslint/eslint/issues/1589)
-            && !(node.init.type === 'Literal' && 'regex' in node.init && node.init.regex)
-          ) {
-            report(node.init)
-          }
+        if (
+          node.init
+          && hasExcessParensWithPrecedence(node.init, PRECEDENCE_OF_ASSIGNMENT_EXPR)
+          // RegExp literal is allowed to have parens (https://github.com/eslint/eslint/issues/1589)
+          && !isRegExpLiteral(node.init)
+        ) {
+          report(node.init)
         }
-        if (isTypeAssertion(node.init)) {
-          return rule({
-            ...node,
-            type: AST_NODE_TYPES.VariableDeclarator,
-            init: {
-              ...(node.init as Tree.TSAsExpression),
-              type: AST_NODE_TYPES.FunctionExpression as any,
-            },
-          } as any)
-        }
-
-        return rule(node)
       },
       WhileStatement(node) {
         if (hasExcessParens(node.test) && !isCondAssignException(node))
@@ -1461,12 +1403,90 @@ export default createRule<RuleOptions, MessageIds>({
           report(node.argument)
         }
       },
-      TSStringKeyword(node) {
-        if (hasExcessParens(node)) {
-          report({
-            ...node,
-            type: AST_NODE_TYPES.FunctionExpression as any,
-          })
+      TSArrayType(node) {
+        if (hasExcessParensWithPrecedence(node.elementType, precedence(node)))
+          report(node.elementType)
+      },
+      TSIndexedAccessType(node) {
+        if (hasExcessParensWithPrecedence(node.objectType, precedence(node)))
+          report(node.objectType)
+
+        if (hasExcessParens(node.indexType))
+          report(node.indexType)
+      },
+      // The check type and extends type are not checked, as a nested conditional type needs its parens there.
+      TSConditionalType(node) {
+        if (hasExcessParens(node.trueType))
+          report(node.trueType)
+
+        if (hasExcessParens(node.falseType))
+          report(node.falseType)
+      },
+      TSTypeParameter(node) {
+        if (node.constraint && hasExcessParens(node.constraint))
+          report(node.constraint)
+
+        if (node.default && hasExcessParens(node.default))
+          report(node.default)
+      },
+      TSTypeParameterInstantiation(node) {
+        node.params.forEach((param) => {
+          if (hasExcessParens(param))
+            report(param)
+        })
+      },
+      'TSIntersectionType': checkTSBinaryType,
+      'TSUnionType': checkTSBinaryType,
+      TSTypeAnnotation(node) {
+        if (hasExcessParens(node.typeAnnotation)) {
+          report(node.typeAnnotation)
+        }
+      },
+      TSTypeAliasDeclaration(node) {
+        if (hasExcessParens(node.typeAnnotation)) {
+          report(node.typeAnnotation)
+        }
+      },
+      TSEnumMember(node) {
+        if (!node.initializer)
+          return
+        if (hasExcessParens(node.initializer)) {
+          report(node.initializer)
+        }
+      },
+    }
+
+    const listeners: Record<string, (node: ASTNode) => void> = {}
+    const ignoreNodes = new Set<ASTNode>()
+    const listenerCallQueue: {
+      node: ASTNode
+      listener: RuleFunction<ASTNode>
+    }[] = []
+
+    for (const key in baseListeners) {
+      listeners[key] = node => listenerCallQueue.push({ node, listener: baseListeners[key]! as RuleFunction<ASTNode> })
+    }
+
+    return {
+      ...listeners,
+
+      ...options?.ignoredNodes?.reduce(
+        (listener, selector) =>
+          Object.assign(listener, {
+            [selector]: (node: ASTNode) => ignoreNodes.add(node),
+          }),
+        {} as RuleListener,
+      ),
+
+      'Program:exit': function () {
+        for (let i = 0; i < listenerCallQueue.length; i++) {
+          const {
+            node,
+            listener,
+          } = listenerCallQueue[i]
+
+          if (!ignoreNodes.has(node))
+            listener(node)
         }
       },
     }

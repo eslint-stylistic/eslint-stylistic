@@ -5,20 +5,27 @@
 
 import type { Token, Tree } from '#types'
 import type { BasicConfig, MessageIds, RuleOptions } from './types'
-import { isCommaToken, isCommentToken, isTokenOnSameLine } from '#utils/ast'
+import { isCommaToken, isCommentToken, isSingleLine, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'array-element-newline',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce line breaks after each array element',
     },
-
     fixable: 'whitespace',
-
+    deprecated: {
+      message: 'This rule is deprecated and replaced by list-style.',
+      replacedBy: [
+        {
+          plugin: { name: '@stylistic' },
+          rule: { name: 'list-style' },
+        },
+      ],
+      deprecatedSince: '6.0.0',
+    },
     schema: {
       definitions: {
         basicConfig: {
@@ -70,13 +77,12 @@ export default createRule<RuleOptions, MessageIds>({
         },
       ],
     },
-
+    defaultOptions: [],
     messages: {
       unexpectedLineBreak: 'There should be no linebreak here.',
       missingLineBreak: 'There should be a linebreak after this element.',
     },
   },
-
   create(context) {
     const sourceCode = context.sourceCode
 
@@ -139,7 +145,7 @@ export default createRule<RuleOptions, MessageIds>({
      * @param token The token to use for the report.
      */
     function reportNoLineBreak(token: Token): void {
-      const tokenBefore = sourceCode.getTokenBefore(token, { includeComments: true })
+      const tokenBefore = sourceCode.getTokenBefore(token, { includeComments: true })!
 
       context.report({
         loc: {
@@ -168,7 +174,7 @@ export default createRule<RuleOptions, MessageIds>({
            *     1, 2, 3
            * ]
            */
-          const twoTokensBefore = sourceCode.getTokenBefore(tokenBefore!, { includeComments: true })
+          const twoTokensBefore = sourceCode.getTokenBefore(tokenBefore!, { includeComments: true })!
 
           if (isCommentToken(twoTokensBefore))
             return null
@@ -224,9 +230,7 @@ export default createRule<RuleOptions, MessageIds>({
        * ]
        */
       if (options.multiline) {
-        elementBreak = elements
-          .filter((element: any) => element !== null)
-          .some((element: any) => element!.loc.start.line !== element!.loc.end.line)
+        elementBreak = elements.some(element => element !== null && !isSingleLine(element))
       }
 
       let linebreaksCount = 0
@@ -239,8 +243,8 @@ export default createRule<RuleOptions, MessageIds>({
           continue
 
         const commaToken = sourceCode.getFirstTokenBetween(previousElement, element, isCommaToken)!
-        const lastTokenOfPreviousElement = sourceCode.getTokenBefore(commaToken)
-        const firstTokenOfCurrentElement = sourceCode.getTokenAfter(commaToken)
+        const lastTokenOfPreviousElement = sourceCode.getTokenBefore(commaToken)!
+        const firstTokenOfCurrentElement = sourceCode.getTokenAfter(commaToken)!
 
         if (!isTokenOnSameLine(lastTokenOfPreviousElement, firstTokenOfCurrentElement))
           linebreaksCount++
@@ -266,7 +270,7 @@ export default createRule<RuleOptions, MessageIds>({
           return
 
         const commaToken = sourceCode.getFirstTokenBetween(previousElement, element, isCommaToken)!
-        const lastTokenOfPreviousElement = sourceCode.getTokenBefore(commaToken)
+        const lastTokenOfPreviousElement = sourceCode.getTokenBefore(commaToken)!
         const firstTokenOfCurrentElement = sourceCode.getTokenAfter(commaToken)!
 
         if (needsLinebreaks) {

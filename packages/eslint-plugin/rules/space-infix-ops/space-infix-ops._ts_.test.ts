@@ -1,6 +1,3 @@
-// this rule tests spacing, which prettier will want to fix and break the tests
-/* /plugin-test-formatting": ["error", { formatWithPrettier: false }] */
-
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
 import rule from './space-infix-ops'
@@ -400,47 +397,86 @@ run<RuleOptions, MessageIds>({
         function bar(): string & number {}
       `,
     },
+    `type Foo<T extends { type: string } = never> = T`,
     {
       code: 'var foo: string|number = 123;',
-      options: [{
-        ignoreTypes: true,
-      }],
+      options: [
+        {
+          ignoreTypes: true,
+        },
+      ],
     },
     {
       code: 'var foo: string&number = 123;',
-      options: [{
-        ignoreTypes: true,
-      }],
+      options: [
+        {
+          ignoreTypes: true,
+        },
+      ],
     },
     {
       code: 'function foo(): string|number {}',
-      options: [{
-        ignoreTypes: true,
-      }],
+      options: [
+        {
+          ignoreTypes: true,
+        },
+      ],
     },
     {
       code: 'function foo(): string&number {}',
-      options: [{
-        ignoreTypes: true,
-      }],
+      options: [
+        {
+          ignoreTypes: true,
+        },
+      ],
+    },
+    {
+      code: 'type Test = string|number;',
+      options: [
+        {
+          ignoreOperators: ['|'],
+          ignoreTypes: false,
+        },
+      ],
+    },
+    {
+      code: 'type Test = string&number;',
+      options: [
+        {
+          ignoreOperators: ['&'],
+          ignoreTypes: false,
+        },
+      ],
+    },
+    {
+      code: 'type Test<T> = T extends boolean?true:false',
+      options: [
+        {
+          ignoreOperators: ['?', ':'],
+        },
+      ],
     },
     {
       code: `
         interface IFoo {
           id: string&number;
         }`,
-      options: [{
-        ignoreTypes: true,
-      }],
+      options: [
+        {
+          ignoreTypes: true,
+        },
+      ],
     },
     {
       code: `
         interface IFoo {
           id: string & number;
         }`,
-      options: [{
-        ignoreTypes: true,
-      }],
+      options: [
+        {
+          ignoreTypes: true,
+        },
+      ],
     },
   ],
   invalid: [
@@ -1822,6 +1858,13 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: 'type Foo<T=number> = T',
+      output: 'type Foo<T = number> = T',
+      errors: [
+        { messageId: 'missingSpace', line: 1, column: 11 },
+      ],
+    },
+    {
       code: `
         class Test {
           value: string |number;
@@ -2009,6 +2052,22 @@ run<RuleOptions, MessageIds>({
           column: 20,
           line: 3,
         },
+      ],
+    },
+    // AccessorProperty
+    {
+      code: `
+        class Test {
+          accessor optional?= false;
+        }
+      `,
+      output: `
+        class Test {
+          accessor optional? = false;
+        }
+      `,
+      errors: [
+        { messageId: 'missingSpace', column: 29, line: 3 },
       ],
     },
     {
@@ -2429,6 +2488,27 @@ run<RuleOptions, MessageIds>({
           column: 44,
           line: 2,
         },
+      ],
+    },
+    {
+      code: `type Foo<T extends { type: string }=never>=T`,
+      output: `type Foo<T extends { type: string } = never> = T`,
+      errors: [
+        { messageId: 'missingSpace', line: 1, column: 36 },
+        { messageId: 'missingSpace', line: 1, column: 43 },
+      ],
+    },
+    {
+      code: `type Test = string|number&boolean;`,
+      output: `type Test = string|number & boolean;`,
+      options: [
+        {
+          ignoreOperators: ['|'],
+          ignoreTypes: false,
+        },
+      ],
+      errors: [
+        { messageId: 'missingSpace', line: 1, column: 26 },
       ],
     },
   ],

@@ -1,20 +1,7 @@
-/**
- * @fileoverview Limit to one expression per line in JSX
- * @author Mark Ivan Allen <Vydia.com>
- */
-
-import type { ASTNode, Tree } from '#types'
+import type { ASTNode, ReportFixFunction, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { isWhiteSpaces } from '#utils/ast/jsx'
+import { isWhiteSpaces } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
-
-const optionDefaults = {
-  allow: 'none',
-}
-
-const messages = {
-  moveToNewLine: '`{{descriptor}}` must be placed on a new line',
-}
 
 type Child = Tree.JSXChild | Tree.JSXText | Tree.Literal
 
@@ -22,32 +9,39 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'jsx-one-expression-per-line',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Require one JSX element per line',
     },
-
     fixable: 'whitespace',
-
-    messages,
-
     schema: [
       {
         type: 'object',
         properties: {
           allow: {
             type: 'string',
-            enum: ['none', 'literal', 'single-child', 'single-line', 'non-jsx'],
+            enum: [
+              'none',
+              'literal',
+              'single-child',
+              'single-line',
+              'non-jsx',
+            ],
           },
         },
-        default: optionDefaults,
         additionalProperties: false,
       },
     ],
+    defaultOptions: [
+      { allow: 'none' },
+    ],
+    messages: {
+      moveToNewLine: '`{{descriptor}}` must be placed on a new line',
+    },
   },
-
-  create(context) {
-    const options: NonNullable<RuleOptions[0]> = Object.assign({}, optionDefaults, context.options[0])
+  create(context, [options]) {
+    const {
+      allow,
+    } = options!
 
     function nodeKey(node: ASTNode) {
       return `${node.loc.start.line},${node.loc.start.column}`
@@ -59,6 +53,17 @@ export default createRule<RuleOptions, MessageIds>({
         : context.sourceCode.getText(n).replace(/\n/g, '')
     }
 
+    function report(node: Child, fix: ReportFixFunction) {
+      context.report({
+        messageId: 'moveToNewLine',
+        node,
+        data: {
+          descriptor: nodeDescriptor(node),
+        },
+        fix,
+      })
+    }
+
     function handleJSX(node: Tree.JSXElement | Tree.JSXFragment) {
       const children = node.children as Child[]
 
@@ -66,14 +71,15 @@ export default createRule<RuleOptions, MessageIds>({
         return
 
       if (
-        options.allow === 'non-jsx'
-        && !children.find(child => (child.type === 'JSXFragment' || child.type === 'JSXElement'))
+        allow === 'non-jsx'
+        && !children.some(child => (child.type === 'JSXFragment' || child.type === 'JSXElement'))
       ) {
         return
       }
 
-      const openingElement = (<Tree.JSXElement>node).openingElement || (<Tree.JSXFragment>node).openingFragment
-      const closingElement = (<Tree.JSXElement>node).closingElement || (<Tree.JSXFragment>node).closingFragment
+      const isFragment = node.type === 'JSXFragment'
+      const openingElement = isFragment ? node.openingFragment : node.openingElement
+      const closingElement = isFragment ? node.closingFragment : node.closingElement!
       const openingElementStartLine = openingElement.loc.start.line
       const openingElementEndLine = openingElement.loc.end.line
       const closingElementStartLine = closingElement.loc.start.line
@@ -89,16 +95,16 @@ export default createRule<RuleOptions, MessageIds>({
           && child.loc.start.line === child.loc.end.line
         ) {
           if (
-            options.allow === 'single-child'
-            || (options.allow === 'literal' && (child.type === 'Literal' || child.type === 'JSXText'))
-            || (options.allow === 'single-line')
+            allow === 'single-child'
+            || (allow === 'literal' && (child.type === 'Literal' || child.type === 'JSXText'))
+            || (allow === 'single-line')
           ) {
             return
           }
         }
       }
 
-      if (options.allow === 'single-line') {
+      if (allow === 'single-line') {
         const firstChild = children[0]
         const lastChild = children[children.length - 1]
         const lineDifference = lastChild.loc.end.line - firstChild.loc.start.line
@@ -117,13 +123,13 @@ export default createRule<RuleOptions, MessageIds>({
 
       const childrenGroupedByLine: Record<number, Child[]> = {}
       const fixDetailsByNode: Record<string, {
-        node: Child | Tree.JSXOpeningElement | Tree.JSXClosingElement | Tree.JSXClosingFragment
+        node: Child
         source: string
-        descriptor: string
         leadingSpace?: boolean
         trailingSpace?: boolean
         leadingNewLine?: boolean
         trailingNewLine?: boolean
+        trailingSpaceDeferred?: boolean
       }> = {}
 
       children.forEach((child) => {
@@ -159,106 +165,129 @@ export default createRule<RuleOptions, MessageIds>({
         }
       })
 
-      Object.keys(childrenGroupedByLine).forEach((_line) => {
-        const line = parseInt(_line, 10)
-        const firstIndex = 0
-        const lastIndex = childrenGroupedByLine[line].length - 1
+      const lines = Object.keys(childrenGroupedByLine)
 
-        childrenGroupedByLine[line].forEach((child, i) => {
-          let prevChild: Child | Tree.JSXOpeningElement | Tree.JSXClosingElement | Tree.JSXClosingFragment | undefined
-          let nextChild: Child | Tree.JSXOpeningElement | Tree.JSXClosingElement | Tree.JSXClosingFragment | undefined
+      if (lines.length === 1 && allow === 'single-line') {
+        const line = parseInt(lines[0])
+        const children = childrenGroupedByLine[line]
 
-          if (i === firstIndex) {
-            if (line === openingElementEndLine)
-              prevChild = openingElement
-          }
-          else {
-            prevChild = childrenGroupedByLine[line][i - 1]
-          }
+        const firstChild = children[0]
+        if (line === openingElementEndLine) {
+          report(firstChild, fixer => fixer.insertTextBefore(firstChild, '\n'))
+        }
 
-          if (i === lastIndex) {
-            if (line === closingElementStartLine)
-              nextChild = closingElement
-          }
-          else {
-            // We don't need to append a trailing because the next child will prepend a leading.
-            // nextChild = childrenGroupedByLine[line][i + 1];
-          }
+        const lastChild = children.at(-1)!
+        if (line === closingElementStartLine) {
+          report(lastChild, fixer => fixer.insertTextAfter(lastChild, '\n'))
+        }
+      }
+      else {
+        lines.forEach((_line) => {
+          const line = parseInt(_line, 10)
+          const firstIndex = 0
+          const lastIndex = childrenGroupedByLine[line].length - 1
 
-          if (!prevChild && !nextChild)
-            return
+          childrenGroupedByLine[line].forEach((child, i) => {
+            let prevChild: Child | Tree.JSXOpeningElement | Tree.JSXOpeningFragment | undefined
+            let nextChild: Child | Tree.JSXClosingElement | Tree.JSXClosingFragment | undefined
 
-          const spaceBetweenPrev = () => {
-            // There must only be one token at most
-            const tokenBetweenNodes = context.sourceCode.getTokensBetween(prevChild!, child)[0]
-            return ((prevChild!.type === 'Literal' || prevChild!.type === 'JSXText') && prevChild!.raw.endsWith(' '))
-              || ((child.type === 'Literal' || child.type === 'JSXText') && child.raw.startsWith(' '))
-              || isWhiteSpaces(tokenBetweenNodes?.value)
-          }
-
-          const spaceBetweenNext = () => {
-            // There must only be one token at most
-            const tokenBetweenNodes = context.sourceCode.getTokensBetween(child, nextChild!)[0]
-            return ((nextChild!.type === 'Literal' || nextChild!.type === 'JSXText') && nextChild!.raw.startsWith(' '))
-              || ((child.type === 'Literal' || child.type === 'JSXText') && child.raw.endsWith(' '))
-              || isWhiteSpaces(tokenBetweenNodes?.value)
-          }
-
-          const source = context.sourceCode.getText(child)
-          const leadingSpace = !!(prevChild && spaceBetweenPrev())
-          const trailingSpace = !!(nextChild && spaceBetweenNext())
-          const leadingNewLine = !!prevChild
-          const trailingNewLine = !!nextChild
-
-          const key = nodeKey(child)
-
-          if (!fixDetailsByNode[key]) {
-            fixDetailsByNode[key] = {
-              node: child,
-              source,
-              descriptor: nodeDescriptor(child),
+            if (i === firstIndex) {
+              if (line === openingElementEndLine)
+                prevChild = openingElement
             }
-          }
+            else {
+              prevChild = childrenGroupedByLine[line][i - 1]
+            }
 
-          if (leadingSpace)
-            fixDetailsByNode[key].leadingSpace = true
+            // Text ending in a space and followed by another child on the same line.
+            // The next child's own fix is deferred to a later pass (adjacent fixes
+            // overlap), by which time the trailing space would be stripped from this
+            // text and no longer visible, so this text must preserve it itself.
+            let trailingSpaceBeforeSibling = false
 
-          if (leadingNewLine)
-            fixDetailsByNode[key].leadingNewLine = true
+            if (i === lastIndex) {
+              if (line === closingElementStartLine)
+                nextChild = closingElement
+            }
+            else {
+              // We don't need to append a trailing because the next child will prepend a leading.
+              // nextChild = childrenGroupedByLine[line][i + 1];
+              trailingSpaceBeforeSibling = (child.type === 'Literal' || child.type === 'JSXText') && child.raw.endsWith(' ')
+            }
 
-          if (trailingNewLine)
-            fixDetailsByNode[key].trailingNewLine = true
+            if (!prevChild && !nextChild)
+              return
 
-          if (trailingSpace)
-            fixDetailsByNode[key].trailingSpace = true
+            // The previous text is itself fixed (it has a previous child), so it preserves its own trailing space.
+            const prevPreservesTrailingSpace = i > 1 || (i === 1 && line === openingElementEndLine)
+
+            const spaceBetweenPrev = () => {
+              // There must only be one token at most
+              const tokenBetweenNodes = context.sourceCode.getTokensBetween(prevChild!, child)[0]
+              return ((prevChild!.type === 'Literal' || prevChild!.type === 'JSXText') && prevChild!.raw.endsWith(' ') && !prevPreservesTrailingSpace)
+                || ((child.type === 'Literal' || child.type === 'JSXText') && child.raw.startsWith(' '))
+                || isWhiteSpaces(tokenBetweenNodes?.value)
+            }
+
+            const spaceBetweenNext = () => {
+              // There must only be one token at most
+              const tokenBetweenNodes = context.sourceCode.getTokensBetween(child, nextChild!)[0]
+              return ((nextChild!.type === 'Literal' || nextChild!.type === 'JSXText') && nextChild!.raw.startsWith(' '))
+                || ((child.type === 'Literal' || child.type === 'JSXText') && child.raw.endsWith(' '))
+                || isWhiteSpaces(tokenBetweenNodes?.value)
+            }
+
+            const source = context.sourceCode.getText(child)
+            const leadingSpace = !!(prevChild && spaceBetweenPrev())
+            const trailingSpace = !!(nextChild && spaceBetweenNext())
+            const trailingSpaceDeferred = !!prevChild && trailingSpaceBeforeSibling
+            const leadingNewLine = !!prevChild
+            const trailingNewLine = !!nextChild
+
+            const key = nodeKey(child)
+
+            if (!fixDetailsByNode[key]) {
+              fixDetailsByNode[key] = {
+                node: child,
+                source,
+              }
+            }
+
+            if (leadingSpace)
+              fixDetailsByNode[key].leadingSpace = true
+
+            if (leadingNewLine)
+              fixDetailsByNode[key].leadingNewLine = true
+
+            if (trailingNewLine)
+              fixDetailsByNode[key].trailingNewLine = true
+
+            if (trailingSpace)
+              fixDetailsByNode[key].trailingSpace = true
+
+            if (trailingSpaceDeferred)
+              fixDetailsByNode[key].trailingSpaceDeferred = true
+          })
         })
-      })
 
-      Object.keys(fixDetailsByNode).forEach((key) => {
-        const details = fixDetailsByNode[key]
+        Object.keys(fixDetailsByNode).forEach((key) => {
+          const details = fixDetailsByNode[key]
 
-        const nodeToReport = details.node
-        const descriptor = details.descriptor
-        const source = details.source.replace(/(^ +| +$)/g, '')
+          const nodeToReport = details.node
+          const source = details.source.replace(/(^ +| +$)/g, '')
 
-        const leadingSpaceString = details.leadingSpace ? '\n{\' \'}' : ''
-        const trailingSpaceString = details.trailingSpace ? '{\' \'}\n' : ''
-        const leadingNewLineString = details.leadingNewLine ? '\n' : ''
-        const trailingNewLineString = details.trailingNewLine ? '\n' : ''
+          const leadingSpaceString = details.leadingSpace ? '\n{\' \'}' : ''
+          const trailingSpaceString = details.trailingSpace
+            ? '{\' \'}\n'
+            : details.trailingSpaceDeferred ? '\n{\' \'}' : ''
+          const leadingNewLineString = details.leadingNewLine ? '\n' : ''
+          const trailingNewLineString = details.trailingNewLine ? '\n' : ''
 
-        const replaceText = `${leadingSpaceString}${leadingNewLineString}${source}${trailingNewLineString}${trailingSpaceString}`
+          const replaceText = `${leadingSpaceString}${leadingNewLineString}${source}${trailingNewLineString}${trailingSpaceString}`
 
-        context.report({
-          messageId: 'moveToNewLine',
-          node: nodeToReport,
-          data: {
-            descriptor,
-          },
-          fix(fixer) {
-            return fixer.replaceText(nodeToReport, replaceText)
-          },
+          report(nodeToReport, fixer => fixer.replaceText(nodeToReport, replaceText))
         })
-      })
+      }
     }
 
     return {

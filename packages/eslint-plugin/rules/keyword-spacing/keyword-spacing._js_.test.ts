@@ -1,16 +1,11 @@
-/**
- * @fileoverview Tests for keyword-spacing rule.
- * @author Toru Nagashima
- */
-
 import type { CompatConfigOptions, TestCaseError } from '#test'
 import type { MessageIds, RuleOptions } from './types'
-import { run } from '#test'
 import tsParser from '@typescript-eslint/parser'
+import { run } from '#test'
 import rule from './keyword-spacing'
 
-const BOTH = { before: true, after: true }
-const NEITHER = { before: false, after: false }
+export const BOTH = { before: true, after: true }
+export const NEITHER = { before: false, after: false }
 
 /**
  * Creates an option object to test an "overrides" option.
@@ -30,7 +25,7 @@ const NEITHER = { before: false, after: false }
  * @param value A value to override.
  * @returns An option object to test an "overrides" option.
  */
-function override(keyword: string, value: { before?: boolean, after?: boolean }) {
+export function override(keyword: string, value: { before?: boolean, after?: boolean }) {
   const retv = {
     before: value.before === false,
     after: value.after === false,
@@ -47,8 +42,13 @@ function override(keyword: string, value: { before?: boolean, after?: boolean })
  * @param keyword A keyword.
  * @returns An error message.
  */
-function expectedBefore(keyword: string): TestCaseError<MessageIds>[] {
-  return [{ messageId: 'expectedBefore', data: { value: keyword } }]
+export function expectedBefore(keyword: string): TestCaseError<MessageIds>[] {
+  return [
+    {
+      messageId: 'expectedBefore',
+      data: { value: keyword },
+    },
+  ]
 }
 
 /**
@@ -56,8 +56,13 @@ function expectedBefore(keyword: string): TestCaseError<MessageIds>[] {
  * @param keyword A keyword.
  * @returns An error message.
  */
-function expectedAfter(keyword: string): TestCaseError<MessageIds>[] {
-  return [{ messageId: 'expectedAfter', data: { value: keyword } }]
+export function expectedAfter(keyword: string): TestCaseError<MessageIds>[] {
+  return [
+    {
+      messageId: 'expectedAfter',
+      data: { value: keyword },
+    },
+  ]
 }
 
 /**
@@ -66,10 +71,16 @@ function expectedAfter(keyword: string): TestCaseError<MessageIds>[] {
  * @param keyword A keyword.
  * @returns Error messages.
  */
-function expectedBeforeAndAfter(keyword: string): TestCaseError<MessageIds>[] {
+export function expectedBeforeAndAfter(keyword: string): TestCaseError<MessageIds>[] {
   return [
-    { messageId: 'expectedBefore', data: { value: keyword } },
-    { messageId: 'expectedAfter', data: { value: keyword } },
+    {
+      messageId: 'expectedBefore',
+      data: { value: keyword },
+    },
+    {
+      messageId: 'expectedAfter',
+      data: { value: keyword },
+    },
   ]
 }
 
@@ -78,8 +89,13 @@ function expectedBeforeAndAfter(keyword: string): TestCaseError<MessageIds>[] {
  * @param keyword A keyword.
  * @returns An error message.
  */
-function unexpectedBefore(keyword: string): TestCaseError<MessageIds>[] {
-  return [{ messageId: 'unexpectedBefore', data: { value: keyword } }]
+export function unexpectedBefore(keyword: string): TestCaseError<MessageIds>[] {
+  return [
+    {
+      messageId: 'unexpectedBefore',
+      data: { value: keyword },
+    },
+  ]
 }
 
 /**
@@ -87,8 +103,13 @@ function unexpectedBefore(keyword: string): TestCaseError<MessageIds>[] {
  * @param keyword A keyword.
  * @returns An error message.
  */
-function unexpectedAfter(keyword: string): TestCaseError<MessageIds>[] {
-  return [{ messageId: 'unexpectedAfter', data: { value: keyword } }]
+export function unexpectedAfter(keyword: string): TestCaseError<MessageIds>[] {
+  return [
+    {
+      messageId: 'unexpectedAfter',
+      data: { value: keyword },
+    },
+  ]
 }
 
 /**
@@ -97,10 +118,16 @@ function unexpectedAfter(keyword: string): TestCaseError<MessageIds>[] {
  * @param keyword A keyword.
  * @returns Error messages.
  */
-function unexpectedBeforeAndAfter(keyword: string): TestCaseError<MessageIds>[] {
+export function unexpectedBeforeAndAfter(keyword: string): TestCaseError<MessageIds>[] {
   return [
-    { messageId: 'unexpectedBefore', data: { value: keyword } },
-    { messageId: 'unexpectedAfter', data: { value: keyword } },
+    {
+      messageId: 'unexpectedBefore',
+      data: { value: keyword },
+    },
+    {
+      messageId: 'unexpectedAfter',
+      data: { value: keyword },
+    },
   ]
 }
 
@@ -125,12 +152,36 @@ run<RuleOptions, MessageIds>({
     { code: 'import { a } from "foo"' },
     { code: 'import { a as b } from "foo"' },
     { code: 'import { "a" as b } from "foo"' },
-    { code: 'import{ a }from"foo"', options: [NEITHER] },
-    { code: 'import{ a as b }from"foo"', options: [NEITHER] },
-    { code: 'import{ "a"as b }from"foo"', options: [NEITHER] },
-    { code: 'import{ "a" as b }from"foo"', options: [override('as', BOTH)] },
-    { code: 'import { a as b } from "foo"', options: [override('as', NEITHER)] },
-    { code: 'import { "a"as b } from "foo"', options: [override('as', NEITHER)] },
+    {
+      code: 'import{ a }from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: 'import{ a as b }from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: 'import{ "a"as b }from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: 'import{ "a" as b }from"foo"',
+      options: [
+        override('as', BOTH),
+      ],
+    },
+    {
+      code: 'import { a as b } from "foo"',
+      options: [
+        override('as', NEITHER),
+      ],
+    },
+    {
+      code: 'import { "a"as b } from "foo"',
+      options: [
+        override('as', NEITHER),
+      ],
+    },
 
     // export { a as b }
     { code: 'let a; export { a };' },
@@ -139,196 +190,485 @@ run<RuleOptions, MessageIds>({
     { code: 'let a; export { a as "b" };' },
     { code: 'export { "a" as b } from "foo";' },
     { code: 'export { "a" as "b" } from "foo";' },
-    { code: 'let a; export{ a };', options: [NEITHER] },
-    { code: 'export{ "a" }from"foo";', options: [NEITHER] },
-    { code: 'let a; export{ a as b };', options: [NEITHER] },
-    { code: 'let a; export{ a as"b" };', options: [NEITHER] },
-    { code: 'export{ "a"as b }from"foo";', options: [NEITHER] },
-    { code: 'export{ "a"as"b" }from"foo";', options: [NEITHER] },
-    { code: 'let a; export{ a as "b" };', options: [override('as', BOTH)] },
-    { code: 'export{ "a" as b }from"foo";', options: [override('as', BOTH)] },
-    { code: 'export{ "a" as "b" }from"foo";', options: [override('as', BOTH)] },
-    { code: 'let a; export { a as b };', options: [override('as', NEITHER)] },
-    { code: 'let a; export { a as"b" };', options: [override('as', NEITHER)] },
-    { code: 'export { "a"as b } from "foo";', options: [override('as', NEITHER)] },
-    { code: 'export { "a"as"b" } from "foo";', options: [override('as', NEITHER)] },
+    {
+      code: 'let a; export{ a };',
+      options: [NEITHER],
+    },
+    {
+      code: 'export{ "a" }from"foo";',
+      options: [NEITHER],
+    },
+    {
+      code: 'let a; export{ a as b };',
+      options: [NEITHER],
+    },
+    {
+      code: 'let a; export{ a as"b" };',
+      options: [NEITHER],
+    },
+    {
+      code: 'export{ "a"as b }from"foo";',
+      options: [NEITHER],
+    },
+    {
+      code: 'export{ "a"as"b" }from"foo";',
+      options: [NEITHER],
+    },
+    {
+      code: 'let a; export{ a as "b" };',
+      options: [
+        override('as', BOTH),
+      ],
+    },
+    {
+      code: 'export{ "a" as b }from"foo";',
+      options: [
+        override('as', BOTH),
+      ],
+    },
+    {
+      code: 'export{ "a" as "b" }from"foo";',
+      options: [
+        override('as', BOTH),
+      ],
+    },
+    {
+      code: 'let a; export { a as b };',
+      options: [
+        override('as', NEITHER),
+      ],
+    },
+    {
+      code: 'let a; export { a as"b" };',
+      options: [
+        override('as', NEITHER),
+      ],
+    },
+    {
+      code: 'export { "a"as b } from "foo";',
+      options: [
+        override('as', NEITHER),
+      ],
+    },
+    {
+      code: 'export { "a"as"b" } from "foo";',
+      options: [
+        override('as', NEITHER),
+      ],
+    },
 
     // import * as a
     { code: 'import * as a from "foo"' },
-    { code: 'import*as a from"foo"', options: [NEITHER] },
-    { code: 'import* as a from"foo"', options: [override('as', BOTH)] },
-    { code: 'import *as a from "foo"', options: [override('as', NEITHER)] },
+    {
+      code: 'import*as a from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: 'import* as a from"foo"',
+      options: [
+        override('as', BOTH),
+      ],
+    },
+    {
+      code: 'import *as a from "foo"',
+      options: [
+        override('as', NEITHER),
+      ],
+    },
 
     // export * as a
     { code: 'export * as a from "foo"' },
     { code: 'export * as "a" from "foo"' },
-    { code: 'export*as a from"foo"', options: [NEITHER] },
-    { code: 'export*as"a"from"foo"', options: [NEITHER] },
-    { code: 'export* as a from"foo"', options: [override('as', BOTH)] },
-    { code: 'export* as "a"from"foo"', options: [override('as', BOTH)] },
-    { code: 'export *as a from "foo"', options: [override('as', NEITHER)] },
-    { code: 'export *as"a" from "foo"', options: [override('as', NEITHER)] },
+    {
+      code: 'export*as a from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: 'export*as"a"from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: 'export* as a from"foo"',
+      options: [
+        override('as', BOTH),
+      ],
+    },
+    {
+      code: 'export* as "a"from"foo"',
+      options: [
+        override('as', BOTH),
+      ],
+    },
+    {
+      code: 'export *as a from "foo"',
+      options: [
+        override('as', NEITHER),
+      ],
+    },
+    {
+      code: 'export *as"a" from "foo"',
+      options: [
+        override('as', NEITHER),
+      ],
+    },
 
     // ----------------------------------------------------------------------
     // async
     // ----------------------------------------------------------------------
 
     { code: '{} async function foo() {}' },
-    { code: '{}async function foo() {}', options: [NEITHER] },
-    { code: '{} async function foo() {}', options: [override('async', BOTH)] },
-    { code: '{}async function foo() {}', options: [override('async', NEITHER)] },
+    {
+      code: '{}async function foo() {}',
+      options: [NEITHER],
+    },
+    {
+      code: '{} async function foo() {}',
+      options: [
+        override('async', BOTH),
+      ],
+    },
+    {
+      code: '{}async function foo() {}',
+      options: [
+        override('async', NEITHER),
+      ],
+    },
     { code: '{} async () => {}' },
-    { code: '{}async () => {}', options: [NEITHER] },
-    { code: '{} async () => {}', options: [override('async', BOTH)] },
-    { code: '{}async () => {}', options: [override('async', NEITHER)] },
+    {
+      code: '{}async () => {}',
+      options: [NEITHER],
+    },
+    {
+      code: '{} async () => {}',
+      options: [
+        override('async', BOTH),
+      ],
+    },
+    {
+      code: '{}async () => {}',
+      options: [
+        override('async', NEITHER),
+      ],
+    },
     { code: '({async [b]() {}})' },
-    { code: '({async[b]() {}})', options: [NEITHER] },
-    { code: '({async [b]() {}})', options: [override('async', BOTH)] },
-    { code: '({async[b]() {}})', options: [override('async', NEITHER)] },
+    {
+      code: '({async[b]() {}})',
+      options: [NEITHER],
+    },
+    {
+      code: '({async [b]() {}})',
+      options: [
+        override('async', BOTH),
+      ],
+    },
+    {
+      code: '({async[b]() {}})',
+      options: [
+        override('async', NEITHER),
+      ],
+    },
     { code: 'class A {a(){} async [b]() {}}' },
-    { code: 'class A {a(){}async[b]() {}}', options: [NEITHER] },
-    { code: 'class A {a(){} async [b]() {}}', options: [override('async', BOTH)] },
-    { code: 'class A {a(){}async[b]() {}}', options: [override('async', NEITHER)] },
+    {
+      code: 'class A {a(){}async[b]() {}}',
+      options: [NEITHER],
+    },
+    {
+      code: 'class A {a(){} async [b]() {}}',
+      options: [
+        override('async', BOTH),
+      ],
+    },
+    {
+      code: 'class A {a(){}async[b]() {}}',
+      options: [
+        override('async', NEITHER),
+      ],
+    },
 
     // not conflict with `array-bracket-spacing`
     { code: '[async function foo() {}]' },
-    { code: '[ async function foo() {}]', options: [NEITHER] },
+    {
+      code: '[ async function foo() {}]',
+      options: [NEITHER],
+    },
 
     // not conflict with `arrow-spacing`
     { code: '() =>async function foo() {}' },
-    { code: '() => async function foo() {}', options: [NEITHER] },
+    {
+      code: '() => async function foo() {}',
+      options: [NEITHER],
+    },
 
     // not conflict with `block-spacing`
     { code: '{async function foo() {} }' },
-    { code: '{ async function foo() {} }', options: [NEITHER] },
+    {
+      code: '{ async function foo() {} }',
+      options: [NEITHER],
+    },
 
     // not conflict with `comma-spacing`
     { code: '(0,async function foo() {})' },
-    { code: '(0, async function foo() {})', options: [NEITHER] },
+    {
+      code: '(0, async function foo() {})',
+      options: [NEITHER],
+    },
 
     // not conflict with `computed-property-spacing`
     { code: 'a[async function foo() {}]' },
     { code: '({[async function foo() {}]: 0})' },
-    { code: 'a[ async function foo() {}]', options: [NEITHER] },
-    { code: '({[ async function foo() {}]: 0})', options: [NEITHER] },
+    {
+      code: 'a[ async function foo() {}]',
+      options: [NEITHER],
+    },
+    {
+      code: '({[ async function foo() {}]: 0})',
+      options: [NEITHER],
+    },
 
     // not conflict with `generator-star-spacing`
     { code: '({ async* foo() {} })' },
-    { code: '({ async *foo() {} })', options: [NEITHER] },
+    {
+      code: '({ async *foo() {} })',
+      options: [NEITHER],
+    },
 
     // not conflict with `key-spacing`
     { code: '({a:async function foo() {} })' },
-    { code: '({a: async function foo() {} })', options: [NEITHER] },
+    {
+      code: '({a: async function foo() {} })',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     { code: ';async function foo() {};' },
-    { code: '; async function foo() {} ;', options: [NEITHER] },
+    {
+      code: '; async function foo() {} ;',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-before-function-paren`
     { code: 'async() => {}' },
-    { code: 'async () => {}', options: [NEITHER] },
+    {
+      code: 'async () => {}',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-in-parens`
     { code: '(async function foo() {})' },
-    { code: '( async function foo() {})', options: [NEITHER] },
+    {
+      code: '( async function foo() {})',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-infix-ops`
     { code: 'a =async function foo() {}' },
-    { code: 'a = async function foo() {}', options: [NEITHER] },
+    {
+      code: 'a = async function foo() {}',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-unary-ops`
     { code: '!async function foo() {}' },
-    { code: '! async function foo() {}', options: [NEITHER] },
+    {
+      code: '! async function foo() {}',
+      options: [NEITHER],
+    },
 
     // not conflict with `template-curly-spacing`
     { code: '`${async function foo() {}}`' },
-    { code: '`${ async function foo() {}}`', options: [NEITHER] },
+    {
+      code: '`${ async function foo() {}}`',
+      options: [NEITHER],
+    },
 
     // not conflict with `jsx-curly-spacing`
-    { code: '<Foo onClick={async function foo() {}} />', parserOptions: { ecmaVersion: 8, ecmaFeatures: { jsx: true } } },
-    { code: '<Foo onClick={ async function foo() {}} />', options: [NEITHER], parserOptions: { ecmaVersion: 8, ecmaFeatures: { jsx: true } } },
+    {
+      code: '<Foo onClick={async function foo() {}} />',
+      parserOptions: {
+        ecmaVersion: 8,
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: '<Foo onClick={ async function foo() {}} />',
+      options: [NEITHER],
+      parserOptions: {
+        ecmaVersion: 8,
+        ecmaFeatures: { jsx: true },
+      },
+    },
 
     // ----------------------------------------------------------------------
     // await
     // ----------------------------------------------------------------------
 
     { code: 'async function wrap() { {} await +1 }' },
-    { code: 'async function wrap() { {}await +1 }', options: [NEITHER] },
-    { code: 'async function wrap() { {} await +1 }', options: [override('await', BOTH)] },
-    { code: 'async function wrap() { {}await +1 }', options: [override('await', NEITHER)] },
+    {
+      code: 'async function wrap() { {}await +1 }',
+      options: [NEITHER],
+    },
+    {
+      code: 'async function wrap() { {} await +1 }',
+      options: [
+        override('await', BOTH),
+      ],
+    },
+    {
+      code: 'async function wrap() { {}await +1 }',
+      options: [
+        override('await', NEITHER),
+      ],
+    },
 
     // not conflict with `array-bracket-spacing`
     { code: 'async function wrap() { [await a] }' },
-    { code: 'async function wrap() { [ await a] }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { [ await a] }',
+      options: [NEITHER],
+    },
 
     // not conflict with `arrow-spacing`
     { code: 'async () =>await a' },
-    { code: 'async () => await a', options: [NEITHER] },
+    {
+      code: 'async () => await a',
+      options: [NEITHER],
+    },
 
     // not conflict with `block-spacing`
     { code: 'async function wrap() { {await a } }' },
-    { code: 'async function wrap() { { await a } }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { { await a } }',
+      options: [NEITHER],
+    },
 
     // not conflict with `comma-spacing`
     { code: 'async function wrap() { (0,await a) }' },
-    { code: 'async function wrap() { (0, await a) }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { (0, await a) }',
+      options: [NEITHER],
+    },
 
     // not conflict with `computed-property-spacing`
     { code: 'async function wrap() { a[await a] }' },
     { code: 'async function wrap() { ({[await a]: 0}) }' },
-    { code: 'async function wrap() { a[ await a] }', options: [NEITHER] },
-    { code: 'async function wrap() { ({[ await a]: 0}) }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { a[ await a] }',
+      options: [NEITHER],
+    },
+    {
+      code: 'async function wrap() { ({[ await a]: 0}) }',
+      options: [NEITHER],
+    },
 
     // not conflict with `key-spacing`
     { code: 'async function wrap() { ({a:await a }) }' },
-    { code: 'async function wrap() { ({a: await a }) }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { ({a: await a }) }',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     { code: 'async function wrap() { ;await a; }' },
-    { code: 'async function wrap() { ; await a ; }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { ; await a ; }',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-in-parens`
     { code: 'async function wrap() { (await a) }' },
-    { code: 'async function wrap() { ( await a) }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { ( await a) }',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-infix-ops`
     { code: 'async function wrap() { a =await a }' },
-    { code: 'async function wrap() { a = await a }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { a = await a }',
+      options: [NEITHER],
+    },
     { code: 'async function wrap() { a+await a }' },
-    { code: 'async function wrap() { a + await a }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { a + await a }',
+      options: [NEITHER],
+    },
     { code: 'async function wrap() { a<await a }' },
-    { code: 'async function wrap() { a < await a }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { a < await a }',
+      options: [NEITHER],
+    },
     { code: 'async function wrap() { a>await a }' },
-    { code: 'async function wrap() { a > await a }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { a > await a }',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-unary-ops`
     { code: 'async function wrap() { !await\'a\' }' },
-    { code: 'async function wrap() { ! await \'a\' }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { ! await \'a\' }',
+      options: [NEITHER],
+    },
 
     // not conflict with `template-curly-spacing`
     { code: 'async function wrap() { `${await a}` }' },
-    { code: 'async function wrap() { `${ await a}` }', options: [NEITHER] },
+    {
+      code: 'async function wrap() { `${ await a}` }',
+      options: [NEITHER],
+    },
 
     // not conflict with `jsx-curly-spacing`
-    { code: 'async function wrap() { <Foo onClick={await a} /> }', parserOptions: { ecmaVersion: 8, ecmaFeatures: { jsx: true } } },
-    { code: 'async function wrap() { <Foo onClick={ await a} /> }', options: [NEITHER], parserOptions: { ecmaVersion: 8, ecmaFeatures: { jsx: true } } },
+    {
+      code: 'async function wrap() { <Foo onClick={await a} /> }',
+      parserOptions: {
+        ecmaVersion: 8,
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: 'async function wrap() { <Foo onClick={ await a} /> }',
+      options: [NEITHER],
+      parserOptions: {
+        ecmaVersion: 8,
+        ecmaFeatures: { jsx: true },
+      },
+    },
 
     // ----------------------------------------------------------------------
     // break
     // ----------------------------------------------------------------------
 
     'A: for (;;) { {} break A; }',
-    { code: 'A: for(;;) { {}break A; }', options: [NEITHER] },
-    { code: 'A: for(;;) { {} break A; }', options: [override('break', BOTH)] },
-    { code: 'A: for (;;) { {}break A; }', options: [override('break', NEITHER)] },
+    {
+      code: 'A: for(;;) { {}break A; }',
+      options: [NEITHER],
+    },
+    {
+      code: 'A: for(;;) { {} break A; }',
+      options: [
+        override('break', BOTH),
+      ],
+    },
+    {
+      code: 'A: for (;;) { {}break A; }',
+      options: [
+        override('break', NEITHER),
+      ],
+    },
 
     // not conflict with `block-spacing`
     'for (;;) {break}',
-    { code: 'for(;;) { break }', options: [NEITHER] },
+    {
+      code: 'for(;;) { break }',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     'for (;;) { ;break; }',
-    { code: 'for(;;) { ; break ; }', options: [NEITHER] },
+    {
+      code: 'for(;;) { ; break ; }',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // case
@@ -336,255 +676,680 @@ run<RuleOptions, MessageIds>({
 
     'switch (a) { case 0: {} case +1: }',
     'switch (a) { case 0: {} case (1): }',
-    { code: 'switch(a) { case 0: {}case+1: }', options: [NEITHER] },
-    { code: 'switch(a) { case 0: {}case(1): }', options: [NEITHER] },
-    { code: 'switch(a) { case 0: {} case +1: }', options: [override('case', BOTH)] },
-    { code: 'switch (a) { case 0: {}case+1: }', options: [override('case', NEITHER)] },
+    {
+      code: 'switch(a) { case 0: {}case+1: }',
+      options: [NEITHER],
+    },
+    {
+      code: 'switch(a) { case 0: {}case(1): }',
+      options: [NEITHER],
+    },
+    {
+      code: 'switch(a) { case 0: {} case +1: }',
+      options: [
+        override('case', BOTH),
+      ],
+    },
+    {
+      code: 'switch (a) { case 0: {}case+1: }',
+      options: [
+        override('case', NEITHER),
+      ],
+    },
 
     // not conflict with `block-spacing`
     'switch (a) {case 0: }',
-    { code: 'switch(a) { case 0: }', options: [NEITHER] },
+    {
+      code: 'switch(a) { case 0: }',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     'switch (a) { case 0: ;case 1: }',
-    { code: 'switch(a) { case 0: ; case 1: }', options: [NEITHER] },
+    {
+      code: 'switch(a) { case 0: ; case 1: }',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // catch
     // ----------------------------------------------------------------------
 
+    'try {} catch {}',
+    {
+      code: 'try{}catch{}',
+      options: [NEITHER],
+    },
+    {
+      code: 'try{} catch {}',
+      options: [
+        override('catch', BOTH),
+      ],
+    },
+    {
+      code: 'try {}catch{}',
+      options: [
+        override('catch', NEITHER),
+      ],
+    },
+    'try {}\ncatch {}',
+    {
+      code: 'try{}\ncatch{}',
+      options: [NEITHER],
+    },
     'try {} catch (e) {}',
-    { code: 'try{}catch(e) {}', options: [NEITHER] },
-    { code: 'try{} catch (e) {}', options: [override('catch', BOTH)] },
-    { code: 'try {}catch(e) {}', options: [override('catch', NEITHER)] },
+    {
+      code: 'try{}catch(e) {}',
+      options: [NEITHER],
+    },
+    {
+      code: 'try{} catch (e) {}',
+      options: [
+        override('catch', BOTH),
+      ],
+    },
+    {
+      code: 'try {}catch(e) {}',
+      options: [
+        override('catch', NEITHER),
+      ],
+    },
     'try {}\ncatch (e) {}',
-    { code: 'try{}\ncatch(e) {}', options: [NEITHER] },
+    {
+      code: 'try{}\ncatch(e) {}',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // class
     // ----------------------------------------------------------------------
 
-    { code: '{} class Bar {}', parserOptions: { ecmaVersion: 6 } },
-    { code: '(class {})', parserOptions: { ecmaVersion: 6 } },
-    { code: '{}class Bar {}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: '(class{})', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: '{} class Bar {}', options: [override('class', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: '{}class Bar {}', options: [override('class', NEITHER)], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '{} class Bar {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '(class {})',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{}class Bar {}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '(class{})',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{} class Bar {}',
+      options: [
+        override('class', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{}class Bar {}',
+      options: [
+        override('class', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `array-bracket-spacing`
-    { code: '[class {}]', parserOptions: { ecmaVersion: 6 } },
-    { code: '[ class{}]', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '[class {}]',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '[ class{}]',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `arrow-spacing`
-    { code: '() =>class {}', parserOptions: { ecmaVersion: 6 } },
-    { code: '() => class{}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '() =>class {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '() => class{}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `block-spacing`
-    { code: '{class Bar {} }', parserOptions: { ecmaVersion: 6 } },
-    { code: '{ class Bar {} }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '{class Bar {} }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{ class Bar {} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `comma-spacing`
-    { code: '(0,class {})', parserOptions: { ecmaVersion: 6 } },
-    { code: '(0, class{})', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '(0,class {})',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '(0, class{})',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `computed-property-spacing`
-    { code: 'a[class {}]', parserOptions: { ecmaVersion: 6 } },
-    { code: '({[class {}]: 0})', parserOptions: { ecmaVersion: 6 } },
-    { code: 'a[ class{}]', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: '({[ class{}]: 0})', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'a[class {}]',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({[class {}]: 0})',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a[ class{}]',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({[ class{}]: 0})',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `key-spacing`
-    { code: '({a:class {} })', parserOptions: { ecmaVersion: 6 } },
-    { code: '({a: class{} })', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '({a:class {} })',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({a: class{} })',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `semi-spacing`
-    { code: ';class Bar {};', parserOptions: { ecmaVersion: 6 } },
-    { code: '; class Bar {} ;', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: ';class Bar {};',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '; class Bar {} ;',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `space-in-parens`
-    { code: '( class{})', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '( class{})',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `space-infix-ops`
-    { code: 'a =class {}', parserOptions: { ecmaVersion: 6 } },
-    { code: 'a = class{}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'a+class {}', parserOptions: { ecmaVersion: 6 } },
-    { code: 'a + class{}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'a<class {}', parserOptions: { ecmaVersion: 6 } },
-    { code: 'a < class{}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'a>class {}', parserOptions: { ecmaVersion: 6 } },
-    { code: 'a > class{}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'a =class {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a = class{}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a+class {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a + class{}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a<class {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a < class{}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a>class {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a > class{}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `space-unary-ops`
-    { code: '!class {}', parserOptions: { ecmaVersion: 6 } },
-    { code: '! class{}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '!class {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '! class{}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `template-curly-spacing`
-    { code: '`${class {}}`', parserOptions: { ecmaVersion: 6 } },
-    { code: '`${ class{}}`', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '`${class {}}`',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '`${ class{}}`',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `jsx-curly-spacing`
-    { code: '<Foo onClick={class {}} />', parserOptions: { ecmaVersion: 6, ecmaFeatures: { jsx: true } } },
-    { code: '<Foo onClick={ class{}} />', options: [NEITHER], parserOptions: { ecmaVersion: 6, ecmaFeatures: { jsx: true } } },
+    {
+      code: '<Foo onClick={class {}} />',
+      parserOptions: {
+        ecmaVersion: 6,
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: '<Foo onClick={ class{}} />',
+      options: [NEITHER],
+      parserOptions: {
+        ecmaVersion: 6,
+        ecmaFeatures: { jsx: true },
+      },
+    },
 
     // private names
-    { code: 'class C {\n#x;\nfoo() {\nfor (this.#x of bar){}}}', options: [{ before: false }], parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class C {\n#x;\nfoo() {\nfor (this.#x in bar){}}}', options: [{ before: false }], parserOptions: { ecmaVersion: 2022 } },
+    {
+      code: 'class C {\n#x;\nfoo() {\nfor (this.#x of bar){}}}',
+      options: [
+        { before: false },
+      ],
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class C {\n#x;\nfoo() {\nfor (this.#x in bar){}}}',
+      options: [
+        { before: false },
+      ],
+      parserOptions: { ecmaVersion: 2022 },
+    },
 
     // ----------------------------------------------------------------------
     // const
     // ----------------------------------------------------------------------
 
-    { code: '{} const [a] = b', parserOptions: { ecmaVersion: 6 } },
-    { code: '{} const {a} = b', parserOptions: { ecmaVersion: 6 } },
-    { code: '{}const[a] = b', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: '{}const{a} = b', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: '{} const [a] = b', options: [override('const', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: '{} const {a} = b', options: [override('const', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: '{}const[a] = b', options: [override('const', NEITHER)], parserOptions: { ecmaVersion: 6 } },
-    { code: '{}const{a} = b', options: [override('const', NEITHER)], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '{} const [a] = b',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{} const {a} = b',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{}const[a] = b',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{}const{a} = b',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{} const [a] = b',
+      options: [
+        override('const', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{} const {a} = b',
+      options: [
+        override('const', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{}const[a] = b',
+      options: [
+        override('const', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{}const{a} = b',
+      options: [
+        override('const', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `block-spacing`
-    { code: '{const a = b}', parserOptions: { ecmaVersion: 6 } },
-    { code: '{ const a = b}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '{const a = b}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{ const a = b}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `semi-spacing`
-    { code: ';const a = b;', parserOptions: { ecmaVersion: 6 } },
-    { code: '; const a = b ;', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: ';const a = b;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '; const a = b ;',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // ----------------------------------------------------------------------
     // continue
     // ----------------------------------------------------------------------
 
     'A: for (;;) { {} continue A; }',
-    { code: 'A: for(;;) { {}continue A; }', options: [NEITHER] },
-    { code: 'A: for(;;) { {} continue A; }', options: [override('continue', BOTH)] },
-    { code: 'A: for (;;) { {}continue A; }', options: [override('continue', NEITHER)] },
+    {
+      code: 'A: for(;;) { {}continue A; }',
+      options: [NEITHER],
+    },
+    {
+      code: 'A: for(;;) { {} continue A; }',
+      options: [
+        override('continue', BOTH),
+      ],
+    },
+    {
+      code: 'A: for (;;) { {}continue A; }',
+      options: [
+        override('continue', NEITHER),
+      ],
+    },
 
     // not conflict with `block-spacing`
     'for (;;) {continue}',
-    { code: 'for(;;) { continue }', options: [NEITHER] },
+    {
+      code: 'for(;;) { continue }',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     'for (;;) { ;continue; }',
-    { code: 'for(;;) { ; continue ; }', options: [NEITHER] },
+    {
+      code: 'for(;;) { ; continue ; }',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // debugger
     // ----------------------------------------------------------------------
 
     '{} debugger',
-    { code: '{}debugger', options: [NEITHER] },
-    { code: '{} debugger', options: [override('debugger', BOTH)] },
-    { code: '{}debugger', options: [override('debugger', NEITHER)] },
+    {
+      code: '{}debugger',
+      options: [NEITHER],
+    },
+    {
+      code: '{} debugger',
+      options: [
+        override('debugger', BOTH),
+      ],
+    },
+    {
+      code: '{}debugger',
+      options: [
+        override('debugger', NEITHER),
+      ],
+    },
 
     // not conflict with `block-spacing`
     '{debugger}',
-    { code: '{ debugger }', options: [NEITHER] },
+    {
+      code: '{ debugger }',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';debugger;',
-    { code: '; debugger ;', options: [NEITHER] },
+    {
+      code: '; debugger ;',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // default
     // ----------------------------------------------------------------------
 
     'switch (a) { case 0: {} default: }',
-    { code: 'switch(a) { case 0: {}default: }', options: [NEITHER] },
-    { code: 'switch(a) { case 0: {} default: }', options: [override('default', BOTH)] },
-    { code: 'switch (a) { case 0: {}default: }', options: [override('default', NEITHER)] },
+    {
+      code: 'switch(a) { case 0: {}default: }',
+      options: [NEITHER],
+    },
+    {
+      code: 'switch(a) { case 0: {} default: }',
+      options: [
+        override('default', BOTH),
+      ],
+    },
+    {
+      code: 'switch (a) { case 0: {}default: }',
+      options: [
+        override('default', NEITHER),
+      ],
+    },
 
     // not conflict with `block-spacing`
     'switch (a) {default:}',
-    { code: 'switch(a) { default: }', options: [NEITHER] },
+    {
+      code: 'switch(a) { default: }',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     'switch (a) { case 0: ;default: }',
-    { code: 'switch(a) { case 0: ; default: }', options: [NEITHER] },
+    {
+      code: 'switch(a) { case 0: ; default: }',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // delete
     // ----------------------------------------------------------------------
 
     '{} delete foo.a',
-    { code: '{}delete foo.a', options: [NEITHER] },
-    { code: '{} delete foo.a', options: [override('delete', BOTH)] },
-    { code: '{}delete foo.a', options: [override('delete', NEITHER)] },
+    {
+      code: '{}delete foo.a',
+      options: [NEITHER],
+    },
+    {
+      code: '{} delete foo.a',
+      options: [
+        override('delete', BOTH),
+      ],
+    },
+    {
+      code: '{}delete foo.a',
+      options: [
+        override('delete', NEITHER),
+      ],
+    },
 
     // not conflict with `array-bracket-spacing`
     '[delete foo.a]',
-    { code: '[ delete foo.a]', options: [NEITHER] },
+    {
+      code: '[ delete foo.a]',
+      options: [NEITHER],
+    },
 
     // not conflict with `arrow-spacing`
-    { code: '(() =>delete foo.a)', parserOptions: { ecmaVersion: 6 } },
-    { code: '(() => delete foo.a)', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '(() =>delete foo.a)',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '(() => delete foo.a)',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `block-spacing`
     '{delete foo.a }',
-    { code: '{ delete foo.a }', options: [NEITHER] },
+    {
+      code: '{ delete foo.a }',
+      options: [NEITHER],
+    },
 
     // not conflict with `comma-spacing`
     '(0,delete foo.a)',
-    { code: '(0, delete foo.a)', options: [NEITHER] },
+    {
+      code: '(0, delete foo.a)',
+      options: [NEITHER],
+    },
 
     // not conflict with `computed-property-spacing`
     'a[delete foo.a]',
-    { code: '({[delete foo.a]: 0})', parserOptions: { ecmaVersion: 6 } },
-    { code: 'a[ delete foo.a]', options: [NEITHER] },
-    { code: '({[ delete foo.a]: 0})', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '({[delete foo.a]: 0})',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a[ delete foo.a]',
+      options: [NEITHER],
+    },
+    {
+      code: '({[ delete foo.a]: 0})',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `key-spacing`
     '({a:delete foo.a })',
-    { code: '({a: delete foo.a })', options: [NEITHER] },
+    {
+      code: '({a: delete foo.a })',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';delete foo.a',
-    { code: '; delete foo.a', options: [NEITHER] },
+    {
+      code: '; delete foo.a',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-in-parens`
     '(delete foo.a)',
-    { code: '( delete foo.a)', options: [NEITHER] },
+    {
+      code: '( delete foo.a)',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-infix-ops`
     'a =delete foo.a',
-    { code: 'a = delete foo.a', options: [NEITHER] },
+    {
+      code: 'a = delete foo.a',
+      options: [NEITHER],
+    },
     'a+delete foo.a',
-    { code: 'a + delete foo.a', options: [NEITHER] },
+    {
+      code: 'a + delete foo.a',
+      options: [NEITHER],
+    },
     'a<delete foo.a',
-    { code: 'a < delete foo.a', options: [NEITHER] },
+    {
+      code: 'a < delete foo.a',
+      options: [NEITHER],
+    },
     'a>delete foo.a',
-    { code: 'a > delete foo.a', options: [NEITHER] },
+    {
+      code: 'a > delete foo.a',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-unary-ops`
     '!delete(foo.a)',
-    { code: '! delete (foo.a)', options: [NEITHER] },
+    {
+      code: '! delete (foo.a)',
+      options: [NEITHER],
+    },
 
     // not conflict with `template-curly-spacing`
-    { code: '`${delete foo.a}`', parserOptions: { ecmaVersion: 6 } },
-    { code: '`${ delete foo.a}`', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '`${delete foo.a}`',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '`${ delete foo.a}`',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `jsx-curly-spacing`
-    { code: '<Foo onClick={delete foo.a} />', parserOptions: { ecmaFeatures: { jsx: true } } },
-    { code: '<Foo onClick={ delete foo.a} />', options: [NEITHER], parserOptions: { ecmaFeatures: { jsx: true } } },
+    {
+      code: '<Foo onClick={delete foo.a} />',
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: '<Foo onClick={ delete foo.a} />',
+      options: [NEITHER],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
 
     // ----------------------------------------------------------------------
     // do
     // ----------------------------------------------------------------------
 
     '{} do {} while (true)',
-    { code: '{}do{}while(true)', options: [NEITHER] },
-    { code: '{} do {}while(true)', options: [override('do', BOTH)] },
-    { code: '{}do{} while (true)', options: [override('do', NEITHER)] },
+    {
+      code: '{}do{}while(true)',
+      options: [NEITHER],
+    },
+    {
+      code: '{} do {}while(true)',
+      options: [
+        override('do', BOTH),
+      ],
+    },
+    {
+      code: '{}do{} while (true)',
+      options: [
+        override('do', NEITHER),
+      ],
+    },
     '{}\ndo\n{} while (true)',
-    { code: '{}\ndo\n{}while(true)', options: [NEITHER] },
+    {
+      code: '{}\ndo\n{}while(true)',
+      options: [NEITHER],
+    },
 
     // not conflict with `block-spacing`
     '{do {} while (true)}',
-    { code: '{ do{}while(true) }', options: [NEITHER] },
+    {
+      code: '{ do{}while(true) }',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';do; while (true)',
-    { code: '; do ;while(true)', options: [NEITHER] },
+    {
+      code: '; do ;while(true)',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // else
@@ -596,22 +1361,90 @@ run<RuleOptions, MessageIds>({
     'if (a) {} else []',
     'if (a) {} else +1',
     'if (a) {} else "a"',
-    { code: 'if(a){}else{}', options: [NEITHER] },
-    { code: 'if(a){}else if(b) {}', options: [NEITHER] },
-    { code: 'if(a) {}else(0)', options: [NEITHER] },
-    { code: 'if(a) {}else[]', options: [NEITHER] },
-    { code: 'if(a) {}else+1', options: [NEITHER] },
-    { code: 'if(a) {}else"a"', options: [NEITHER] },
-    { code: 'if(a) {} else {}', options: [override('else', BOTH)] },
-    { code: 'if (a) {}else{}', options: [override('else', NEITHER)] },
+    {
+      code: 'if(a){}else{}',
+      options: [NEITHER],
+    },
+    {
+      code: 'if(a){}else if(b) {}',
+      options: [NEITHER],
+    },
+    {
+      code: 'if(a) {}else(0)',
+      options: [NEITHER],
+    },
+    {
+      code: 'if(a) {}else[]',
+      options: [NEITHER],
+    },
+    {
+      code: 'if(a) {}else+1',
+      options: [NEITHER],
+    },
+    {
+      code: 'if(a) {}else"a"',
+      options: [NEITHER],
+    },
+    {
+      code: 'if(a) {} else {}',
+      options: [
+        override('else', BOTH),
+      ],
+    },
+    {
+      code: 'if (a) {}else{}',
+      options: [
+        override('else', NEITHER),
+      ],
+    },
     'if (a) {}\nelse\n{}',
-    { code: 'if(a) {}\nelse\n{}', options: [NEITHER] },
-    { code: 'if(a){ }else{ }', options: [{ before: false, after: true, overrides: { else: { after: false }, if: { after: false } } }] },
-    { code: 'if(a){ }else{ }', options: [{ before: true, after: false, overrides: { else: { before: false }, if: { before: false } } }] },
+    {
+      code: 'if(a) {}\nelse\n{}',
+      options: [NEITHER],
+    },
+    {
+      code: 'if(a){ }else{ }',
+      options: [
+        {
+          before: false,
+          after: true,
+          overrides: {
+            else: { after: false },
+            if: { after: false },
+          },
+        },
+      ],
+    },
+    {
+      code: 'if(a){ }else{ }',
+      options: [
+        {
+          before: true,
+          after: false,
+          overrides: {
+            else: { before: false },
+            if: { before: false },
+          },
+        },
+      ],
+    },
 
     // not conflict with `semi-spacing`
     'if (a);else;',
-    { code: 'if(a); else ;', options: [NEITHER] },
+    {
+      code: 'if(a); else ;',
+      options: [NEITHER],
+    },
+
+    // preserve comments between keyword and neighbor in NEITHER mode (sibling of #1231)
+    {
+      code: 'if(a) {} /* comment */ else{}',
+      options: [NEITHER],
+    },
+    {
+      code: 'if(a) {}else /* comment */ {}',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // export
@@ -620,33 +1453,84 @@ run<RuleOptions, MessageIds>({
     { code: 'var a = 0; {} export {a}' },
     { code: '{} export default a' },
     { code: '{} export * from "a"' },
-    { code: 'var a = 0; {}export{a}', options: [NEITHER] },
-    { code: 'var a = 0; {} export {a}', options: [override('export', BOTH)] },
-    { code: 'var a = 0; {}export{a}', options: [override('export', NEITHER)] },
+    {
+      code: 'var a = 0; {}export{a}',
+      options: [NEITHER],
+    },
+    {
+      code: 'var a = 0; {} export {a}',
+      options: [
+        override('export', BOTH),
+      ],
+    },
+    {
+      code: 'var a = 0; {}export{a}',
+      options: [
+        override('export', NEITHER),
+      ],
+    },
 
     // not conflict with `semi-spacing`
     { code: 'var a = 0;\n;export {a}' },
-    { code: 'var a = 0;\n; export{a}', options: [NEITHER] },
+    {
+      code: 'var a = 0;\n; export{a}',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // extends
     // ----------------------------------------------------------------------
 
-    { code: 'class Bar extends [] {}', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class Bar extends[] {}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class Bar extends [] {}', options: [override('extends', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class Bar extends[] {}', options: [override('extends', NEITHER)], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class Bar extends [] {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class Bar extends[] {}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class Bar extends [] {}',
+      options: [
+        override('extends', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class Bar extends[] {}',
+      options: [
+        override('extends', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // ----------------------------------------------------------------------
     // finally
     // ----------------------------------------------------------------------
 
     'try {} finally {}',
-    { code: 'try{}finally{}', options: [NEITHER] },
-    { code: 'try{} finally {}', options: [override('finally', BOTH)] },
-    { code: 'try {}finally{}', options: [override('finally', NEITHER)] },
+    {
+      code: 'try{}finally{}',
+      options: [NEITHER],
+    },
+    {
+      code: 'try{} finally {}',
+      options: [
+        override('finally', BOTH),
+      ],
+    },
+    {
+      code: 'try {}finally{}',
+      options: [
+        override('finally', NEITHER),
+      ],
+    },
     'try {}\nfinally\n{}',
-    { code: 'try{}\nfinally\n{}', options: [NEITHER] },
+    {
+      code: 'try{}\nfinally\n{}',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // for
@@ -654,32 +1538,103 @@ run<RuleOptions, MessageIds>({
 
     '{} for (;;) {}',
     '{} for (var foo in obj) {}',
-    { code: '{} for (var foo of list) {}', parserOptions: { ecmaVersion: 6 } },
-    { code: '{}for(;;) {}', options: [NEITHER] },
-    { code: '{}for(var foo in obj) {}', options: [NEITHER] },
-    { code: '{}for(var foo of list) {}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: '{} for (;;) {}', options: [override('for', BOTH)] },
-    { code: '{} for (var foo in obj) {}', options: [override('for', BOTH)] },
-    { code: '{} for (var foo of list) {}', options: [override('for', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: '{}for(;;) {}', options: [override('for', NEITHER)] },
-    { code: '{}for(var foo in obj) {}', options: [override('for', NEITHER)] },
-    { code: '{}for(var foo of list) {}', options: [override('for', NEITHER)], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '{} for (var foo of list) {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{}for(;;) {}',
+      options: [NEITHER],
+    },
+    {
+      code: '{}for(var foo in obj) {}',
+      options: [NEITHER],
+    },
+    {
+      code: '{}for(var foo of list) {}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{} for (;;) {}',
+      options: [
+        override('for', BOTH),
+      ],
+    },
+    {
+      code: '{} for (var foo in obj) {}',
+      options: [
+        override('for', BOTH),
+      ],
+    },
+    {
+      code: '{} for (var foo of list) {}',
+      options: [
+        override('for', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{}for(;;) {}',
+      options: [
+        override('for', NEITHER),
+      ],
+    },
+    {
+      code: '{}for(var foo in obj) {}',
+      options: [
+        override('for', NEITHER),
+      ],
+    },
+    {
+      code: '{}for(var foo of list) {}',
+      options: [
+        override('for', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `block-spacing`
     '{for (;;) {} }',
     '{for (var foo in obj) {} }',
-    { code: '{for (var foo of list) {} }', parserOptions: { ecmaVersion: 6 } },
-    { code: '{ for(;;) {} }', options: [NEITHER] },
-    { code: '{ for(var foo in obj) {} }', options: [NEITHER] },
-    { code: '{ for(var foo of list) {} }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '{for (var foo of list) {} }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{ for(;;) {} }',
+      options: [NEITHER],
+    },
+    {
+      code: '{ for(var foo in obj) {} }',
+      options: [NEITHER],
+    },
+    {
+      code: '{ for(var foo of list) {} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `semi-spacing`
     ';for (;;) {}',
     ';for (var foo in obj) {}',
-    { code: ';for (var foo of list) {}', parserOptions: { ecmaVersion: 6 } },
-    { code: '; for(;;) {}', options: [NEITHER] },
-    { code: '; for(var foo in obj) {}', options: [NEITHER] },
-    { code: '; for(var foo of list) {}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: ';for (var foo of list) {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '; for(;;) {}',
+      options: [NEITHER],
+    },
+    {
+      code: '; for(var foo in obj) {}',
+      options: [NEITHER],
+    },
+    {
+      code: '; for(var foo of list) {}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // ----------------------------------------------------------------------
     // from
@@ -689,117 +1644,331 @@ run<RuleOptions, MessageIds>({
     { code: 'export {foo} from "foo"' },
     { code: 'export * from "foo"' },
     { code: 'export * as "x" from "foo"' },
-    { code: 'import{foo}from"foo"', options: [NEITHER] },
-    { code: 'export{foo}from"foo"', options: [NEITHER] },
-    { code: 'export*from"foo"', options: [NEITHER] },
-    { code: 'export*as x from"foo"', options: [NEITHER] },
-    { code: 'export*as"x"from"foo"', options: [NEITHER] },
-    { code: 'import{foo} from "foo"', options: [override('from', BOTH)] },
-    { code: 'export{foo} from "foo"', options: [override('from', BOTH)] },
-    { code: 'export* from "foo"', options: [override('from', BOTH)] },
-    { code: 'export*as"x" from "foo"', options: [override('from', BOTH)] },
-    { code: 'import {foo}from"foo"', options: [override('from', NEITHER)] },
-    { code: 'export {foo}from"foo"', options: [override('from', NEITHER)] },
-    { code: 'export *from"foo"', options: [override('from', NEITHER)] },
-    { code: 'export * as x from"foo"', options: [override('from', NEITHER)] },
-    { code: 'export * as "x"from"foo"', options: [override('from', NEITHER)] },
+    {
+      code: 'import{foo}from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: 'export{foo}from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: 'export*from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: 'export*as x from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: 'export*as"x"from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: 'import{foo} from "foo"',
+      options: [
+        override('from', BOTH),
+      ],
+    },
+    {
+      code: 'export{foo} from "foo"',
+      options: [
+        override('from', BOTH),
+      ],
+    },
+    {
+      code: 'export* from "foo"',
+      options: [
+        override('from', BOTH),
+      ],
+    },
+    {
+      code: 'export*as"x" from "foo"',
+      options: [
+        override('from', BOTH),
+      ],
+    },
+    {
+      code: 'import {foo}from"foo"',
+      options: [
+        override('from', NEITHER),
+      ],
+    },
+    {
+      code: 'export {foo}from"foo"',
+      options: [
+        override('from', NEITHER),
+      ],
+    },
+    {
+      code: 'export *from"foo"',
+      options: [
+        override('from', NEITHER),
+      ],
+    },
+    {
+      code: 'export * as x from"foo"',
+      options: [
+        override('from', NEITHER),
+      ],
+    },
+    {
+      code: 'export * as "x"from"foo"',
+      options: [
+        override('from', NEITHER),
+      ],
+    },
 
     // ----------------------------------------------------------------------
     // function
     // ----------------------------------------------------------------------
 
     '{} function foo() {}',
-    { code: '{}function foo() {}', options: [NEITHER] },
-    { code: '{} function foo() {}', options: [override('function', BOTH)] },
-    { code: '{}function foo() {}', options: [override('function', NEITHER)] },
+    {
+      code: '{}function foo() {}',
+      options: [NEITHER],
+    },
+    {
+      code: '{} function foo() {}',
+      options: [
+        override('function', BOTH),
+      ],
+    },
+    {
+      code: '{}function foo() {}',
+      options: [
+        override('function', NEITHER),
+      ],
+    },
 
     // not conflict with `array-bracket-spacing`
     '[function() {}]',
-    { code: '[ function() {}]', options: [NEITHER] },
+    {
+      code: '[ function() {}]',
+      options: [NEITHER],
+    },
 
     // not conflict with `arrow-spacing`
-    { code: '(() =>function() {})', parserOptions: { ecmaVersion: 6 } },
-    { code: '(() => function() {})', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '(() =>function() {})',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '(() => function() {})',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `block-spacing`
     '{function foo() {} }',
-    { code: '{ function foo() {} }', options: [NEITHER] },
+    {
+      code: '{ function foo() {} }',
+      options: [NEITHER],
+    },
 
     // not conflict with `comma-spacing`
     '(0,function() {})',
-    { code: '(0, function() {})', options: [NEITHER] },
+    {
+      code: '(0, function() {})',
+      options: [NEITHER],
+    },
 
     // not conflict with `computed-property-spacing`
     'a[function() {}]',
-    { code: '({[function() {}]: 0})', parserOptions: { ecmaVersion: 6 } },
-    { code: 'a[ function() {}]', options: [NEITHER] },
-    { code: '({[ function(){}]: 0})', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '({[function() {}]: 0})',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a[ function() {}]',
+      options: [NEITHER],
+    },
+    {
+      code: '({[ function(){}]: 0})',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `generator-star-spacing`
-    { code: 'function* foo() {}', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function *foo() {}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function* foo() {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function *foo() {}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `key-spacing`
     '({a:function() {} })',
-    { code: '({a: function() {} })', options: [NEITHER] },
+    {
+      code: '({a: function() {} })',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';function foo() {};',
-    { code: '; function foo() {} ;', options: [NEITHER] },
+    {
+      code: '; function foo() {} ;',
+      options: [NEITHER],
+    },
 
     /**
      *         not conflict with `space-before-function-paren`
      * not conflict with `space-in-parens`
      */
     '(function() {})',
-    { code: '( function () {})', options: [NEITHER] },
+    {
+      code: '( function () {})',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-infix-ops`
     'a =function() {}',
-    { code: 'a = function() {}', options: [NEITHER] },
+    {
+      code: 'a = function() {}',
+      options: [NEITHER],
+    },
     'a+function() {}',
-    { code: 'a + function() {}', options: [NEITHER] },
+    {
+      code: 'a + function() {}',
+      options: [NEITHER],
+    },
     'a<function() {}',
-    { code: 'a < function() {}', options: [NEITHER] },
+    {
+      code: 'a < function() {}',
+      options: [NEITHER],
+    },
     'a>function() {}',
-    { code: 'a > function() {}', options: [NEITHER] },
+    {
+      code: 'a > function() {}',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-unary-ops`
     '!function() {}',
-    { code: '! function() {}', options: [NEITHER] },
+    {
+      code: '! function() {}',
+      options: [NEITHER],
+    },
 
     // not conflict with `template-curly-spacing`
-    { code: '`${function() {}}`', parserOptions: { ecmaVersion: 6 } },
-    { code: '`${ function() {}}`', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '`${function() {}}`',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '`${ function() {}}`',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `jsx-curly-spacing`
-    { code: '<Foo onClick={function() {}} />', parserOptions: { ecmaFeatures: { jsx: true } } },
-    { code: '<Foo onClick={ function() {}} />', options: [NEITHER], parserOptions: { ecmaFeatures: { jsx: true } } },
+    {
+      code: '<Foo onClick={function() {}} />',
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: '<Foo onClick={ function() {}} />',
+      options: [NEITHER],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
 
     // ----------------------------------------------------------------------
     // get
     // ----------------------------------------------------------------------
 
-    { code: '({ get [b]() {} })', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {} get [b]() {} }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {} static get [b]() {} }', parserOptions: { ecmaVersion: 6 } },
-    { code: '({ get[b]() {} })', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {}get[b]() {} }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {}static get[b]() {} }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ get [b]() {} })', options: [override('get', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {} get [b]() {} }', options: [override('get', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ get[b]() {} })', options: [override('get', NEITHER)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {}get[b]() {} }', options: [override('get', NEITHER)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a; get #b() {} }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { a;get#b() {} }', options: [NEITHER], parserOptions: { ecmaVersion: 2022 } },
+    {
+      code: '({ get [b]() {} })',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {} get [b]() {} }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {} static get [b]() {} }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ get[b]() {} })',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {}get[b]() {} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {}static get[b]() {} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ get [b]() {} })',
+      options: [
+        override('get', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {} get [b]() {} }',
+      options: [
+        override('get', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ get[b]() {} })',
+      options: [
+        override('get', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {}get[b]() {} }',
+      options: [
+        override('get', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a; get #b() {} }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { a;get#b() {} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 2022 },
+    },
 
     // not conflict with `comma-spacing`
-    { code: '({ a,get [b]() {} })', parserOptions: { ecmaVersion: 6 } },
-    { code: '({ a, get[b]() {} })', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '({ a,get [b]() {} })',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ a, get[b]() {} })',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `semi-spacing`
-    { code: 'class A { ;get #b() {} }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { ; get#b() {} }', options: [NEITHER], parserOptions: { ecmaVersion: 2022 } },
+    {
+      code: 'class A { ;get #b() {} }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { ; get#b() {} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 2022 },
+    },
 
     // ----------------------------------------------------------------------
     // if
@@ -807,20 +1976,52 @@ run<RuleOptions, MessageIds>({
 
     '{} if (a) {}',
     'if (a) {} else if (a) {}',
-    { code: '{}if(a) {}', options: [NEITHER] },
-    { code: 'if(a) {}else if(a) {}', options: [NEITHER] },
-    { code: '{} if (a) {}', options: [override('if', BOTH)] },
-    { code: 'if (a) {}else if (a) {}', options: [override('if', BOTH)] },
-    { code: '{}if(a) {}', options: [override('if', NEITHER)] },
-    { code: 'if(a) {} else if(a) {}', options: [override('if', NEITHER)] },
+    {
+      code: '{}if(a) {}',
+      options: [NEITHER],
+    },
+    {
+      code: 'if(a) {}else if(a) {}',
+      options: [NEITHER],
+    },
+    {
+      code: '{} if (a) {}',
+      options: [
+        override('if', BOTH),
+      ],
+    },
+    {
+      code: 'if (a) {}else if (a) {}',
+      options: [
+        override('if', BOTH),
+      ],
+    },
+    {
+      code: '{}if(a) {}',
+      options: [
+        override('if', NEITHER),
+      ],
+    },
+    {
+      code: 'if(a) {} else if(a) {}',
+      options: [
+        override('if', NEITHER),
+      ],
+    },
 
     // not conflict with `block-spacing`
     '{if (a) {} }',
-    { code: '{ if(a) {} }', options: [NEITHER] },
+    {
+      code: '{ if(a) {} }',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';if (a) {}',
-    { code: '; if(a) {}', options: [NEITHER] },
+    {
+      code: '; if(a) {}',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // import
@@ -829,30 +2030,84 @@ run<RuleOptions, MessageIds>({
     { code: '{} import {a} from "foo"' },
     { code: '{} import a from "foo"' },
     { code: '{} import * as a from "a"' },
-    { code: '{}import{a}from"foo"', options: [NEITHER] },
-    { code: '{}import*as a from"foo"', options: [NEITHER] },
-    { code: '{} import {a}from"foo"', options: [override('import', BOTH)] },
-    { code: '{} import *as a from"foo"', options: [override('import', BOTH)] },
-    { code: '{}import{a} from "foo"', options: [override('import', NEITHER)] },
-    { code: '{}import* as a from "foo"', options: [override('import', NEITHER)] },
+    {
+      code: '{}import{a}from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: '{}import*as a from"foo"',
+      options: [NEITHER],
+    },
+    {
+      code: '{} import {a}from"foo"',
+      options: [
+        override('import', BOTH),
+      ],
+    },
+    {
+      code: '{} import *as a from"foo"',
+      options: [
+        override('import', BOTH),
+      ],
+    },
+    {
+      code: '{}import{a} from "foo"',
+      options: [
+        override('import', NEITHER),
+      ],
+    },
+    {
+      code: '{}import* as a from "foo"',
+      options: [
+        override('import', NEITHER),
+      ],
+    },
 
     // not conflict with `semi-spacing`
     { code: ';import {a} from "foo"' },
-    { code: '; import{a}from"foo"', options: [NEITHER] },
+    {
+      code: '; import{a}from"foo"',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // in
     // ----------------------------------------------------------------------
 
-    { code: 'for ([foo] in {foo: 0}) {}', parserOptions: { ecmaVersion: 6 } },
-    { code: 'for([foo]in{foo: 0}) {}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'for([foo] in {foo: 0}) {}', options: [override('in', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'for ([foo]in{foo: 0}) {}', options: [override('in', NEITHER)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'for ([foo] in ({foo: 0})) {}', parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'for ([foo] in {foo: 0}) {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'for([foo]in{foo: 0}) {}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'for([foo] in {foo: 0}) {}',
+      options: [
+        override('in', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'for ([foo]in{foo: 0}) {}',
+      options: [
+        override('in', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'for ([foo] in ({foo: 0})) {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `space-infix-ops`
     'if ("foo"in{foo: 0}) {}',
-    { code: 'if("foo" in {foo: 0}) {}', options: [NEITHER] },
+    {
+      code: 'if("foo" in {foo: 0}) {}',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // instanceof
@@ -860,99 +2115,238 @@ run<RuleOptions, MessageIds>({
 
     // not conflict with `space-infix-ops`
     'if ("foo"instanceof{foo: 0}) {}',
-    { code: 'if("foo" instanceof {foo: 0}) {}', options: [NEITHER] },
+    {
+      code: 'if("foo" instanceof {foo: 0}) {}',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // let
     // ----------------------------------------------------------------------
 
-    { code: '{} let [a] = b', parserOptions: { ecmaVersion: 6 } },
-    { code: '{}let[a] = b', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: '{} let [a] = b', options: [override('let', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: '{}let[a] = b', options: [override('let', NEITHER)], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '{} let [a] = b',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{}let[a] = b',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{} let [a] = b',
+      options: [
+        override('let', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{}let[a] = b',
+      options: [
+        override('let', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `block-spacing`
-    { code: '{let [a] = b }', parserOptions: { ecmaVersion: 6 } },
-    { code: '{ let[a] = b }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '{let [a] = b }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{ let[a] = b }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `semi-spacing`
-    { code: ';let [a] = b', parserOptions: { ecmaVersion: 6 } },
-    { code: '; let[a] = b', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: ';let [a] = b',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '; let[a] = b',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // ----------------------------------------------------------------------
     // new
     // ----------------------------------------------------------------------
 
     '{} new foo()',
-    { code: '{}new foo()', options: [NEITHER] },
-    { code: '{} new foo()', options: [override('new', BOTH)] },
-    { code: '{}new foo()', options: [override('new', NEITHER)] },
+    {
+      code: '{}new foo()',
+      options: [NEITHER],
+    },
+    {
+      code: '{} new foo()',
+      options: [
+        override('new', BOTH),
+      ],
+    },
+    {
+      code: '{}new foo()',
+      options: [
+        override('new', NEITHER),
+      ],
+    },
 
     // not conflict with `array-bracket-spacing`
     '[new foo()]',
-    { code: '[ new foo()]', options: [NEITHER] },
+    {
+      code: '[ new foo()]',
+      options: [NEITHER],
+    },
 
     // not conflict with `arrow-spacing`
-    { code: '(() =>new foo())', parserOptions: { ecmaVersion: 6 } },
-    { code: '(() => new foo())', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '(() =>new foo())',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '(() => new foo())',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `block-spacing`
     '{new foo() }',
-    { code: '{ new foo() }', options: [NEITHER] },
+    {
+      code: '{ new foo() }',
+      options: [NEITHER],
+    },
 
     // not conflict with `comma-spacing`
     '(0,new foo())',
-    { code: '(0, new foo())', options: [NEITHER] },
+    {
+      code: '(0, new foo())',
+      options: [NEITHER],
+    },
 
     // not conflict with `computed-property-spacing`
     'a[new foo()]',
-    { code: '({[new foo()]: 0})', parserOptions: { ecmaVersion: 6 } },
-    { code: 'a[ new foo()]', options: [NEITHER] },
-    { code: '({[ new foo()]: 0})', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '({[new foo()]: 0})',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a[ new foo()]',
+      options: [NEITHER],
+    },
+    {
+      code: '({[ new foo()]: 0})',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `key-spacing`
     '({a:new foo() })',
-    { code: '({a: new foo() })', options: [NEITHER] },
+    {
+      code: '({a: new foo() })',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';new foo()',
-    { code: '; new foo()', options: [NEITHER] },
+    {
+      code: '; new foo()',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-in-parens`
     '(new foo())',
-    { code: '( new foo())', options: [NEITHER] },
+    {
+      code: '( new foo())',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-infix-ops`
     'a =new foo()',
-    { code: 'a = new foo()', options: [NEITHER] },
+    {
+      code: 'a = new foo()',
+      options: [NEITHER],
+    },
     'a+new foo()',
-    { code: 'a + new foo()', options: [NEITHER] },
+    {
+      code: 'a + new foo()',
+      options: [NEITHER],
+    },
     'a<new foo()',
-    { code: 'a < new foo()', options: [NEITHER] },
+    {
+      code: 'a < new foo()',
+      options: [NEITHER],
+    },
     'a>new foo()',
-    { code: 'a > new foo()', options: [NEITHER] },
+    {
+      code: 'a > new foo()',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-unary-ops`
     '!new(foo)()',
-    { code: '! new (foo)()', options: [NEITHER] },
+    {
+      code: '! new (foo)()',
+      options: [NEITHER],
+    },
 
     // not conflict with `template-curly-spacing`
-    { code: '`${new foo()}`', parserOptions: { ecmaVersion: 6 } },
-    { code: '`${ new foo()}`', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '`${new foo()}`',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '`${ new foo()}`',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `jsx-curly-spacing`
-    { code: '<Foo onClick={new foo()} />', parserOptions: { ecmaFeatures: { jsx: true } } },
-    { code: '<Foo onClick={ new foo()} />', options: [NEITHER], parserOptions: { ecmaFeatures: { jsx: true } } },
+    {
+      code: '<Foo onClick={new foo()} />',
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: '<Foo onClick={ new foo()} />',
+      options: [NEITHER],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
 
     // ----------------------------------------------------------------------
     // of
     // ----------------------------------------------------------------------
 
-    { code: 'for ([foo] of {foo: 0}) {}', parserOptions: { ecmaVersion: 6 } },
-    { code: 'for([foo]of{foo: 0}) {}', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'for([foo] of {foo: 0}) {}', options: [override('of', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'for ([foo]of{foo: 0}) {}', options: [override('of', NEITHER)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'for ([foo] of ({foo: 0})) {}', parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'for ([foo] of {foo: 0}) {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'for([foo]of{foo: 0}) {}',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'for([foo] of {foo: 0}) {}',
+      options: [
+        override('of', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'for ([foo]of{foo: 0}) {}',
+      options: [
+        override('of', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'for ([foo] of ({foo: 0})) {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // ----------------------------------------------------------------------
     // return
@@ -961,173 +2355,516 @@ run<RuleOptions, MessageIds>({
     'function foo() { {} return +a }',
     {
       code: 'function foo() { return <p/>; }',
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
-    { code: 'function foo() { {}return+a }', options: [NEITHER] },
+    {
+      code: 'function foo() { {}return+a }',
+      options: [NEITHER],
+    },
     {
       code: 'function foo() { return<p/>; }',
-      options: [{ after: false }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        { after: false },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
-    { code: 'function foo() { {} return +a }', options: [override('return', BOTH)] },
-    { code: 'function foo() { {}return+a }', options: [override('return', NEITHER)] },
+    {
+      code: 'function foo() { {} return +a }',
+      options: [
+        override('return', BOTH),
+      ],
+    },
+    {
+      code: 'function foo() { {}return+a }',
+      options: [
+        override('return', NEITHER),
+      ],
+    },
     'function foo() {\nreturn\n}',
-    { code: 'function foo() {\nreturn\n}', options: [NEITHER] },
+    {
+      code: 'function foo() {\nreturn\n}',
+      options: [NEITHER],
+    },
 
     // not conflict with `block-spacing`
     'function foo() {return}',
-    { code: 'function foo() { return }', options: [NEITHER] },
+    {
+      code: 'function foo() { return }',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     'function foo() { ;return; }',
-    { code: 'function foo() { ; return ; }', options: [NEITHER] },
+    {
+      code: 'function foo() { ; return ; }',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // set
     // ----------------------------------------------------------------------
 
-    { code: '({ set [b](value) {} })', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {} set [b](value) {} }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {} static set [b](value) {} }', parserOptions: { ecmaVersion: 6 } },
-    { code: '({ set[b](value) {} })', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {}set[b](value) {} }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ set [b](value) {} })', options: [override('set', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {} set [b](value) {} }', options: [override('set', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ set[b](value) {} })', options: [override('set', NEITHER)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {}set[b](value) {} }', options: [override('set', NEITHER)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a; set #b(value) {} }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { a;set#b(value) {} }', options: [NEITHER], parserOptions: { ecmaVersion: 2022 } },
+    {
+      code: '({ set [b](value) {} })',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {} set [b](value) {} }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {} static set [b](value) {} }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ set[b](value) {} })',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {}set[b](value) {} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ set [b](value) {} })',
+      options: [
+        override('set', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {} set [b](value) {} }',
+      options: [
+        override('set', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ set[b](value) {} })',
+      options: [
+        override('set', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {}set[b](value) {} }',
+      options: [
+        override('set', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a; set #b(value) {} }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { a;set#b(value) {} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 2022 },
+    },
 
     // not conflict with `comma-spacing`
-    { code: '({ a,set [b](value) {} })', parserOptions: { ecmaVersion: 6 } },
-    { code: '({ a, set[b](value) {} })', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '({ a,set [b](value) {} })',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ a, set[b](value) {} })',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `semi-spacing`
-    { code: 'class A { ;set #b(value) {} }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { ; set#b(value) {} }', options: [NEITHER], parserOptions: { ecmaVersion: 2022 } },
+    {
+      code: 'class A { ;set #b(value) {} }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { ; set#b(value) {} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 2022 },
+    },
 
     // ----------------------------------------------------------------------
     // static
     // ----------------------------------------------------------------------
 
-    { code: 'class A { a() {} static [b]() {} }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {}static[b]() {} }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {} static [b]() {} }', options: [override('static', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() {}static[b]() {} }', options: [override('static', NEITHER)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a; static [b]; }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { a;static[b]; }', options: [NEITHER], parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { a; static #b; }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { a;static#b; }', options: [NEITHER], parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { a() {} static {} }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { a() {}static{} }', options: [NEITHER], parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { a() {} static {} }', options: [override('static', BOTH)], parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { a() {}static{} }', options: [override('static', NEITHER)], parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { a() {}\nstatic\n{} }', options: [NEITHER], parserOptions: { ecmaVersion: 2022 } },
+    {
+      code: 'class A { a() {} static [b]() {} }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {}static[b]() {} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {} static [b]() {} }',
+      options: [
+        override('static', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() {}static[b]() {} }',
+      options: [
+        override('static', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a; static [b]; }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { a;static[b]; }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { a; static #b; }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { a;static#b; }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { a() {} static {} }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { a() {}static{} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { a() {} static {} }',
+      options: [
+        override('static', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { a() {}static{} }',
+      options: [
+        override('static', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { a() {}\nstatic\n{} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 2022 },
+    },
 
     // not conflict with `generator-star-spacing`
-    { code: 'class A { static* [a]() {} }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { static *[a]() {} }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A { static* [a]() {} }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { static *[a]() {} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `semi-spacing`
-    { code: 'class A { ;static a() {} }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { ; static a() {} }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { ;static a; }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { ; static a ; }', options: [NEITHER], parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { ;static {} }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { ; static{} }', options: [NEITHER], parserOptions: { ecmaVersion: 2022 } },
+    {
+      code: 'class A { ;static a() {} }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { ; static a() {} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { ;static a; }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { ; static a ; }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { ;static {} }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { ; static{} }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 2022 },
+    },
 
     // ----------------------------------------------------------------------
     // super
     // ----------------------------------------------------------------------
 
-    { code: 'class A extends B { a() { {} super[b](); } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { a() { {}super[b](); } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { a() { {} super[b](); } }', options: [override('super', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { a() { {}super[b](); } }', options: [override('super', NEITHER)], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { a() { {} super[b](); } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { a() { {}super[b](); } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { a() { {} super[b](); } }',
+      options: [
+        override('super', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { a() { {}super[b](); } }',
+      options: [
+        override('super', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `array-bracket-spacing`
-    { code: 'class A extends B { constructor() { [super()]; } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { [ super() ]; } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { constructor() { [super()]; } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { [ super() ]; } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `arrow-spacing`
-    { code: 'class A extends B { constructor() { () =>super(); } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { () => super(); } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { constructor() { () =>super(); } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { () => super(); } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `block-spacing`
-    { code: 'class A extends B { constructor() {super()} }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { super() } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { constructor() {super()} }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { super() } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `comma-spacing`
-    { code: 'class A extends B { constructor() { (0,super()) } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { (0, super()) } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { constructor() { (0,super()) } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { (0, super()) } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `computed-property-spacing`
-    { code: 'class A extends B { constructor() { ({[super()]: 0}) } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { ({[ super() ]: 0}) } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { constructor() { ({[super()]: 0}) } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { ({[ super() ]: 0}) } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `key-spacing`
-    { code: 'class A extends B { constructor() { ({a:super() }) } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { ({a: super() }) } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { constructor() { ({a:super() }) } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { ({a: super() }) } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `func-call-spacing`
-    { code: 'class A extends B { constructor() { super(); } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { super (); } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { constructor() { super(); } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { super (); } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `semi-spacing`
-    { code: 'class A extends B { constructor() { ;super(); } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { ; super() ; } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { constructor() { ;super(); } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { ; super() ; } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `space-in-parens`
-    { code: 'class A extends B { constructor() { (super()) } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { ( super() ) } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { constructor() { (super()) } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { ( super() ) } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `space-infix-ops`
-    { code: 'class A extends B { constructor() { b =super() } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { b = super() } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { b+super() } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { b + super() } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { b<super() } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { b < super() } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { b>super() } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { b > super() } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { constructor() { b =super() } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { b = super() } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { b+super() } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { b + super() } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { b<super() } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { b < super() } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { b>super() } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { b > super() } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `space-unary-ops`
-    { code: 'class A extends B { constructor() { !super() } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { ! super() } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { constructor() { !super() } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { ! super() } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `template-curly-spacing`
-    { code: 'class A extends B { constructor() { `${super()}` } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A extends B { constructor() { `${ super() }` } }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A extends B { constructor() { `${super()}` } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A extends B { constructor() { `${ super() }` } }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `jsx-curly-spacing`
-    { code: 'class A extends B { constructor() { <Foo onClick={super()} /> } }', parserOptions: { ecmaVersion: 6, ecmaFeatures: { jsx: true } } },
-    { code: 'class A extends B { constructor() { <Foo onClick={ super() } /> } }', options: [NEITHER], parserOptions: { ecmaVersion: 6, ecmaFeatures: { jsx: true } } },
+    {
+      code: 'class A extends B { constructor() { <Foo onClick={super()} /> } }',
+      parserOptions: {
+        ecmaVersion: 6,
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: 'class A extends B { constructor() { <Foo onClick={ super() } /> } }',
+      options: [NEITHER],
+      parserOptions: {
+        ecmaVersion: 6,
+        ecmaFeatures: { jsx: true },
+      },
+    },
 
     // ----------------------------------------------------------------------
     // switch
     // ----------------------------------------------------------------------
 
     '{} switch (a) {}',
-    { code: '{}switch(a) {}', options: [NEITHER] },
-    { code: '{} switch (a) {}', options: [override('switch', BOTH)] },
-    { code: '{}switch(a) {}', options: [override('switch', NEITHER)] },
+    {
+      code: '{}switch(a) {}',
+      options: [NEITHER],
+    },
+    {
+      code: '{} switch (a) {}',
+      options: [
+        override('switch', BOTH),
+      ],
+    },
+    {
+      code: '{}switch(a) {}',
+      options: [
+        override('switch', NEITHER),
+      ],
+    },
 
     // not conflict with `block-spacing`
     '{switch (a) {} }',
-    { code: '{ switch(a) {} }', options: [NEITHER] },
+    {
+      code: '{ switch(a) {} }',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';switch (a) {}',
-    { code: '; switch(a) {}', options: [NEITHER] },
+    {
+      code: '; switch(a) {}',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // this
     // ----------------------------------------------------------------------
 
     '{} this[a]',
-    { code: '{}this[a]', options: [NEITHER] },
-    { code: '{} this[a]', options: [override('this', BOTH)] },
-    { code: '{}this[a]', options: [override('this', NEITHER)] },
+    {
+      code: '{}this[a]',
+      options: [NEITHER],
+    },
+    {
+      code: '{} this[a]',
+      options: [
+        override('this', BOTH),
+      ],
+    },
+    {
+      code: '{}this[a]',
+      options: [
+        override('this', NEITHER),
+      ],
+    },
 
     {
       code: '<Thing> this.blah',
@@ -1135,255 +2872,562 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<Thing>this.blah',
-      options: [override('this', { before: false })],
+      options: [
+        override('this', { before: false }),
+      ],
       parser: tsParser,
     },
 
     // not conflict with `array-bracket-spacing`
     '[this]',
-    { code: '[ this ]', options: [NEITHER] },
+    {
+      code: '[ this ]',
+      options: [NEITHER],
+    },
 
     // not conflict with `arrow-spacing`
-    { code: '(() =>this)', parserOptions: { ecmaVersion: 6 } },
-    { code: '(() => this)', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '(() =>this)',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '(() => this)',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `block-spacing`
     '{this}',
-    { code: '{ this }', options: [NEITHER] },
+    {
+      code: '{ this }',
+      options: [NEITHER],
+    },
 
     // not conflict with `comma-spacing`
     '(0,this)',
-    { code: '(0, this)', options: [NEITHER] },
+    {
+      code: '(0, this)',
+      options: [NEITHER],
+    },
 
     // not conflict with `computed-property-spacing`
     'a[this]',
-    { code: '({[this]: 0})', parserOptions: { ecmaVersion: 6 } },
-    { code: 'a[ this ]', options: [NEITHER] },
-    { code: '({[ this ]: 0})', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '({[this]: 0})',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a[ this ]',
+      options: [NEITHER],
+    },
+    {
+      code: '({[ this ]: 0})',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `key-spacing`
     '({a:this })',
-    { code: '({a: this })', options: [NEITHER] },
+    {
+      code: '({a: this })',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';this',
-    { code: '; this', options: [NEITHER] },
+    {
+      code: '; this',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-in-parens`
     '(this)',
-    { code: '( this )', options: [NEITHER] },
+    {
+      code: '( this )',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-infix-ops`
     'a =this',
-    { code: 'a = this', options: [NEITHER] },
+    {
+      code: 'a = this',
+      options: [NEITHER],
+    },
     'a+this',
-    { code: 'a + this', options: [NEITHER] },
+    {
+      code: 'a + this',
+      options: [NEITHER],
+    },
     'a<this',
-    { code: 'a < this', options: [NEITHER] },
+    {
+      code: 'a < this',
+      options: [NEITHER],
+    },
     'a>this',
-    { code: 'a > this', options: [NEITHER] },
+    {
+      code: 'a > this',
+      options: [NEITHER],
+    },
     'this+a',
-    { code: 'this + a', options: [NEITHER] },
+    {
+      code: 'this + a',
+      options: [NEITHER],
+    },
     'this<a',
-    { code: 'this < a', options: [NEITHER] },
+    {
+      code: 'this < a',
+      options: [NEITHER],
+    },
     'this>a',
-    { code: 'this > a', options: [NEITHER] },
+    {
+      code: 'this > a',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-unary-ops`
     '!this',
-    { code: '! this', options: [NEITHER] },
+    {
+      code: '! this',
+      options: [NEITHER],
+    },
 
     // not conflict with `template-curly-spacing`
-    { code: '`${this}`', parserOptions: { ecmaVersion: 6 } },
-    { code: '`${ this }`', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '`${this}`',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '`${ this }`',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `jsx-curly-spacing`
-    { code: '<Foo onClick={this} />', parserOptions: { ecmaFeatures: { jsx: true } } },
-    { code: '<Foo onClick={ this } />', options: [NEITHER], parserOptions: { ecmaFeatures: { jsx: true } } },
+    {
+      code: '<Foo onClick={this} />',
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: '<Foo onClick={ this } />',
+      options: [NEITHER],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
 
     // ----------------------------------------------------------------------
     // throw
     // ----------------------------------------------------------------------
 
     'function foo() { {} throw +a }',
-    { code: 'function foo() { {}throw+a }', options: [NEITHER] },
-    { code: 'function foo() { {} throw +a }', options: [override('throw', BOTH)] },
-    { code: 'function foo() { {}throw+a }', options: [override('throw', NEITHER)] },
+    {
+      code: 'function foo() { {}throw+a }',
+      options: [NEITHER],
+    },
+    {
+      code: 'function foo() { {} throw +a }',
+      options: [
+        override('throw', BOTH),
+      ],
+    },
+    {
+      code: 'function foo() { {}throw+a }',
+      options: [
+        override('throw', NEITHER),
+      ],
+    },
     'function foo() {\nthrow a\n}',
-    { code: 'function foo() {\nthrow a\n}', options: [NEITHER] },
+    {
+      code: 'function foo() {\nthrow a\n}',
+      options: [NEITHER],
+    },
 
     // not conflict with `block-spacing`
     'function foo() {throw a }',
-    { code: 'function foo() { throw a }', options: [NEITHER] },
+    {
+      code: 'function foo() { throw a }',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     'function foo() { ;throw a }',
-    { code: 'function foo() { ; throw a }', options: [NEITHER] },
+    {
+      code: 'function foo() { ; throw a }',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // try
     // ----------------------------------------------------------------------
 
     '{} try {} finally {}',
-    { code: '{}try{}finally{}', options: [NEITHER] },
-    { code: '{} try {}finally{}', options: [override('try', BOTH)] },
-    { code: '{}try{} finally {}', options: [override('try', NEITHER)] },
+    {
+      code: '{}try{}finally{}',
+      options: [NEITHER],
+    },
+    {
+      code: '{} try {}finally{}',
+      options: [
+        override('try', BOTH),
+      ],
+    },
+    {
+      code: '{}try{} finally {}',
+      options: [
+        override('try', NEITHER),
+      ],
+    },
 
     // not conflict with `block-spacing`
     '{try {} finally {}}',
-    { code: '{ try{}finally{}}', options: [NEITHER] },
+    {
+      code: '{ try{}finally{}}',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';try {} finally {}',
-    { code: '; try{}finally{}', options: [NEITHER] },
+    {
+      code: '; try{}finally{}',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // typeof
     // ----------------------------------------------------------------------
 
     '{} typeof foo',
-    { code: '{}typeof foo', options: [NEITHER] },
-    { code: '{} typeof foo', options: [override('typeof', BOTH)] },
-    { code: '{}typeof foo', options: [override('typeof', NEITHER)] },
+    {
+      code: '{}typeof foo',
+      options: [NEITHER],
+    },
+    {
+      code: '{} typeof foo',
+      options: [
+        override('typeof', BOTH),
+      ],
+    },
+    {
+      code: '{}typeof foo',
+      options: [
+        override('typeof', NEITHER),
+      ],
+    },
 
     // not conflict with `array-bracket-spacing`
     '[typeof foo]',
-    { code: '[ typeof foo]', options: [NEITHER] },
+    {
+      code: '[ typeof foo]',
+      options: [NEITHER],
+    },
 
     // not conflict with `arrow-spacing`
-    { code: '(() =>typeof foo)', parserOptions: { ecmaVersion: 6 } },
-    { code: '(() => typeof foo)', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '(() =>typeof foo)',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '(() => typeof foo)',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `block-spacing`
     '{typeof foo }',
-    { code: '{ typeof foo }', options: [NEITHER] },
+    {
+      code: '{ typeof foo }',
+      options: [NEITHER],
+    },
 
     // not conflict with `comma-spacing`
     '(0,typeof foo)',
-    { code: '(0, typeof foo)', options: [NEITHER] },
+    {
+      code: '(0, typeof foo)',
+      options: [NEITHER],
+    },
 
     // not conflict with `computed-property-spacing`
     'a[typeof foo]',
-    { code: '({[typeof foo]: 0})', parserOptions: { ecmaVersion: 6 } },
-    { code: 'a[ typeof foo]', options: [NEITHER] },
-    { code: '({[ typeof foo]: 0})', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '({[typeof foo]: 0})',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a[ typeof foo]',
+      options: [NEITHER],
+    },
+    {
+      code: '({[ typeof foo]: 0})',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `key-spacing`
     '({a:typeof foo })',
-    { code: '({a: typeof foo })', options: [NEITHER] },
+    {
+      code: '({a: typeof foo })',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';typeof foo',
-    { code: '; typeof foo', options: [NEITHER] },
+    {
+      code: '; typeof foo',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-in-parens`
     '(typeof foo)',
-    { code: '( typeof foo)', options: [NEITHER] },
+    {
+      code: '( typeof foo)',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-infix-ops`
     'a =typeof foo',
-    { code: 'a = typeof foo', options: [NEITHER] },
+    {
+      code: 'a = typeof foo',
+      options: [NEITHER],
+    },
     'a+typeof foo',
-    { code: 'a + typeof foo', options: [NEITHER] },
+    {
+      code: 'a + typeof foo',
+      options: [NEITHER],
+    },
     'a<typeof foo',
-    { code: 'a < typeof foo', options: [NEITHER] },
+    {
+      code: 'a < typeof foo',
+      options: [NEITHER],
+    },
     'a>typeof foo',
-    { code: 'a > typeof foo', options: [NEITHER] },
+    {
+      code: 'a > typeof foo',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-unary-ops`
     '!typeof+foo',
-    { code: '! typeof +foo', options: [NEITHER] },
+    {
+      code: '! typeof +foo',
+      options: [NEITHER],
+    },
 
     // not conflict with `template-curly-spacing`
-    { code: '`${typeof foo}`', parserOptions: { ecmaVersion: 6 } },
-    { code: '`${ typeof foo}`', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '`${typeof foo}`',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '`${ typeof foo}`',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `jsx-curly-spacing`
-    { code: '<Foo onClick={typeof foo} />', parserOptions: { ecmaFeatures: { jsx: true } } },
-    { code: '<Foo onClick={ typeof foo} />', options: [NEITHER], parserOptions: { ecmaFeatures: { jsx: true } } },
+    {
+      code: '<Foo onClick={typeof foo} />',
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: '<Foo onClick={ typeof foo} />',
+      options: [NEITHER],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
 
     // ----------------------------------------------------------------------
     // var
     // ----------------------------------------------------------------------
 
-    { code: '{} var [a] = b', parserOptions: { ecmaVersion: 6 } },
-    { code: '{}var[a] = b', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: '{} var [a] = b', options: [override('var', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: '{}var[a] = b', options: [override('var', NEITHER)], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '{} var [a] = b',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{}var[a] = b',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{} var [a] = b',
+      options: [
+        override('var', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '{}var[a] = b',
+      options: [
+        override('var', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
     'for (var foo in [1, 2, 3]) {}',
 
     // not conflict with `block-spacing`
     '{var a = b }',
-    { code: '{ var a = b }', options: [NEITHER] },
+    {
+      code: '{ var a = b }',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';var a = b',
-    { code: '; var a = b', options: [NEITHER] },
+    {
+      code: '; var a = b',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // void
     // ----------------------------------------------------------------------
 
     '{} void foo',
-    { code: '{}void foo', options: [NEITHER] },
-    { code: '{} void foo', options: [override('void', BOTH)] },
-    { code: '{}void foo', options: [override('void', NEITHER)] },
+    {
+      code: '{}void foo',
+      options: [NEITHER],
+    },
+    {
+      code: '{} void foo',
+      options: [
+        override('void', BOTH),
+      ],
+    },
+    {
+      code: '{}void foo',
+      options: [
+        override('void', NEITHER),
+      ],
+    },
 
     // not conflict with `array-bracket-spacing`
     '[void foo]',
-    { code: '[ void foo]', options: [NEITHER] },
+    {
+      code: '[ void foo]',
+      options: [NEITHER],
+    },
 
     // not conflict with `arrow-spacing`
-    { code: '(() =>void foo)', parserOptions: { ecmaVersion: 6 } },
-    { code: '(() => void foo)', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '(() =>void foo)',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '(() => void foo)',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `block-spacing`
     '{void foo }',
-    { code: '{ void foo }', options: [NEITHER] },
+    {
+      code: '{ void foo }',
+      options: [NEITHER],
+    },
 
     // not conflict with `comma-spacing`
     '(0,void foo)',
-    { code: '(0, void foo)', options: [NEITHER] },
+    {
+      code: '(0, void foo)',
+      options: [NEITHER],
+    },
 
     // not conflict with `computed-property-spacing`
     'a[void foo]',
-    { code: '({[void foo]: 0})', parserOptions: { ecmaVersion: 6 } },
-    { code: 'a[ void foo]', options: [NEITHER] },
-    { code: '({[ void foo]: 0})', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '({[void foo]: 0})',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a[ void foo]',
+      options: [NEITHER],
+    },
+    {
+      code: '({[ void foo]: 0})',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `key-spacing`
     '({a:void foo })',
-    { code: '({a: void foo })', options: [NEITHER] },
+    {
+      code: '({a: void foo })',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';void foo',
-    { code: '; void foo', options: [NEITHER] },
+    {
+      code: '; void foo',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-in-parens`
     '(void foo)',
-    { code: '( void foo)', options: [NEITHER] },
+    {
+      code: '( void foo)',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-infix-ops`
     'a =void foo',
-    { code: 'a = void foo', options: [NEITHER] },
+    {
+      code: 'a = void foo',
+      options: [NEITHER],
+    },
     'a+void foo',
-    { code: 'a + void foo', options: [NEITHER] },
+    {
+      code: 'a + void foo',
+      options: [NEITHER],
+    },
     'a<void foo',
-    { code: 'a < void foo', options: [NEITHER] },
+    {
+      code: 'a < void foo',
+      options: [NEITHER],
+    },
     'a>void foo',
-    { code: 'a > void foo', options: [NEITHER] },
+    {
+      code: 'a > void foo',
+      options: [NEITHER],
+    },
 
     // not conflict with `space-unary-ops`
     '!void+foo',
-    { code: '! void +foo', options: [NEITHER] },
+    {
+      code: '! void +foo',
+      options: [NEITHER],
+    },
 
     // not conflict with `template-curly-spacing`
-    { code: '`${void foo}`', parserOptions: { ecmaVersion: 6 } },
-    { code: '`${ void foo}`', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '`${void foo}`',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '`${ void foo}`',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `jsx-curly-spacing`
-    { code: '<Foo onClick={void foo} />', parserOptions: { ecmaFeatures: { jsx: true } } },
-    { code: '<Foo onClick={ void foo} />', options: [NEITHER], parserOptions: { ecmaFeatures: { jsx: true } } },
+    {
+      code: '<Foo onClick={void foo} />',
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: '<Foo onClick={ void foo} />',
+      options: [NEITHER],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
 
     // ----------------------------------------------------------------------
     // while
@@ -1391,54 +3435,142 @@ run<RuleOptions, MessageIds>({
 
     '{} while (a) {}',
     'do {} while (a)',
-    { code: '{}while(a) {}', options: [NEITHER] },
-    { code: 'do{}while(a)', options: [NEITHER] },
-    { code: '{} while (a) {}', options: [override('while', BOTH)] },
-    { code: 'do{} while (a)', options: [override('while', BOTH)] },
-    { code: '{}while(a) {}', options: [override('while', NEITHER)] },
-    { code: 'do {}while(a)', options: [override('while', NEITHER)] },
+    {
+      code: '{}while(a) {}',
+      options: [NEITHER],
+    },
+    {
+      code: 'do{}while(a)',
+      options: [NEITHER],
+    },
+    {
+      code: '{} while (a) {}',
+      options: [
+        override('while', BOTH),
+      ],
+    },
+    {
+      code: 'do{} while (a)',
+      options: [
+        override('while', BOTH),
+      ],
+    },
+    {
+      code: '{}while(a) {}',
+      options: [
+        override('while', NEITHER),
+      ],
+    },
+    {
+      code: 'do {}while(a)',
+      options: [
+        override('while', NEITHER),
+      ],
+    },
     'do {}\nwhile (a)',
-    { code: 'do{}\nwhile(a)', options: [NEITHER] },
+    {
+      code: 'do{}\nwhile(a)',
+      options: [NEITHER],
+    },
 
     // not conflict with `block-spacing`
     '{while (a) {}}',
-    { code: '{ while(a) {}}', options: [NEITHER] },
+    {
+      code: '{ while(a) {}}',
+      options: [NEITHER],
+    },
 
     // not conflict with `semi-spacing`
     ';while (a);',
     'do;while (a);',
-    { code: '; while(a) ;', options: [NEITHER] },
-    { code: 'do ; while(a) ;', options: [NEITHER] },
+    {
+      code: '; while(a) ;',
+      options: [NEITHER],
+    },
+    {
+      code: 'do ; while(a) ;',
+      options: [NEITHER],
+    },
 
     // ----------------------------------------------------------------------
     // with
     // ----------------------------------------------------------------------
 
     { code: '{} with (obj) {}', ...OVERRIDES_WITH },
-    { code: '{}with(obj) {}', options: [NEITHER], ...OVERRIDES_WITH },
-    { code: '{} with (obj) {}', options: [override('with', BOTH)], ...OVERRIDES_WITH },
-    { code: '{}with(obj) {}', options: [override('with', NEITHER)], ...OVERRIDES_WITH },
+    {
+      code: '{}with(obj) {}',
+      options: [NEITHER],
+      ...OVERRIDES_WITH,
+    },
+    {
+      code: '{} with (obj) {}',
+      options: [
+        override('with', BOTH),
+      ],
+      ...OVERRIDES_WITH,
+    },
+    {
+      code: '{}with(obj) {}',
+      options: [
+        override('with', NEITHER),
+      ],
+      ...OVERRIDES_WITH,
+    },
 
     // not conflict with `block-spacing`
     { code: '{with (obj) {}}', ...OVERRIDES_WITH },
-    { code: '{ with(obj) {}}', options: [NEITHER], ...OVERRIDES_WITH },
+    {
+      code: '{ with(obj) {}}',
+      options: [NEITHER],
+      ...OVERRIDES_WITH,
+    },
 
     // not conflict with `semi-spacing`
     { code: ';with (obj) {}', ...OVERRIDES_WITH },
-    { code: '; with(obj) {}', options: [NEITHER], ...OVERRIDES_WITH },
+    {
+      code: '; with(obj) {}',
+      options: [NEITHER],
+      ...OVERRIDES_WITH,
+    },
 
     // ----------------------------------------------------------------------
     // yield
     // ----------------------------------------------------------------------
 
-    { code: 'function* foo() { {} yield foo }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { {}yield foo }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { {} yield foo }', options: [override('yield', BOTH)], parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { {}yield foo }', options: [override('yield', NEITHER)], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function* foo() { {} yield foo }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { {}yield foo }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { {} yield foo }',
+      options: [
+        override('yield', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { {}yield foo }',
+      options: [
+        override('yield', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `array-bracket-spacing`
-    { code: 'function* foo() { [yield] }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { [ yield ] }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function* foo() { [yield] }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { [ yield ] }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     /**
      *         This is invalid syntax: https://github.com/eslint/eslint/issues/5405
@@ -1447,46 +3579,129 @@ run<RuleOptions, MessageIds>({
      * {code: "function* foo() { (() => yield foo) }", options: [NEITHER], parserOptions: {ecmaVersion: 6}},
      * not conflict with `block-spacing`
      */
-    { code: 'function* foo() {yield}', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { yield }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function* foo() {yield}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { yield }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `comma-spacing`
-    { code: 'function* foo() { (0,yield foo) }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { (0, yield foo) }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function* foo() { (0,yield foo) }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { (0, yield foo) }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `computed-property-spacing`
-    { code: 'function* foo() { a[yield] }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { ({[yield]: 0}) }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { a[ yield ] }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { ({[ yield ]: 0}) }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function* foo() { a[yield] }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { ({[yield]: 0}) }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { a[ yield ] }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { ({[ yield ]: 0}) }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `key-spacing`
-    { code: 'function* foo() { ({a:yield foo }) }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { ({a: yield foo }) }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function* foo() { ({a:yield foo }) }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { ({a: yield foo }) }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `semi-spacing`
-    { code: 'function* foo() { ;yield; }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { ; yield ; }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function* foo() { ;yield; }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { ; yield ; }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `space-in-parens`
-    { code: 'function* foo() { (yield) }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { ( yield ) }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function* foo() { (yield) }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { ( yield ) }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `space-infix-ops`
-    { code: 'function* foo() { a =yield foo }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { a = yield foo }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function* foo() { a =yield foo }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { a = yield foo }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `space-unary-ops`
-    { code: 'function* foo() { yield+foo }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function* foo() { yield +foo }', options: [NEITHER], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function* foo() { yield+foo }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function* foo() { yield +foo }',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // not conflict with `template-curly-spacing`
-    { code: '`${yield}`', parserOptions: { ecmaVersion: 6, sourceType: 'script' } },
-    { code: '`${ yield}`', options: [NEITHER], parserOptions: { ecmaVersion: 6, sourceType: 'script' } },
+    {
+      code: '`${yield}`',
+      parserOptions: { ecmaVersion: 6, sourceType: 'script' },
+    },
+    {
+      code: '`${ yield}`',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 6, sourceType: 'script' },
+    },
 
     // not conflict with `jsx-curly-spacing`
-    { code: 'function* foo() { <Foo onClick={yield} /> }', parserOptions: { ecmaVersion: 6, ecmaFeatures: { jsx: true } } },
-    { code: 'function* foo() { <Foo onClick={ yield } /> }', options: [NEITHER], parserOptions: { ecmaVersion: 6, ecmaFeatures: { jsx: true } } },
+    {
+      code: 'function* foo() { <Foo onClick={yield} /> }',
+      parserOptions: {
+        ecmaVersion: 6,
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: 'function* foo() { <Foo onClick={ yield } /> }',
+      options: [NEITHER],
+      parserOptions: {
+        ecmaVersion: 6,
+        ecmaFeatures: { jsx: true },
+      },
+    },
 
     // ----------------------------------------------------------------------
     // typescript parser
@@ -1526,14 +3741,18 @@ run<RuleOptions, MessageIds>({
     {
       code: 'import{ "a"as b }from"foo"',
       output: 'import{ "a" as b }from"foo"',
-      options: [override('as', BOTH)],
+      options: [
+        override('as', BOTH),
+      ],
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: expectedBefore('as'),
     },
     {
       code: 'import { "a" as b } from "foo"',
       output: 'import { "a"as b } from "foo"',
-      options: [override('as', NEITHER)],
+      options: [
+        override('as', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: unexpectedBefore('as'),
     },
@@ -1581,42 +3800,54 @@ run<RuleOptions, MessageIds>({
     {
       code: 'let a; export{ a as"b" };',
       output: 'let a; export{ a as "b" };',
-      options: [override('as', BOTH)],
+      options: [
+        override('as', BOTH),
+      ],
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: expectedAfter('as'),
     },
     {
       code: 'export{ "a"as b }from"foo";',
       output: 'export{ "a" as b }from"foo";',
-      options: [override('as', BOTH)],
+      options: [
+        override('as', BOTH),
+      ],
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: expectedBefore('as'),
     },
     {
       code: 'export{ "a"as"b" }from"foo";',
       output: 'export{ "a" as "b" }from"foo";',
-      options: [override('as', BOTH)],
+      options: [
+        override('as', BOTH),
+      ],
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: expectedBeforeAndAfter('as'),
     },
     {
       code: 'let a; export { a as "b" };',
       output: 'let a; export { a as"b" };',
-      options: [override('as', NEITHER)],
+      options: [
+        override('as', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: unexpectedAfter('as'),
     },
     {
       code: 'export { "a" as b } from "foo";',
       output: 'export { "a"as b } from "foo";',
-      options: [override('as', NEITHER)],
+      options: [
+        override('as', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: unexpectedBefore('as'),
     },
     {
       code: 'export { "a" as "b" } from "foo";',
       output: 'export { "a"as"b" } from "foo";',
-      options: [override('as', NEITHER)],
+      options: [
+        override('as', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: unexpectedBeforeAndAfter('as'),
     },
@@ -1626,54 +3857,64 @@ run<RuleOptions, MessageIds>({
       code: 'import *as a from "foo"',
       output: 'import * as a from "foo"',
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{
-        messageId: 'expectedBefore',
-        data: { value: 'as' },
-        line: 1,
-        column: 9,
-        endLine: 1,
-        endColumn: 11,
-      }],
+      errors: [
+        {
+          messageId: 'expectedBefore',
+          data: { value: 'as' },
+          line: 1,
+          column: 9,
+          endLine: 1,
+          endColumn: 11,
+        },
+      ],
     },
     {
       code: 'import* as a from"foo"',
       output: 'import*as a from"foo"',
       options: [NEITHER],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{
-        messageId: 'unexpectedBefore',
-        data: { value: 'as' },
-        line: 1,
-        column: 8,
-        endLine: 1,
-        endColumn: 9,
-      }],
+      errors: [
+        {
+          messageId: 'unexpectedBefore',
+          data: { value: 'as' },
+          line: 1,
+          column: 8,
+          endLine: 1,
+          endColumn: 9,
+        },
+      ],
     },
     {
       code: 'import*   as a from"foo"',
       output: 'import*as a from"foo"',
       options: [NEITHER],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{
-        messageId: 'unexpectedBefore',
-        data: { value: 'as' },
-        line: 1,
-        column: 8,
-        endLine: 1,
-        endColumn: 11,
-      }],
+      errors: [
+        {
+          messageId: 'unexpectedBefore',
+          data: { value: 'as' },
+          line: 1,
+          column: 8,
+          endLine: 1,
+          endColumn: 11,
+        },
+      ],
     },
     {
       code: 'import*as a from"foo"',
       output: 'import* as a from"foo"',
-      options: [override('as', BOTH)],
+      options: [
+        override('as', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: expectedBefore('as'),
     },
     {
       code: 'import * as a from "foo"',
       output: 'import *as a from "foo"',
-      options: [override('as', NEITHER)],
+      options: [
+        override('as', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: unexpectedBefore('as'),
     },
@@ -1708,28 +3949,36 @@ run<RuleOptions, MessageIds>({
     {
       code: 'export*as a from"foo"',
       output: 'export* as a from"foo"',
-      options: [override('as', BOTH)],
+      options: [
+        override('as', BOTH),
+      ],
       parserOptions: { ecmaVersion: 2020, sourceType: 'module' },
       errors: expectedBefore('as'),
     },
     {
       code: 'export*as"a"from"foo"',
       output: 'export* as "a"from"foo"',
-      options: [override('as', BOTH)],
+      options: [
+        override('as', BOTH),
+      ],
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: expectedBeforeAndAfter('as'),
     },
     {
       code: 'export * as a from "foo"',
       output: 'export *as a from "foo"',
-      options: [override('as', NEITHER)],
+      options: [
+        override('as', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 2020, sourceType: 'module' },
       errors: unexpectedBefore('as'),
     },
     {
       code: 'export * as "a" from "foo"',
       output: 'export *as"a" from "foo"',
-      options: [override('as', NEITHER)],
+      options: [
+        override('as', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: unexpectedBeforeAndAfter('as'),
     },
@@ -1754,14 +4003,18 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}async function foo() {}',
       output: '{} async function foo() {}',
-      options: [override('async', BOTH)],
+      options: [
+        override('async', BOTH),
+      ],
       parserOptions: { ecmaVersion: 8 },
       errors: expectedBefore('async'),
     },
     {
       code: '{} async function foo() {}',
       output: '{}async function foo() {}',
-      options: [override('async', NEITHER)],
+      options: [
+        override('async', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 8 },
       errors: unexpectedBefore('async'),
     },
@@ -1781,14 +4034,18 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}async () => {}',
       output: '{} async () => {}',
-      options: [override('async', BOTH)],
+      options: [
+        override('async', BOTH),
+      ],
       parserOptions: { ecmaVersion: 8 },
       errors: expectedBefore('async'),
     },
     {
       code: '{} async () => {}',
       output: '{}async () => {}',
-      options: [override('async', NEITHER)],
+      options: [
+        override('async', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 8 },
       errors: unexpectedBefore('async'),
     },
@@ -1808,14 +4065,18 @@ run<RuleOptions, MessageIds>({
     {
       code: '({async[b]() {}})',
       output: '({async [b]() {}})',
-      options: [override('async', BOTH)],
+      options: [
+        override('async', BOTH),
+      ],
       parserOptions: { ecmaVersion: 8 },
       errors: expectedAfter('async'),
     },
     {
       code: '({async [b]() {}})',
       output: '({async[b]() {}})',
-      options: [override('async', NEITHER)],
+      options: [
+        override('async', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 8 },
       errors: unexpectedAfter('async'),
     },
@@ -1835,14 +4096,18 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A {a(){}async[b]() {}}',
       output: 'class A {a(){} async [b]() {}}',
-      options: [override('async', BOTH)],
+      options: [
+        override('async', BOTH),
+      ],
       parserOptions: { ecmaVersion: 8 },
       errors: expectedBeforeAndAfter('async'),
     },
     {
       code: 'class A {a(){} async [b]() {}}',
       output: 'class A {a(){}async[b]() {}}',
-      options: [override('async', NEITHER)],
+      options: [
+        override('async', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 8 },
       errors: unexpectedBeforeAndAfter('async'),
     },
@@ -1867,45 +4132,54 @@ run<RuleOptions, MessageIds>({
     {
       code: 'async function wrap() { {}await a }',
       output: 'async function wrap() { {} await a }',
-      options: [override('await', BOTH)],
+      options: [
+        override('await', BOTH),
+      ],
       parserOptions: { ecmaVersion: 8 },
       errors: expectedBefore('await'),
     },
     {
       code: 'async function wrap() { {} await a }',
       output: 'async function wrap() { {}await a }',
-      options: [override('await', NEITHER)],
+      options: [
+        override('await', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 8 },
       errors: unexpectedBefore('await'),
     },
-
+    // #region for await
     {
       code: 'async function wrap() { for await(x of xs); }',
       output: 'async function wrap() { for await (x of xs); }',
       parserOptions: { ecmaVersion: 2018 },
-      errors: expectedAfter('await'),
+      errors: expectedAfter('for await'),
     },
     {
       code: 'async function wrap() { for await (x of xs); }',
       output: 'async function wrap() { for await(x of xs); }',
       options: [NEITHER],
       parserOptions: { ecmaVersion: 2018 },
-      errors: unexpectedAfter('await'),
+      errors: unexpectedAfter('for await'),
     },
     {
       code: 'async function wrap() { for await(x of xs); }',
       output: 'async function wrap() { for await (x of xs); }',
-      options: [override('await', BOTH)],
+      options: [
+        override('for', BOTH),
+      ],
       parserOptions: { ecmaVersion: 2018 },
-      errors: expectedAfter('await'),
+      errors: expectedAfter('for await'),
     },
     {
       code: 'async function wrap() { for await (x of xs); }',
       output: 'async function wrap() { for await(x of xs); }',
-      options: [override('await', NEITHER)],
+      options: [
+        override('for', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 2018 },
-      errors: unexpectedAfter('await'),
+      errors: unexpectedAfter('for await'),
     },
+    // #endregion
 
     // ----------------------------------------------------------------------
     // break
@@ -1925,13 +4199,17 @@ run<RuleOptions, MessageIds>({
     {
       code: 'A: for(;;) { {}break A; }',
       output: 'A: for(;;) { {} break A; }',
-      options: [override('break', BOTH)],
+      options: [
+        override('break', BOTH),
+      ],
       errors: expectedBefore('break'),
     },
     {
       code: 'A: for (;;) { {} break A; }',
       output: 'A: for (;;) { {}break A; }',
-      options: [override('break', NEITHER)],
+      options: [
+        override('break', NEITHER),
+      ],
       errors: unexpectedBefore('break'),
     },
 
@@ -1964,13 +4242,17 @@ run<RuleOptions, MessageIds>({
     {
       code: 'switch(a) { case 0: {}case+1: }',
       output: 'switch(a) { case 0: {} case +1: }',
-      options: [override('case', BOTH)],
+      options: [
+        override('case', BOTH),
+      ],
       errors: expectedBeforeAndAfter('case'),
     },
     {
       code: 'switch (a) { case 0: {} case +1: }',
       output: 'switch (a) { case 0: {}case+1: }',
-      options: [override('case', NEITHER)],
+      options: [
+        override('case', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('case'),
     },
 
@@ -1979,27 +4261,58 @@ run<RuleOptions, MessageIds>({
     // ----------------------------------------------------------------------
 
     {
-      code: 'try {}catch(e) {}',
-      output: 'try {} catch (e) {}',
+      code: 'try {}catch{}',
+      output: 'try {} catch {}',
       errors: expectedBeforeAndAfter('catch'),
     },
     {
-      code: 'try{} catch (e) {}',
-      output: 'try{}catch(e) {}',
+      code: 'try{} catch {}',
+      output: 'try{}catch{}',
       options: [NEITHER],
       errors: unexpectedBeforeAndAfter('catch'),
     },
     {
-      code: 'try{}catch(e) {}',
-      output: 'try{} catch (e) {}',
-      options: [override('catch', BOTH)],
+      code: 'try{}catch{}',
+      output: 'try{} catch {}',
+      options: [
+        override('catch', BOTH),
+      ],
       errors: expectedBeforeAndAfter('catch'),
     },
     {
-      code: 'try {} catch (e) {}',
-      output: 'try {}catch(e) {}',
-      options: [override('catch', NEITHER)],
+      code: 'try {} catch {}',
+      output: 'try {}catch{}',
+      options: [
+        override('catch', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('catch'),
+    },
+    {
+      code: 'try {}catch(e) {}',
+      output: 'try {} catch(e) {}',
+      errors: expectedBefore('catch'),
+    },
+    {
+      code: 'try{} catch (e) {}',
+      output: 'try{}catch (e) {}',
+      options: [NEITHER],
+      errors: unexpectedBefore('catch'),
+    },
+    {
+      code: 'try{}catch(e) {}',
+      output: 'try{} catch(e) {}',
+      options: [
+        override('catch', BOTH),
+      ],
+      errors: expectedBefore('catch'),
+    },
+    {
+      code: 'try {} catch (e) {}',
+      output: 'try {}catch (e) {}',
+      options: [
+        override('catch', NEITHER),
+      ],
+      errors: unexpectedBefore('catch'),
     },
 
     // ----------------------------------------------------------------------
@@ -2013,12 +4326,6 @@ run<RuleOptions, MessageIds>({
       errors: expectedBefore('class'),
     },
     {
-      code: '(class{})',
-      output: '(class {})',
-      parserOptions: { ecmaVersion: 6 },
-      errors: expectedAfter('class'),
-    },
-    {
       code: '{} class Bar {}',
       output: '{}class Bar {}',
       options: [NEITHER],
@@ -2026,23 +4333,20 @@ run<RuleOptions, MessageIds>({
       errors: unexpectedBefore('class'),
     },
     {
-      code: '(class {})',
-      output: '(class{})',
-      options: [NEITHER],
-      parserOptions: { ecmaVersion: 6 },
-      errors: unexpectedAfter('class'),
-    },
-    {
       code: '{}class Bar {}',
       output: '{} class Bar {}',
-      options: [override('class', BOTH)],
+      options: [
+        override('class', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBefore('class'),
     },
     {
       code: '{} class Bar {}',
       output: '{}class Bar {}',
-      options: [override('class', NEITHER)],
+      options: [
+        override('class', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBefore('class'),
     },
@@ -2080,30 +4384,105 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}const[a] = b',
       output: '{} const [a] = b',
-      options: [override('const', BOTH)],
+      options: [
+        override('const', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBeforeAndAfter('const'),
     },
     {
       code: '{}const{a} = b',
       output: '{} const {a} = b',
-      options: [override('const', BOTH)],
+      options: [
+        override('const', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBeforeAndAfter('const'),
     },
     {
       code: '{} const [a] = b',
       output: '{}const[a] = b',
-      options: [override('const', NEITHER)],
+      options: [
+        override('const', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBeforeAndAfter('const'),
     },
     {
       code: '{} const {a} = b',
       output: '{}const{a} = b',
-      options: [override('const', NEITHER)],
+      options: [
+        override('const', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBeforeAndAfter('const'),
+    },
+
+    // ----------------------------------------------------------------------
+    // using
+    // ----------------------------------------------------------------------
+
+    {
+      code: '{}using a = b',
+      output: '{} using a = b',
+      parserOptions: { ecmaVersion: 2026 },
+      errors: expectedBefore('using'),
+    },
+    {
+      code: '{} using a = b',
+      output: '{}using a = b',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 2026 },
+      errors: unexpectedBefore('using'),
+    },
+    {
+      code: '{}using a = b',
+      output: '{} using a = b',
+      options: [
+        override('using', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 2026 },
+      errors: expectedBefore('using'),
+    },
+    {
+      code: '{} using a = b',
+      output: '{}using a = b',
+      options: [
+        override('using', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 2026 },
+      errors: unexpectedBefore('using'),
+    },
+    {
+      code: '{}await using a = b',
+      output: '{} await using a = b',
+      parserOptions: { ecmaVersion: 2026 },
+      errors: expectedBefore('await'),
+    },
+    {
+      code: '{} await using a = b',
+      output: '{}await using a = b',
+      options: [NEITHER],
+      parserOptions: { ecmaVersion: 2026 },
+      errors: unexpectedBefore('await'),
+    },
+    {
+      code: '{}await using a = b',
+      output: '{} await using a = b',
+      options: [
+        override('await', BOTH),
+      ],
+      parserOptions: { ecmaVersion: 2026 },
+      errors: expectedBefore('await'),
+    },
+    {
+      code: '{} await using a = b',
+      output: '{}await using a = b',
+      options: [
+        override('await', NEITHER),
+      ],
+      parserOptions: { ecmaVersion: 2026 },
+      errors: unexpectedBefore('await'),
     },
 
     // ----------------------------------------------------------------------
@@ -2124,13 +4503,17 @@ run<RuleOptions, MessageIds>({
     {
       code: 'A: for(;;) { {}continue A; }',
       output: 'A: for(;;) { {} continue A; }',
-      options: [override('continue', BOTH)],
+      options: [
+        override('continue', BOTH),
+      ],
       errors: expectedBefore('continue'),
     },
     {
       code: 'A: for (;;) { {} continue A; }',
       output: 'A: for (;;) { {}continue A; }',
-      options: [override('continue', NEITHER)],
+      options: [
+        override('continue', NEITHER),
+      ],
       errors: unexpectedBefore('continue'),
     },
 
@@ -2152,13 +4535,17 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}debugger',
       output: '{} debugger',
-      options: [override('debugger', BOTH)],
+      options: [
+        override('debugger', BOTH),
+      ],
       errors: expectedBefore('debugger'),
     },
     {
       code: '{} debugger',
       output: '{}debugger',
-      options: [override('debugger', NEITHER)],
+      options: [
+        override('debugger', NEITHER),
+      ],
       errors: unexpectedBefore('debugger'),
     },
 
@@ -2180,13 +4567,17 @@ run<RuleOptions, MessageIds>({
     {
       code: 'switch(a) { case 0: {}default: }',
       output: 'switch(a) { case 0: {} default: }',
-      options: [override('default', BOTH)],
+      options: [
+        override('default', BOTH),
+      ],
       errors: expectedBefore('default'),
     },
     {
       code: 'switch (a) { case 0: {} default: }',
       output: 'switch (a) { case 0: {}default: }',
-      options: [override('default', NEITHER)],
+      options: [
+        override('default', NEITHER),
+      ],
       errors: unexpectedBefore('default'),
     },
 
@@ -2208,13 +4599,17 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}delete foo.a',
       output: '{} delete foo.a',
-      options: [override('delete', BOTH)],
+      options: [
+        override('delete', BOTH),
+      ],
       errors: expectedBefore('delete'),
     },
     {
       code: '{} delete foo.a',
       output: '{}delete foo.a',
-      options: [override('delete', NEITHER)],
+      options: [
+        override('delete', NEITHER),
+      ],
       errors: unexpectedBefore('delete'),
     },
 
@@ -2236,13 +4631,17 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}do{}while(true)',
       output: '{} do {}while(true)',
-      options: [override('do', BOTH)],
+      options: [
+        override('do', BOTH),
+      ],
       errors: expectedBeforeAndAfter('do'),
     },
     {
       code: '{} do {} while (true)',
       output: '{}do{} while (true)',
-      options: [override('do', NEITHER)],
+      options: [
+        override('do', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('do'),
     },
 
@@ -2319,13 +4718,17 @@ run<RuleOptions, MessageIds>({
     {
       code: 'if(a) {}else{}',
       output: 'if(a) {} else {}',
-      options: [override('else', BOTH)],
+      options: [
+        override('else', BOTH),
+      ],
       errors: expectedBeforeAndAfter('else'),
     },
     {
       code: 'if (a) {} else {}',
       output: 'if (a) {}else{}',
-      options: [override('else', NEITHER)],
+      options: [
+        override('else', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('else'),
     },
 
@@ -2390,14 +4793,18 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a = 0; {}export{a}',
       output: 'var a = 0; {} export {a}',
-      options: [override('export', BOTH)],
+      options: [
+        override('export', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: expectedBeforeAndAfter('export'),
     },
     {
       code: 'var a = 0; {} export {a}',
       output: 'var a = 0; {}export{a}',
-      options: [override('export', NEITHER)],
+      options: [
+        override('export', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: unexpectedBeforeAndAfter('export'),
     },
@@ -2435,14 +4842,18 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class Bar extends[] {}',
       output: 'class Bar extends [] {}',
-      options: [override('extends', BOTH)],
+      options: [
+        override('extends', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedAfter('extends'),
     },
     {
       code: 'class Bar extends [] {}',
       output: 'class Bar extends[] {}',
-      options: [override('extends', NEITHER)],
+      options: [
+        override('extends', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedAfter('extends'),
     },
@@ -2471,13 +4882,17 @@ run<RuleOptions, MessageIds>({
     {
       code: 'try{}finally{}',
       output: 'try{} finally {}',
-      options: [override('finally', BOTH)],
+      options: [
+        override('finally', BOTH),
+      ],
       errors: expectedBeforeAndAfter('finally'),
     },
     {
       code: 'try {} finally {}',
       output: 'try {}finally{}',
-      options: [override('finally', NEITHER)],
+      options: [
+        override('finally', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('finally'),
     },
 
@@ -2523,38 +4938,50 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}for(;;) {}',
       output: '{} for (;;) {}',
-      options: [override('for', BOTH)],
+      options: [
+        override('for', BOTH),
+      ],
       errors: expectedBeforeAndAfter('for'),
     },
     {
       code: '{}for(var foo in obj) {}',
       output: '{} for (var foo in obj) {}',
-      options: [override('for', BOTH)],
+      options: [
+        override('for', BOTH),
+      ],
       errors: expectedBeforeAndAfter('for'),
     },
     {
       code: '{}for(var foo of list) {}',
       output: '{} for (var foo of list) {}',
-      options: [override('for', BOTH)],
+      options: [
+        override('for', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBeforeAndAfter('for'),
     },
     {
       code: '{} for (;;) {}',
       output: '{}for(;;) {}',
-      options: [override('for', NEITHER)],
+      options: [
+        override('for', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('for'),
     },
     {
       code: '{} for (var foo in obj) {}',
       output: '{}for(var foo in obj) {}',
-      options: [override('for', NEITHER)],
+      options: [
+        override('for', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('for'),
     },
     {
       code: '{} for (var foo of list) {}',
       output: '{}for(var foo of list) {}',
-      options: [override('for', NEITHER)],
+      options: [
+        override('for', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBeforeAndAfter('for'),
     },
@@ -2625,63 +5052,81 @@ run<RuleOptions, MessageIds>({
     {
       code: 'import{foo}from"foo"',
       output: 'import{foo} from "foo"',
-      options: [override('from', BOTH)],
+      options: [
+        override('from', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: expectedBeforeAndAfter('from'),
     },
     {
       code: 'export{foo}from"foo"',
       output: 'export{foo} from "foo"',
-      options: [override('from', BOTH)],
+      options: [
+        override('from', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: expectedBeforeAndAfter('from'),
     },
     {
       code: 'export*from"foo"',
       output: 'export* from "foo"',
-      options: [override('from', BOTH)],
+      options: [
+        override('from', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: expectedBeforeAndAfter('from'),
     },
     {
       code: 'export*as"x"from"foo"',
       output: 'export*as"x" from "foo"',
-      options: [override('from', BOTH)],
+      options: [
+        override('from', BOTH),
+      ],
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: expectedBeforeAndAfter('from'),
     },
     {
       code: 'import {foo} from "foo"',
       output: 'import {foo}from"foo"',
-      options: [override('from', NEITHER)],
+      options: [
+        override('from', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: unexpectedBeforeAndAfter('from'),
     },
     {
       code: 'export {foo} from "foo"',
       output: 'export {foo}from"foo"',
-      options: [override('from', NEITHER)],
+      options: [
+        override('from', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: unexpectedBeforeAndAfter('from'),
     },
     {
       code: 'export * from "foo"',
       output: 'export *from"foo"',
-      options: [override('from', NEITHER)],
+      options: [
+        override('from', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: unexpectedBeforeAndAfter('from'),
     },
     {
       code: 'export * as x from "foo"',
       output: 'export * as x from"foo"',
-      options: [override('from', NEITHER)],
+      options: [
+        override('from', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 2020, sourceType: 'module' },
       errors: unexpectedAfter('from'),
     },
     {
       code: 'export * as "x" from "foo"',
       output: 'export * as "x"from"foo"',
-      options: [override('from', NEITHER)],
+      options: [
+        override('from', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: unexpectedBeforeAndAfter('from'),
     },
@@ -2704,13 +5149,17 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}function foo() {}',
       output: '{} function foo() {}',
-      options: [override('function', BOTH)],
+      options: [
+        override('function', BOTH),
+      ],
       errors: expectedBefore('function'),
     },
     {
       code: '{} function foo() {}',
       output: '{}function foo() {}',
-      options: [override('function', NEITHER)],
+      options: [
+        override('function', NEITHER),
+      ],
       errors: unexpectedBefore('function'),
     },
 
@@ -2760,28 +5209,36 @@ run<RuleOptions, MessageIds>({
     {
       code: '({ get[b]() {} })',
       output: '({ get [b]() {} })',
-      options: [override('get', BOTH)],
+      options: [
+        override('get', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedAfter('get'),
     },
     {
       code: 'class A { a() {}get[b]() {} }',
       output: 'class A { a() {} get [b]() {} }',
-      options: [override('get', BOTH)],
+      options: [
+        override('get', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBeforeAndAfter('get'),
     },
     {
       code: '({ get [b]() {} })',
       output: '({ get[b]() {} })',
-      options: [override('get', NEITHER)],
+      options: [
+        override('get', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedAfter('get'),
     },
     {
       code: 'class A { a() {} get [b]() {} }',
       output: 'class A { a() {}get[b]() {} }',
-      options: [override('get', NEITHER)],
+      options: [
+        override('get', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBeforeAndAfter('get'),
     },
@@ -2828,25 +5285,33 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}if(a) {}',
       output: '{} if (a) {}',
-      options: [override('if', BOTH)],
+      options: [
+        override('if', BOTH),
+      ],
       errors: expectedBeforeAndAfter('if'),
     },
     {
       code: 'if (a) {}else if(b) {}',
       output: 'if (a) {}else if (b) {}',
-      options: [override('if', BOTH)],
+      options: [
+        override('if', BOTH),
+      ],
       errors: expectedAfter('if'),
     },
     {
       code: '{} if (a) {}',
       output: '{}if(a) {}',
-      options: [override('if', NEITHER)],
+      options: [
+        override('if', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('if'),
     },
     {
       code: 'if(a) {} else if (b) {}',
       output: 'if(a) {} else if(b) {}',
-      options: [override('if', NEITHER)],
+      options: [
+        override('if', NEITHER),
+      ],
       errors: unexpectedAfter('if'),
     },
 
@@ -2858,42 +5323,48 @@ run<RuleOptions, MessageIds>({
       code: 'import* as a from "foo"',
       output: 'import * as a from "foo"',
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{
-        messageId: 'expectedAfter',
-        data: { value: 'import' },
-        line: 1,
-        column: 1,
-        endLine: 1,
-        endColumn: 7,
-      }],
+      errors: [
+        {
+          messageId: 'expectedAfter',
+          data: { value: 'import' },
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 7,
+        },
+      ],
     },
     {
       code: 'import *as a from"foo"',
       output: 'import*as a from"foo"',
       options: [NEITHER],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{
-        messageId: 'unexpectedAfter',
-        data: { value: 'import' },
-        line: 1,
-        column: 7,
-        endLine: 1,
-        endColumn: 8,
-      }],
+      errors: [
+        {
+          messageId: 'unexpectedAfter',
+          data: { value: 'import' },
+          line: 1,
+          column: 7,
+          endLine: 1,
+          endColumn: 8,
+        },
+      ],
     },
     {
       code: 'import   *as a from"foo"',
       output: 'import*as a from"foo"',
       options: [NEITHER],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{
-        messageId: 'unexpectedAfter',
-        data: { value: 'import' },
-        line: 1,
-        column: 7,
-        endLine: 1,
-        endColumn: 10,
-      }],
+      errors: [
+        {
+          messageId: 'unexpectedAfter',
+          data: { value: 'import' },
+          line: 1,
+          column: 7,
+          endLine: 1,
+          endColumn: 10,
+        },
+      ],
     },
     {
       code: '{}import{a} from "foo"',
@@ -2930,28 +5401,36 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}import{a}from"foo"',
       output: '{} import {a}from"foo"',
-      options: [override('import', BOTH)],
+      options: [
+        override('import', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: expectedBeforeAndAfter('import'),
     },
     {
       code: '{}import*as a from"foo"',
       output: '{} import *as a from"foo"',
-      options: [override('import', BOTH)],
+      options: [
+        override('import', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: expectedBeforeAndAfter('import'),
     },
     {
       code: '{} import {a} from "foo"',
       output: '{}import{a} from "foo"',
-      options: [override('import', NEITHER)],
+      options: [
+        override('import', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: unexpectedBeforeAndAfter('import'),
     },
     {
       code: '{} import * as a from "foo"',
       output: '{}import* as a from "foo"',
-      options: [override('import', NEITHER)],
+      options: [
+        override('import', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: unexpectedBeforeAndAfter('import'),
     },
@@ -2976,14 +5455,18 @@ run<RuleOptions, MessageIds>({
     {
       code: 'for([foo]in{foo: 0}) {}',
       output: 'for([foo] in {foo: 0}) {}',
-      options: [override('in', BOTH)],
+      options: [
+        override('in', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBeforeAndAfter('in'),
     },
     {
       code: 'for ([foo] in {foo: 0}) {}',
       output: 'for ([foo]in{foo: 0}) {}',
-      options: [override('in', NEITHER)],
+      options: [
+        override('in', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBeforeAndAfter('in'),
     },
@@ -3014,14 +5497,18 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}let[a] = b',
       output: '{} let [a] = b',
-      options: [override('let', BOTH)],
+      options: [
+        override('let', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBeforeAndAfter('let'),
     },
     {
       code: '{} let [a] = b',
       output: '{}let[a] = b',
-      options: [override('let', NEITHER)],
+      options: [
+        override('let', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBeforeAndAfter('let'),
     },
@@ -3044,13 +5531,17 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}new foo()',
       output: '{} new foo()',
-      options: [override('new', BOTH)],
+      options: [
+        override('new', BOTH),
+      ],
       errors: expectedBefore('new'),
     },
     {
       code: '{} new foo()',
       output: '{}new foo()',
-      options: [override('new', NEITHER)],
+      options: [
+        override('new', NEITHER),
+      ],
       errors: unexpectedBefore('new'),
     },
 
@@ -3074,14 +5565,18 @@ run<RuleOptions, MessageIds>({
     {
       code: 'for([foo]of{foo: 0}) {}',
       output: 'for([foo] of {foo: 0}) {}',
-      options: [override('of', BOTH)],
+      options: [
+        override('of', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBeforeAndAfter('of'),
     },
     {
       code: 'for ([foo] of {foo: 0}) {}',
       output: 'for ([foo]of{foo: 0}) {}',
-      options: [override('of', NEITHER)],
+      options: [
+        override('of', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBeforeAndAfter('of'),
     },
@@ -3098,7 +5593,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'function foo() { return<p/>; }',
       output: 'function foo() { return <p/>; }',
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: expectedAfter('return'),
     },
     {
@@ -3110,20 +5607,28 @@ run<RuleOptions, MessageIds>({
     {
       code: 'function foo() { return <p/>; }',
       output: 'function foo() { return<p/>; }',
-      options: [{ after: false }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        { after: false },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: unexpectedAfter('return'),
     },
     {
       code: 'function foo() { {}return+a }',
       output: 'function foo() { {} return +a }',
-      options: [override('return', BOTH)],
+      options: [
+        override('return', BOTH),
+      ],
       errors: expectedBeforeAndAfter('return'),
     },
     {
       code: 'function foo() { {} return +a }',
       output: 'function foo() { {}return+a }',
-      options: [override('return', NEITHER)],
+      options: [
+        override('return', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('return'),
     },
 
@@ -3166,28 +5671,36 @@ run<RuleOptions, MessageIds>({
     {
       code: '({ set[b](value) {} })',
       output: '({ set [b](value) {} })',
-      options: [override('set', BOTH)],
+      options: [
+        override('set', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedAfter('set'),
     },
     {
       code: 'class A { a() {}set[b](value) {} }',
       output: 'class A { a() {} set [b](value) {} }',
-      options: [override('set', BOTH)],
+      options: [
+        override('set', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBeforeAndAfter('set'),
     },
     {
       code: '({ set [b](value) {} })',
       output: '({ set[b](value) {} })',
-      options: [override('set', NEITHER)],
+      options: [
+        override('set', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedAfter('set'),
     },
     {
       code: 'class A { a() {} set [b](value) {} }',
       output: 'class A { a() {}set[b](value) {} }',
-      options: [override('set', NEITHER)],
+      options: [
+        override('set', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBeforeAndAfter('set'),
     },
@@ -3238,14 +5751,18 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A { a() {}static[b]() {} }',
       output: 'class A { a() {} static [b]() {} }',
-      options: [override('static', BOTH)],
+      options: [
+        override('static', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBeforeAndAfter('static'),
     },
     {
       code: 'class A { a() {} static [b]() {} }',
       output: 'class A { a() {}static[b]() {} }',
-      options: [override('static', NEITHER)],
+      options: [
+        override('static', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBeforeAndAfter('static'),
     },
@@ -3284,7 +5801,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A { a() {}static{} }',
       output: 'class A { a() {} static {} }',
-      options: [override('static', BOTH)],
+      options: [
+        override('static', BOTH),
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: expectedBeforeAndAfter('static'),
     },
@@ -3310,7 +5829,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A { a() {} static {} }',
       output: 'class A { a() {}static{} }',
-      options: [override('static', NEITHER)],
+      options: [
+        override('static', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: unexpectedBeforeAndAfter('static'),
     },
@@ -3349,14 +5870,18 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A { a() { {}super[b]; } }',
       output: 'class A { a() { {} super[b]; } }',
-      options: [override('super', BOTH)],
+      options: [
+        override('super', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBefore('super'),
     },
     {
       code: 'class A { a() { {} super[b]; } }',
       output: 'class A { a() { {}super[b]; } }',
-      options: [override('super', NEITHER)],
+      options: [
+        override('super', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBefore('super'),
     },
@@ -3379,13 +5904,17 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}switch(a) {}',
       output: '{} switch (a) {}',
-      options: [override('switch', BOTH)],
+      options: [
+        override('switch', BOTH),
+      ],
       errors: expectedBeforeAndAfter('switch'),
     },
     {
       code: '{} switch (a) {}',
       output: '{}switch(a) {}',
-      options: [override('switch', NEITHER)],
+      options: [
+        override('switch', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('switch'),
     },
 
@@ -3407,19 +5936,25 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}this[a]',
       output: '{} this[a]',
-      options: [override('this', BOTH)],
+      options: [
+        override('this', BOTH),
+      ],
       errors: expectedBefore('this'),
     },
     {
       code: '{} this[a]',
       output: '{}this[a]',
-      options: [override('this', NEITHER)],
+      options: [
+        override('this', NEITHER),
+      ],
       errors: unexpectedBefore('this'),
     },
     {
       code: '<Thing> this.blah',
       output: '<Thing>this.blah',
-      options: [override('this', { before: false })],
+      options: [
+        override('this', { before: false }),
+      ],
       parser: tsParser,
       errors: unexpectedBefore('this'),
     },
@@ -3448,13 +5983,17 @@ run<RuleOptions, MessageIds>({
     {
       code: 'function foo() { {}throw+a }',
       output: 'function foo() { {} throw +a }',
-      options: [override('throw', BOTH)],
+      options: [
+        override('throw', BOTH),
+      ],
       errors: expectedBeforeAndAfter('throw'),
     },
     {
       code: 'function foo() { {} throw +a }',
       output: 'function foo() { {}throw+a }',
-      options: [override('throw', NEITHER)],
+      options: [
+        override('throw', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('throw'),
     },
 
@@ -3476,13 +6015,17 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}try{}finally{}',
       output: '{} try {}finally{}',
-      options: [override('try', BOTH)],
+      options: [
+        override('try', BOTH),
+      ],
       errors: expectedBeforeAndAfter('try'),
     },
     {
       code: '{} try {} finally {}',
       output: '{}try{} finally {}',
-      options: [override('try', NEITHER)],
+      options: [
+        override('try', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('try'),
     },
 
@@ -3504,13 +6047,17 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}typeof foo',
       output: '{} typeof foo',
-      options: [override('typeof', BOTH)],
+      options: [
+        override('typeof', BOTH),
+      ],
       errors: expectedBefore('typeof'),
     },
     {
       code: '{} typeof foo',
       output: '{}typeof foo',
-      options: [override('typeof', NEITHER)],
+      options: [
+        override('typeof', NEITHER),
+      ],
       errors: unexpectedBefore('typeof'),
     },
 
@@ -3534,14 +6081,18 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}var[a] = b',
       output: '{} var [a] = b',
-      options: [override('var', BOTH)],
+      options: [
+        override('var', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBeforeAndAfter('var'),
     },
     {
       code: '{} var [a] = b',
       output: '{}var[a] = b',
-      options: [override('var', NEITHER)],
+      options: [
+        override('var', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBeforeAndAfter('var'),
     },
@@ -3564,13 +6115,17 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}void foo',
       output: '{} void foo',
-      options: [override('void', BOTH)],
+      options: [
+        override('void', BOTH),
+      ],
       errors: expectedBefore('void'),
     },
     {
       code: '{} void foo',
       output: '{}void foo',
-      options: [override('void', NEITHER)],
+      options: [
+        override('void', NEITHER),
+      ],
       errors: unexpectedBefore('void'),
     },
 
@@ -3603,25 +6158,33 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}while(a) {}',
       output: '{} while (a) {}',
-      options: [override('while', BOTH)],
+      options: [
+        override('while', BOTH),
+      ],
       errors: expectedBeforeAndAfter('while'),
     },
     {
       code: 'do{}while(a)',
       output: 'do{} while (a)',
-      options: [override('while', BOTH)],
+      options: [
+        override('while', BOTH),
+      ],
       errors: expectedBeforeAndAfter('while'),
     },
     {
       code: '{} while (a) {}',
       output: '{}while(a) {}',
-      options: [override('while', NEITHER)],
+      options: [
+        override('while', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('while'),
     },
     {
       code: 'do {} while (a)',
       output: 'do {}while(a)',
-      options: [override('while', NEITHER)],
+      options: [
+        override('while', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('while'),
     },
 
@@ -3645,14 +6208,18 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}with(obj) {}',
       output: '{} with (obj) {}',
-      options: [override('with', BOTH)],
+      options: [
+        override('with', BOTH),
+      ],
       errors: expectedBeforeAndAfter('with'),
       ...OVERRIDES_WITH,
     },
     {
       code: '{} with (obj) {}',
       output: '{}with(obj) {}',
-      options: [override('with', NEITHER)],
+      options: [
+        override('with', NEITHER),
+      ],
       errors: unexpectedBeforeAndAfter('with'),
       ...OVERRIDES_WITH,
     },
@@ -3677,14 +6244,18 @@ run<RuleOptions, MessageIds>({
     {
       code: 'function* foo() { {}yield foo }',
       output: 'function* foo() { {} yield foo }',
-      options: [override('yield', BOTH)],
+      options: [
+        override('yield', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: expectedBefore('yield'),
     },
     {
       code: 'function* foo() { {} yield foo }',
       output: 'function* foo() { {}yield foo }',
-      options: [override('yield', NEITHER)],
+      options: [
+        override('yield', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: unexpectedBefore('yield'),
     },

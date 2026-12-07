@@ -5,18 +5,17 @@
 
 import type { ASTNode, ReportFixFunction, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { createGlobalLinebreakMatcher, isTokenOnSameLine } from '#utils/ast'
+import { AST_TOKEN_TYPES, createGlobalLinebreakMatcher, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'operator-linebreak',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce consistent linebreak style for operators',
     },
-
+    fixable: 'code',
     schema: [
       {
         oneOf: [
@@ -43,9 +42,7 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-
-    fixable: 'code',
-
+    defaultOptions: [null],
     messages: {
       operatorAtBeginning: '\'{{operator}}\' should be placed at the beginning of the line.',
       operatorAtEnd: '\'{{operator}}\' should be placed at the end of the line.',
@@ -53,12 +50,13 @@ export default createRule<RuleOptions, MessageIds>({
       noLinebreak: 'There should be no line break before or after \'{{operator}}\'.',
     },
   },
-
   create(context) {
     const usedDefaultGlobal = !context.options[0]
     const globalStyle = context.options[0] || 'after'
     const options = context.options[1] || {}
-    const styleOverrides = options.overrides ? Object.assign({}, options.overrides) : {}
+    const styleOverrides = options.overrides
+      ? Object.assign({}, options.overrides)
+      : {}
 
     if (usedDefaultGlobal && !styleOverrides['?'])
       styleOverrides['?'] = 'before'
@@ -78,18 +76,27 @@ export default createRule<RuleOptions, MessageIds>({
       return (fixer) => {
         const tokenBefore = sourceCode.getTokenBefore(operatorToken)!
         const tokenAfter = sourceCode.getTokenAfter(operatorToken)!
-        const textBefore = sourceCode.text.slice(tokenBefore.range[1], operatorToken.range[0])
-        const textAfter = sourceCode.text.slice(operatorToken.range[1], tokenAfter.range[0])
+        const tokenBeforeIncludingComments = sourceCode.getTokenBefore(operatorToken, { includeComments: true })
+        const tokenAfterIncludingComments = sourceCode.getTokenAfter(operatorToken, { includeComments: true })
+        const hasCommentBefore = tokenBeforeIncludingComments !== tokenBefore
+        const hasCommentAfter = tokenAfterIncludingComments !== tokenAfter
+        const hasBlockCommentBefore = hasCommentBefore && tokenBeforeIncludingComments?.type === AST_TOKEN_TYPES.Block
+        const hasBlockCommentAfter = hasCommentAfter && tokenAfterIncludingComments?.type === AST_TOKEN_TYPES.Block
+        const tokenBeforeForSwap = desiredStyle === 'after' && hasBlockCommentBefore
+          ? tokenBeforeIncludingComments
+          : tokenBefore
+        const tokenAfterForSwap = desiredStyle === 'before' && hasBlockCommentAfter
+          ? tokenAfterIncludingComments
+          : tokenAfter
+        const textBefore = sourceCode.text.slice(tokenBeforeForSwap.range[1], operatorToken.range[0])
+        const textAfter = sourceCode.text.slice(operatorToken.range[1], tokenAfterForSwap.range[0])
         const hasLinebreakBefore = !isTokenOnSameLine(tokenBefore, operatorToken)
         const hasLinebreakAfter = !isTokenOnSameLine(operatorToken, tokenAfter)
         let newTextBefore, newTextAfter
 
         if (hasLinebreakBefore !== hasLinebreakAfter && desiredStyle !== 'none') {
           // If there is a comment before and after the operator, don't do a fix.
-          if (
-            sourceCode.getTokenBefore(operatorToken, { includeComments: true }) !== tokenBefore
-            && sourceCode.getTokenAfter(operatorToken, { includeComments: true }) !== tokenAfter
-          ) {
+          if (hasCommentBefore && hasCommentAfter) {
             return null
           }
 
@@ -108,8 +115,12 @@ export default createRule<RuleOptions, MessageIds>({
           const LINEBREAK_REGEX = createGlobalLinebreakMatcher()
 
           // Otherwise, if no linebreak is desired and no comments interfere, replace the linebreaks with empty strings.
-          newTextBefore = desiredStyle === 'before' || textBefore.trim() ? textBefore : textBefore.replace(LINEBREAK_REGEX, '')
-          newTextAfter = desiredStyle === 'after' || textAfter.trim() ? textAfter : textAfter.replace(LINEBREAK_REGEX, '')
+          newTextBefore = desiredStyle === 'before' || textBefore.trim()
+            ? textBefore
+            : textBefore.replace(LINEBREAK_REGEX, '')
+          newTextAfter = desiredStyle === 'after' || textAfter.trim()
+            ? textAfter
+            : textAfter.replace(LINEBREAK_REGEX, '')
 
           // If there was no change (due to interfering comments), don't output a fix.
           if (newTextBefore === textBefore && newTextAfter === textAfter)
@@ -121,7 +132,7 @@ export default createRule<RuleOptions, MessageIds>({
           newTextAfter += ' '
         }
 
-        return fixer.replaceTextRange([tokenBefore.range[1], tokenAfter.range[0]], newTextBefore + operatorToken.value + newTextAfter)
+        return fixer.replaceTextRange([tokenBeforeForSwap.range[1], tokenAfterForSwap.range[0]], newTextBefore + operatorToken.value + newTextAfter)
       }
     }
 
@@ -139,10 +150,14 @@ export default createRule<RuleOptions, MessageIds>({
        * value equals the operator, in order to skip possible opening parentheses before the right side node.
        */
       const operatorToken = sourceCode.getTokenBefore(rightSide, token => token.value === operator)!
-      const leftToken = sourceCode.getTokenBefore(operatorToken)
-      const rightToken = sourceCode.getTokenAfter(operatorToken)
+      const leftToken = sourceCode.getTokenBefore(operatorToken)!
+      const rightToken = sourceCode.getTokenAfter(operatorToken)!
       const operatorStyleOverride = styleOverrides[operator]
-      const style = operatorStyleOverride || globalStyle
+      let style = operatorStyleOverride || globalStyle
+      // Keep the type alias `=` next to its leading `|`/`&`, unless the
+      // operator is explicitly configured as `before` through `overrides`.
+      if (operatorStyleOverride !== 'before' && style !== 'ignore' && node.type === 'TSTypeAliasDeclaration' && (rightToken.value === '|' || rightToken.value === '&'))
+        style = 'after'
       const fix = getFixer(operatorToken, style)
 
       // if single line
@@ -217,6 +232,10 @@ export default createRule<RuleOptions, MessageIds>({
           validateNode(node, node.init, '=')
       },
       PropertyDefinition(node) {
+        if (node.value)
+          validateNode(node, node.value, '=')
+      },
+      AccessorProperty(node) {
         if (node.value)
           validateNode(node, node.value, '=')
       },

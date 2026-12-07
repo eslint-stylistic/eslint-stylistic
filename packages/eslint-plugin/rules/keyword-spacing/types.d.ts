@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: 6RaHSpkd0xngnBtv0uggStdq40cIo2NW9uru1q_OApM */
+/* @checksum: EsdUxNSUMDAlKsTMQn_0_F5I-z6zrPwyu4LlFoVAKlA */
 
 export interface KeywordSpacingSchema0 {
   before?: boolean
@@ -242,6 +242,10 @@ export interface KeywordSpacingSchema0 {
       before?: boolean
       after?: boolean
     }
+    arguments?: {
+      before?: boolean
+      after?: boolean
+    }
     as?: {
       before?: boolean
       after?: boolean
@@ -251,6 +255,10 @@ export interface KeywordSpacingSchema0 {
       after?: boolean
     }
     await?: {
+      before?: boolean
+      after?: boolean
+    }
+    eval?: {
       before?: boolean
       after?: boolean
     }
@@ -270,11 +278,15 @@ export interface KeywordSpacingSchema0 {
       before?: boolean
       after?: boolean
     }
-    satisfies?: {
+    set?: {
       before?: boolean
       after?: boolean
     }
-    set?: {
+    type?: {
+      before?: boolean
+      after?: boolean
+    }
+    using?: {
       before?: boolean
       after?: boolean
     }
@@ -282,7 +294,11 @@ export interface KeywordSpacingSchema0 {
       before?: boolean
       after?: boolean
     }
-    type?: {
+    accessor?: {
+      before?: boolean
+      after?: boolean
+    }
+    satisfies?: {
       before?: boolean
       after?: boolean
     }
@@ -294,8 +310,8 @@ export type KeywordSpacingRuleOptions = [
 ]
 
 export type RuleOptions = KeywordSpacingRuleOptions
-export type MessageIds
-  = | 'expectedBefore'
-    | 'expectedAfter'
-    | 'unexpectedBefore'
-    | 'unexpectedAfter'
+export type MessageIds =
+  | 'expectedBefore'
+  | 'expectedAfter'
+  | 'unexpectedBefore'
+  | 'unexpectedAfter'

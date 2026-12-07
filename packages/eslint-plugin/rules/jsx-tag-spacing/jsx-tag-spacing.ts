@@ -1,30 +1,10 @@
-/**
- * @fileoverview Validates whitespace in and around the JSX opening and closing brackets
- * @author Diogo Franco (Kovensky)
- */
-
 import type { RuleContext, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { getTokenBeforeClosingBracket } from '#utils/ast'
+import { getTokenBeforeClosingBracket, isSingleLine, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 type Option = Exclude<RuleOptions[0], undefined>
 type Context = RuleContext<MessageIds, RuleOptions>
-
-const messages = {
-  selfCloseSlashNoSpace: 'Whitespace is forbidden between `/` and `>`; write `/>`',
-  selfCloseSlashNeedSpace: 'Whitespace is required between `/` and `>`; write `/ >`',
-  closeSlashNoSpace: 'Whitespace is forbidden between `<` and `/`; write `</`',
-  closeSlashNeedSpace: 'Whitespace is required between `<` and `/`; write `< /`',
-  beforeSelfCloseNoSpace: 'A space is forbidden before closing bracket',
-  beforeSelfCloseNeedSpace: 'A space is required before closing bracket',
-  beforeSelfCloseNeedNewline: 'A newline is required before closing bracket',
-  afterOpenNoSpace: 'A space is forbidden after opening bracket',
-  afterOpenNeedSpace: 'A space is required after opening bracket',
-  beforeCloseNoSpace: 'A space is forbidden before closing bracket',
-  beforeCloseNeedSpace: 'Whitespace is required before closing bracket',
-  beforeCloseNeedNewline: 'A newline is required before closing bracket',
-}
 
 function validateClosingSlash(
   context: Context,
@@ -114,8 +94,8 @@ function validateBeforeSelfClosing(
   const leftToken = getTokenBeforeClosingBracket(node)
   const closingSlash = sourceCode.getTokenAfter(leftToken)!
 
-  if (node.loc.start.line !== node.loc.end.line && option === 'proportional-always') {
-    if (leftToken.loc.end.line === closingSlash.loc.start.line) {
+  if (!isSingleLine(node) && option === 'proportional-always') {
+    if (isTokenOnSameLine(leftToken, closingSlash)) {
       context.report({
         node,
         messageId: 'beforeSelfCloseNeedNewline',
@@ -128,7 +108,7 @@ function validateBeforeSelfClosing(
     }
   }
 
-  if (leftToken.loc.end.line !== closingSlash.loc.start.line)
+  if (!isTokenOnSameLine(leftToken, closingSlash))
     return
 
   const adjacent = !sourceCode.isSpaceBetween(leftToken as unknown as Token, closingSlash)
@@ -214,8 +194,8 @@ function validateBeforeClosing(
       : sourceCode.getLastTokens(node, 2)[0]
     const closingToken = sourceCode.getTokenAfter(leftToken)!
 
-    if (node.loc.start.line !== node.loc.end.line && option === 'proportional-always') {
-      if (leftToken.loc.end.line === closingToken.loc.start.line) {
+    if (!isSingleLine(node) && option === 'proportional-always') {
+      if (isTokenOnSameLine(leftToken, closingToken)) {
         context.report({
           node,
           messageId: 'beforeCloseNeedNewline',
@@ -259,7 +239,7 @@ function validateBeforeClosing(
         },
       })
     }
-    else if (option === 'proportional-always' && node.type === 'JSXOpeningElement' && adjacent !== (node.loc.start.line === node.loc.end.line)) {
+    else if (option === 'proportional-always' && node.type === 'JSXOpeningElement' && adjacent !== (isSingleLine(node))) {
       context.report({
         node,
         messageId: 'beforeCloseNeedSpace',
@@ -275,25 +255,14 @@ function validateBeforeClosing(
   }
 }
 
-const optionDefaults: Required<Option> = {
-  closingSlash: 'never',
-  beforeSelfClosing: 'always',
-  afterOpening: 'never',
-  beforeClosing: 'allow',
-}
-
 export default createRule<RuleOptions, MessageIds>({
   name: 'jsx-tag-spacing',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce whitespace in and around the JSX opening and closing brackets',
     },
     fixable: 'whitespace',
-
-    messages,
-
     schema: [
       {
         type: 'object',
@@ -304,48 +273,88 @@ export default createRule<RuleOptions, MessageIds>({
           },
           beforeSelfClosing: {
             type: 'string',
-            enum: ['always', 'proportional-always', 'never', 'allow'],
+            enum: [
+              'always',
+              'proportional-always',
+              'never',
+              'allow',
+            ],
           },
           afterOpening: {
             type: 'string',
-            enum: ['always', 'allow-multiline', 'never', 'allow'],
+            enum: [
+              'always',
+              'allow-multiline',
+              'never',
+              'allow',
+            ],
           },
           beforeClosing: {
             type: 'string',
-            enum: ['always', 'proportional-always', 'never', 'allow'],
+            enum: [
+              'always',
+              'proportional-always',
+              'never',
+              'allow',
+            ],
           },
         },
-        default: optionDefaults,
         additionalProperties: false,
       },
     ],
+    defaultOptions: [
+      {
+        closingSlash: 'never',
+        beforeSelfClosing: 'always',
+        afterOpening: 'never',
+        beforeClosing: 'allow',
+      },
+    ],
+    messages: {
+      selfCloseSlashNoSpace: 'Whitespace is forbidden between `/` and `>`; write `/>`',
+      selfCloseSlashNeedSpace: 'Whitespace is required between `/` and `>`; write `/ >`',
+      closeSlashNoSpace: 'Whitespace is forbidden between `<` and `/`; write `</`',
+      closeSlashNeedSpace: 'Whitespace is required between `<` and `/`; write `< /`',
+      beforeSelfCloseNoSpace: 'A space is forbidden before closing bracket',
+      beforeSelfCloseNeedSpace: 'A space is required before closing bracket',
+      beforeSelfCloseNeedNewline: 'A newline is required before closing bracket',
+      afterOpenNoSpace: 'A space is forbidden after opening bracket',
+      afterOpenNeedSpace: 'A space is required after opening bracket',
+      beforeCloseNoSpace: 'A space is forbidden before closing bracket',
+      beforeCloseNeedSpace: 'Whitespace is required before closing bracket',
+      beforeCloseNeedNewline: 'A newline is required before closing bracket',
+    },
   },
-  create(context) {
-    const options = Object.assign({}, optionDefaults, context.options[0])
-
+  create(context, [options]) {
+    const {
+      closingSlash,
+      beforeSelfClosing,
+      afterOpening,
+      beforeClosing,
+    } = options!
     return {
       JSXOpeningElement(node) {
-        if (options.closingSlash !== 'allow' && node.selfClosing)
-          validateClosingSlash(context, node, options.closingSlash)
+        if (closingSlash !== 'allow' && node.selfClosing)
+          validateClosingSlash(context, node, closingSlash)
 
-        if (options.afterOpening !== 'allow')
-          validateAfterOpening(context, node, options.afterOpening)
+        if (afterOpening !== 'allow')
+          validateAfterOpening(context, node, afterOpening)
 
-        if (options.beforeSelfClosing !== 'allow' && node.selfClosing)
-          validateBeforeSelfClosing(context, node, options.beforeSelfClosing)
+        if (beforeSelfClosing !== 'allow' && node.selfClosing)
+          validateBeforeSelfClosing(context, node, beforeSelfClosing)
 
-        if (options.beforeClosing !== 'allow')
-          validateBeforeClosing(context, node, options.beforeClosing)
+        if (beforeClosing !== 'allow')
+          validateBeforeClosing(context, node, beforeClosing)
       },
       JSXClosingElement(node) {
-        if (options.afterOpening !== 'allow')
-          validateAfterOpening(context, node, options.afterOpening)
+        if (afterOpening !== 'allow')
+          validateAfterOpening(context, node, afterOpening)
 
-        if (options.closingSlash !== 'allow')
-          validateClosingSlash(context, node, options.closingSlash)
+        if (closingSlash !== 'allow')
+          validateClosingSlash(context, node, closingSlash)
 
-        if (options.beforeClosing !== 'allow')
-          validateBeforeClosing(context, node, options.beforeClosing)
+        if (beforeClosing !== 'allow')
+          validateBeforeClosing(context, node, beforeClosing)
       },
     }
   },

@@ -5,31 +5,26 @@
 
 import type { ASTNode, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { canTokensBeAdjacent } from '#utils/ast'
+import { canTokensBeAdjacent, isKeywordToken } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'space-unary-ops',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce consistent spacing before or after unary operators',
     },
-
     fixable: 'whitespace',
-
     schema: [
       {
         type: 'object',
         properties: {
           words: {
             type: 'boolean',
-            default: true,
           },
           nonwords: {
             type: 'boolean',
-            default: false,
           },
           overrides: {
             type: 'object',
@@ -41,18 +36,24 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
+    defaultOptions: [
+      { words: true, nonwords: false },
+    ],
     messages: {
       unexpectedBefore: 'Unexpected space before unary operator \'{{operator}}\'.',
       unexpectedAfter: 'Unexpected space after unary operator \'{{operator}}\'.',
       unexpectedAfterWord: 'Unexpected space after unary word operator \'{{word}}\'.',
-      wordOperator: 'Unary word operator \'{{word}}\' must be followed by whitespace.',
-      operator: 'Unary operator \'{{operator}}\' must be followed by whitespace.',
-      beforeUnaryExpressions: 'Space is required before unary expressions \'{{token}}\'.',
+      requireAfterWord: 'Unary word operator \'{{word}}\' must be followed by whitespace.',
+      requireAfter: 'Unary operator \'{{operator}}\' must be followed by whitespace.',
+      requireBefore: 'Space is required before unary operator \'{{operator}}\'.',
     },
   },
-
-  create(context) {
-    const options = context.options[0] || { words: true, nonwords: false }
+  create(context, [options]) {
+    const {
+      words,
+      nonwords,
+      overrides = {},
+    } = options!
 
     const sourceCode = context.sourceCode
 
@@ -66,24 +67,6 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
-     * Checks if an override exists for a given operator.
-     * @param operator Operator
-     * @returns Whether or not an override has been provided for the operator
-     */
-    function overrideExistsForOperator(operator: string) {
-      return options.overrides && Object.prototype.hasOwnProperty.call(options.overrides, operator)
-    }
-
-    /**
-     * Gets the value that the override was set to for this operator
-     * @param operator Operator
-     * @returns Whether or not an override enforces a space with this operator
-     */
-    function overrideEnforcesSpaces(operator: string) {
-      return options.overrides?.[operator]
-    }
-
-    /**
      * Verify Unary Word Operator has spaces after the word operator
      * @param node AST node
      * @param firstToken first token from the AST node
@@ -94,7 +77,7 @@ export default createRule<RuleOptions, MessageIds>({
       if (secondToken.range[0] === firstToken.range[1]) {
         context.report({
           node,
-          messageId: 'wordOperator',
+          messageId: 'requireAfterWord',
           data: {
             word,
           },
@@ -137,17 +120,32 @@ export default createRule<RuleOptions, MessageIds>({
      * @param word The word to be used for reporting
      */
     function checkUnaryWordOperatorForSpaces(node: ASTNode, firstToken: Token, secondToken: Token, word: string) {
-      if (overrideExistsForOperator(word)) {
-        if (overrideEnforcesSpaces(word))
-          verifyWordHasSpaces(node, firstToken, secondToken, word)
-        else
-          verifyWordDoesntHaveSpaces(node, firstToken, secondToken, word)
-      }
-      else if (options.words) {
+      const shouldHaveSpace = overrides[word] ?? words
+
+      if (shouldHaveSpace) {
         verifyWordHasSpaces(node, firstToken, secondToken, word)
       }
       else {
         verifyWordDoesntHaveSpaces(node, firstToken, secondToken, word)
+      }
+    }
+
+    /**
+     * Verifies TSNonNullExpression satisfy spacing requirements
+     * @param node TSNonNullExpression AST node
+     */
+    function checkForSpacesAroundNonNull(node: Tree.TSNonNullExpression) {
+      const operator = '!'
+      const operatorToken = sourceCode.getLastToken(node, token => token.value === operator)!
+      const prefixToken = sourceCode.getTokenBefore(operatorToken)!
+
+      const shouldHaveSpace = overrides['ts-non-null'] ?? overrides[operator] ?? nonwords
+
+      if (shouldHaveSpace) {
+        verifyNonWordsHaveSpaces(node, prefixToken, operatorToken)
+      }
+      else {
+        verifyNonWordsDontHaveSpaces(node, prefixToken, operatorToken)
       }
     }
 
@@ -185,18 +183,19 @@ export default createRule<RuleOptions, MessageIds>({
       node:
         | Tree.UnaryExpression
         | Tree.UpdateExpression
-        | Tree.NewExpression,
+        | Tree.NewExpression
+        | Tree.TSNonNullExpression,
       firstToken: Token,
       secondToken: Token,
     ) {
-      if (('prefix' in node && node.prefix)) {
+      if ('prefix' in node && node.prefix) {
         if (isFirstBangInBangBangExpression(node))
           return
 
         if (firstToken.range[1] === secondToken.range[0]) {
           context.report({
             node,
-            messageId: 'operator',
+            messageId: 'requireAfter',
             data: {
               operator: firstToken.value,
             },
@@ -210,9 +209,9 @@ export default createRule<RuleOptions, MessageIds>({
         if (firstToken.range[1] === secondToken.range[0]) {
           context.report({
             node,
-            messageId: 'beforeUnaryExpressions',
+            messageId: 'requireBefore',
             data: {
-              token: secondToken.value,
+              operator: secondToken.value,
             },
             fix(fixer) {
               return fixer.insertTextBefore(secondToken, ' ')
@@ -228,11 +227,16 @@ export default createRule<RuleOptions, MessageIds>({
      * @param firstToken First token in the expression
      * @param secondToken Second token in the expression
      */
-    function verifyNonWordsDontHaveSpaces(node:
-      | Tree.UnaryExpression
-      | Tree.UpdateExpression
-      | Tree.NewExpression, firstToken: Token, secondToken: Token) {
-      if (('prefix' in node && node.prefix)) {
+    function verifyNonWordsDontHaveSpaces(
+      node:
+        | Tree.UnaryExpression
+        | Tree.UpdateExpression
+        | Tree.NewExpression
+        | Tree.TSNonNullExpression,
+      firstToken: Token,
+      secondToken: Token,
+    ) {
+      if ('prefix' in node && node.prefix) {
         if (secondToken.range[0] > firstToken.range[1]) {
           context.report({
             node,
@@ -281,20 +285,18 @@ export default createRule<RuleOptions, MessageIds>({
       const firstToken = tokens[0]
       const secondToken = tokens[1]
 
-      if ((node.type === 'NewExpression' || node.prefix) && firstToken.type === 'Keyword') {
+      if ((node.type === 'NewExpression' || node.prefix) && isKeywordToken(firstToken)) {
         checkUnaryWordOperatorForSpaces(node, firstToken, secondToken, firstToken.value)
         return
       }
 
-      const operator = ('prefix' in node && node.prefix) ? tokens[0].value : tokens[1].value
+      const operator = ('prefix' in node && node.prefix)
+        ? tokens[0].value
+        : tokens[1].value
 
-      if (overrideExistsForOperator(operator)) {
-        if (overrideEnforcesSpaces(operator))
-          verifyNonWordsHaveSpaces(node, firstToken, secondToken)
-        else
-          verifyNonWordsDontHaveSpaces(node, firstToken, secondToken)
-      }
-      else if (options.nonwords) {
+      const shouldHaveSpace = overrides[operator] ?? nonwords
+
+      if (shouldHaveSpace) {
         verifyNonWordsHaveSpaces(node, firstToken, secondToken)
       }
       else {
@@ -308,6 +310,7 @@ export default createRule<RuleOptions, MessageIds>({
       NewExpression: checkForSpaces,
       YieldExpression: checkForSpacesAfterYield,
       AwaitExpression: checkForSpacesAfterAwait,
+      TSNonNullExpression: checkForSpacesAroundNonNull,
     }
   },
 })

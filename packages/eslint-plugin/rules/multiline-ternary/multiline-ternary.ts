@@ -4,18 +4,17 @@
  */
 
 import type { MessageIds, RuleOptions } from './types'
-import { isNotClosingParenToken, isTokenOnSameLine } from '#utils/ast'
+import { isNotClosingParenToken, isSingleLine, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'multiline-ternary',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce newlines between operands of ternary expressions',
     },
-
+    fixable: 'whitespace',
     schema: [
       {
         type: 'string',
@@ -26,27 +25,27 @@ export default createRule<RuleOptions, MessageIds>({
         properties: {
           ignoreJSX: {
             type: 'boolean',
-            default: false,
           },
         },
+        additionalProperties: false,
       },
     ],
-
+    defaultOptions: ['always'],
     messages: {
       expectedTestCons: 'Expected newline between test and consequent of ternary expression.',
       expectedConsAlt: 'Expected newline between consequent and alternate of ternary expression.',
       unexpectedTestCons: 'Unexpected newline between test and consequent of ternary expression.',
       unexpectedConsAlt: 'Unexpected newline between consequent and alternate of ternary expression.',
     },
-
-    fixable: 'whitespace',
   },
+  create(context, [style, options = {}]) {
+    const multiline = style !== 'never'
+    const allowSingleLine = style === 'always-multiline'
+    const {
+      ignoreJSX,
+    } = options!
 
-  create(context) {
     const sourceCode = context.sourceCode
-    const multiline = context.options[0] !== 'never'
-    const allowSingleLine = context.options[0] === 'always-multiline'
-    const IGNORE_JSX = context.options[1] && context.options[1].ignoreJSX
 
     return {
       ConditionalExpression(node) {
@@ -64,10 +63,15 @@ export default createRule<RuleOptions, MessageIds>({
 
         const hasComments = !!sourceCode.getCommentsInside(node).length
 
-        if (IGNORE_JSX) {
-          if (node.parent.type === 'JSXElement'
-            || node.parent.type === 'JSXFragment'
-            || node.parent.type === 'JSXExpressionContainer') {
+        if (ignoreJSX) {
+          let parent = node.parent
+
+          while (parent.type === 'ConditionalExpression')
+            parent = parent.parent
+
+          if (parent.type === 'JSXElement'
+            || parent.type === 'JSXFragment'
+            || parent.type === 'JSXExpressionContainer') {
             return null
           }
         }
@@ -128,7 +132,7 @@ export default createRule<RuleOptions, MessageIds>({
           }
         }
         else {
-          if (allowSingleLine && node.loc.start.line === node.loc.end.line)
+          if (allowSingleLine && isSingleLine(node))
             return
 
           if (areTestAndConsequentOnSameLine) {
@@ -139,15 +143,17 @@ export default createRule<RuleOptions, MessageIds>({
                 end: lastTokenOfTest.loc.end,
               },
               messageId: 'expectedTestCons',
-              fix: fixer => (hasComments ? null : (
-                fixer.replaceTextRange(
-                  [
-                    lastTokenOfTest.range[1],
-                    questionToken.range[0],
-                  ],
-                  '\n',
-                )
-              )),
+              fix: fixer => (hasComments
+                ? null
+                : (
+                    fixer.replaceTextRange(
+                      [
+                        lastTokenOfTest.range[1],
+                        questionToken.range[0],
+                      ],
+                      '\n',
+                    )
+                  )),
             })
           }
 
@@ -159,15 +165,17 @@ export default createRule<RuleOptions, MessageIds>({
                 end: lastTokenOfConsequent.loc.end,
               },
               messageId: 'expectedConsAlt',
-              fix: fixer => (hasComments ? null : (
-                fixer.replaceTextRange(
-                  [
-                    lastTokenOfConsequent.range[1],
-                    colonToken.range[0],
-                  ],
-                  '\n',
-                )
-              )),
+              fix: fixer => (hasComments
+                ? null
+                : (
+                    fixer.replaceTextRange(
+                      [
+                        lastTokenOfConsequent.range[1],
+                        colonToken.range[0],
+                      ],
+                      '\n',
+                    )
+                  )),
             })
           }
         }

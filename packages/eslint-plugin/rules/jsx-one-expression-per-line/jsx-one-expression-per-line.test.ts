@@ -1,10 +1,5 @@
-/**
- * @fileoverview Limit to one expression per line in JSX
- * @author Mark Ivan Allen <Vydia.com>
- */
-
 import type { MessageIds, RuleOptions } from './types'
-import { run } from '#test'
+import { $, run } from '#test'
 import { invalids, valids } from '#test/parsers-jsx'
 import rule from './jsx-one-expression-per-line'
 
@@ -130,43 +125,63 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<App>foo</App>',
-      options: [{ allow: 'literal' }],
+      options: [
+        { allow: 'literal' },
+      ],
     },
     {
       code: '<App>123</App>',
-      options: [{ allow: 'literal' }],
+      options: [
+        { allow: 'literal' },
+      ],
     },
     {
       code: '<App>foo</App>',
-      options: [{ allow: 'single-child' }],
+      options: [
+        { allow: 'single-child' },
+      ],
     },
     {
       code: '<App>{"foo"}</App>',
-      options: [{ allow: 'single-child' }],
+      options: [
+        { allow: 'single-child' },
+      ],
     },
     {
       code: '<App>123</App>',
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: '<App>foo</App>',
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: '<App>{"foo"}</App>',
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: '<App>{<Bar />}</App>',
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: '<App>{foo && <Bar />}</App>',
-      options: [{ allow: 'single-child' }],
+      options: [
+        { allow: 'single-child' },
+      ],
     },
     {
       code: '<App><Foo /></App>',
-      options: [{ allow: 'single-child' }],
+      options: [
+        { allow: 'single-child' },
+      ],
     },
     {
       code: '<></>',
@@ -191,42 +206,54 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<App>Hello {name}</App>',
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: `
         <App>
           Hello {name} there!
         </App>`,
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: `
         <App>
           Hello {<Bar />} there!
         </App>`,
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: `
         <App>
           Hello {(<Bar />)} there!
         </App>`,
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: `
         <App>
           Hello {(() => <Bar />)()} there!
         </App>`,
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: `<>
                123
                <Foo/>
              </>`,
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: `
@@ -237,23 +264,33 @@ run<RuleOptions, MessageIds>({
           </Baz>
         </>
       `,
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: '<App>{"foo"}</App>',
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
     },
     {
       code: '<App>{foo && <Bar />}</App>',
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
     },
     {
       code: '<App><Foo /></App>',
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
     },
     {
       code: `<>123<Foo/></>`,
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
     },
     {
       code: `
@@ -261,7 +298,9 @@ run<RuleOptions, MessageIds>({
           123<Foo/><Bar/>
         </>
       `,
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
     },
     {
       code: `
@@ -269,7 +308,9 @@ run<RuleOptions, MessageIds>({
           <Foo/><Bar/>{'baz'}
         </>
       `,
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
     },
     {
       code: `
@@ -277,7 +318,9 @@ run<RuleOptions, MessageIds>({
           <Foo/><Bar/>baz
         </>
       `,
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
     },
     {
       code: `
@@ -285,7 +328,9 @@ run<RuleOptions, MessageIds>({
           <Foo/>Bar<Baz></Baz>
         </>
       `,
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
     },
     {
       code: `
@@ -293,15 +338,21 @@ run<RuleOptions, MessageIds>({
           <Hello /> <ESLint />
         </App>
       `,
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
     },
     {
       code: `<App>{"Hello"} {"ESLint"}</App>`,
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
     },
     {
       code: `<App>Hello <span>ESLint</span></App>`,
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
     },
   ),
 
@@ -336,6 +387,24 @@ foo
           messageId: 'moveToNewLine',
           data: { descriptor: 'foo' },
         },
+      ],
+    },
+    {
+      code: $`
+        <App
+          foo
+        >bar
+        </App>
+      `,
+      output: $`
+        <App
+          foo
+        >
+        bar
+        </App>
+      `,
+      errors: [
+        { messageId: 'moveToNewLine' },
       ],
     },
     {
@@ -617,7 +686,9 @@ foo
           data: { descriptor: 'Baz' },
         },
       ],
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: `
@@ -1256,7 +1327,9 @@ baz
 <Foo />
 </App>
       `,
-      options: [{ allow: 'none' }],
+      options: [
+        { allow: 'none' },
+      ],
       errors: [
         {
           messageId: 'moveToNewLine',
@@ -1273,7 +1346,9 @@ baz
 foo
 </App>
       `,
-      options: [{ allow: 'none' }],
+      options: [
+        { allow: 'none' },
+      ],
       errors: [
         {
           messageId: 'moveToNewLine',
@@ -1290,7 +1365,9 @@ foo
 {"foo"}
 </App>
       `,
-      options: [{ allow: 'none' }],
+      options: [
+        { allow: 'none' },
+      ],
       errors: [
         {
           messageId: 'moveToNewLine',
@@ -1308,7 +1385,9 @@ foo
 foo
 </App>
       `,
-      options: [{ allow: 'literal' }],
+      options: [
+        { allow: 'literal' },
+      ],
       errors: [
         {
           messageId: 'moveToNewLine',
@@ -1325,7 +1404,9 @@ foo
 <Foo />
 </App>
       `,
-      options: [{ allow: 'literal' }],
+      options: [
+        { allow: 'literal' },
+      ],
       errors: [
         {
           messageId: 'moveToNewLine',
@@ -1342,7 +1423,9 @@ foo
 <Foo />
 </App>
       `,
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
       errors: [
         {
           messageId: 'moveToNewLine',
@@ -1357,7 +1440,9 @@ foo
           bar="2"
         >baz</App>
       `,
-      options: [{ allow: 'literal' }],
+      options: [
+        { allow: 'literal' },
+      ],
       output: `
         <App
           foo="1"
@@ -1379,7 +1464,9 @@ baz
         bar
         </App>
       `,
-      options: [{ allow: 'literal' }],
+      options: [
+        { allow: 'literal' },
+      ],
       output: `
         <App>
 foo
@@ -1678,7 +1765,9 @@ Go to page 2
           data: { descriptor: '{\'Bar\'}' },
         },
       ],
-      options: [{ allow: 'non-jsx' }],
+      options: [
+        { allow: 'non-jsx' },
+      ],
     },
     {
       code: `
@@ -1700,24 +1789,92 @@ Go to page 2
           data: { descriptor: '{\'Bar\'}' },
         },
       ],
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
     },
     {
-      code: `
-<div><span>foo</span>
-</div>
+      code: $`
+        <div><span>foo</span>
+        </div>
       `,
-      output: `
-<div>
-<span>foo</span>
-</div>
+      output: $`
+        <div>
+        <span>foo</span>
+        </div>
       `,
-      options: [{ allow: 'single-line' }],
+      options: [
+        { allow: 'single-line' },
+      ],
       errors: [
         {
           messageId: 'moveToNewLine',
           data: { descriptor: 'span' },
         },
+      ],
+    },
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/869
+    {
+      code: $`
+        <App
+          foo
+        >Up to {percent}% Off
+        </App>
+      `,
+      output: $`
+        <App
+          foo
+        >
+        Up to {percent}% Off
+        </App>
+      `,
+      options: [
+        { allow: 'single-line' },
+      ],
+      errors: [
+        { messageId: 'moveToNewLine' },
+      ],
+    },
+    {
+      code: $`
+        <App
+          foo
+        >
+          Up to {percent}% Off</App>
+      `,
+      output: $`
+        <App
+          foo
+        >
+          Up to {percent}% Off
+        </App>
+      `,
+      options: [
+        { allow: 'single-line' },
+      ],
+      errors: [
+        { messageId: 'moveToNewLine' },
+      ],
+    },
+    {
+      code: '<p>The params are {x}</p>',
+      output: '<p>\nThe params are\n{\' \'}\n{x}\n</p>',
+      recursive: 10,
+      verifyAfterFix: true,
+      errors: [
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+      ],
+    },
+    {
+      code: '<p>before <b /> after</p>',
+      output: '<p>\nbefore\n{\' \'}\n<b />\n{\' \'}\nafter\n</p>',
+      recursive: 10,
+      verifyAfterFix: true,
+      errors: [
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
       ],
     },
   ),

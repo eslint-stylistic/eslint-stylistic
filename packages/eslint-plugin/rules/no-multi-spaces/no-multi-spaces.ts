@@ -12,13 +12,10 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'no-multi-spaces',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Disallow multiple spaces',
     },
-
     fixable: 'whitespace',
-
     schema: [
       {
         type: 'object',
@@ -34,35 +31,40 @@ export default createRule<RuleOptions, MessageIds>({
           },
           ignoreEOLComments: {
             type: 'boolean',
-            default: false,
           },
           includeTabs: {
             oneOf: [
               { type: 'boolean' },
               { type: 'string', enum: ['as-multiple-spaces'] },
             ],
-            default: true,
           },
         },
         additionalProperties: false,
       },
     ],
-
+    defaultOptions: [
+      {
+        ignoreEOLComments: false,
+        includeTabs: true,
+      },
+    ],
     messages: {
       multipleSpaces: 'Multiple spaces found before \'{{displayValue}}\'.',
     },
   },
+  create(context, [options]) {
+    const {
+      ignoreEOLComments,
+      exceptions,
+      includeTabs,
+    } = options!
 
-  create(context) {
     const sourceCode = context.sourceCode
-    const options = context.options[0] || {}
-    const ignoreEOLComments = options.ignoreEOLComments
-    const exceptions = Object.assign({ Property: true, ImportAttribute: true }, options.exceptions)
-    const hasExceptions = Object.keys(exceptions).some(key => exceptions[key])
+    const hasExceptions = exceptions && Object.keys(exceptions).some(key => exceptions[key])
 
-    const spacesRe = options.includeTabs === false
+    const spacesRe = includeTabs === false
       ? / {2}/
-      : options.includeTabs === 'as-multiple-spaces'
+      : includeTabs === 'as-multiple-spaces'
         ? /(?:\t| {2})/
         : /[ \t]{2}/
 
@@ -77,7 +79,9 @@ export default createRule<RuleOptions, MessageIds>({
       const value = valueLines[0]
       const formattedValue = `${value.slice(0, 12)}...`
 
-      return valueLines.length === 1 && value.length <= 12 ? value : formattedValue
+      return valueLines.length === 1 && value.length <= 12
+        ? value
+        : formattedValue
     }
 
     return {

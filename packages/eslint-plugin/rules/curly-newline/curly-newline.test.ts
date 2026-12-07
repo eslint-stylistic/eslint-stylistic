@@ -1,8 +1,3 @@
-/**
- * @fileoverview Tests for curly-newline rule.
- * @author Toru Nagashima
- */
-
 import type { InvalidTestCase, TestCaseError, ValidTestCase } from '#test'
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
@@ -13,13 +8,20 @@ const invalid: InvalidTestCase<RuleOptions, MessageIds>[] = []
 
 function test(options: RuleOptions[0], code: string, output?: null | string, ...errors: TestCaseError<MessageIds>[]) {
   if (output === undefined) {
-    valid.push({ code, options: options !== undefined ? [options] : [] })
+    valid.push({
+      code,
+      options: options !== undefined
+        ? [options]
+        : [],
+    })
   }
   else {
     invalid.push({
       code,
       output,
-      options: options !== undefined ? [options] : [],
+      options: options !== undefined
+        ? [options]
+        : [],
       errors,
     })
   }
@@ -43,7 +45,19 @@ test('always', '{\nvoid {foo};void {foo}\n}')
 test('always', '{\nvoid {foo}\nvoid {foo}\n}')
 
 test('always', '{}', '{\n}', { line: 1, column: 1, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 1, column: 2, messageId: 'expectedLinebreakBeforeClosingBrace' })
-test('always', '{void {foo}}', '{\nvoid {foo}\n}', { line: 1, column: 1, endLine: 1, endColumn: 2, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 1, column: 12, endLine: 1, endColumn: 13, messageId: 'expectedLinebreakBeforeClosingBrace' })
+test('always', '{void {foo}}', '{\nvoid {foo}\n}', {
+  line: 1,
+  column: 1,
+  endLine: 1,
+  endColumn: 2,
+  messageId: 'expectedLinebreakAfterOpeningBrace',
+}, {
+  line: 1,
+  column: 12,
+  endLine: 1,
+  endColumn: 13,
+  messageId: 'expectedLinebreakBeforeClosingBrace',
+})
 test('always', '{void {foo};void {foo}}', '{\nvoid {foo};void {foo}\n}', { line: 1, column: 1, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 1, column: 23, messageId: 'expectedLinebreakBeforeClosingBrace' })
 test('always', '{void {foo};\n  void {foo}}', '{\nvoid {foo};\n  void {foo}\n}', { line: 1, column: 1, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 2, column: 13, messageId: 'expectedLinebreakBeforeClosingBrace' })
 test('always', '{void {\n}}', '{\nvoid {\n}\n}', { line: 1, column: 1, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 2, column: 2, messageId: 'expectedLinebreakBeforeClosingBrace' })
@@ -149,7 +163,9 @@ function specializationTest(specialization: SpecializationOption, code: string, 
   invalid.push({
     code: `{\n${code}\n}`,
     output: `{${output ?? code}}`,
-    options: [{ [specialization]: 'always' }],
+    options: [
+      { [specialization]: 'always' },
+    ],
     errors: [
       { line: 1, column: 1, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
       ...output != null
@@ -163,8 +179,7 @@ function specializationTest(specialization: SpecializationOption, code: string, 
   })
 }
 
-test({ BlockStatement: 'always' }, 'for(;;){{}}', 'for(;;){{\n}}', { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 1, column: 10, messageId: 'expectedLinebreakBeforeClosingBrace' },
-)
+test({ BlockStatement: 'always' }, 'for(;;){{}}', 'for(;;){{\n}}', { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 1, column: 10, messageId: 'expectedLinebreakBeforeClosingBrace' })
 specializationTest('IfStatementConsequent', `if(true){}`, `if(true){\n}`, 9, 10)
 specializationTest('IfStatementAlternative', `if(true){}else{}`, `if(true){}else{\n}`, 15, 16)
 specializationTest('DoWhileStatement', `do{}while(true)`, `do{\n}while(true)`, 3, 4)
@@ -188,8 +203,6 @@ specializationTest('Property', `void {_(){}}`, `void {_(){\n}}`, 10, 11)
 specializationTest('ClassBody', `(class {})`, `(class {\n})`, 8, 9)
 specializationTest('StaticBlock', `(class {static{}})`, `(class {static{\n}})`, 15, 16)
 specializationTest('WithStatement', `with({}){}`, `with({}){\n}`, 9, 10)
-specializationTest('TSEnumBody', `enum _{}`, `enum _{\n}`, 7, 8)
-specializationTest('TSInterfaceBody', `interface _{}`, `interface _{\n}`, 12, 13)
 specializationTest('TSModuleBlock', `module _{}`, `module _{\n}`, 9, 10)
 
 run<RuleOptions, MessageIds>({

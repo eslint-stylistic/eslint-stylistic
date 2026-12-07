@@ -33,51 +33,49 @@ export default createRule<RuleOptions, MessageIds>({
                 type: 'string',
                 enum: ['always', 'never', 'off'],
               },
+              modules: {
+                type: 'string',
+                enum: ['always', 'never', 'off'],
+              },
             },
             additionalProperties: false,
           },
         ],
       },
     ],
+    defaultOptions: ['always'],
     messages: {
       unexpectedSpace: 'Unexpected space before opening brace.',
       missingSpace: 'Missing space before opening brace.',
     },
   },
-  defaultOptions: ['always'],
   create(context, [config]) {
     const sourceCode = context.sourceCode
 
-    let alwaysFunctions = true
-    let alwaysKeywords = true
-    let alwaysClasses = true
-    let neverFunctions = false
-    let neverKeywords = false
-    let neverClasses = false
-
-    if (typeof config === 'object') {
-      alwaysFunctions = config.functions === 'always'
-      alwaysKeywords = config.keywords === 'always'
-      alwaysClasses = config.classes === 'always'
-      neverFunctions = config.functions === 'never'
-      neverKeywords = config.keywords === 'never'
-      neverClasses = config.classes === 'never'
-    }
-    else if (config === 'never') {
-      alwaysFunctions = false
-      alwaysKeywords = false
-      alwaysClasses = false
-      neverFunctions = true
-      neverKeywords = true
-      neverClasses = true
-    }
+    const categoryConfig = typeof config === 'string'
+      ? {
+          functions: config,
+          keywords: config,
+          classes: config,
+          modules: config,
+        }
+      : {
+          functions: 'always',
+          keywords: 'always',
+          classes: 'always',
+          modules: 'always',
+          ...config,
+        }
 
     /**
      * Checks whether the given node represents the body of a function.
      * @param node the node to check.
      * @returns `true` if the node is function body.
      */
-    function isFunctionBody(node: ASTNode): node is Tree.BlockStatement {
+    function isFunctionBody(node: ASTNode | Token): node is Tree.BlockStatement {
+      if (!('parent' in node))
+        return false
+
       const parent = node.parent
 
       return (
@@ -101,8 +99,8 @@ export default createRule<RuleOptions, MessageIds>({
         isArrowToken(precedingToken)
         || (
           isKeywordToken(precedingToken)
-          // @ts-expect-error type cast
           && !isFunctionBody(node)
+          && node.type !== 'ClassBody'
         )
         || (
           isColonToken(precedingToken)
@@ -115,28 +113,22 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     function checkPrecedingSpace(node: ASTNode | Token): void {
+      const config = isFunctionBody(node)
+        ? categoryConfig.functions
+        : node.type === 'ClassBody' || node.type === 'TSEnumBody' || node.type === 'TSInterfaceBody'
+          ? categoryConfig.classes
+          : node.type === 'TSModuleBlock'
+            ? categoryConfig.modules
+            : categoryConfig.keywords
+
+      if (config === 'off')
+        return
+
       const precedingToken = sourceCode.getTokenBefore(node)
       if (precedingToken && !isConflicted(precedingToken, node) && isTokenOnSameLine(precedingToken, node)) {
         const hasSpace = sourceCode.isSpaceBetween(precedingToken, node)
 
-        let requireSpace
-        let requireNoSpace
-
-        // @ts-expect-error type cast
-        if (isFunctionBody(node)) {
-          requireSpace = alwaysFunctions
-          requireNoSpace = neverFunctions
-        }
-        else if (node.type === 'ClassBody' || node.type === 'TSEnumBody' || node.type === 'TSInterfaceBody') {
-          requireSpace = alwaysClasses
-          requireNoSpace = neverClasses
-        }
-        else {
-          requireSpace = alwaysKeywords
-          requireNoSpace = neverKeywords
-        }
-
-        if (requireSpace && !hasSpace) {
+        if (config === 'always' && !hasSpace) {
           context.report({
             node,
             messageId: 'missingSpace',
@@ -145,7 +137,7 @@ export default createRule<RuleOptions, MessageIds>({
             },
           })
         }
-        else if (requireNoSpace && hasSpace) {
+        else if (config === 'never' && hasSpace) {
           context.report({
             node,
             messageId: 'unexpectedSpace',
@@ -164,18 +156,15 @@ export default createRule<RuleOptions, MessageIds>({
       BlockStatement: checkPrecedingSpace,
       ClassBody: checkPrecedingSpace,
       SwitchStatement(node) {
-        const cases = node.cases
-        let openingBrace: Token
-
-        if (cases.length > 0)
-          openingBrace = sourceCode.getTokenBefore(cases[0])!
-        else
-          openingBrace = sourceCode.getLastToken(node, 1)!
+        const openingBrace = node.cases.length > 0
+          ? sourceCode.getTokenBefore(node.cases[0])!
+          : sourceCode.getLastToken(node, 1)!
 
         checkPrecedingSpace(openingBrace)
       },
       TSEnumBody: checkPrecedingSpace,
       TSInterfaceBody: checkPrecedingSpace,
+      TSModuleBlock: checkPrecedingSpace,
     }
   },
 })

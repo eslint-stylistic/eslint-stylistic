@@ -1,6 +1,4 @@
 ---
-title: max-statements-per-line
-rule_type: layout
 related_rules:
   - max-depth
   - max-len
@@ -34,7 +32,7 @@ Examples of **incorrect** code for this rule with the default `{ "max": 1 }` opt
 ::: incorrect
 
 ```js
-/*eslint max-statements-per-line: ["error", { "max": 1 }]*/
+/* eslint @stylistic/max-statements-per-line: ["error", { "max": 1 }] */
 
 var bar; var baz;
 if (condition) { bar = 1; }
@@ -52,7 +50,7 @@ Examples of **correct** code for this rule with the default `{ "max": 1 }` optio
 ::: correct
 
 ```js
-/*eslint max-statements-per-line: ["error", { "max": 1 }]*/
+/* eslint @stylistic/max-statements-per-line: ["error", { "max": 1 }] */
 
 var bar, baz;
 if (condition) bar = 1;
@@ -70,7 +68,7 @@ Examples of **incorrect** code for this rule with the `{ "max": 2 }` option:
 ::: incorrect
 
 ```js
-/*eslint max-statements-per-line: ["error", { "max": 2 }]*/
+/* eslint @stylistic/max-statements-per-line: ["error", { "max": 2 }] */
 
 var bar; var baz; var qux;
 if (condition) { bar = 1; } else { baz = 2; }
@@ -88,7 +86,7 @@ Examples of **correct** code for this rule with the `{ "max": 2 }` option:
 ::: correct
 
 ```js
-/*eslint max-statements-per-line: ["error", { "max": 2 }]*/
+/* eslint @stylistic/max-statements-per-line: ["error", { "max": 2 }] */
 
 var bar; var baz;
 if (condition) bar = 1; if (condition) baz = 2;
@@ -110,7 +108,7 @@ Examples of **correct** code for this rule with the `"ignoredNodes"` option:
 ::: correct
 
 ```js
-/*eslint max-statements-per-line: ["error", { "max": 1, "ignoredNodes": ['BreakStatement'] }]*/
+/* eslint @stylistic/max-statements-per-line: ["error", { "max": 1, "ignoredNodes": ['BreakStatement'] }] */
 
 switch (lorem) {
   case ipsum: dolor(); break;

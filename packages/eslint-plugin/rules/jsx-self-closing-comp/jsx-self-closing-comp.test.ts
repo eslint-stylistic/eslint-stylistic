@@ -1,8 +1,3 @@
-/**
- * @fileoverview Prevent extra closing tags for components without children
- * @author Yannick Croissant
- */
-
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
 import { invalids, valids } from '#test/parsers-jsx'
@@ -126,35 +121,51 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var HelloJohn = <Hello name="John"></Hello>;',
-      options: [{ component: false }],
+      options: [
+        { component: false },
+      ],
     },
     {
       code: 'var HelloJohn = <Hello.Compound name="John"></Hello.Compound>;',
-      options: [{ component: false }],
+      options: [
+        { component: false },
+      ],
     },
     {
       code: 'var HelloJohn = <Hello name="John">\n</Hello>;',
-      options: [{ component: false }],
+      options: [
+        { component: false },
+      ],
     },
     {
       code: 'var HelloJohn = <Hello.Compound name="John">\n</Hello.Compound>;',
-      options: [{ component: false }],
+      options: [
+        { component: false },
+      ],
     },
     {
       code: 'var HelloJohn = <Hello name="John"> </Hello>;',
-      options: [{ component: false }],
+      options: [
+        { component: false },
+      ],
     },
     {
       code: 'var HelloJohn = <Hello.Compound name="John"> </Hello.Compound>;',
-      options: [{ component: false }],
+      options: [
+        { component: false },
+      ],
     },
     {
       code: 'var contentContainer = <div className="content" />;',
-      options: [{ html: true }],
+      options: [
+        { html: true },
+      ],
     },
     {
       code: 'var contentContainer = <div className="content"><img src="picture.png" /></div>;',
-      options: [{ html: true }],
+      options: [
+        { html: true },
+      ],
     },
     {
       code: `
@@ -162,7 +173,9 @@ run<RuleOptions, MessageIds>({
           <div className="content" />
         </div>
       `,
-      options: [{ html: true }],
+      options: [
+        { html: true },
+      ],
     },
   ),
 
@@ -170,69 +183,97 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var contentContainer = <div className="content"></div>;',
       output: 'var contentContainer = <div className="content" />;',
-      errors: [{ messageId: 'notSelfClosing' }],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
     },
     {
       code: 'var contentContainer = <div className="content"></div>;',
       output: 'var contentContainer = <div className="content" />;',
       options: [],
-      errors: [{ messageId: 'notSelfClosing' }],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
     },
     {
       code: 'var HelloJohn = <Hello name="John"></Hello>;',
       output: 'var HelloJohn = <Hello name="John" />;',
-      errors: [{ messageId: 'notSelfClosing' }],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
     },
     {
       code: 'var CompoundHelloJohn = <Hello.Compound name="John"></Hello.Compound>;',
       output: 'var CompoundHelloJohn = <Hello.Compound name="John" />;',
-      errors: [{ messageId: 'notSelfClosing' }],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
     },
     {
       code: 'var HelloJohn = <Hello name="John">\n</Hello>;',
       output: 'var HelloJohn = <Hello name="John" />;',
-      errors: [{ messageId: 'notSelfClosing' }],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
     },
     {
       code: 'var HelloJohn = <Hello.Compound name="John">\n</Hello.Compound>;',
       output: 'var HelloJohn = <Hello.Compound name="John" />;',
-      errors: [{ messageId: 'notSelfClosing' }],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
     },
     {
       code: 'var HelloJohn = <Hello name="John"></Hello>;',
       output: 'var HelloJohn = <Hello name="John" />;',
       options: [],
-      errors: [{ messageId: 'notSelfClosing' }],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
     },
     {
       code: 'var HelloJohn = <Hello.Compound name="John"></Hello.Compound>;',
       output: 'var HelloJohn = <Hello.Compound name="John" />;',
       options: [],
-      errors: [{ messageId: 'notSelfClosing' }],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
     },
     {
       code: 'var HelloJohn = <Hello name="John">\n</Hello>;',
       output: 'var HelloJohn = <Hello name="John" />;',
       options: [],
-      errors: [{ messageId: 'notSelfClosing' }],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
     },
     {
       code: 'var HelloJohn = <Hello.Compound name="John">\n</Hello.Compound>;',
       output: 'var HelloJohn = <Hello.Compound name="John" />;',
       options: [],
-      errors: [{ messageId: 'notSelfClosing' }],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
     },
     {
       code: 'var contentContainer = <div className="content"></div>;',
       output: 'var contentContainer = <div className="content" />;',
-      options: [{ html: true }],
-      errors: [{ messageId: 'notSelfClosing' }],
+      options: [
+        { html: true },
+      ],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
     },
     {
       code: 'var contentContainer = <div className="content">\n</div>;',
       output: 'var contentContainer = <div className="content" />;',
-      options: [{ html: true }],
-      errors: [{ messageId: 'notSelfClosing' }],
+      options: [
+        { html: true },
+      ],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
     },
   ),
 })

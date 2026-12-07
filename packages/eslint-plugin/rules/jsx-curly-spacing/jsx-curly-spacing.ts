@@ -1,31 +1,51 @@
-/**
- * @fileoverview Enforce or disallow spaces inside of curly braces in JSX attributes.
- * @author Jamund Ferguson
- * @author Brandyn Bennett
- * @author Michael Ficarra
- * @author Vignesh Anand
- * @author Jamund Ferguson
- * @author Yannick Croissant
- * @author Erik Wendel
- */
-
-import type { ASTNode, RuleFixer, Token, Tree } from '#types'
-import type { BasicConfig, MessageIds, RuleOptions } from './types'
+import type { ASTNode, JSONSchema, RuleFixer, Token } from '#types'
+import type { MessageIds, RuleOptions } from './types'
+import { isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 const SPACING = {
   always: 'always',
   never: 'never',
 } as const
-const SPACING_VALUES = [SPACING.always, SPACING.never]
+const SPACING_VALUES = ['always', 'never']
 
-const messages = {
-  noNewlineAfter: 'There should be no newline after \'{{token}}\'',
-  noNewlineBefore: 'There should be no newline before \'{{token}}\'',
-  noSpaceAfter: 'There should be no space after \'{{token}}\'',
-  noSpaceBefore: 'There should be no space before \'{{token}}\'',
-  spaceNeededAfter: 'A space is required after \'{{token}}\'',
-  spaceNeededBefore: 'A space is required before \'{{token}}\'',
+const BASIC_CONFIG_SCHEMA = {
+  type: 'object',
+  properties: {
+    when: {
+      type: 'string',
+      enum: SPACING_VALUES,
+    },
+    allowMultiline: {
+      type: 'boolean',
+    },
+    spacing: {
+      type: 'object',
+      properties: {
+        objectLiterals: {
+          type: 'string',
+          enum: SPACING_VALUES,
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  additionalProperties: false,
+} satisfies JSONSchema.JSONSchema4ObjectSchema
+
+const BASIC_CONFIG_OR_BOOLEAN_SCHEMA = {
+  anyOf: [
+    BASIC_CONFIG_SCHEMA,
+    {
+      type: 'boolean',
+    },
+  ],
+} satisfies JSONSchema.JSONSchema4AnyOfSchema
+
+type BasicConfig = Pick<Extract<RuleOptions[0], { when?: any }>, keyof typeof BASIC_CONFIG_SCHEMA['properties']>
+
+interface NormalizedConfig extends BasicConfig {
+  objectLiteralSpaces?: 'always' | 'never'
 }
 
 export default createRule<RuleOptions, MessageIds>({
@@ -36,18 +56,29 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce or disallow spaces inside of curly braces in JSX attributes and expressions',
     },
     fixable: 'code',
-
-    messages,
-
     schema: {
-      definitions: {
-        basicConfig: {
-          type: 'object',
-          properties: {
-            when: {
+      type: 'array',
+      items: [
+        {
+          anyOf: [
+            {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                ...BASIC_CONFIG_SCHEMA.properties,
+                attributes: BASIC_CONFIG_OR_BOOLEAN_SCHEMA,
+                children: BASIC_CONFIG_OR_BOOLEAN_SCHEMA,
+              },
+            },
+            {
               type: 'string',
               enum: SPACING_VALUES,
             },
+          ],
+        },
+        {
+          type: 'object',
+          properties: {
             allowMultiline: {
               type: 'boolean',
             },
@@ -59,107 +90,65 @@ export default createRule<RuleOptions, MessageIds>({
                   enum: SPACING_VALUES,
                 },
               },
+              additionalProperties: false,
             },
           },
+          additionalProperties: false,
         },
-        basicConfigOrBoolean: {
-          anyOf: [{
-            $ref: '#/definitions/basicConfig',
-          }, {
-            type: 'boolean',
-          }],
-        },
-      },
-      type: 'array',
-      items: [{
-        anyOf: [{
-          allOf: [{
-            $ref: '#/definitions/basicConfig',
-          }, {
-            type: 'object',
-            properties: {
-              attributes: {
-                $ref: '#/definitions/basicConfigOrBoolean',
-              },
-              children: {
-                $ref: '#/definitions/basicConfigOrBoolean',
-              },
-            },
-          }],
-        }, {
-          type: 'string',
-          enum: SPACING_VALUES,
-        }],
-      }, {
-        type: 'object',
-        properties: {
-          allowMultiline: {
-            type: 'boolean',
-          },
-          spacing: {
-            type: 'object',
-            properties: {
-              objectLiterals: {
-                type: 'string',
-                enum: SPACING_VALUES,
-              },
-            },
-          },
-        },
-        additionalProperties: false,
-      }],
+      ],
+    },
+    defaultOptions: [
+      { when: 'never', allowMultiline: true },
+    ],
+    messages: {
+      noNewlineAfter: 'There should be no newline after \'{{token}}\'',
+      noNewlineBefore: 'There should be no newline before \'{{token}}\'',
+      noSpaceAfter: 'There should be no space after \'{{token}}\'',
+      noSpaceBefore: 'There should be no space before \'{{token}}\'',
+      spaceNeededAfter: 'A space is required after \'{{token}}\'',
+      spaceNeededBefore: 'A space is required before \'{{token}}\'',
     },
   },
+  create(context, [firstOption, secondOption = {}]) {
+    const {
+      when: defaultWhen = 'never',
+      allowMultiline: defaultAllowMultiline = true,
+      spacing: defaultSpacing = {},
+      attributes = true,
+      children = false,
+    } = typeof firstOption === 'string'
+      ? {
+          when: firstOption,
+          ...secondOption,
+        } satisfies BasicConfig
+      : firstOption!
 
-  create(context) {
-    function normalizeConfig(configOrTrue: RuleOptions[0] | true, defaults: BasicConfig, lastPass: boolean = false) {
-      const config = configOrTrue === true ? {} : configOrTrue as NonStringConfig
-      const when = (config as BasicConfig).when || defaults.when
-      const allowMultiline = 'allowMultiline' in config ? config.allowMultiline : defaults.allowMultiline
-      const spacing = (config as BasicConfig).spacing || {}
-      let objectLiteralSpaces = spacing.objectLiterals || defaults.objectLiteralSpaces
-      if (lastPass) {
-        // On the final pass assign the values that should be derived from others if they are still undefined
-        objectLiteralSpaces = objectLiteralSpaces || when
-      }
+    type NonStringConfig = Exclude<RuleOptions[0], undefined | string>
+
+    function normalizeConfig(configOrTrue: NonStringConfig | true): NormalizedConfig {
+      const {
+        when = defaultWhen,
+        allowMultiline = defaultAllowMultiline,
+        spacing = defaultSpacing,
+      } = configOrTrue === true
+        ? {}
+        : configOrTrue
 
       return {
         when,
         allowMultiline,
-        objectLiteralSpaces,
+        objectLiteralSpaces: spacing.objectLiterals ?? when,
       }
     }
 
-    type NonStringConfig = Exclude<RuleOptions[0], undefined | string>
+    const attributesConfig = attributes
+      ? normalizeConfig(attributes)
+      : null
+    const childrenConfig = children
+      ? normalizeConfig(children)
+      : null
 
-    const DEFAULT_WHEN = SPACING.never
-    const DEFAULT_ALLOW_MULTILINE = true
-    const DEFAULT_ATTRIBUTES = true
-    const DEFAULT_CHILDREN = false
-
-    let originalConfig = context.options[0] || {}
-    if (SPACING_VALUES.includes(originalConfig as keyof typeof SPACING))
-      originalConfig = Object.assign({ when: context.options[0] }, context.options[1]) as BasicConfig
-
-    originalConfig = originalConfig as NonStringConfig
-    const defaultConfig = normalizeConfig(originalConfig, {
-      when: DEFAULT_WHEN,
-      allowMultiline: DEFAULT_ALLOW_MULTILINE,
-    })
-    const attributes = 'attributes' in originalConfig ? originalConfig.attributes : DEFAULT_ATTRIBUTES
-    const attributesConfig = attributes ? normalizeConfig(attributes, defaultConfig, true) : null
-    const children = 'children' in originalConfig ? originalConfig.children : DEFAULT_CHILDREN
-    const childrenConfig = children ? normalizeConfig(children, defaultConfig, true) : null
-
-    /**
-     * Determines whether two adjacent tokens have a newline between them.
-     * @param - The left token object.
-     * @param right - The right token object.
-     * @returns Whether or not there is a newline between the tokens.
-     */
-    function isMultiline(left: Tree.Token, right: Tree.Token) {
-      return left.loc.end.line !== right.loc.start.line
-    }
+    const sourceCode = context.sourceCode
 
     /**
      * Trims text of whitespace between two ranges
@@ -170,7 +159,7 @@ export default createRule<RuleOptions, MessageIds>({
      * @param spacing - a spacing value that will optionally add a space to the removed text
      */
     function fixByTrimmingWhitespace(fixer: RuleFixer, fromLoc: number, toLoc: number, mode: string, spacing: string = '') {
-      let replacementText = context.sourceCode.text.slice(fromLoc, toLoc)
+      let replacementText = sourceCode.text.slice(fromLoc, toLoc)
       if (mode === 'start')
         replacementText = replacementText.replace(/^\s+/gm, '')
       else
@@ -191,7 +180,7 @@ export default createRule<RuleOptions, MessageIds>({
      * @param token - The token to use for the report.
      * @param spacing
      */
-    function reportNoBeginningNewline(node: ASTNode, token: Tree.Token, spacing: string) {
+    function reportNoBeginningNewline(node: ASTNode, token: Token, spacing: string) {
       context.report({
         node,
         loc: token.loc.start,
@@ -200,7 +189,7 @@ export default createRule<RuleOptions, MessageIds>({
           token: token.value,
         },
         fix(fixer) {
-          const nextToken = context.sourceCode.getTokenAfter(token)
+          const nextToken = sourceCode.getTokenAfter(token)
           return fixByTrimmingWhitespace(fixer, token.range[1], nextToken!.range[0], 'start', spacing)
         },
       })
@@ -221,7 +210,7 @@ export default createRule<RuleOptions, MessageIds>({
           token: token.value,
         },
         fix(fixer) {
-          const previousToken = context.sourceCode.getTokenBefore(token)
+          const previousToken = sourceCode.getTokenBefore(token)
           return fixByTrimmingWhitespace(fixer, previousToken!.range[1], token.range[0], 'end', spacing)
         },
       })
@@ -241,7 +230,6 @@ export default createRule<RuleOptions, MessageIds>({
           token: token.value,
         },
         fix(fixer) {
-          const sourceCode = context.sourceCode
           const nextToken = sourceCode.getTokenAfter(token)!
           const nextComment = sourceCode.getCommentsAfter(token)
 
@@ -268,7 +256,6 @@ export default createRule<RuleOptions, MessageIds>({
           token: token.value,
         },
         fix(fixer) {
-          const sourceCode = context.sourceCode
           const previousToken = sourceCode.getTokenBefore(token)!
           const previousComment = sourceCode.getCommentsBefore(token)
 
@@ -342,7 +329,6 @@ export default createRule<RuleOptions, MessageIds>({
       if (config === null)
         return
 
-      const sourceCode = context.sourceCode
       const first = sourceCode.getFirstToken(node)!
       const last = sourceCode.getLastToken(node)!
       let second = sourceCode.getTokenAfter(first, { includeComments: true })!
@@ -356,7 +342,9 @@ export default createRule<RuleOptions, MessageIds>({
       if (!penultimate) {
         penultimate = sourceCode.getTokenBefore(last)!
         const trailingComments = sourceCode.getCommentsAfter(penultimate)
-        penultimate = trailingComments ? trailingComments[trailingComments.length - 1] : penultimate
+        penultimate = trailingComments
+          ? trailingComments[trailingComments.length - 1]
+          : penultimate
       }
 
       const isObjectLiteral = first.value === second.value
@@ -364,23 +352,23 @@ export default createRule<RuleOptions, MessageIds>({
       if (spacing === SPACING.always) {
         if (!sourceCode.isSpaceBetween(first, second))
           reportRequiredBeginningSpace(node, first)
-        else if (!config.allowMultiline && isMultiline(first, second))
+        else if (!config.allowMultiline && !isTokenOnSameLine(first, second))
           reportNoBeginningNewline(node, first, spacing)
 
         if (!sourceCode.isSpaceBetween(penultimate, last))
           reportRequiredEndingSpace(node, last)
-        else if (!config.allowMultiline && isMultiline(penultimate, last))
+        else if (!config.allowMultiline && !isTokenOnSameLine(penultimate, last))
           reportNoEndingNewline(node, last, spacing)
       }
       else if (spacing === SPACING.never) {
-        if (isMultiline(first, second)) {
+        if (!isTokenOnSameLine(first, second)) {
           if (!config.allowMultiline)
             reportNoBeginningNewline(node, first, spacing)
         }
         else if (sourceCode.isSpaceBetween(first, second)) {
           reportNoBeginningSpace(node, first)
         }
-        if (isMultiline(penultimate, last)) {
+        if (!isTokenOnSameLine(penultimate, last)) {
           if (!config.allowMultiline)
             reportNoEndingNewline(node, last, spacing)
         }

@@ -11,13 +11,10 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'no-multiple-empty-lines',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Disallow multiple empty lines',
     },
-
     fixable: 'whitespace',
-
     schema: [
       {
         type: 'object',
@@ -39,30 +36,28 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-
+    defaultOptions: [
+      { max: 2 },
+    ],
     messages: {
       blankBeginningOfFile: 'Too many blank lines at the beginning of file. Max of {{max}} allowed.',
       blankEndOfFile: 'Too many blank lines at the end of file. Max of {{max}} allowed.',
       consecutiveBlank: 'More than {{max}} blank {{pluralizedLines}} not allowed.',
     },
   },
-
-  create(context) {
-    // Use options.max or 2 as default
-    let max = 2
-    let maxEOF = max
-    let maxBOF = max
-
-    if (context.options.length && context.options[0]) {
-      max = context.options[0].max
-      maxEOF = typeof context.options[0].maxEOF !== 'undefined' ? context.options[0].maxEOF : max
-      maxBOF = typeof context.options[0].maxBOF !== 'undefined' ? context.options[0].maxBOF : max
-    }
+  create(context, [options]) {
+    const {
+      max,
+      maxEOF = max,
+      maxBOF = max,
+    } = options!
 
     const sourceCode = context.sourceCode
 
     // Swallow the final newline, as some editors add it automatically and we don't want it to cause an issue
-    const allLines = sourceCode.lines[sourceCode.lines.length - 1] === '' ? sourceCode.lines.slice(0, -1) : sourceCode.lines
+    const allLines = sourceCode.lines[sourceCode.lines.length - 1] === ''
+      ? sourceCode.lines.slice(0, -1)
+      : sourceCode.lines
     const templateLiteralLines = new Set()
 
     return {
@@ -114,7 +109,9 @@ export default createRule<RuleOptions, MessageIds>({
                 messageId,
                 data: {
                   max: maxAllowed,
-                  pluralizedLines: maxAllowed === 1 ? 'line' : 'lines',
+                  pluralizedLines: maxAllowed === 1
+                    ? 'line'
+                    : 'lines',
                 },
                 fix(fixer) {
                   const rangeStart = sourceCode.getIndexFromLoc({ line: lastLineNumber + 1, column: 0 })

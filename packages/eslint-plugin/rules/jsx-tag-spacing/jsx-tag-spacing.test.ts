@@ -1,8 +1,3 @@
-/**
- * @fileoverview Tests for jsx-tag-spacing
- * @author Diogo Franco (Kovensky)
- */
-
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
 import { invalids, valids } from '#test/parsers-jsx'
@@ -295,55 +290,73 @@ run<RuleOptions, MessageIds>({
       code: '<App/>',
       output: '<App />',
       options: beforeSelfClosingOptions('always'),
-      errors: [{ messageId: 'beforeSelfCloseNeedSpace' }],
+      errors: [
+        { messageId: 'beforeSelfCloseNeedSpace' },
+      ],
     },
     {
       code: '<App foo/>',
       output: '<App foo />',
       options: beforeSelfClosingOptions('always'),
-      errors: [{ messageId: 'beforeSelfCloseNeedSpace' }],
+      errors: [
+        { messageId: 'beforeSelfCloseNeedSpace' },
+      ],
     },
     {
       code: '<App foo={bar}/>',
       output: '<App foo={bar} />',
       options: beforeSelfClosingOptions('always'),
-      errors: [{ messageId: 'beforeSelfCloseNeedSpace' }],
+      errors: [
+        { messageId: 'beforeSelfCloseNeedSpace' },
+      ],
     },
     {
       code: '<App {...props}/>',
       output: '<App {...props} />',
       options: beforeSelfClosingOptions('always'),
-      errors: [{ messageId: 'beforeSelfCloseNeedSpace' }],
+      errors: [
+        { messageId: 'beforeSelfCloseNeedSpace' },
+      ],
     },
     {
       code: '<App />',
       output: '<App/>',
       options: beforeSelfClosingOptions('never'),
-      errors: [{ messageId: 'beforeSelfCloseNoSpace' }],
+      errors: [
+        { messageId: 'beforeSelfCloseNoSpace' },
+      ],
     },
     {
       code: '<App foo />',
       output: '<App foo/>',
       options: beforeSelfClosingOptions('never'),
-      errors: [{ messageId: 'beforeSelfCloseNoSpace' }],
+      errors: [
+        { messageId: 'beforeSelfCloseNoSpace' },
+      ],
     },
     {
       code: '<App foo={bar} />',
       output: '<App foo={bar}/>',
       options: beforeSelfClosingOptions('never'),
-      errors: [{ messageId: 'beforeSelfCloseNoSpace' }],
+      errors: [
+        { messageId: 'beforeSelfCloseNoSpace' },
+      ],
     },
     {
       code: '<App/>',
       output: '<App />',
       options: beforeSelfClosingOptions('proportional-always'),
-      errors: [{ messageId: 'beforeSelfCloseNeedSpace' }],
+      errors: [
+        { messageId: 'beforeSelfCloseNeedSpace' },
+      ],
     },
     {
       code: '<App foo/>',
       output: '<App foo />',
       options: beforeSelfClosingOptions('proportional-always'),
-      errors: [{ messageId: 'beforeSelfCloseNeedSpace' }],
+      errors: [
+        { messageId: 'beforeSelfCloseNeedSpace' },
+      ],
     },
     {
       code: `
@@ -354,7 +367,9 @@ run<RuleOptions, MessageIds>({
           foo={bar}
 />`,
       options: beforeSelfClosingOptions('proportional-always'),
-      errors: [{ messageId: 'beforeSelfCloseNeedNewline' }],
+      errors: [
+        { messageId: 'beforeSelfCloseNeedNewline' },
+      ],
     },
     {
       code: `
@@ -365,7 +380,9 @@ run<RuleOptions, MessageIds>({
           foo={bar}${' '}
 />`,
       options: beforeSelfClosingOptions('proportional-always'),
-      errors: [{ messageId: 'beforeSelfCloseNeedNewline' }],
+      errors: [
+        { messageId: 'beforeSelfCloseNeedNewline' },
+      ],
     },
     {
       code: `
@@ -384,7 +401,9 @@ run<RuleOptions, MessageIds>({
         </App>
       `,
       options: beforeClosingOptions('proportional-always'),
-      errors: [{ messageId: 'beforeCloseNeedNewline' }],
+      errors: [
+        { messageId: 'beforeCloseNeedNewline' },
+      ],
     },
     {
       code: `
@@ -401,18 +420,24 @@ run<RuleOptions, MessageIds>({
         </App>
       `,
       options: beforeClosingOptions('proportional-always'),
-      errors: [{ messageId: 'beforeCloseNeedNewline' }],
+      errors: [
+        { messageId: 'beforeCloseNeedNewline' },
+      ],
     },
     {
       code: '<App {...props} />',
       output: '<App {...props}/>',
       options: beforeSelfClosingOptions('never'),
-      errors: [{ messageId: 'beforeSelfCloseNoSpace' }],
+      errors: [
+        { messageId: 'beforeSelfCloseNoSpace' },
+      ],
     },
     {
       code: '<App/ >;',
       output: '<App/>;',
-      errors: [{ messageId: 'selfCloseSlashNoSpace' }],
+      errors: [
+        { messageId: 'selfCloseSlashNoSpace' },
+      ],
       options: closingSlashOptions('never'),
     },
     {
@@ -423,13 +448,17 @@ run<RuleOptions, MessageIds>({
       output: `
         <App_selfCloseSlashNoSpace/>
       `,
-      errors: [{ messageId: 'selfCloseSlashNoSpace' }],
+      errors: [
+        { messageId: 'selfCloseSlashNoSpace' },
+      ],
       options: closingSlashOptions('never'),
     },
     {
       code: '<div className="bar">< /div>;',
       output: '<div className="bar"></div>;',
-      errors: [{ messageId: 'closeSlashNoSpace' }],
+      errors: [
+        { messageId: 'closeSlashNoSpace' },
+      ],
       options: closingSlashOptions('never'),
       features: ['no-ts'],
     },
@@ -441,39 +470,51 @@ run<RuleOptions, MessageIds>({
       output: `
         <div className="bar"></div>;
       `,
-      errors: [{ messageId: 'closeSlashNoSpace' }],
+      errors: [
+        { messageId: 'closeSlashNoSpace' },
+      ],
       options: closingSlashOptions('never'),
       features: ['no-ts'],
     },
     {
       code: '<App prop="foo"></App>',
       output: '<App prop="foo">< /App>',
-      errors: [{ messageId: 'closeSlashNeedSpace' }],
+      errors: [
+        { messageId: 'closeSlashNeedSpace' },
+      ],
       options: closingSlashOptions('always'),
       features: ['no-ts'],
     },
     {
       code: '<p/>',
       output: '<p/ >',
-      errors: [{ messageId: 'selfCloseSlashNeedSpace' }],
+      errors: [
+        { messageId: 'selfCloseSlashNeedSpace' },
+      ],
       options: closingSlashOptions('always'),
     },
     {
       code: '< App/>',
       output: '<App/>',
-      errors: [{ messageId: 'afterOpenNoSpace' }],
+      errors: [
+        { messageId: 'afterOpenNoSpace' },
+      ],
       options: afterOpeningOptions('never'),
     },
     {
       code: '< App></App>',
       output: '<App></App>',
-      errors: [{ messageId: 'afterOpenNoSpace' }],
+      errors: [
+        { messageId: 'afterOpenNoSpace' },
+      ],
       options: afterOpeningOptions('never'),
     },
     {
       code: '<App></ App>',
       output: '<App></App>',
-      errors: [{ messageId: 'afterOpenNoSpace' }],
+      errors: [
+        { messageId: 'afterOpenNoSpace' },
+      ],
       options: afterOpeningOptions('never'),
     },
     {
@@ -493,19 +534,25 @@ run<RuleOptions, MessageIds>({
       output: `
         <App1/>
       `,
-      errors: [{ messageId: 'afterOpenNoSpace' }],
+      errors: [
+        { messageId: 'afterOpenNoSpace' },
+      ],
       options: afterOpeningOptions('never'),
     },
     {
       code: '<App2></ App2>',
       output: '< App2></ App2>',
-      errors: [{ messageId: 'afterOpenNeedSpace' }],
+      errors: [
+        { messageId: 'afterOpenNeedSpace' },
+      ],
       options: afterOpeningOptions('always'),
     },
     {
       code: '< App3></App3>',
       output: '< App3></ App3>',
-      errors: [{ messageId: 'afterOpenNeedSpace' }],
+      errors: [
+        { messageId: 'afterOpenNeedSpace' },
+      ],
       options: afterOpeningOptions('always'),
     },
     {
@@ -520,25 +567,33 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App5/>',
       output: '< App5/>',
-      errors: [{ messageId: 'afterOpenNeedSpace' }],
+      errors: [
+        { messageId: 'afterOpenNeedSpace' },
+      ],
       options: afterOpeningOptions('always'),
     },
     {
       code: '< App6/>',
       output: '<App6/>',
-      errors: [{ messageId: 'afterOpenNoSpace' }],
+      errors: [
+        { messageId: 'afterOpenNoSpace' },
+      ],
       options: afterOpeningOptions('allow-multiline'),
     },
     {
       code: '<App7 ></App7>',
       output: '<App7></App7>',
-      errors: [{ messageId: 'beforeCloseNoSpace' }],
+      errors: [
+        { messageId: 'beforeCloseNoSpace' },
+      ],
       options: beforeClosingOptions('never'),
     },
     {
       code: '<App8></App8 >',
       output: '<App8></App8>',
-      errors: [{ messageId: 'beforeCloseNoSpace' }],
+      errors: [
+        { messageId: 'beforeCloseNoSpace' },
+      ],
       options: beforeClosingOptions('never'),
     },
     {
@@ -554,19 +609,25 @@ run<RuleOptions, MessageIds>({
         >
         </App9>
       `,
-      errors: [{ messageId: 'beforeCloseNoSpace' }],
+      errors: [
+        { messageId: 'beforeCloseNoSpace' },
+      ],
       options: beforeClosingOptions('never'),
     },
     {
       code: '<App10></App10 >',
       output: '<App10 ></App10 >',
-      errors: [{ messageId: 'beforeCloseNeedSpace' }],
+      errors: [
+        { messageId: 'beforeCloseNeedSpace' },
+      ],
       options: beforeClosingOptions('always'),
     },
     {
       code: '<App11 ></App11>',
       output: '<App11 ></App11 >',
-      errors: [{ messageId: 'beforeCloseNeedSpace' }],
+      errors: [
+        { messageId: 'beforeCloseNeedSpace' },
+      ],
       options: beforeClosingOptions('always'),
     },
     {
@@ -582,7 +643,9 @@ run<RuleOptions, MessageIds>({
         >
         </App12 >
       `,
-      errors: [{ messageId: 'beforeCloseNeedSpace' }],
+      errors: [
+        { messageId: 'beforeCloseNeedSpace' },
+      ],
       options: beforeClosingOptions('always'),
     },
   ),

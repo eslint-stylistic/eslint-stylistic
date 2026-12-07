@@ -1,16 +1,8 @@
-/**
- * @fileoverview Enforce line breaks before and after JSX elements when they are used as arguments to a function
- * @author Riri
- */
-
 import type { ASTNode, RuleContext, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
+import { isSingleLine, isTokenOnSameLine } from '#utils/ast'
 import { isJSX } from '#utils/ast/jsx'
 import { createRule } from '#utils/create-rule'
-
-const messages = {
-  missingLineBreak: 'Missing line break around JSX',
-}
 
 function endWithComma(context: RuleContext<any, any>, node: ASTNode) {
   const sourceCode = context.sourceCode
@@ -24,28 +16,26 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'jsx-function-call-newline',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce line breaks before and after JSX elements when they are used as arguments to a function.',
     },
-
     fixable: 'whitespace',
-
-    messages,
-
-    schema: [{
-      type: 'string',
-      enum: ['always', 'multiline'],
-    }],
+    schema: [
+      {
+        type: 'string',
+        enum: ['always', 'multiline'],
+      },
+    ],
+    defaultOptions: ['multiline'],
+    messages: {
+      missingLineBreak: 'Missing line break around JSX',
+    },
   },
-
-  create(context) {
-    const option = context.options[0] || 'multiline'
-
+  create(context, [option]) {
     function needsOpeningNewLine(node: ASTNode) {
       const previousToken = context.sourceCode.getTokenBefore(node)!
 
-      if (previousToken.loc.end.line === node.loc.start.line)
+      if (isTokenOnSameLine(previousToken, node))
         return true
 
       return false
@@ -63,17 +53,13 @@ export default createRule<RuleOptions, MessageIds>({
       return false
     }
 
-    function isMultilines(node: ASTNode) {
-      return node.loc.start.line !== node.loc.end.line
-    }
-
     function check(node: ASTNode | null) {
       if (!node || !isJSX(node))
         return
 
       const sourceCode = context.sourceCode
 
-      if (option === 'always' || isMultilines(node)) {
+      if (option === 'always' || !isSingleLine(node)) {
         const needsOpening = needsOpeningNewLine(node)
         const needsClosing = needsClosingNewLine(node)
         if (needsOpening || needsClosing) {

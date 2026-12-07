@@ -1,11 +1,10 @@
 import type { ASTNode, Token } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { isSemicolonToken, isTokenOnSameLine } from '#utils/ast'
+import { AST_NODE_TYPES, isSemicolonToken, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
-import { AST_NODE_TYPES } from '@typescript-eslint/utils'
 
 type NodeTest = (
-  node: ASTNode
+  node: ASTNode,
 ) => boolean
 
 interface NodeTestObject {
@@ -17,9 +16,15 @@ interface NodeTestObject {
  * @private
  */
 const ClassMemberTypes: Record<string, NodeTestObject> = {
-  '*': { test: () => true },
-  'field': { test: node => node.type === 'PropertyDefinition' },
-  'method': { test: node => node.type === 'MethodDefinition' },
+  '*': {
+    test: () => true,
+  },
+  'field': {
+    test: node => node.type === 'PropertyDefinition',
+  },
+  'method': {
+    test: node => node.type === 'MethodDefinition',
+  },
 }
 
 export default createRule<RuleOptions, MessageIds>({
@@ -41,9 +46,18 @@ export default createRule<RuleOptions, MessageIds>({
                 items: {
                   type: 'object',
                   properties: {
-                    blankLine: { type: 'string', enum: ['always', 'never'] },
-                    prev: { type: 'string', enum: ['method', 'field', '*'] },
-                    next: { type: 'string', enum: ['method', 'field', '*'] },
+                    blankLine: {
+                      type: 'string',
+                      enum: ['always', 'never'],
+                    },
+                    prev: {
+                      type: 'string',
+                      enum: ['method', 'field', '*'],
+                    },
+                    next: {
+                      type: 'string',
+                      enum: ['method', 'field', '*'],
+                    },
                   },
                   additionalProperties: false,
                   required: ['blankLine', 'prev', 'next'],
@@ -65,14 +79,19 @@ export default createRule<RuleOptions, MessageIds>({
         properties: {
           exceptAfterSingleLine: {
             type: 'boolean',
-            default: false,
           },
           exceptAfterOverload: {
             type: 'boolean',
-            default: true,
           },
         },
         additionalProperties: false,
+      },
+    ],
+    defaultOptions: [
+      'always',
+      {
+        exceptAfterOverload: true,
+        exceptAfterSingleLine: false,
       },
     ],
     messages: {
@@ -80,20 +99,22 @@ export default createRule<RuleOptions, MessageIds>({
       always: 'Expected blank line between class members.',
     },
   },
-  defaultOptions: [
-    'always',
-    {
-      exceptAfterOverload: true,
-      exceptAfterSingleLine: false,
-    },
-  ],
   create(context, [firstOption, secondOption]) {
-    const options: RuleOptions = []
+    const configureList = typeof firstOption === 'object'
+      ? firstOption.enforce
+      : [
+          { blankLine: firstOption, prev: '*', next: '*' },
+        ]
+    const { exceptAfterSingleLine } = secondOption!
+    const exceptAfterOverload
+      = secondOption?.exceptAfterOverload && (
+        firstOption === 'always'
+        || (
+          typeof firstOption !== 'string'
+          && firstOption?.enforce.some(({ blankLine, prev, next }) => blankLine === 'always' && prev !== 'field' && next !== 'field')
+        )
+      )
 
-    options[0] = context.options[0] || 'always'
-    options[1] = context.options[1] || { exceptAfterSingleLine: false }
-
-    const configureList = typeof options[0] === 'object' ? options[0].enforce : [{ blankLine: options[0], prev: '*', next: '*' }]
     const sourceCode = context.sourceCode
 
     /**
@@ -127,8 +148,8 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function getBoundaryTokens(curNode: ASTNode, nextNode: ASTNode) {
       const lastToken = sourceCode.getLastToken(curNode)!
-      const prevToken = sourceCode.getTokenBefore(lastToken)
-      const nextToken = sourceCode.getFirstToken(nextNode) // skip possible lone `;` between nodes
+      const prevToken = sourceCode.getTokenBefore(lastToken)!
+      const nextToken = sourceCode.getFirstToken(nextNode)! // skip possible lone `;` between nodes
 
       const isSemicolonLessStyle = (
         isSemicolonToken(lastToken)
@@ -205,23 +226,14 @@ export default createRule<RuleOptions, MessageIds>({
       for (let i = configureList.length - 1; i >= 0; --i) {
         const configure = configureList[i]
         const matched
-                        = match(prevNode, configure.prev)
-                          && match(nextNode, configure.next)
+          = match(prevNode, configure.prev)
+            && match(nextNode, configure.next)
 
         if (matched)
           return configure.blankLine
       }
       return null
     }
-
-    const exceptAfterOverload
-      = secondOption?.exceptAfterOverload && (
-        firstOption === 'always'
-        || (
-          typeof firstOption !== 'string'
-          && firstOption?.enforce.some(({ blankLine, prev, next }) => blankLine === 'always' && prev !== 'field' && next !== 'field')
-        )
-      )
 
     function isOverload(node: ASTNode): boolean {
       return (
@@ -238,10 +250,10 @@ export default createRule<RuleOptions, MessageIds>({
           : node.body
 
         for (let i = 0; i < body.length - 1; i++) {
-          const curFirst = sourceCode.getFirstToken(body[i])
+          const curFirst = sourceCode.getFirstToken(body[i])!
           const { curLast, nextFirst } = getBoundaryTokens(body[i], body[i + 1])
           const isMulti = !isTokenOnSameLine(curFirst, curLast)
-          const skip = !isMulti && options[1]!.exceptAfterSingleLine
+          const skip = !isMulti && exceptAfterSingleLine
           const beforePadding = findLastConsecutiveTokenAfter(curLast!, nextFirst!, 1)
           const afterPadding = findFirstConsecutiveTokenBefore(nextFirst!, curLast!, 1)
           const isPadded = afterPadding.loc.start.line - beforePadding.loc.end.line > 1

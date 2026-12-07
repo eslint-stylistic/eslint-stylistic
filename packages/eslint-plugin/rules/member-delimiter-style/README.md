@@ -6,7 +6,6 @@ description: Require a specific member delimiter style for interfaces and type l
 
 TypeScript allows three delimiters between members in interfaces and type aliases:
 
-<!-- prettier-ignore -->
 ```ts
 interface Foo {
     // Semicolons (default, preferred in TypeScript):
@@ -109,7 +108,7 @@ Examples of code for this rule with the default config:
 ::: incorrect
 
 ```ts
-/*eslint @stylistic/member-delimiter-style: "error"*/
+/* eslint @stylistic/member-delimiter-style: "error" */
 
 // missing semicolon delimiter
 interface Foo {
@@ -141,7 +140,7 @@ type FooBar = { name: string; greet(): string; }
 ::: correct
 
 ```ts
-/*eslint @stylistic/member-delimiter-style: "error"*/
+/* eslint @stylistic/member-delimiter-style: "error" */
 
 interface Foo {
     name: string;
