@@ -4,7 +4,6 @@ import {
   AST_NODE_TYPES,
   canTokensBeAdjacent,
   getStaticPropertyName,
-  getSurroundingParens,
   isClosingParenToken,
   isDecimalInteger,
   isJSDocComment,
@@ -684,8 +683,9 @@ export default createRule<RuleOptions, MessageIds>({
       let leftParenToken = sourceCode.getTokenBefore(node)!
       let rightParenToken = sourceCode.getTokenAfter(node)!
 
-      if (isIIFE(node) && !('callee' in node && isParenthesised(node.callee)))
-        return
+      if (!isParenthesisedTwice(node)) {
+        if (tokensToIgnore.has(sourceCode.getFirstToken(node)!))
+          return
 
         if (isIIFE(node) && !('callee' in node && isParenthesised(node.callee)))
           return
@@ -699,8 +699,6 @@ export default createRule<RuleOptions, MessageIds>({
         rightParenToken = sourceCode.getTokenAfter(rightParenToken, isClosingParenToken)!
         parenLayers++
       }
-
-      const [leftParenToken, rightParenToken] = parens
 
       /**
        * Finishes reporting

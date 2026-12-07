@@ -5,7 +5,7 @@
 
 import type { ASTNode, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { getStaticPropertyName, getSurroundingParens, skipChainExpression } from '#utils/ast'
+import { getStaticPropertyName, isParenthesised, isParenthesized, skipChainExpression } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 /**
@@ -64,7 +64,7 @@ export default createRule<RuleOptions, MessageIds>({
      * @private
      */
     function isWrappedInAnyParens(node: ASTNode) {
-      return getSurroundingParens(node, sourceCode) != null
+      return isParenthesised(sourceCode, node)
     }
 
     /**

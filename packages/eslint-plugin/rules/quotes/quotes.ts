@@ -158,7 +158,7 @@ export default createRule<RuleOptions, MessageIds>({
         node.type === 'ExpressionStatement'
         && node.expression.type === 'Literal'
         && typeof node.expression.value === 'string'
-        && getSurroundingParens(node.expression, sourceCode) == null
+        && !isParenthesised(sourceCode, node.expression)
       )
     }
 
@@ -208,7 +208,7 @@ export default createRule<RuleOptions, MessageIds>({
       switch (parent.type) {
         // Directive Prologues.
         case AST_NODE_TYPES.ExpressionStatement:
-          return getSurroundingParens(node, sourceCode) == null && isExpressionInOrJustAfterDirectivePrologue(node)
+          return !isParenthesised(sourceCode, node) && isExpressionInOrJustAfterDirectivePrologue(node)
 
           // LiteralPropertyName.
         case AST_NODE_TYPES.Property:
@@ -346,7 +346,7 @@ export default createRule<RuleOptions, MessageIds>({
             description: settings.description,
           },
           fix(fixer) {
-            if (isTopLevelExpressionStatement(node.parent) && getSurroundingParens(node, sourceCode) == null) {
+            if (isTopLevelExpressionStatement(node.parent) && !isParenthesised(sourceCode, node)) {
               /**
                * TemplateLiterals aren't actually directives, but fixing them might turn
                * them into directives and change the behavior of the code.

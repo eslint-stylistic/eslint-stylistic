@@ -10,6 +10,7 @@ import {
   isClosingBraceToken,
   isFunction,
   isNotSemicolonToken,
+  isParenthesized,
   isSemicolonToken,
   isSingleLine,
   isTokenOnSameLine,
