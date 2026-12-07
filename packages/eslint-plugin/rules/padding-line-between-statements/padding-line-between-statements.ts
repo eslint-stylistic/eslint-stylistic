@@ -560,6 +560,10 @@ const StatementTypes: Record<string, NodeTestObject> = {
     'interface',
   ),
   'function-overload': newNodeTypeTester(AST_NODE_TYPES.TSDeclareFunction),
+
+  'declare': {
+    test: node => 'declare' in node && node.declare === true,
+  },
   ...Object.fromEntries(
     Object.entries(MaybeMultilineStatementType)
       .flatMap(([key, value]) => [

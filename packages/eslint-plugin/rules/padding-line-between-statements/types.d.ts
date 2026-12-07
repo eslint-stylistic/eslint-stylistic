@@ -39,6 +39,7 @@ export type StatementType =
   | 'enum'
   | 'interface'
   | 'function-overload'
+  | 'declare'
   | 'block-like'
   | 'singleline-block-like'
   | 'multiline-block-like'
