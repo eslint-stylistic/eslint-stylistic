@@ -3006,7 +3006,7 @@ run<RuleOptions, MessageIds>({
         foo();
         // Line
         /* multiline
-          Line */
+         Line */
         bar();
         // trailing comment
       `,
@@ -3205,7 +3205,7 @@ run<RuleOptions, MessageIds>({
             bar();
           case closed:
             /* multiline comment
-            */
+             */
         }
       `,
       options: [
@@ -7580,6 +7580,55 @@ run<RuleOptions, MessageIds>({
               from: "foo"
           };
     `,
+    {
+      code: $`
+        const a = {
+          /*
+           * comment
+           */
+        }
+      `,
+      options: [2],
+    },
+    {
+      code: $`
+        /**
+         * Desc
+         *
+         * @param {{
+          foo: Bar,
+          bar: Baz
+         * }} foo
+         *
+         */
+        function quux (foo) {
+        
+        }
+      `,
+    },
+    {
+      code: $`
+        const a = {
+        \t/*
+        \t * multiline
+        \t comment
+        
+        \t */
+        }
+      `,
+      options: ['tab'],
+    },
+    {
+      code: $`
+        const obj = {
+          /**
+           * jsdoc
+           */
+          handler() {}
+        }
+      `,
+      options: [2],
+    },
   ],
 
   invalid: [
@@ -16170,6 +16219,78 @@ run<RuleOptions, MessageIds>({
         [5, 3, '8 spaces'],
         [6, 2, '6 spaces'],
       ]),
+    },
+    {
+      code: $`
+        function a() {
+            /**
+           *  comment
+                  */
+        }
+      `,
+      output: $`
+        function a() {
+          /**
+           *  comment
+           */
+        }
+      `,
+      options: [2],
+    },
+    {
+      code: $`
+        function d() {
+          /*
+                \\/*
+                            * comment
+                            *\\/
+        */
+        }
+      `,
+      output: $`
+        function d() {
+          /*
+                \\/*
+           * comment
+           *\\/
+           */
+        }
+      `,
+      options: [2],
+    },
+    {
+      code: $`
+        function e() {
+            /*
+                comment
+          */
+        }
+      `,
+      output: $`
+        function e() {
+        \t/*
+        \t        comment
+        \t */
+        }
+      `,
+      options: ['tab'],
+    },
+    {
+      code: $`
+        function e() {
+        \t\t/*
+        comment
+        */
+        }
+      `,
+      output: $`
+        function e() {
+        \t/*
+        \t comment
+        \t */
+        }
+      `,
+      options: ['tab'],
     },
   ],
 })
