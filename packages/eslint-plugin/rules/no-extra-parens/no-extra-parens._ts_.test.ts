@@ -68,6 +68,22 @@ run<RuleOptions, MessageIds>({
       parserOptions: { sourceType: 'script' },
     },
     {
+      code: 'for ((let.a) as T;;) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: 'for ((let(a)) satisfies T;;) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: 'for ((let) as T in a) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: 'for ((let.a) satisfies T in b) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
       code: $`
         const x = (
           a + b

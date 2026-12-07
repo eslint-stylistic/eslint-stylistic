@@ -953,6 +953,22 @@ export default createRule<RuleOptions, MessageIds>({
       })
     }
 
+    /**
+     * Determines whether the `let` that starts a `for` head is inside a type assertion. Only the TypeScript
+     * parser accepts type assertions, and it reads any `for` head that starts with `let` as a declaration.
+     * @param letToken The `let` token.
+     * @param head The `for` head expression.
+     * @returns True if the `let` is inside a type assertion.
+     * @private
+     */
+    function isLetInTypeAssertion(letToken: Token, head: ASTNode) {
+      let node = sourceCode.getNodeByRangeIndex(letToken.range[0])!
+      while (node !== head && !isTypeAssertion(node))
+        node = node.parent!
+
+      return isTypeAssertion(node)
+    }
+
     function checkTypeAssertionOperand(node: Tree.TSAsExpression | Tree.TSSatisfiesExpression) {
       if (
         hasExcessParensWithPrecedence(node.expression, PRECEDENCE_OF_RELATIONAL_EXPR)
@@ -1085,11 +1101,12 @@ export default createRule<RuleOptions, MessageIds>({
 
           if (
             firstLeftToken.value === 'let'
-            && isOpeningBracketToken(
-              sourceCode.getTokenAfter(firstLeftToken, isNotClosingParenToken)!,
+            && (
+              isOpeningBracketToken(sourceCode.getTokenAfter(firstLeftToken, isNotClosingParenToken)!)
+              || isLetInTypeAssertion(firstLeftToken, node.left)
             )
           ) {
-            // ForInStatement#left expression cannot start with `let[`.
+            // ForInStatement#left expression cannot start with `let[`, or with `let` in TypeScript.
             tokensToIgnore.add(firstLeftToken)
           }
         }
@@ -1129,9 +1146,12 @@ export default createRule<RuleOptions, MessageIds>({
 
             if (
               firstToken.value === 'let'
-              && ['[', 'as', 'satisfies'].includes(sourceCode.getTokenAfter(firstToken, isNotClosingParenToken)!.value)
+              && (
+                isOpeningBracketToken(sourceCode.getTokenAfter(firstToken, isNotClosingParenToken)!)
+                || isLetInTypeAssertion(firstToken, node.init)
+              )
             ) {
-              // ForStatement#init expression cannot start with `let[`, `let as` or `let satisfies`.
+              // ForStatement#init expression cannot start with `let[`, or with `let` in TypeScript.
               tokensToIgnore.add(firstToken)
             }
           }
