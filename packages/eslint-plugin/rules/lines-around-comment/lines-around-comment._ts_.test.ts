@@ -384,7 +384,12 @@ interface A {
           foo: string;
         }
       `,
-      options: [{ beforeBlockComment: true, allowGroupStart: ['{'] }],
+      options: [
+        {
+          beforeBlockComment: true,
+          allowGroupStart: ['{'],
+        },
+      ],
     },
     {
       code: $`
@@ -393,7 +398,12 @@ interface A {
           foo: string;
         }
       `,
-      options: [{ beforeLineComment: true, allowGroupStart: ['{'] }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowGroupStart: ['{'],
+        },
+      ],
     },
     {
       code: $`
@@ -402,7 +412,13 @@ interface A {
           foo: string;
         }
       `,
-      options: [{ beforeBlockComment: true, allowInterfaceStart: true, allowGroupStart: ['{'] }],
+      options: [
+        {
+          beforeBlockComment: true,
+          allowInterfaceStart: true,
+          allowGroupStart: ['{'],
+        },
+      ],
     },
     {
       code: $`
@@ -414,7 +430,12 @@ interface A {
           secondParam,
         ) => {}
       `,
-      options: [{ beforeBlockComment: true, allowGroupStart: ['('] }],
+      options: [
+        {
+          beforeBlockComment: true,
+          allowGroupStart: ['('],
+        },
+      ],
     },
     {
       code: $`
@@ -425,7 +446,12 @@ interface A {
           filename: string | null;
         };
       `,
-      options: [{ beforeBlockComment: true, allowGroupStart: ['{'] }],
+      options: [
+        {
+          beforeBlockComment: true,
+          allowGroupStart: ['{'],
+        },
+      ],
     },
     {
       code: $`
@@ -434,7 +460,12 @@ interface A {
           filename: string | null;
         };
       `,
-      options: [{ beforeLineComment: true, allowGroupStart: ['{'] }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowGroupStart: ['{'],
+        },
+      ],
     },
     {
       code: $`
@@ -443,7 +474,13 @@ interface A {
           filename: string | null;
         };
       `,
-      options: [{ beforeLineComment: true, allowEnumStart: true, allowGroupStart: ['{'] }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowEnumStart: true,
+          allowGroupStart: ['{'],
+        },
+      ],
     },
     {
       code: $`
@@ -454,7 +491,12 @@ interface A {
           }
         }
       `,
-      options: [{ beforeLineComment: true, allowGroupStart: ['{'] }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowGroupStart: ['{'],
+        },
+      ],
     },
     {
       code: $`
@@ -466,7 +508,12 @@ interface A {
           Green = 2,
         }
       `,
-      options: [{ beforeLineComment: true, allowGroupStart: ['{'] }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowGroupStart: ['{'],
+        },
+      ],
     },
   ],
   invalid: [

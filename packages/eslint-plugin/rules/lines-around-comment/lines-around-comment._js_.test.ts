@@ -1302,7 +1302,12 @@ run<RuleOptions, MessageIds>({
           || pattern.test(url)
         ) {}
       `,
-      options: [{ beforeLineComment: true, allowGroupStart: ['('] }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowGroupStart: ['('],
+        },
+      ],
     },
     {
       code: $`
@@ -1314,7 +1319,12 @@ run<RuleOptions, MessageIds>({
           secondItem,
         ]
       `,
-      options: [{ beforeLineComment: true, allowGroupStart: ['['] }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowGroupStart: ['['],
+        },
+      ],
     },
     {
       code: $`
@@ -1323,7 +1333,12 @@ run<RuleOptions, MessageIds>({
           // Comment describing the first item
         ]
       `,
-      options: [{ afterLineComment: true, allowGroupEnd: [']'] }],
+      options: [
+        {
+          afterLineComment: true,
+          allowGroupEnd: [']'],
+        },
+      ],
     },
     {
       code: `
@@ -1333,7 +1348,12 @@ run<RuleOptions, MessageIds>({
           /* block comment at object-like end */
         } = {};
       `,
-      options: [{ afterBlockComment: true, allowGroupEnd: ['}'] }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowGroupEnd: ['}'],
+        },
+      ],
     },
     {
       code: $`
@@ -1345,7 +1365,12 @@ run<RuleOptions, MessageIds>({
           secondParam,
         ) => {}
       `,
-      options: [{ beforeLineComment: true, allowGroupStart: ['('] }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowGroupStart: ['('],
+        },
+      ],
     },
     {
       code: $`
@@ -1354,7 +1379,12 @@ run<RuleOptions, MessageIds>({
           // Comment describing the second parameter
         ) => {}
       `,
-      options: [{ afterLineComment: true, allowGroupEnd: [')'] }],
+      options: [
+        {
+          afterLineComment: true,
+          allowGroupEnd: [')'],
+        },
+      ],
     },
     {
       code: `
@@ -1368,7 +1398,12 @@ run<RuleOptions, MessageIds>({
           )
         }
       `,
-      options: [{ beforeLineComment: true, allowGroupStart: ['('] }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowGroupStart: ['('],
+        },
+      ],
     },
   ],
 

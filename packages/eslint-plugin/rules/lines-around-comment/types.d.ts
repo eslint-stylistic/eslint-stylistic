@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: 7ZOKN86HWNMa1S0dgsc6qdcHfKhGOwmb9W60zIwjHMo */
+/* @checksum: vmijWI_SbLKm99-sEvi6FxMPKgZYS_KGjz6qaMpMrcc */
 
 export interface LinesAroundCommentSchema0 {
   beforeBlockComment?: boolean
