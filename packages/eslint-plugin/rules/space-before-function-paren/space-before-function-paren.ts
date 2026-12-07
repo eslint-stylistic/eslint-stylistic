@@ -45,17 +45,27 @@ export default createRule<RuleOptions, MessageIds>({
         ],
       },
     ],
+    defaultOptions: ['always'],
     messages: {
       unexpectedSpace: 'Unexpected space before function parentheses.',
       missingSpace: 'Missing space before function parentheses.',
     },
   },
-  defaultOptions: ['always'],
-
-  create(context, [firstOption]) {
+  create(context, [options]) {
     const sourceCode = context.sourceCode
-    const baseConfig = typeof firstOption === 'string' ? firstOption : 'always'
-    const overrideConfig = typeof firstOption === 'object' ? firstOption : {}
+    const {
+      asyncArrow = 'always',
+      anonymous = 'always',
+      named = 'always',
+      catch: catchOption = 'always',
+    } = typeof options === 'string'
+      ? {
+          asyncArrow: options,
+          anonymous: options,
+          named: options,
+          catch: options,
+        }
+      : options!
 
     /**
      * Determines whether a function has a name.
@@ -104,15 +114,15 @@ export default createRule<RuleOptions, MessageIds>({
           node.async
           && isOpeningParenToken(sourceCode.getFirstToken(node, { skip: 1 })!)
         ) {
-          return overrideConfig.asyncArrow ?? baseConfig
+          return asyncArrow
         }
       }
       else if (isNamedFunction(node)) {
-        return overrideConfig.named ?? baseConfig
+        return named
       }
       // `generator-star-spacing` should warn anonymous generators. E.g. `function* () {}`
       else if (!node.generator) {
-        return overrideConfig.anonymous ?? baseConfig
+        return anonymous
       }
 
       return 'ignore'
@@ -135,7 +145,11 @@ export default createRule<RuleOptions, MessageIds>({
       if (functionConfig === 'ignore')
         return
 
-      if (functionConfig === 'always' && node.typeParameters && !node.id)
+      // For anonymous function expressions and arrow functions with type parameters, don't enforce
+      // a space between the type parameters' `>` and the `(` — `always` would otherwise demand one
+      // in a stylistically unusual location. Methods are named via their parent (MethodDefinition
+      // etc.), which `isNamedFunction` already accounts for.
+      if (functionConfig === 'always' && node.typeParameters && !isNamedFunction(node))
         return
 
       let leftToken: Token
@@ -208,9 +222,9 @@ export default createRule<RuleOptions, MessageIds>({
         if (!node.param)
           return
 
-        const option = overrideConfig.catch ?? baseConfig
+        const option = catchOption
 
-        if (option === 'ignore')
+        if (catchOption === 'ignore')
           return
 
         const rightToken = sourceCode.getFirstToken(node, isOpeningParenToken)!

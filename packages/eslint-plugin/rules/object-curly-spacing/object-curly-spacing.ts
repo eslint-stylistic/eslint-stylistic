@@ -2,15 +2,26 @@ import type { ASTNode, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import {
   AST_NODE_TYPES,
-  AST_TOKEN_TYPES,
   isClosingBraceToken,
   isClosingBracketToken,
+  isCommentToken,
   isOpeningBraceToken,
   isTokenOnSameLine,
 } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
-const SUPPORTED_NODES = ['ObjectPattern', 'ObjectExpression', 'ImportDeclaration', 'ImportAttributes', 'ExportNamedDeclaration', 'ExportAllDeclaration', 'TSMappedType', 'TSTypeLiteral', 'TSInterfaceBody', 'TSEnumBody'] as const
+const SUPPORTED_NODES = [
+  'ObjectPattern',
+  'ObjectExpression',
+  'ImportDeclaration',
+  'ImportAttributes',
+  'ExportNamedDeclaration',
+  'ExportAllDeclaration',
+  'TSMappedType',
+  'TSTypeLiteral',
+  'TSInterfaceBody',
+  'TSEnumBody',
+] as const
 
 type SupportedNodeTypes = typeof SUPPORTED_NODES[number]
 type SupportedNodes = Extract<ASTNode, { type: SupportedNodeTypes }>
@@ -23,6 +34,16 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce consistent spacing inside braces',
     },
     fixable: 'whitespace',
+    deprecated: {
+      message: 'This rule is deprecated and replaced by list-style.',
+      replacedBy: [
+        {
+          plugin: { name: '@stylistic' },
+          rule: { name: 'list-style' },
+        },
+      ],
+      deprecatedSince: '6.0.0',
+    },
     schema: [
       {
         type: 'string',
@@ -58,6 +79,7 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
+    defaultOptions: ['never'],
     messages: {
       requireSpaceBefore: 'A space is required before \'{{token}}\'.',
       requireSpaceAfter: 'A space is required after \'{{token}}\'.',
@@ -67,9 +89,7 @@ export default createRule<RuleOptions, MessageIds>({
       unexpectedSpaceInEmptyObject: 'There should be no space in empty \'{{node}}\'.',
     },
   },
-  defaultOptions: ['never'],
-  create(context) {
-    const [firstOption, secondOption] = context.options
+  create(context, [firstOption, secondOption]) {
     const spaced = firstOption === 'always'
     const sourceCode = context.sourceCode
 
@@ -83,7 +103,9 @@ export default createRule<RuleOptions, MessageIds>({
     function isOptionSet(
       option: keyof NonNullable<RuleOptions[1]>,
     ): boolean {
-      return secondOption ? secondOption[option] === !spaced : false
+      return secondOption
+        ? secondOption[option] === !spaced
+        : false
     }
 
     const options = {
@@ -225,7 +247,7 @@ export default createRule<RuleOptions, MessageIds>({
         if (
           !openingCurlyBraceMustBeSpaced
           && firstSpaced
-          && tokenAfterOpening.type !== AST_TOKEN_TYPES.Line
+          && !(isCommentToken(tokenAfterOpening) && !isTokenOnSameLine(openingToken, closingToken))
         ) {
           reportNoBeginningSpace(node, openingToken)
         }
@@ -352,7 +374,9 @@ export default createRule<RuleOptions, MessageIds>({
         case 'TSEnumBody': {
           const allTokens = sourceCode.getTokens(node)
           const openingToken = allTokens.find(token => isOpeningBraceToken(token))!
-          const closingToken = allTokens.findLast(token => isClosingBraceToken(token))!
+          const closingToken = (node.type === 'ObjectPattern' && node.typeAnnotation)
+            ? sourceCode.getTokenBefore(node.typeAnnotation, isClosingBraceToken)!
+            : allTokens.findLast(token => isClosingBraceToken(token))!
           return [openingToken, closingToken]
         }
         default:

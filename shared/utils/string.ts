@@ -15,5 +15,7 @@ export function getStringLength(value: string): number {
 
   segmenter ??= new Intl.Segmenter()
 
-  return [...segmenter.segment(value)].length
+  return [
+    ...segmenter.segment(value),
+  ].length
 }

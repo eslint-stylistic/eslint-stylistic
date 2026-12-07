@@ -28,13 +28,10 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'generator-star-spacing',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce consistent spacing around `*` operators in generator functions',
     },
-
     fixable: 'whitespace',
-
     schema: [
       {
         oneOf: [
@@ -58,7 +55,10 @@ export default createRule<RuleOptions, MessageIds>({
       },
     ],
     defaultOptions: [
-      { before: true, after: false },
+      {
+        before: true,
+        after: false,
+      },
     ],
     messages: {
       missingBefore: 'Missing space before *.',
@@ -67,7 +67,6 @@ export default createRule<RuleOptions, MessageIds>({
       unexpectedAfter: 'Unexpected space after *.',
     },
   },
-
   create(context, [options]) {
     const optionDefinitions = {
       before: { before: true, after: false },
@@ -124,7 +123,9 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function getStarToken(node: Tree.FunctionDeclaration | Tree.FunctionExpression) {
       return sourceCode.getFirstToken(
-        (('method' in node.parent && node.parent.method) || node.parent.type === 'MethodDefinition') ? node.parent : node,
+        (('method' in node.parent && node.parent.method) || node.parent.type === 'MethodDefinition')
+          ? node.parent
+          : node,
         isStarToken,
       )
     }
@@ -179,8 +180,8 @@ export default createRule<RuleOptions, MessageIds>({
         return
 
       const starToken = getStarToken(node)!
-      const prevToken = sourceCode.getTokenBefore(starToken)!
-      const nextToken = sourceCode.getTokenAfter(starToken)!
+      const prevToken = sourceCode.getTokenBefore(starToken, { includeComments: true })!
+      const nextToken = sourceCode.getTokenAfter(starToken, { includeComments: true })!
 
       let kind: keyof typeof modes = 'named'
 

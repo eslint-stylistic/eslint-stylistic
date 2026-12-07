@@ -1,38 +1,29 @@
-/**
- * @fileoverview Require or disallow newline at the end of files
- * @author Nodeca Team <https://github.com/nodeca>
- */
-
 import type * as core from '@eslint/core'
 import type { MessageIds, RuleOptions } from './types'
 import { createRule } from '#utils/create-rule'
 import { hasLinesAndGetLocFromIndex, isTextSourceCode } from '#utils/eslint-core'
-import { warnDeprecation } from '#utils/index'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'eol-last',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Require or disallow newline at the end of files',
     },
-
     fixable: 'whitespace',
-
     schema: [
       {
         type: 'string',
-        enum: ['always', 'never', 'unix', 'windows'],
+        enum: ['always', 'never'],
       },
     ],
-
+    defaultOptions: ['always'],
     messages: {
       missing: 'Newline required at end of file but not found.',
       unexpected: 'Newline not allowed at end of file.',
     },
   },
-  create(context) {
+  create(context, [mode]) {
     // Language-agnostic SourceCode access
     const sourceCode = context.sourceCode as unknown as core.SourceCode
 
@@ -52,32 +43,20 @@ export default createRule<RuleOptions, MessageIds>({
     if (!src.length)
       return {}
 
-    let mode = context.options[0] || 'always'
-    let appendCRLF = false
-
-    if (mode === 'unix') {
-      warnDeprecation('option("unix")', '"always" and "@stylistic/eslint-plugin/rules/linebreak-style"', 'eol-last')
-      // `"unix"` should behave exactly as `"always"`
-      mode = 'always'
-    }
-    if (mode === 'windows') {
-      warnDeprecation('option("windows")', '"always" and "@stylistic/eslint-plugin/rules/linebreak-style"', 'eol-last')
-      // `"windows"` should behave exactly as `"always"`, but append CRLF in the fixer for backwards compatibility
-      mode = 'always'
-      appendCRLF = true
-    }
     if (mode === 'always' && !endsWithNewline) {
       // File is not newline-terminated, but should be
       context.report({
         loc: sourceCode.getLocFromIndex(src.length),
         messageId: 'missing',
         fix(fixer) {
-          return fixer.insertTextAfterRange([0, src.length], appendCRLF ? CRLF : LF)
+          return fixer.insertTextAfterRange([0, src.length], LF)
         },
       })
     }
     else if (mode === 'never' && endsWithNewline) {
-      const startLoc = sourceCode.getLocFromIndex(src.length - (src.endsWith(CRLF) ? 2 : 1))
+      const startLoc = sourceCode.getLocFromIndex(src.length - (src.endsWith(CRLF)
+        ? 2
+        : 1))
       const endLoc = sourceCode.getLocFromIndex(src.length)
 
       // File is newline-terminated, but shouldn't be

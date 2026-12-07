@@ -198,71 +198,119 @@ run<RuleOptions, MessageIds>({
     // "always", "allowNewlines": true
     {
       code: 'f\n();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
     },
     {
       code: 'f.b \n ();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
     },
     {
       code: 'f\n() ().b \n()\n ()',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
     },
     {
       code: 'var f = new Foo\n();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
     },
     {
       code: 'f// comment\n()',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
     },
     {
       code: 'f // comment\n ()',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
     },
     {
       code: 'f\n/*\n*/\n()',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
     },
     {
       code: 'f\r();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
     },
     {
       code: 'f\u2028();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
     },
     {
       code: 'f\u2029();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
     },
     {
       code: 'f\r\n();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
     },
     {
       code: 'import\n(source)',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
       parserOptions: { ecmaVersion: 2020 },
     },
     {
       code: 'f?.b \n ();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
       parserOptions: { ecmaVersion: 2020 },
     },
     {
       code: 'f\n() ()?.b \n()\n ()',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
       parserOptions: { ecmaVersion: 2020 },
     },
     {
       code: 'f ?. ();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
       parserOptions: { ecmaVersion: 2020 },
     },
     {
       code: 'f\n?.\n();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
       parserOptions: { ecmaVersion: 2020 },
     },
 
@@ -274,12 +322,22 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'func ?.()',
-      options: ['always', { optionalChain: { after: false } }],
+      options: [
+        'always',
+        {
+          optionalChain: { after: false },
+        },
+      ],
       parserOptions: { ecmaVersion: 2020 },
     },
     {
       code: 'func?. ()',
-      options: ['always', { optionalChain: { before: false } }],
+      options: [
+        'always',
+        {
+          optionalChain: { before: false },
+        },
+      ],
       parserOptions: { ecmaVersion: 2020 },
     },
     {
@@ -289,11 +347,23 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'f?.\n();',
-      options: ['always', { allowNewlines: true, optionalChain: { before: false } }],
+      options: [
+        'always',
+        {
+          allowNewlines: true,
+          optionalChain: { before: false },
+        },
+      ],
     },
     {
       code: 'f\n?.();',
-      options: ['always', { allowNewlines: true, optionalChain: { after: false } }],
+      options: [
+        'always',
+        {
+          allowNewlines: true,
+          optionalChain: { after: false },
+        },
+      ],
     },
 
   ],
@@ -303,12 +373,16 @@ run<RuleOptions, MessageIds>({
     {
       code: 'f ();',
       output: 'f();',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f (a, b);',
       output: 'f(a, b);',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f.b ();',
@@ -339,32 +413,44 @@ run<RuleOptions, MessageIds>({
     {
       code: 'f() ()',
       output: 'f()()',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: '(function() {} ())',
       output: '(function() {}())',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'var f = new Foo ()',
       output: 'var f = new Foo()',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f ( (0) )',
       output: 'f( (0) )',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f(0) (1)',
       output: 'f(0)(1)',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: '(f) (0)',
       output: '(f)(0)',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f ();\n t   ();',
@@ -378,39 +464,53 @@ run<RuleOptions, MessageIds>({
       code: 'import (source);',
       output: 'import(source);',
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
 
     {
       code: 'f\n();',
       output: 'f();',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f\r();',
       output: 'f();',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f\u2028();',
       output: 'f();',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f\u2029();',
       output: 'f();',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f\r\n();',
       output: 'f();',
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'import\n(source);',
       output: 'import(source);',
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
 
     // "never"
@@ -418,13 +518,17 @@ run<RuleOptions, MessageIds>({
       code: 'f ();',
       output: 'f();',
       options: ['never'],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f (a, b);',
       output: 'f(a, b);',
       options: ['never'],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f.b  ();',
@@ -458,37 +562,49 @@ run<RuleOptions, MessageIds>({
       code: 'f() ()',
       output: 'f()()',
       options: ['never'],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: '(function() {} ())',
       output: '(function() {}())',
       options: ['never'],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'var f = new Foo ()',
       output: 'var f = new Foo()',
       options: ['never'],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f ( (0) )',
       output: 'f( (0) )',
       options: ['never'],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f(0) (1)',
       output: 'f(0)(1)',
       options: ['never'],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: '(f) (0)',
       output: '(f)(0)',
       options: ['never'],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f ();\n t   ();',
@@ -504,7 +620,9 @@ run<RuleOptions, MessageIds>({
       output: 'import(source);',
       options: ['never'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
 
     {
@@ -553,25 +671,33 @@ run<RuleOptions, MessageIds>({
       code: 'f();',
       output: 'f ();',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'f\n();',
       output: 'f ();',
       options: ['always'],
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'f(a, b);',
       output: 'f (a, b);',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'f\n(a, b);',
       output: 'f (a, b);',
       options: ['always'],
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'f.b();',
@@ -605,7 +731,9 @@ run<RuleOptions, MessageIds>({
       code: 'f.b().c ();',
       output: 'f.b ().c ();',
       options: ['always'],
-      errors: [{ messageId: 'missing', column: 4 }],
+      errors: [
+        { messageId: 'missing', column: 4 },
+      ],
     },
     {
       code: 'f.b\n().c ();',
@@ -625,13 +753,17 @@ run<RuleOptions, MessageIds>({
       code: 'f() ()',
       output: 'f () ()',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'f\n() ()',
       output: 'f () ()',
       options: ['always'],
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'f\n()()',
@@ -646,38 +778,50 @@ run<RuleOptions, MessageIds>({
       code: '(function() {}())',
       output: '(function() {} ())',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'var f = new Foo()',
       output: 'var f = new Foo ()',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'f( (0) )',
       output: 'f ( (0) )',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'f(0) (1)',
       output: 'f (0) (1)',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: '(f)(0)',
       output: '(f) (0)',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'import(source);',
       output: 'import (source);',
       options: ['always'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'f();\n t();',
@@ -692,32 +836,43 @@ run<RuleOptions, MessageIds>({
       code: 'f\r();',
       output: 'f ();',
       options: ['always'],
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'f\u2028();',
       output: 'f ();',
       options: ['always'],
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'f\u2029();',
       output: 'f ();',
       options: ['always'],
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'f\r\n();',
       output: 'f ();',
       options: ['always'],
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
 
     // "always", "allowNewlines": true
     {
       code: 'f();',
       output: 'f ();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
       errors: [
         { messageId: 'missing' },
       ],
@@ -725,13 +880,21 @@ run<RuleOptions, MessageIds>({
     {
       code: 'f(a, b);',
       output: 'f (a, b);',
-      options: ['always', { allowNewlines: true }],
-      errors: [{ messageId: 'missing' }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'f.b();',
       output: 'f.b ();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
       errors: [
         {
           messageId: 'missing',
@@ -742,49 +905,87 @@ run<RuleOptions, MessageIds>({
     {
       code: 'f.b().c ();',
       output: 'f.b ().c ();',
-      options: ['always', { allowNewlines: true }],
-      errors: [{ messageId: 'missing', column: 4 }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
+      errors: [
+        { messageId: 'missing', column: 4 },
+      ],
     },
     {
       code: 'f() ()',
       output: 'f () ()',
-      options: ['always', { allowNewlines: true }],
-      errors: [{ messageId: 'missing' }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: '(function() {}())',
       output: '(function() {} ())',
-      options: ['always', { allowNewlines: true }],
-      errors: [{ messageId: 'missing' }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'var f = new Foo()',
       output: 'var f = new Foo ()',
-      options: ['always', { allowNewlines: true }],
-      errors: [{ messageId: 'missing' }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'f( (0) )',
       output: 'f ( (0) )',
-      options: ['always', { allowNewlines: true }],
-      errors: [{ messageId: 'missing' }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'f(0) (1)',
       output: 'f (0) (1)',
-      options: ['always', { allowNewlines: true }],
-      errors: [{ messageId: 'missing' }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: '(f)(0)',
       output: '(f) (0)',
-      options: ['always', { allowNewlines: true }],
-      errors: [{ messageId: 'missing' }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'f();\n t();',
       output: 'f ();\n t ();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
       errors: [
         { messageId: 'missing' },
         { messageId: 'missing' },
@@ -793,7 +994,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'f\n?.();',
       output: 'f\n?. ();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
       errors: [
         { messageId: 'missing' },
       ],
@@ -801,7 +1005,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'f?.\n();',
       output: 'f ?.\n();',
-      options: ['always', { allowNewlines: true }],
+      options: [
+        'always',
+        { allowNewlines: true },
+      ],
       errors: [
         { messageId: 'missing' },
       ],
@@ -864,37 +1071,49 @@ run<RuleOptions, MessageIds>({
       code: 'f /*comment*/ ()',
       output: null, // Don't remove comments
       options: ['never'],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f /*\n*/ ()',
       output: null, // Don't remove comments
       options: ['never'],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'var f = new Foo /* comment */ ()',
       output: null, // Don't remove comments
       options: ['never'],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'import\n//comment\n(source)',
       output: null, // Don't remove comments
       options: ['never'],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'f\n//comment\n();',
       output: null,
       options: ['always'],
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'f/*comment*/()',
       output: 'f/*comment*/ ()',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
 
     // Optional chaining
@@ -903,193 +1122,317 @@ run<RuleOptions, MessageIds>({
       output: 'func?.()',
       options: ['never'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'func?. ()',
       output: 'func?.()',
       options: ['never'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'func ?. ()',
       output: 'func?.()',
       options: ['never'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'func\n?.()',
       output: 'func?.()',
       options: ['never'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'func\n?.\n()',
       output: 'func?.()',
       options: ['never'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'func ?.\n()',
       output: 'func?.()',
       options: ['never'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'func\n?. ()',
       output: 'func?.()',
       options: ['never'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'func\n//comment\n?.()',
       output: null, // Don't remove comments
       options: ['never'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'func?.()',
       output: 'func ?. ()',
       options: ['always'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'func ?.()',
       output: 'func ?. ()',
       options: ['always'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'func?. ()',
       output: 'func ?. ()',
       options: ['always'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'func\n  ?.()',
       output: 'func   ?. ()',
       options: ['always'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'func?.\n  ()',
       output: 'func ?.   ()',
       options: ['always'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'func  ?.\n  ()',
       output: 'func  ?.   ()',
       options: ['always'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'func\n?.\n()',
       output: 'func ?. ()',
       options: ['always'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'func\n?. ()',
       output: 'func ?. ()',
       options: ['always'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'func\n /*comment*/ ?.()',
       output: null, // Don't remove comments
       options: ['always'],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'unexpectedNewline' }],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
 
     {
       code: 'func?.()',
       output: 'func?. ()',
-      options: ['always', { optionalChain: { before: false } }],
-      errors: [{ messageId: 'missing' }],
+      options: [
+        'always',
+        {
+          optionalChain: { before: false },
+        },
+      ],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'func\n?.()',
       output: 'func?. ()',
-      options: ['always', { optionalChain: { before: false } }],
-      errors: [{ messageId: 'unexpectedNewline' }],
+      options: [
+        'always',
+        {
+          optionalChain: { before: false },
+        },
+      ],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'func ?.\n()',
       output: 'func?. ()',
-      options: ['always', { optionalChain: { before: false } }],
-      errors: [{ messageId: 'unexpectedNewline' }],
+      options: [
+        'always',
+        {
+          optionalChain: { before: false },
+        },
+      ],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'func?.()',
       output: 'func?. ()',
-      options: ['always', { allowNewlines: true, optionalChain: { before: false } }],
-      errors: [{ messageId: 'missing' }],
+      options: [
+        'always',
+        {
+          allowNewlines: true,
+          optionalChain: { before: false },
+        },
+      ],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'func\n?.()',
       output: 'func?. ()',
-      options: ['always', { allowNewlines: true, optionalChain: { before: false } }],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      options: [
+        'always',
+        {
+          allowNewlines: true,
+          optionalChain: { before: false },
+        },
+      ],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'func ?.\n()',
       output: 'func?.\n()',
-      options: ['always', { allowNewlines: true, optionalChain: { before: false } }],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      options: [
+        'always',
+        {
+          allowNewlines: true,
+          optionalChain: { before: false },
+        },
+      ],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
 
     {
       code: 'func?.()',
       output: 'func ?.()',
-      options: ['always', { optionalChain: { after: false } }],
-      errors: [{ messageId: 'missing' }],
+      options: [
+        'always',
+        {
+          optionalChain: { after: false },
+        },
+      ],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'func?.\n()',
       output: 'func ?.()',
-      options: ['always', { optionalChain: { after: false } }],
-      errors: [{ messageId: 'unexpectedNewline' }],
+      options: [
+        'always',
+        {
+          optionalChain: { after: false },
+        },
+      ],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'func\n?. ()',
       output: 'func ?.()',
-      options: ['always', { optionalChain: { after: false } }],
-      errors: [{ messageId: 'unexpectedNewline' }],
+      options: [
+        'always',
+        {
+          optionalChain: { after: false },
+        },
+      ],
+      errors: [
+        { messageId: 'unexpectedNewline' },
+      ],
     },
     {
       code: 'func?.()',
       output: 'func ?.()',
-      options: ['always', { allowNewlines: true, optionalChain: { after: false } }],
-      errors: [{ messageId: 'missing' }],
+      options: [
+        'always',
+        {
+          allowNewlines: true,
+          optionalChain: { after: false },
+        },
+      ],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'func\n?. ()',
       output: 'func\n?.()',
-      options: ['always', { allowNewlines: true, optionalChain: { after: false } }],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      options: [
+        'always',
+        {
+          allowNewlines: true,
+          optionalChain: { after: false },
+        },
+      ],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
     {
       code: 'func?.\n()',
       output: 'func ?.()',
-      options: ['always', { allowNewlines: true, optionalChain: { after: false } }],
-      errors: [{ messageId: 'unexpectedWhitespace' }],
+      options: [
+        'always',
+        {
+          allowNewlines: true,
+          optionalChain: { after: false },
+        },
+      ],
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
     },
   ],
 })

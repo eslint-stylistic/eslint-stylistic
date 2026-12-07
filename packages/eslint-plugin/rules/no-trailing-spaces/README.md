@@ -13,6 +13,7 @@ Examples of **incorrect** code for this rule:
 
 ::: incorrect
 
+<!-- prettier-ignore -->
 ```js
 /* eslint @stylistic/no-trailing-spaces: "error" */
 
@@ -55,6 +56,7 @@ Examples of **correct** code for this rule with the `{ "skipBlankLines": true }`
 
 ::: correct
 
+<!-- prettier-ignore -->
 ```js
 /* eslint @stylistic/no-trailing-spaces: ["error", { "skipBlankLines": true }] */
 
@@ -73,6 +75,7 @@ Examples of **correct** code for this rule with the `{ "ignoreComments": true }`
 
 ::: correct
 
+<!-- prettier-ignore -->
 ```js
 /* eslint @stylistic/no-trailing-spaces: ["error", { "ignoreComments": true }] */
 
@@ -103,8 +106,8 @@ Examples of **correct** code for this rule with the `{ "ignoreMarkdownLineBreaks
 /* eslint @stylistic/no-trailing-spaces: ["error", { "ignoreMarkdownLineBreaks": "comments" }] */
 
 /**
- * First line of description  
- * continues on second line  
+ * First line of description
+ * continues on second line
  * and third line
  */
 function foo() {}
@@ -120,14 +123,14 @@ Examples of **incorrect** code for this rule with the `{ "ignoreMarkdownLineBrea
 /* eslint @stylistic/no-trailing-spaces: ["error", { "ignoreMarkdownLineBreaks": "comments" }] */
 
 // Two trailing spaces in code are still invalid:
-var x = 1;  
+var x = 1;
 
 /**
- * Trailing spaces before empty line  
+ * Trailing spaces before empty line
  *
- * Three spaces are invalid   
- * Single space is invalid 
- * Two spaces before end of comment  
+ * Three spaces are invalid
+ * Single space is invalid
+ * Two spaces before end of comment
  */
 ```
 
@@ -140,8 +143,8 @@ Examples of **correct** code for this rule with the `{ "ignoreMarkdownLineBreaks
 ```md
 /* eslint @stylistic/no-trailing-spaces: ["error", { "ignoreMarkdownLineBreaks": "always" }] */
 
-First line of paragraph  
-continues on second line  
+First line of paragraph
+continues on second line
 and third line
 ```
 

@@ -10,7 +10,16 @@ import { createRule } from '#utils/create-rule'
 
 const ARITHMETIC_OPERATORS = ['+', '-', '*', '/', '%', '**']
 const BITWISE_OPERATORS = ['&', '|', '^', '~', '<<', '>>', '>>>']
-const COMPARISON_OPERATORS = ['==', '!=', '===', '!==', '>', '>=', '<', '<=']
+const COMPARISON_OPERATORS = [
+  '==',
+  '!=',
+  '===',
+  '!==',
+  '>',
+  '>=',
+  '<',
+  '<=',
+]
 const LOGICAL_OPERATORS = ['&&', '||']
 const RELATIONAL_OPERATORS = ['in', 'instanceof']
 const TERNARY_OPERATOR = ['?:']
@@ -30,24 +39,8 @@ const DEFAULT_GROUPS = [
   COMPARISON_OPERATORS,
   LOGICAL_OPERATORS,
   RELATIONAL_OPERATORS,
-]
+] as Exclude<RuleOptions[0], undefined>['groups']
 const TARGET_NODE_TYPE = /^(?:Binary|Logical|Conditional)Expression$/u
-
-/**
- * Normalizes options.
- * @param options A options object to normalize.
- * @returns Normalized option object.
- */
-function normalizeOptions(options: RuleOptions[0] = {}) {
-  const hasGroups = options.groups && options.groups.length > 0
-  const groups = hasGroups ? options.groups : DEFAULT_GROUPS
-  const allowSamePrecedence = options.allowSamePrecedence !== false
-
-  return {
-    groups,
-    allowSamePrecedence,
-  }
-}
 
 /**
  * Checks whether any group which includes both given operator exists or not.
@@ -68,7 +61,9 @@ function includesBothInAGroup(groups: string[][], left: string, right: string): 
  * @returns node the appropriate node(left or test).
  */
 function getChildNode(node: NodeType | Tree.ConditionalExpression): ASTNode {
-  return node.type === 'ConditionalExpression' ? node.test : node.left
+  return node.type === 'ConditionalExpression'
+    ? node.test
+    : node.left
 }
 
 type NodeType = Tree.BinaryExpression | Tree.LogicalExpression
@@ -77,11 +72,9 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'no-mixed-operators',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Disallow mixed binary operators',
     },
-
     schema: [
       {
         type: 'object',
@@ -101,21 +94,25 @@ export default createRule<RuleOptions, MessageIds>({
           },
           allowSamePrecedence: {
             type: 'boolean',
-            default: true,
           },
         },
         additionalProperties: false,
       },
     ],
-
+    defaultOptions: [
+      { groups: DEFAULT_GROUPS, allowSamePrecedence: true },
+    ],
     messages: {
       unexpectedMixedOperator: 'Unexpected mix of \'{{leftOperator}}\' and \'{{rightOperator}}\'. Use parentheses to clarify the intended order of operations.',
     },
   },
-
-  create(context) {
+  create(context, [options]) {
     const sourceCode = context.sourceCode
-    const options = normalizeOptions(context.options[0])
+
+    const {
+      groups,
+      allowSamePrecedence,
+    } = options!
 
     /**
      * Checks whether a given node should be ignored by options or not.
@@ -130,12 +127,14 @@ export default createRule<RuleOptions, MessageIds>({
 
       return (
         !includesBothInAGroup(
-          options.groups ?? [],
+          groups!,
           a.operator,
-          b.type === 'ConditionalExpression' ? '?:' : b.operator,
+          b.type === 'ConditionalExpression'
+            ? '?:'
+            : b.operator,
         )
         || (
-          options.allowSamePrecedence
+          allowSamePrecedence!
           && getPrecedence(a) === getPrecedence(b)
         )
       )
@@ -175,8 +174,12 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function reportBothOperators(node: NodeType) {
       const parent = node.parent as NodeType
-      const left = (getChildNode(parent) === node) ? node : parent
-      const right = (getChildNode(parent) !== node) ? node : parent
+      const left = (getChildNode(parent) === node)
+        ? node
+        : parent
+      const right = (getChildNode(parent) !== node)
+        ? node
+        : parent
       const data = {
         leftOperator: left.operator || '?:',
         rightOperator: right.operator || '?:',

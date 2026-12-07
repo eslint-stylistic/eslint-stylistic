@@ -1,8 +1,7 @@
 import type { ASTNode, Token, Tree } from '#types'
-import type { BaseConfig, MessageIds, RuleOptions } from './types'
+import type { BaseConfig, MessageIds, OverrideConfig, RuleOptions } from './types'
 import {
   AST_NODE_TYPES,
-  hasCommentsBetween,
   isClosingBraceToken,
   isClosingBracketToken,
   isClosingParenToken,
@@ -15,6 +14,7 @@ import {
   isTokenOnSameLine,
 } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { safeReplaceTextBetween } from '#utils/fix'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'list-style',
@@ -22,7 +22,6 @@ export default createRule<RuleOptions, MessageIds>({
     type: 'layout',
     docs: {
       description: 'Enforce consistent spacing and line break styles inside brackets.',
-      experimental: true,
     },
     fixable: 'whitespace',
     schema: [
@@ -56,52 +55,85 @@ export default createRule<RuleOptions, MessageIds>({
             type: 'object',
             additionalProperties: false,
             properties: {
+              empty: {
+                type: 'string',
+                enum: ['ignore', 'always', 'never'],
+              },
               singleLine: { $ref: '#/items/0/$defs/singleLineConfig' },
-              multiline: { $ref: '#/items/0/$defs/multiLineConfig' },
+              multiLine: { $ref: '#/items/0/$defs/multiLineConfig' },
             },
+          },
+          overrideConfig: {
+            oneOf: [
+              { $ref: '#/items/0/$defs/baseConfig' },
+              {
+                type: 'string',
+                enum: ['off'],
+              },
+            ],
           },
         },
         type: 'object',
         additionalProperties: false,
         properties: {
+          empty: {
+            type: 'string',
+            enum: ['ignore', 'always', 'never'],
+          },
           singleLine: { $ref: '#/items/0/$defs/singleLineConfig' },
           multiLine: { $ref: '#/items/0/$defs/multiLineConfig' },
           overrides: {
             type: 'object',
             additionalProperties: false,
+            /// keep-sorted
             properties: {
-              '[]': { $ref: '#/items/0/$defs/baseConfig' },
-              '{}': { $ref: '#/items/0/$defs/baseConfig' },
-              '<>': { $ref: '#/items/0/$defs/baseConfig' },
-              '()': { $ref: '#/items/0/$defs/baseConfig' },
+              '()': { $ref: '#/items/0/$defs/overrideConfig' },
+              '[]': { $ref: '#/items/0/$defs/overrideConfig' },
+              '{}': { $ref: '#/items/0/$defs/overrideConfig' },
+              '<>': { $ref: '#/items/0/$defs/overrideConfig' },
 
-              'ArrayExpression': { $ref: '#/items/0/$defs/baseConfig' },
-              'ArrayPattern': { $ref: '#/items/0/$defs/baseConfig' },
-              'ArrowFunctionExpression': { $ref: '#/items/0/$defs/baseConfig' },
-              'CallExpression': { $ref: '#/items/0/$defs/baseConfig' },
-              'ExportNamedDeclaration': { $ref: '#/items/0/$defs/baseConfig' },
-              'FunctionDeclaration': { $ref: '#/items/0/$defs/baseConfig' },
-              'FunctionExpression': { $ref: '#/items/0/$defs/baseConfig' },
-              'ImportDeclaration': { $ref: '#/items/0/$defs/baseConfig' },
-              'ImportAttributes': { $ref: '#/items/0/$defs/baseConfig' },
-              'NewExpression': { $ref: '#/items/0/$defs/baseConfig' },
-              'ObjectExpression': { $ref: '#/items/0/$defs/baseConfig' },
-              'ObjectPattern': { $ref: '#/items/0/$defs/baseConfig' },
-              'TSDeclareFunction': { $ref: '#/items/0/$defs/baseConfig' },
-              'TSFunctionType': { $ref: '#/items/0/$defs/baseConfig' },
-              'TSInterfaceBody': { $ref: '#/items/0/$defs/baseConfig' },
-              'TSEnumBody': { $ref: '#/items/0/$defs/baseConfig' },
-              'TSTupleType': { $ref: '#/items/0/$defs/baseConfig' },
-              'TSTypeLiteral': { $ref: '#/items/0/$defs/baseConfig' },
-              'TSTypeParameterDeclaration': { $ref: '#/items/0/$defs/baseConfig' },
-              'TSTypeParameterInstantiation': { $ref: '#/items/0/$defs/baseConfig' },
-              'JSONArrayExpression': { $ref: '#/items/0/$defs/baseConfig' },
-              'JSONObjectExpression': { $ref: '#/items/0/$defs/baseConfig' },
+              'ArrayExpression': { $ref: '#/items/0/$defs/overrideConfig' },
+              'ArrayPattern': { $ref: '#/items/0/$defs/overrideConfig' },
+              'ArrowFunctionExpression': { $ref: '#/items/0/$defs/overrideConfig' },
+              'CallExpression': { $ref: '#/items/0/$defs/overrideConfig' },
+              'ExportNamedDeclaration': { $ref: '#/items/0/$defs/overrideConfig' },
+              'FunctionDeclaration': { $ref: '#/items/0/$defs/overrideConfig' },
+              'FunctionExpression': { $ref: '#/items/0/$defs/overrideConfig' },
+              'IfStatement': { $ref: '#/items/0/$defs/overrideConfig' },
+              'ImportAttributes': { $ref: '#/items/0/$defs/overrideConfig' },
+              'ImportDeclaration': { $ref: '#/items/0/$defs/overrideConfig' },
+              'JSONArrayExpression': { $ref: '#/items/0/$defs/overrideConfig' },
+              'JSONObjectExpression': { $ref: '#/items/0/$defs/overrideConfig' },
+              'NewExpression': { $ref: '#/items/0/$defs/overrideConfig' },
+              'ObjectExpression': { $ref: '#/items/0/$defs/overrideConfig' },
+              'ObjectPattern': { $ref: '#/items/0/$defs/overrideConfig' },
+              'TSDeclareFunction': { $ref: '#/items/0/$defs/overrideConfig' },
+              'TSEnumBody': { $ref: '#/items/0/$defs/overrideConfig' },
+              'TSFunctionType': { $ref: '#/items/0/$defs/overrideConfig' },
+              'TSInterfaceBody': { $ref: '#/items/0/$defs/overrideConfig' },
+              'TSTupleType': { $ref: '#/items/0/$defs/overrideConfig' },
+              'TSTypeLiteral': { $ref: '#/items/0/$defs/overrideConfig' },
+              'TSTypeParameterDeclaration': { $ref: '#/items/0/$defs/overrideConfig' },
+              'TSTypeParameterInstantiation': { $ref: '#/items/0/$defs/overrideConfig' },
             },
           },
         },
       },
     ],
+    // #region defaultOptions
+    defaultOptions: [
+      {
+        empty: 'ignore',
+        singleLine: {
+        // `spacing` defaults to "always" for `{}` and "never" for other brackets
+          maxItems: Number.POSITIVE_INFINITY,
+        },
+        multiLine: {
+          minItems: 0,
+        },
+      },
+    ],
+    // #endregion defaultOptions
     messages: {
       shouldSpacing: `Should have space between '{{prev}}' and '{{next}}'`,
       shouldNotSpacing: `Should not have space(s) between '{{prev}}' and '{{next}}'`,
@@ -109,23 +141,10 @@ export default createRule<RuleOptions, MessageIds>({
       shouldNotWrap: `Should not have line break(s) between '{{prev}}' and '{{next}}'`,
     },
   },
-  // #region defaultOptions
-  defaultOptions: [{
-    singleLine: {
-      spacing: 'never',
-      maxItems: Number.POSITIVE_INFINITY,
-    },
-    multiLine: {
-      minItems: 0,
-    },
-    overrides: {
-      '{}': { singleLine: { spacing: 'always' } },
-    },
-  }],
-  // #endregion defaultOptions
-  create: (context, [options] = [{}]) => {
+  create: (context, [options]) => {
     const { sourceCode } = context
     const {
+      empty = 'ignore',
       singleLine,
       multiLine,
       overrides,
@@ -133,39 +152,60 @@ export default createRule<RuleOptions, MessageIds>({
 
     type OverrideKey = keyof NonNullable<typeof overrides>
 
-    const _resolvedOptions: Partial<Record<OverrideKey, Required<BaseConfig>>> = {}
+    const _resolvedOptions = new Map<OverrideKey, Required<OverrideConfig>>()
 
-    function resolveOption(parenType: ParenType, nodeType: OverrideKey) {
-      if (!_resolvedOptions[nodeType]) {
-        const overridesByParen = overrides![parenType] ?? {}
-        const overridesByNode = overrides![nodeType] ?? {}
+    function resolveOption(parenType: ParenType, nodeType: OverrideKey): Required<OverrideConfig> {
+      if (_resolvedOptions.has(nodeType))
+        return _resolvedOptions.get(nodeType)!
 
-        _resolvedOptions[nodeType] = {
+      let overridesByParen = overrides?.[parenType]
+      let overridesByNode = overrides?.[nodeType]
+
+      let resolved: Required<OverrideConfig>
+      if (overridesByNode === 'off' || (overridesByNode === undefined && overridesByParen === 'off')) {
+        resolved = 'off'
+      }
+      else {
+        overridesByParen = typeof overridesByParen === 'object'
+          ? overridesByParen
+          : {}
+        overridesByNode ??= {}
+
+        resolved = {
+          empty: overridesByNode.empty ?? overridesByParen.empty ?? empty,
           singleLine: {
             ...singleLine,
             ...overridesByParen.singleLine,
             ...overridesByNode.singleLine,
+            spacing: overridesByNode.singleLine?.spacing
+              ?? overridesByParen.singleLine?.spacing
+              ?? singleLine?.spacing
+              ?? (parenType === '{}'
+                ? 'always'
+                : 'never'),
           },
-          multiline: {
+          multiLine: {
             ...multiLine,
-            ...overridesByParen.multiline,
-            ...overridesByNode.multiline,
+            ...overridesByParen.multiLine,
+            ...overridesByNode.multiLine,
           },
         }
       }
 
-      return _resolvedOptions[nodeType]
+      _resolvedOptions.set(nodeType, resolved)
+      return resolved
     }
 
     function getDelimiter(root: ASTNode, current: Token): string | undefined {
       if (root.type !== 'TSInterfaceBody' && root.type !== 'TSTypeLiteral')
         return
 
-      return current.value.match(/(?:,|;)$/) ? undefined : ','
+      return /(?:,|;)$/.test(current.value)
+        ? undefined
+        : ','
     }
 
-    function checkSpacing(node: ASTNode, left: Token, right: Token, config: BaseConfig) {
-      const shouldSpace = config.singleLine!.spacing === 'always'
+    function checkSpacing(node: ASTNode, left: Token, right: Token, shouldSpace: boolean) {
       const firstToken = sourceCode.getTokenAfter(left, { includeComments: true })!
       const lastToken = sourceCode.getTokenBefore(right, { includeComments: true })!
 
@@ -209,7 +249,50 @@ export default createRule<RuleOptions, MessageIds>({
       }
 
       doCheck(left, firstToken)
-      doCheck(lastToken, right)
+
+      if (firstToken !== right)
+        doCheck(lastToken, right)
+    }
+
+    function checkEmptyWrap(node: ASTNode, left: Token, right: Token, config: BaseConfig) {
+      const firstToken = sourceCode.getTokenAfter(left, { includeComments: true })!
+      const lastToken = sourceCode.getTokenBefore(right, { includeComments: true })!
+
+      if (firstToken !== right) {
+        for (const [prev, next] of [
+          [left, firstToken],
+          [lastToken, right],
+        ] as const) {
+          if (isTokenOnSameLine(prev, next)) {
+            context.report({
+              node,
+              messageId: 'shouldWrap',
+              loc: { start: prev.loc.end, end: next.loc.start },
+              data: { prev: prev.value, next: next.value },
+              fix: safeReplaceTextBetween(sourceCode, prev, next, () => '\n'),
+            })
+          }
+        }
+        return
+      }
+
+      if (config.multiLine!.minItems === 0)
+        return
+
+      context.report({
+        node,
+        messageId: 'shouldNotWrap',
+        loc: { start: left.loc.end, end: right.loc.start },
+        data: { prev: left.value, next: right.value },
+        fix: safeReplaceTextBetween(
+          sourceCode,
+          left,
+          right,
+          () => config.empty === 'always'
+            ? ' '
+            : '',
+        ),
+      })
     }
 
     function checkWrap(node: ASTNode, items: (ASTNode | null)[], left: Token, right: Token, config: BaseConfig) {
@@ -218,7 +301,7 @@ export default createRule<RuleOptions, MessageIds>({
       const needWrap = (
         isSingleLine(node)
           ? len > config.singleLine!.maxItems!
-          : len >= config.multiline!.minItems! && !isTokenOnSameLine(left, items[0] ?? sourceCode.getTokenAfter(left)!)
+          : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? sourceCode.getTokenAfter(left)!)
       )
 
       function doCheck(prev: Token, next: Token) {
@@ -238,13 +321,13 @@ export default createRule<RuleOptions, MessageIds>({
               next: next.value,
             },
             fix(fixer) {
-              if (hasCommentsBetween(sourceCode, prev, next))
+              if (sourceCode.commentsExistBetween(prev, next))
                 return null
 
-              return fixer.insertTextBefore(
-                next,
-                '\n',
-              )
+              // `next` may be preceded by opening parens (e.g. `a, (b)`), so only
+              // replace the whitespace right after `prev`.
+              const tokenAfterPrev = sourceCode.getTokenAfter(prev)!
+              return fixer.replaceTextRange([prev.range[1], tokenAfterPrev.range[0]], '\n')
             },
           })
         }
@@ -263,15 +346,9 @@ export default createRule<RuleOptions, MessageIds>({
               prev: prev.value,
               next: next.value,
             },
-            fix(fixer) {
-              if (hasCommentsBetween(sourceCode, prev, next))
-                return null
-
-              const range = [prev.range[1], next.range[0]] as const
-              const delimiter = items.length === 1 ? '' : getDelimiter(node, prev)
-
-              return fixer.replaceTextRange(range, delimiter ?? '')
-            },
+            fix: safeReplaceTextBetween(sourceCode, prev, next, () => items.length === 1
+              ? ''
+              : getDelimiter(node, prev) ?? ''),
           })
         }
       }
@@ -325,13 +402,14 @@ export default createRule<RuleOptions, MessageIds>({
       },
     }
 
-    function getLeftParen(node: ASTNode, items: (ASTNode | null)[], type: ParenType) {
+    function getLeftParen(node: ASTNode, items: (ASTNode | null)[], type: ParenType, nodeType: OverrideKey) {
       switch (node.type) {
+        // fun?.()
         // fun<T>()
         // new Foo<T>()
         case AST_NODE_TYPES.CallExpression:
         case AST_NODE_TYPES.NewExpression:
-          return sourceCode.getTokenAfter(node.typeArguments ?? node.callee)
+          return sourceCode.getTokenAfter(node.typeArguments ?? node.callee, isOpeningParenToken)
 
         // const foo = [, a]
         // const [, a] = foo
@@ -340,53 +418,125 @@ export default createRule<RuleOptions, MessageIds>({
           return sourceCode.getFirstToken(node)
 
         default: {
+          if (items.length === 0) {
+            if (nodeType === 'ImportAttributes') {
+              return 'source' in node && node.source
+                ? sourceCode.getTokenAfter(node.source, isOpeningBraceToken)
+                : null
+            }
+
+            const tokens = sourceCode.getTokens(node)
+            const { left, right } = parenMatchers[type]
+            const pairs = tokens
+              .map((token, index) => [token, tokens[index + 1]] as const)
+              .filter(([current, next]) => left(current) && next && right(next))
+
+            return pairs[0]?.[0] ?? null
+          }
+
           const maybeLeft = sourceCode.getTokenBefore(items[0]!)
           // foo => bar
           const { left: matcher } = parenMatchers[type]
-          return maybeLeft && matcher(maybeLeft) ? maybeLeft : null
+          return maybeLeft && matcher(maybeLeft)
+            ? maybeLeft
+            : null
         }
       }
     }
 
-    function getRightParen(node: ASTNode, items: (ASTNode | null)[], type: ParenType) {
+    function getRightParen(node: ASTNode, items: (ASTNode | null)[], type: ParenType, left: Token) {
+      if (items.length === 0) {
+        const maybeRight = sourceCode.getTokenAfter(left)
+        return maybeRight && parenMatchers[type].right(maybeRight)
+          ? maybeRight
+          : null
+      }
+
       switch (node.type) {
+        // fun(a, (b))
+        // fun(/** @type {T} */ (b))
+        case AST_NODE_TYPES.CallExpression:
+        case AST_NODE_TYPES.NewExpression: {
+          const maybeRight = sourceCode.getLastToken(node)
+          return maybeRight && isClosingParenToken(maybeRight)
+            ? maybeRight
+            : null
+        }
+
         // const foo = [a, ]
-        // const [a, ] = foo
         case AST_NODE_TYPES.ArrayExpression:
-        case AST_NODE_TYPES.ArrayPattern:
           return sourceCode.getLastToken(node)
 
-        default:{
+        case AST_NODE_TYPES.ArrayPattern:
+          return node.typeAnnotation
+            // const [a, b]: string[] = foo
+            ? sourceCode.getTokenBefore(node.typeAnnotation)!
+            // const [a, ] = foo
+            : sourceCode.getLastToken(node)!
+
+        default: {
           const maybeRight = sourceCode.getTokenAfter(items.at(-1)!, isNotCommaToken)
           // foo => bar
           const { right: matcher } = parenMatchers[type]
-          return maybeRight && matcher(maybeRight) ? maybeRight : null
+          return maybeRight && matcher(maybeRight)
+            ? maybeRight
+            : null
         }
       }
     }
 
-    function check(parenType: ParenType, node: ASTNode, items: (ASTNode | null)[]) {
-      if (items.length === 0)
-        return
+    function getParens(node: ASTNode, items: (ASTNode | null)[], type: ParenType, nodeType: OverrideKey) {
+      const left = getLeftParen(node, items, type, nodeType)
+      const right = left && getRightParen(node, items, type, left)
 
-      const left = getLeftParen(node, items, parenType)
-      const right = getRightParen(node, items, parenType)
+      if (
+        !left || !right
+        || left.range[0] < node.range[0]
+        || right.range[1] > node.range[1]
+      ) {
+        return null
+      }
 
-      if (!left || !right)
-        return
+      return { left, right }
+    }
 
-      const nodeType = items[0]?.type === 'ImportAttribute' ? 'ImportAttributes' : node.type as OverrideKey
+    function check(parenType: ParenType, node: ASTNode, items: (ASTNode | null)[], overrideKey?: OverrideKey) {
+      const nodeType = overrideKey ?? node.type as OverrideKey
 
       const config = resolveOption(parenType, nodeType)
 
+      if (config === 'off')
+        return
+
+      const parens = getParens(node, items, parenType, nodeType)
+      if (!parens)
+        return
+
+      const { left, right } = parens
+
+      const isEmpty = items.length === 0
+      if (isEmpty && config.empty === 'ignore')
+        return
+
       if (isTokenOnSameLine(left, right) && items.length <= config.singleLine.maxItems!) {
-        checkSpacing(node, left, right, config)
+        checkSpacing(
+          node,
+          left,
+          right,
+          isEmpty
+            ? config.empty === 'always'
+            : config.singleLine.spacing === 'always',
+        )
+      }
+      else if (items.length === 0) {
+        checkEmptyWrap(node, left, right, config)
       }
       else {
         checkWrap(node, items, left, right, config)
       }
     }
 
+    /// keep-sorted
     return {
       ArrayExpression(node) {
         check('[]', node, node.elements)
@@ -394,11 +544,22 @@ export default createRule<RuleOptions, MessageIds>({
       ArrayPattern(node) {
         check('[]', node, node.elements)
       },
-      ObjectExpression(node) {
-        check('{}', node, node.properties)
+      ArrowFunctionExpression(node) {
+        check('()', node, node.params)
       },
-      ObjectPattern(node) {
-        check('{}', node, node.properties)
+      CallExpression(node) {
+        check('()', node, node.arguments)
+      },
+      ExportAllDeclaration(node) {
+        if (node.attributes)
+          check('{}', node, node.attributes, 'ImportAttributes')
+      },
+      ExportNamedDeclaration(node) {
+        if (!node.declaration)
+          check('{}', node, node.specifiers)
+
+        if (node.attributes)
+          check('{}', node, node.attributes, 'ImportAttributes')
       },
       FunctionDeclaration(node) {
         check('()', node, node.params)
@@ -406,32 +567,48 @@ export default createRule<RuleOptions, MessageIds>({
       FunctionExpression(node) {
         check('()', node, node.params)
       },
-      ArrowFunctionExpression(node) {
-        check('()', node, node.params)
+      IfStatement: (node) => {
+        check('()', node, [node.test])
       },
-      CallExpression(node) {
-        check('()', node, node.arguments)
+      ImportDeclaration(node) {
+        const specifiers = node.specifiers.filter(specifier => specifier.type === 'ImportSpecifier')
+        if (
+          specifiers.length
+          || sourceCode.getTokens(node).some(token => isOpeningBraceToken(token) && token.range[0] < node.source.range[0])
+        ) {
+          check('{}', node, specifiers)
+        }
+
+        if (node.attributes)
+          check('{}', node, node.attributes, 'ImportAttributes')
+      },
+      JSONArrayExpression(node: Tree.ArrayExpression) {
+        check('[]', node, node.elements)
+      },
+      JSONObjectExpression(node: Tree.ObjectExpression) {
+        check('{}', node, node.properties)
       },
       NewExpression(node) {
         check('()', node, node.arguments)
       },
-      ImportDeclaration(node) {
-        check('{}', node, node.specifiers.filter(specifier => specifier.type === 'ImportSpecifier'))
-
-        if (node.attributes)
-          check('{}', node, node.attributes)
+      ObjectExpression(node) {
+        check('{}', node, node.properties)
       },
-      ExportNamedDeclaration(node) {
-        check('{}', node, node.specifiers)
-
-        if (node.attributes)
-          check('{}', node, node.attributes)
+      ObjectPattern(node) {
+        check('{}', node, node.properties)
       },
-      ExportAllDeclaration(node) {
-        if (node.attributes)
-          check('{}', node, node.attributes)
+      TSDeclareFunction(node) {
+        check('()', node, node.params)
       },
-
+      TSEnumBody(node) {
+        check('{}', node, node.members)
+      },
+      TSFunctionType(node) {
+        check('()', node, node.params)
+      },
+      TSInterfaceBody(node) {
+        check('{}', node, node.body)
+      },
       // TSMappedType(node) {
       //   check('[]', node, )
       // },
@@ -441,30 +618,11 @@ export default createRule<RuleOptions, MessageIds>({
       TSTypeLiteral(node) {
         check('{}', node, node.members)
       },
-      TSInterfaceBody(node) {
-        check('{}', node, node.body)
-      },
-      TSEnumBody(node) {
-        check('{}', node, node.members)
-      },
-      TSDeclareFunction(node) {
-        check('()', node, node.params)
-      },
-      TSFunctionType(node) {
-        check('()', node, node.params)
-      },
       TSTypeParameterDeclaration(node) {
         check('<>', node, node.params)
       },
       TSTypeParameterInstantiation(node) {
         check('<>', node, node.params)
-      },
-
-      JSONArrayExpression(node: Tree.ArrayExpression) {
-        check('[]', node, node.elements)
-      },
-      JSONObjectExpression(node: Tree.ObjectExpression) {
-        check('{}', node, node.properties)
       },
     }
   },

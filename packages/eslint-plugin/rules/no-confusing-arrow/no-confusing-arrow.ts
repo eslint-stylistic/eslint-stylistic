@@ -22,31 +22,40 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'no-confusing-arrow',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Disallow arrow functions where they could be confused with comparisons',
     },
-
     fixable: 'code',
-
-    schema: [{
-      type: 'object',
-      properties: {
-        allowParens: { type: 'boolean', default: true },
-        onlyOneSimpleParam: { type: 'boolean', default: false },
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          allowParens: {
+            type: 'boolean',
+          },
+          onlyOneSimpleParam: {
+            type: 'boolean',
+          },
+        },
+        additionalProperties: false,
       },
-      additionalProperties: false,
-    }],
-
+    ],
+    defaultOptions: [
+      {
+        allowParens: true,
+        onlyOneSimpleParam: false,
+      },
+    ],
     messages: {
       confusing: 'Arrow function used ambiguously with a conditional expression.',
     },
   },
+  create(context, [options]) {
+    const {
+      allowParens,
+      onlyOneSimpleParam,
+    } = options!
 
-  create(context) {
-    const config = context.options[0] || {}
-    const allowParens = config.allowParens || (config.allowParens === void 0)
-    const onlyOneSimpleParam = config.onlyOneSimpleParam
     const sourceCode = context.sourceCode
 
     /**
@@ -64,7 +73,9 @@ export default createRule<RuleOptions, MessageIds>({
           messageId: 'confusing',
           fix(fixer) {
             // if `allowParens` is not set to true don't bother wrapping in parens
-            return allowParens ? fixer.replaceText(node.body, `(${sourceCode.getText(node.body)})`) : null
+            return allowParens
+              ? fixer.replaceText(node.body, `(${sourceCode.getText(node.body)})`)
+              : null
           },
         })
       }

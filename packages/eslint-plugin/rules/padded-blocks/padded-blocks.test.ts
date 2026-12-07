@@ -24,83 +24,353 @@ run<RuleOptions, MessageIds>({
     '{ /* comment \n */ /* another comment \n */\n\na();\n\n/* comment \n */ /* another comment \n */}',
 
     '{\n\na();\n\n/* comment */ }',
-    { code: '{\n\na();\n\n/* comment */ }', options: ['always'] },
-    { code: '{\n\na();\n\n/* comment */ }', options: [{ blocks: 'always' }] },
+    {
+      code: '{\n\na();\n\n/* comment */ }',
+      options: ['always'],
+    },
+    {
+      code: '{\n\na();\n\n/* comment */ }',
+      options: [
+        { blocks: 'always' },
+      ],
+    },
 
-    { code: 'switch (a) {}', options: [{ switches: 'always' }] },
-    { code: 'switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n\n}', options: ['always'] },
-    { code: 'switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n\n}', options: [{ switches: 'always' }] },
-    { code: 'switch (a) {\n\n//comment\ncase 0: foo();//comment\n\n}', options: [{ switches: 'always' }] },
-    { code: 'switch (a) {//comment\n\ncase 0: foo();\ncase 1: bar();\n\n/* comment */}', options: [{ switches: 'always' }] },
+    {
+      code: 'switch (a) {}',
+      options: [
+        { switches: 'always' },
+      ],
+    },
+    {
+      code: 'switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n\n}',
+      options: ['always'],
+    },
+    {
+      code: 'switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n\n}',
+      options: [
+        { switches: 'always' },
+      ],
+    },
+    {
+      code: 'switch (a) {\n\n//comment\ncase 0: foo();//comment\n\n}',
+      options: [
+        { switches: 'always' },
+      ],
+    },
+    {
+      code: 'switch (a) {//comment\n\ncase 0: foo();\ncase 1: bar();\n\n/* comment */}',
+      options: [
+        { switches: 'always' },
+      ],
+    },
 
-    { code: 'class A{\n\nfoo(){}\n\n}', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A{\n\nfoo(){}\n\n}', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A{}', options: [{ classes: 'always' }], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A{\n\n}', options: [{ classes: 'always' }], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A{\n\nfoo(){}\n\n}', options: [{ classes: 'always' }], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A{\n\nfoo(){}\n\n}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A{\n\nfoo(){}\n\n}',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A{}',
+      options: [
+        { classes: 'always' },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A{\n\n}',
+      options: [
+        { classes: 'always' },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A{\n\nfoo(){}\n\n}',
+      options: [
+        { classes: 'always' },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
-    { code: '{\na();\n}', options: ['never'] },
-    { code: '{\na();}', options: ['never'] },
-    { code: '{a();\n}', options: ['never'] },
-    { code: '{a();}', options: ['never'] },
-    { code: '{a();}', options: ['always', { allowSingleLineBlocks: true }] },
-    { code: '{\n\na();\n\n}', options: ['always', { allowSingleLineBlocks: true }] },
-    { code: '{//comment\na();}', options: ['never'] },
-    { code: '{\n//comment\na()\n}', options: ['never'] },
-    { code: '{a();//comment\n}', options: ['never'] },
-    { code: '{\na();\n//comment\n}', options: ['never'] },
-    { code: '{\na()\n//comment\n}', options: ['never'] },
-    { code: '{\na()\n//comment\nb()\n}', options: ['never'] },
-    { code: 'function a() {\n/* comment */\nreturn;\n/* comment*/\n}', options: ['never'] },
-    { code: '{\n// comment\ndebugger;\n// comment\n}', options: ['never'] },
-    { code: '{\n\n// comment\nif (\n// comment\n a) {}\n\n }', options: ['always'] },
-    { code: '{\n// comment\nif (\n// comment\n a) {}\n }', options: ['never'] },
-    { code: '{\n// comment\nif (\n// comment\n a) {}\n }', options: [{ blocks: 'never' }] },
+    {
+      code: '{\na();\n}',
+      options: ['never'],
+    },
+    {
+      code: '{\na();}',
+      options: ['never'],
+    },
+    {
+      code: '{a();\n}',
+      options: ['never'],
+    },
+    {
+      code: '{a();}',
+      options: ['never'],
+    },
+    {
+      code: '{a();}',
+      options: [
+        'always',
+        { allowSingleLineBlocks: true },
+      ],
+    },
+    {
+      code: '{\n\na();\n\n}',
+      options: [
+        'always',
+        { allowSingleLineBlocks: true },
+      ],
+    },
+    {
+      code: '{//comment\na();}',
+      options: ['never'],
+    },
+    {
+      code: '{\n//comment\na()\n}',
+      options: ['never'],
+    },
+    {
+      code: '{a();//comment\n}',
+      options: ['never'],
+    },
+    {
+      code: '{\na();\n//comment\n}',
+      options: ['never'],
+    },
+    {
+      code: '{\na()\n//comment\n}',
+      options: ['never'],
+    },
+    {
+      code: '{\na()\n//comment\nb()\n}',
+      options: ['never'],
+    },
+    {
+      code: 'function a() {\n/* comment */\nreturn;\n/* comment*/\n}',
+      options: ['never'],
+    },
+    {
+      code: '{\n// comment\ndebugger;\n// comment\n}',
+      options: ['never'],
+    },
+    {
+      code: '{\n\n// comment\nif (\n// comment\n a) {}\n\n }',
+      options: ['always'],
+    },
+    {
+      code: '{\n// comment\nif (\n// comment\n a) {}\n }',
+      options: ['never'],
+    },
+    {
+      code: '{\n// comment\nif (\n// comment\n a) {}\n }',
+      options: [
+        { blocks: 'never' },
+      ],
+    },
 
-    { code: 'switch (a) {\ncase 0: foo();\n}', options: ['never'] },
-    { code: 'switch (a) {\ncase 0: foo();\n}', options: [{ switches: 'never' }] },
+    {
+      code: 'switch (a) {\ncase 0: foo();\n}',
+      options: ['never'],
+    },
+    {
+      code: 'switch (a) {\ncase 0: foo();\n}',
+      options: [
+        { switches: 'never' },
+      ],
+    },
 
-    { code: 'class A{\nfoo(){}\n}', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A{\nfoo(){}\n}', options: [{ classes: 'never' }], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A{\nfoo(){}\n}',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A{\nfoo(){}\n}',
+      options: [
+        { classes: 'never' },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
-    { code: 'class A{\n\nfoo;\n\n}', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A{\nfoo;\n}', options: ['never'], parserOptions: { ecmaVersion: 2022 } },
+    {
+      code: 'class A{\n\nfoo;\n\n}',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A{\nfoo;\n}',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 2022 },
+    },
 
-    { code: '{\n\na();\n/* comment */ }', options: ['start'] },
-    { code: '{\n\na();\n/* comment */ }', options: [{ blocks: 'start' }] },
-    { code: 'switch (a) {}', options: [{ switches: 'start' }] },
-    { code: 'switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n}', options: ['start'] },
-    { code: 'switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n}', options: [{ switches: 'start' }] },
-    { code: 'switch (a) {\n\n//comment\ncase 0: foo();//comment\n}', options: [{ switches: 'start' }] },
-    { code: 'switch (a) {//comment\n\ncase 0: foo();\ncase 1: bar();\n/* comment */}', options: [{ switches: 'start' }] },
-    { code: 'class A{\n\nfoo(){}\n}', options: ['start'] },
-    { code: 'class A{}', options: [{ classes: 'start' }] },
-    { code: 'class A{\n}', options: [{ classes: 'start' }] },
-    { code: 'class A{\n\nfoo(){}\n}', options: [{ classes: 'start' }] },
+    {
+      code: '{\n\na();\n/* comment */ }',
+      options: ['start'],
+    },
+    {
+      code: '{\n\na();\n/* comment */ }',
+      options: [
+        { blocks: 'start' },
+      ],
+    },
+    {
+      code: 'switch (a) {}',
+      options: [
+        { switches: 'start' },
+      ],
+    },
+    {
+      code: 'switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n}',
+      options: ['start'],
+    },
+    {
+      code: 'switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n}',
+      options: [
+        { switches: 'start' },
+      ],
+    },
+    {
+      code: 'switch (a) {\n\n//comment\ncase 0: foo();//comment\n}',
+      options: [
+        { switches: 'start' },
+      ],
+    },
+    {
+      code: 'switch (a) {//comment\n\ncase 0: foo();\ncase 1: bar();\n/* comment */}',
+      options: [
+        { switches: 'start' },
+      ],
+    },
+    {
+      code: 'class A{\n\nfoo(){}\n}',
+      options: ['start'],
+    },
+    {
+      code: 'class A{}',
+      options: [
+        { classes: 'start' },
+      ],
+    },
+    {
+      code: 'class A{\n}',
+      options: [
+        { classes: 'start' },
+      ],
+    },
+    {
+      code: 'class A{\n\nfoo(){}\n}',
+      options: [
+        { classes: 'start' },
+      ],
+    },
 
-    { code: '{\na();\n\n/* comment */ }', options: ['end'] },
-    { code: '{\na();\n\n/* comment */ }', options: [{ blocks: 'end' }] },
-    { code: 'switch (a) {}', options: [{ switches: 'end' }] },
-    { code: 'switch (a) {\ncase 0: foo();\ncase 1: bar();\n\n}', options: ['end'] },
-    { code: 'switch (a) {\ncase 0: foo();\ncase 1: bar();\n\n}', options: [{ switches: 'end' }] },
-    { code: 'switch (a) {\n//comment\ncase 0: foo();//comment\n\n}', options: [{ switches: 'end' }] },
-    { code: 'switch (a) {//comment\ncase 0: foo();\ncase 1: bar();\n\n/* comment */}', options: [{ switches: 'end' }] },
-    { code: 'class A{\nfoo(){}\n\n}', options: ['end'] },
-    { code: 'class A{}', options: [{ classes: 'end' }] },
-    { code: 'class A{\n}', options: [{ classes: 'end' }] },
-    { code: 'class A{\nfoo(){}\n\n}', options: [{ classes: 'end' }] },
+    {
+      code: '{\na();\n\n/* comment */ }',
+      options: ['end'],
+    },
+    {
+      code: '{\na();\n\n/* comment */ }',
+      options: [
+        { blocks: 'end' },
+      ],
+    },
+    {
+      code: 'switch (a) {}',
+      options: [
+        { switches: 'end' },
+      ],
+    },
+    {
+      code: 'switch (a) {\ncase 0: foo();\ncase 1: bar();\n\n}',
+      options: ['end'],
+    },
+    {
+      code: 'switch (a) {\ncase 0: foo();\ncase 1: bar();\n\n}',
+      options: [
+        { switches: 'end' },
+      ],
+    },
+    {
+      code: 'switch (a) {\n//comment\ncase 0: foo();//comment\n\n}',
+      options: [
+        { switches: 'end' },
+      ],
+    },
+    {
+      code: 'switch (a) {//comment\ncase 0: foo();\ncase 1: bar();\n\n/* comment */}',
+      options: [
+        { switches: 'end' },
+      ],
+    },
+    {
+      code: 'class A{\nfoo(){}\n\n}',
+      options: ['end'],
+    },
+    {
+      code: 'class A{}',
+      options: [
+        { classes: 'end' },
+      ],
+    },
+    {
+      code: 'class A{\n}',
+      options: [
+        { classes: 'end' },
+      ],
+    },
+    {
+      code: 'class A{\nfoo(){}\n\n}',
+      options: [
+        { classes: 'end' },
+      ],
+    },
 
     // Ignore block statements if not configured
-    { code: '{\na();\n}', options: [{ switches: 'always' }] },
-    { code: '{\n\na();\n\n}', options: [{ switches: 'never' }] },
+    {
+      code: '{\na();\n}',
+      options: [
+        { switches: 'always' },
+      ],
+    },
+    {
+      code: '{\n\na();\n\n}',
+      options: [
+        { switches: 'never' },
+      ],
+    },
 
     // Ignore switch statements if not configured
-    { code: 'switch (a) {\ncase 0: foo();\ncase 1: bar();\n}', options: [{ blocks: 'always', classes: 'always' }] },
-    { code: 'switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n\n}', options: [{ blocks: 'never', classes: 'never' }] },
+    {
+      code: 'switch (a) {\ncase 0: foo();\ncase 1: bar();\n}',
+      options: [
+        { blocks: 'always', classes: 'always' },
+      ],
+    },
+    {
+      code: 'switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n\n}',
+      options: [
+        { blocks: 'never', classes: 'never' },
+      ],
+    },
 
     // Ignore class statements if not configured
-    { code: 'class A{\nfoo(){}\n}', options: [{ blocks: 'always' }], parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A{\n\nfoo(){}\n\n}', options: [{ blocks: 'never' }], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'class A{\nfoo(){}\n}',
+      options: [
+        { blocks: 'always' },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A{\n\nfoo(){}\n\n}',
+      options: [
+        { blocks: 'never' },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // class static blocks
     {
@@ -125,12 +395,18 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'class C {\n\n static { foo; } \n\n}',
-      options: ['always', { allowSingleLineBlocks: true }],
+      options: [
+        'always',
+        { allowSingleLineBlocks: true },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
       code: 'class C {\n\n static\n { foo; } \n\n}',
-      options: ['always', { allowSingleLineBlocks: true }],
+      options: [
+        'always',
+        { allowSingleLineBlocks: true },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
@@ -140,12 +416,17 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'class C {\n\n static\n\n { foo; } \n\n}',
-      options: ['always', { allowSingleLineBlocks: true }],
+      options: [
+        'always',
+        { allowSingleLineBlocks: true },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
       code: 'class C {\n static {\n\nfoo;\n\n} \n}',
-      options: [{ blocks: 'always', classes: 'never' }], // "blocks" applies to static blocks
+      options: [
+        { blocks: 'always', classes: 'never' },
+      ], // "blocks" applies to static blocks
       parserOptions: { ecmaVersion: 2022 },
     },
     {
@@ -190,17 +471,23 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'class C {\n\n static {\nfoo;\n} \n\n}',
-      options: [{ blocks: 'never', classes: 'always' }], // "blocks" applies to static blocks
+      options: [
+        { blocks: 'never', classes: 'always' },
+      ], // "blocks" applies to static blocks
       parserOptions: { ecmaVersion: 2022 },
     },
     {
       code: 'class C {\n\n static {\nfoo;\n} static {\n\nfoo;\n\n} \n\n}',
-      options: [{ classes: 'always' }], // if there's no "blocks" in the object option, static blocks are ignored
+      options: [
+        { classes: 'always' },
+      ], // if there's no "blocks" in the object option, static blocks are ignored
       parserOptions: { ecmaVersion: 2022 },
     },
     {
       code: 'class C {\n static {\nfoo;\n} static {\n\nfoo;\n\n} \n}',
-      options: [{ classes: 'never' }], // if there's no "blocks" in the object option, static blocks are ignored
+      options: [
+        { classes: 'never' },
+      ], // if there's no "blocks" in the object option, static blocks are ignored
       parserOptions: { ecmaVersion: 2022 },
     },
 
@@ -367,7 +654,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '{a();\n}',
       output: '{\na();\n\n}',
-      options: [{ blocks: 'always' }],
+      options: [
+        { blocks: 'always' },
+      ],
       errors: [
         {
           messageId: 'missingPadBlock',
@@ -409,7 +698,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'switch (a) {\ncase 0: foo();\ncase 1: bar();\n}',
       output: 'switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n\n}',
-      options: [{ switches: 'always' }],
+      options: [
+        { switches: 'always' },
+      ],
       errors: [
         {
           messageId: 'missingPadBlock',
@@ -430,7 +721,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'switch (a) {\n//comment\ncase 0: foo();//comment\n}',
       output: 'switch (a) {\n\n//comment\ncase 0: foo();//comment\n\n}',
-      options: [{ switches: 'always' }],
+      options: [
+        { switches: 'always' },
+      ],
       errors: [
         {
           messageId: 'missingPadBlock',
@@ -473,7 +766,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A {\nconstructor(){}\n}',
       output: 'class A {\n\nconstructor(){}\n\n}',
-      options: [{ classes: 'always' }],
+      options: [
+        { classes: 'always' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -676,7 +971,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '{\n\n// comment\nif (\n// comment\n a) {}\n}',
       output: '{\n// comment\nif (\n// comment\n a) {}\n}',
-      options: [{ blocks: 'never' }],
+      options: [
+        { blocks: 'never' },
+      ],
       errors: [
         {
           messageId: 'extraPadBlock',
@@ -711,7 +1008,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'switch (a) {\n\ncase 0: foo();\n}',
       output: 'switch (a) {\ncase 0: foo();\n}',
-      options: [{ switches: 'never' }],
+      options: [
+        { switches: 'never' },
+      ],
       errors: [
         {
           messageId: 'extraPadBlock',
@@ -725,7 +1024,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'switch (a) {\ncase 0: foo();\n\n  }',
       output: 'switch (a) {\ncase 0: foo();\n  }',
-      options: [{ switches: 'never' }],
+      options: [
+        { switches: 'never' },
+      ],
       errors: [
         {
           messageId: 'extraPadBlock',
@@ -775,7 +1076,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A {\n\nconstructor(){\n\nfoo();\n\n}\n\n}',
       output: 'class A {\nconstructor(){\n\nfoo();\n\n}\n}',
-      options: [{ classes: 'never' }],
+      options: [
+        { classes: 'never' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -797,7 +1100,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A {\n\nconstructor(){\n\nfoo();\n\n}\n\n}',
       output: 'class A {\nconstructor(){\nfoo();\n}\n}',
-      options: [{ blocks: 'never', classes: 'never' }],
+      options: [
+        { blocks: 'never', classes: 'never' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -847,7 +1152,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '{\n\na();\n\n}',
       output: '{\n\na();\n}',
-      options: [{ blocks: 'start' }],
+      options: [
+        { blocks: 'start' },
+      ],
       errors: [
         {
           messageId: 'extraPadBlock',
@@ -875,7 +1182,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'switch (a) {\n\ncase 0: foo();\n\n  }',
       output: 'switch (a) {\n\ncase 0: foo();\n  }',
-      options: [{ switches: 'start' }],
+      options: [
+        { switches: 'start' },
+      ],
       errors: [
         {
           messageId: 'extraPadBlock',
@@ -910,7 +1219,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A {\n\nconstructor(){\n\nfoo();\n\n}\n\n}',
       output: 'class A {\n\nconstructor(){\n\nfoo();\n\n}\n}',
-      options: [{ classes: 'start' }],
+      options: [
+        { classes: 'start' },
+      ],
       errors: [
         {
           messageId: 'extraPadBlock',
@@ -939,7 +1250,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '{\n\na();\n\n}',
       output: '{\na();\n\n}',
-      options: [{ blocks: 'end' }],
+      options: [
+        { blocks: 'end' },
+      ],
       errors: [
         {
           messageId: 'extraPadBlock',
@@ -967,7 +1280,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'switch (a) {\n\ncase 0: foo();\n\n  }',
       output: 'switch (a) {\ncase 0: foo();\n\n  }',
-      options: [{ switches: 'end' }],
+      options: [
+        { switches: 'end' },
+      ],
       errors: [
         {
           messageId: 'extraPadBlock',
@@ -1002,7 +1317,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A {\n\nconstructor(){\n\nfoo();\n\n}\n\n}',
       output: 'class A {\nconstructor(){\n\nfoo();\n\n}\n\n}',
-      options: [{ classes: 'end' }],
+      options: [
+        { classes: 'end' },
+      ],
       errors: [
         {
           messageId: 'extraPadBlock',
@@ -1017,50 +1334,71 @@ run<RuleOptions, MessageIds>({
       code: 'function foo() { // a\n\n  b;\n}',
       output: 'function foo() { // a\n  b;\n}',
       options: ['never'],
-      errors: [{ messageId: 'extraPadBlock' }],
+      errors: [
+        { messageId: 'extraPadBlock' },
+      ],
     },
     {
       code: 'function foo() { /* a\n */\n\n  bar;\n}',
       output: 'function foo() { /* a\n */\n  bar;\n}',
       options: ['never'],
-      errors: [{ messageId: 'extraPadBlock' }],
+      errors: [
+        { messageId: 'extraPadBlock' },
+      ],
     },
     {
       code: 'function foo() {\n\n  bar;\n/* a\n */}',
       output: 'function foo() {\n\n  bar;\n\n/* a\n */}',
       options: ['always'],
-      errors: [{ messageId: 'missingPadBlock' }],
+      errors: [
+        { messageId: 'missingPadBlock' },
+      ],
     },
     {
       code: 'function foo() { /* a\n */\n/* b\n */\n  bar;\n}',
       output: 'function foo() { /* a\n */\n\n/* b\n */\n  bar;\n\n}',
       options: ['always'],
-      errors: [{ messageId: 'missingPadBlock' }, { messageId: 'missingPadBlock' }],
+      errors: [
+        { messageId: 'missingPadBlock' },
+        { messageId: 'missingPadBlock' },
+      ],
     },
     {
       code: 'function foo() { /* a\n */ /* b\n */\n  bar;\n}',
       output: 'function foo() { /* a\n */ /* b\n */\n\n  bar;\n\n}',
       options: ['always'],
-      errors: [{ messageId: 'missingPadBlock' }, { messageId: 'missingPadBlock' }],
+      errors: [
+        { messageId: 'missingPadBlock' },
+        { messageId: 'missingPadBlock' },
+      ],
     },
     {
       code: 'function foo() { /* a\n */ /* b\n */\n  bar;\n/* c\n *//* d\n */}',
       output: 'function foo() { /* a\n */ /* b\n */\n\n  bar;\n\n/* c\n *//* d\n */}',
       options: ['always'],
-      errors: [{ messageId: 'missingPadBlock' }, { messageId: 'missingPadBlock' }],
+      errors: [
+        { messageId: 'missingPadBlock' },
+        { messageId: 'missingPadBlock' },
+      ],
     },
     {
       code: 'class A{\nfoo;\n}',
       output: 'class A{\n\nfoo;\n\n}',
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'missingPadBlock' }, { messageId: 'missingPadBlock' }],
+      errors: [
+        { messageId: 'missingPadBlock' },
+        { messageId: 'missingPadBlock' },
+      ],
     },
     {
       code: 'class A{\n\nfoo;\n\n}',
       output: 'class A{\nfoo;\n}',
       options: ['never'],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'extraPadBlock' }, { messageId: 'extraPadBlock' }],
+      errors: [
+        { messageId: 'extraPadBlock' },
+        { messageId: 'extraPadBlock' },
+      ],
     },
 
     // class static blocks
@@ -1069,28 +1407,36 @@ run<RuleOptions, MessageIds>({
       output: 'class C {\n\n static {\n\nfoo;\n\n} \n\n}',
       options: ['always'],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'missingPadBlock' }],
+      errors: [
+        { messageId: 'missingPadBlock' },
+      ],
     },
     {
       code: 'class C {\n\n static\n {\nfoo;\n\n} \n\n}',
       output: 'class C {\n\n static\n {\n\nfoo;\n\n} \n\n}',
       options: ['always'],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'missingPadBlock' }],
+      errors: [
+        { messageId: 'missingPadBlock' },
+      ],
     },
     {
       code: 'class C {\n\n static\n\n {\nfoo;\n\n} \n\n}',
       output: 'class C {\n\n static\n\n {\n\nfoo;\n\n} \n\n}',
       options: ['always'],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'missingPadBlock' }],
+      errors: [
+        { messageId: 'missingPadBlock' },
+      ],
     },
     {
       code: 'class C {\n\n static {\n\nfoo;\n} \n\n}',
       output: 'class C {\n\n static {\n\nfoo;\n\n} \n\n}',
       options: ['always'],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'missingPadBlock' }],
+      errors: [
+        { messageId: 'missingPadBlock' },
+      ],
     },
     {
       code: 'class C {\n\n static {foo;} \n\n}',
@@ -1145,7 +1491,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class C {\n static {\nfoo;\n} \n}',
       output: 'class C {\n static {\n\nfoo;\n\n} \n}',
-      options: [{ blocks: 'always', classes: 'never' }], // "blocks" applies to static blocks
+      options: [
+        { blocks: 'always', classes: 'never' },
+      ], // "blocks" applies to static blocks
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'missingPadBlock' },
@@ -1157,28 +1505,36 @@ run<RuleOptions, MessageIds>({
       output: 'class C {\n static {\nfoo;\n} \n}',
       options: ['never'],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'extraPadBlock' }],
+      errors: [
+        { messageId: 'extraPadBlock' },
+      ],
     },
     {
       code: 'class C {\n static\n {\n\nfoo;\n} \n}',
       output: 'class C {\n static\n {\nfoo;\n} \n}',
       options: ['never'],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'extraPadBlock' }],
+      errors: [
+        { messageId: 'extraPadBlock' },
+      ],
     },
     {
       code: 'class C {\n static\n\n {\n\nfoo;\n} \n}',
       output: 'class C {\n static\n\n {\nfoo;\n} \n}',
       options: ['never'],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'extraPadBlock' }],
+      errors: [
+        { messageId: 'extraPadBlock' },
+      ],
     },
     {
       code: 'class C {\n static {\nfoo;\n\n} \n}',
       output: 'class C {\n static {\nfoo;\n} \n}',
       options: ['never'],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'extraPadBlock' }],
+      errors: [
+        { messageId: 'extraPadBlock' },
+      ],
     },
     {
       code: 'class C {\n static {\n\nfoo;\n\n} \n}',
@@ -1213,7 +1569,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class C {\n\n static {\n\nfoo;\n\n} \n\n}',
       output: 'class C {\n\n static {\nfoo;\n} \n\n}',
-      options: [{ blocks: 'never', classes: 'always' }], // "blocks" applies to static blocks
+      options: [
+        { blocks: 'never', classes: 'always' },
+      ], // "blocks" applies to static blocks
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'extraPadBlock' },

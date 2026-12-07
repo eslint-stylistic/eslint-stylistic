@@ -2,8 +2,7 @@
  * @fileoverview Disallow trailing spaces at the end of lines.
  * @author Nodeca Team <https://github.com/nodeca>
  */
-
-import type { ASTNode, Tree } from '#types'
+import type { ASTNode, SourceCode, TextSourceCodeBase, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { createGlobalLinebreakMatcher } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
@@ -12,42 +11,37 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'no-trailing-spaces',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Disallow trailing whitespace at the end of lines',
     },
-
     fixable: 'whitespace',
-
     schema: [
       {
         type: 'object',
         properties: {
           skipBlankLines: {
             type: 'boolean',
-            default: false,
           },
           ignoreComments: {
             type: 'boolean',
-            default: false,
           },
           ignoreMarkdownLineBreaks: {
             type: 'string',
             enum: ['never', 'always', 'comments'],
-            default: 'never',
           },
         },
         additionalProperties: false,
       },
     ],
-
+    defaultOptions: [
+      { skipBlankLines: false, ignoreComments: false, ignoreMarkdownLineBreaks: 'never' },
+    ],
     messages: {
       trailingSpace: 'Trailing spaces not allowed.',
     },
   },
-
-  create(context) {
-    const sourceCode = context.sourceCode
+  create(context, [options]) {
+    const sourceCode = context.sourceCode as TextSourceCodeBase | SourceCode
 
     const BLANK_CLASS = '[ \t\u00A0\u2000-\u200B\u3000]'
     // eslint-disable-next-line regexp/no-obscure-range
@@ -55,10 +49,11 @@ export default createRule<RuleOptions, MessageIds>({
     // eslint-disable-next-line regexp/no-obscure-range
     const NONBLANK = `${BLANK_CLASS}+$`
 
-    const options = context.options[0] || {}
-    const skipBlankLines = options.skipBlankLines || false
-    const ignoreComments = options.ignoreComments || false
-    const ignoreMarkdownLineBreaks = options.ignoreMarkdownLineBreaks || 'never'
+    const {
+      skipBlankLines,
+      ignoreComments,
+      ignoreMarkdownLineBreaks = 'never',
+    } = options!
 
     /**
      * Report the error message
@@ -128,7 +123,7 @@ export default createRule<RuleOptions, MessageIds>({
 
     return {
 
-      Program: function checkTrailingSpaces(node) {
+      [context.sourceCode.ast.type || 'Program']: function checkTrailingSpaces(node) {
         /**
          * Let's hack. Since Espree does not return whitespace nodes,
          * fetch the source code and do matching via regexps.
@@ -138,7 +133,9 @@ export default createRule<RuleOptions, MessageIds>({
         const skipMatch = new RegExp(SKIP_BLANK, 'u')
         const lines = sourceCode.lines
         const linebreaks = sourceCode.getText().match(createGlobalLinebreakMatcher())
-        const comments = sourceCode.getAllComments()
+        const comments = 'getAllComments' in sourceCode
+          ? sourceCode.getAllComments()
+          : []
         const commentLineNumbers = getCommentLineNumbers(comments)
         const blockCommentLineNumbers = getBlockCommentLineNumbers(comments)
 
@@ -152,7 +149,9 @@ export default createRule<RuleOptions, MessageIds>({
            * Because during the fix time they also reserve one spot in the array.
            * Usually linebreak length is 2 for \r\n (CRLF) and 1 for \n (LF)
            */
-          const linebreakLength = linebreaks && linebreaks[i] ? linebreaks[i].length : 1
+          const linebreakLength = linebreaks && linebreaks[i]
+            ? linebreaks[i].length
+            : 1
           const lineLength = lines[i].length + linebreakLength
 
           const matches = re.exec(lines[i])
@@ -171,7 +170,9 @@ export default createRule<RuleOptions, MessageIds>({
 
             const rangeStart = totalLength + location.start.column
             const rangeEnd = totalLength + location.end.column
-            const containingNode = sourceCode.getNodeByRangeIndex(rangeStart)
+            const containingNode = 'getNodeByRangeIndex' in sourceCode
+              ? sourceCode.getNodeByRangeIndex(rangeStart)
+              : null
 
             if (containingNode && containingNode.type === 'TemplateElement'
               && rangeStart > containingNode.parent.range[0]

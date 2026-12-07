@@ -1,37 +1,41 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: 28ZR4fq8SruuO4ihE0IeYtYJ_f2q3FKn_bE0Qd_jWOI */
+/* @checksum: aPUyl_hHy9tKpYY0CXQItQCWKTMQnkS395GsyYTMsws */
+
+export type OverrideConfig = BaseConfig | 'off'
 
 export interface ListStyleSchema0 {
+  empty?: 'ignore' | 'always' | 'never'
   singleLine?: SingleLineConfig
   multiLine?: MultiLineConfig
   overrides?: {
-    '[]'?: BaseConfig
-    '{}'?: BaseConfig
-    '<>'?: BaseConfig
-    '()'?: BaseConfig
-    'ArrayExpression'?: BaseConfig
-    'ArrayPattern'?: BaseConfig
-    'ArrowFunctionExpression'?: BaseConfig
-    'CallExpression'?: BaseConfig
-    'ExportNamedDeclaration'?: BaseConfig
-    'FunctionDeclaration'?: BaseConfig
-    'FunctionExpression'?: BaseConfig
-    'ImportDeclaration'?: BaseConfig
-    'ImportAttributes'?: BaseConfig
-    'NewExpression'?: BaseConfig
-    'ObjectExpression'?: BaseConfig
-    'ObjectPattern'?: BaseConfig
-    'TSDeclareFunction'?: BaseConfig
-    'TSFunctionType'?: BaseConfig
-    'TSInterfaceBody'?: BaseConfig
-    'TSEnumBody'?: BaseConfig
-    'TSTupleType'?: BaseConfig
-    'TSTypeLiteral'?: BaseConfig
-    'TSTypeParameterDeclaration'?: BaseConfig
-    'TSTypeParameterInstantiation'?: BaseConfig
-    'JSONArrayExpression'?: BaseConfig
-    'JSONObjectExpression'?: BaseConfig
+    '()'?: OverrideConfig
+    '[]'?: OverrideConfig
+    '{}'?: OverrideConfig
+    '<>'?: OverrideConfig
+    'ArrayExpression'?: OverrideConfig
+    'ArrayPattern'?: OverrideConfig
+    'ArrowFunctionExpression'?: OverrideConfig
+    'CallExpression'?: OverrideConfig
+    'ExportNamedDeclaration'?: OverrideConfig
+    'FunctionDeclaration'?: OverrideConfig
+    'FunctionExpression'?: OverrideConfig
+    'IfStatement'?: OverrideConfig
+    'ImportAttributes'?: OverrideConfig
+    'ImportDeclaration'?: OverrideConfig
+    'JSONArrayExpression'?: OverrideConfig
+    'JSONObjectExpression'?: OverrideConfig
+    'NewExpression'?: OverrideConfig
+    'ObjectExpression'?: OverrideConfig
+    'ObjectPattern'?: OverrideConfig
+    'TSDeclareFunction'?: OverrideConfig
+    'TSEnumBody'?: OverrideConfig
+    'TSFunctionType'?: OverrideConfig
+    'TSInterfaceBody'?: OverrideConfig
+    'TSTupleType'?: OverrideConfig
+    'TSTypeLiteral'?: OverrideConfig
+    'TSTypeParameterDeclaration'?: OverrideConfig
+    'TSTypeParameterInstantiation'?: OverrideConfig
   }
 }
 export interface SingleLineConfig {
@@ -42,15 +46,16 @@ export interface MultiLineConfig {
   minItems?: number
 }
 export interface BaseConfig {
+  empty?: 'ignore' | 'always' | 'never'
   singleLine?: SingleLineConfig
-  multiline?: MultiLineConfig
+  multiLine?: MultiLineConfig
 }
 
 export type ListStyleRuleOptions = [ListStyleSchema0?]
 
 export type RuleOptions = ListStyleRuleOptions
-export type MessageIds
-  = | 'shouldSpacing'
-    | 'shouldNotSpacing'
-    | 'shouldWrap'
-    | 'shouldNotWrap'
+export type MessageIds =
+  | 'shouldSpacing'
+  | 'shouldNotSpacing'
+  | 'shouldWrap'
+  | 'shouldNotWrap'

@@ -33,7 +33,7 @@ export const packages: Readonly<PackageInfo[]> = Object.freeze([
           "docs": {
             "description": "Enforce consistent spacing inside array brackets",
             "experimental": false,
-            "recommended": true
+            "recommended": false
           }
         }
       },
@@ -429,20 +429,6 @@ export const packages: Readonly<PackageInfo[]> = Object.freeze([
         }
       },
       {
-        "name": "jsx-indent",
-        "ruleId": "@stylistic/jsx-indent",
-        "entry": "packages/eslint-plugin/rules/jsx-indent/jsx-indent.ts",
-        "docsEntry": "packages/eslint-plugin/rules/jsx-indent/README.md",
-        "meta": {
-          "fixable": "whitespace",
-          "docs": {
-            "description": "Enforce JSX indentation. Deprecated, use `indent` rule instead.",
-            "experimental": false,
-            "recommended": false
-          }
-        }
-      },
-      {
         "name": "jsx-indent-props",
         "ruleId": "@stylistic/jsx-indent-props",
         "entry": "packages/eslint-plugin/rules/jsx-indent-props/jsx-indent-props.ts",
@@ -512,15 +498,15 @@ export const packages: Readonly<PackageInfo[]> = Object.freeze([
         }
       },
       {
-        "name": "jsx-props-no-multi-spaces",
-        "ruleId": "@stylistic/jsx-props-no-multi-spaces",
-        "entry": "packages/eslint-plugin/rules/jsx-props-no-multi-spaces/jsx-props-no-multi-spaces.ts",
-        "docsEntry": "packages/eslint-plugin/rules/jsx-props-no-multi-spaces/README.md",
+        "name": "jsx-props-style",
+        "ruleId": "@stylistic/exp-jsx-props-style",
+        "entry": "packages/eslint-plugin/rules/jsx-props-style/jsx-props-style.ts",
+        "docsEntry": "packages/eslint-plugin/rules/jsx-props-style/README.md",
         "meta": {
           "fixable": "code",
           "docs": {
-            "description": "Disallow multiple spaces between inline JSX props. Deprecated, use `no-multi-spaces` rule instead.",
-            "experimental": false,
+            "description": "Enforce consistent line break styles for JSX props",
+            "experimental": true,
             "recommended": false
           }
         }
@@ -554,14 +540,28 @@ export const packages: Readonly<PackageInfo[]> = Object.freeze([
         }
       },
       {
-        "name": "jsx-sort-props",
-        "ruleId": "@stylistic/jsx-sort-props",
-        "entry": "packages/eslint-plugin/rules/jsx-sort-props/jsx-sort-props.ts",
-        "docsEntry": "packages/eslint-plugin/rules/jsx-sort-props/README.md",
+        "name": "jsx-shorthand-boolean",
+        "ruleId": "@stylistic/jsx-shorthand-boolean",
+        "entry": "packages/eslint-plugin/rules/jsx-shorthand-boolean/jsx-shorthand-boolean.ts",
+        "docsEntry": "packages/eslint-plugin/rules/jsx-shorthand-boolean/README.md",
         "meta": {
           "fixable": "code",
           "docs": {
-            "description": "Enforce props alphabetical sorting",
+            "description": "Enforce shorthand for boolean JSX attributes.",
+            "experimental": false,
+            "recommended": false
+          }
+        }
+      },
+      {
+        "name": "jsx-shorthand-fragment",
+        "ruleId": "@stylistic/jsx-shorthand-fragment",
+        "entry": "packages/eslint-plugin/rules/jsx-shorthand-fragment/jsx-shorthand-fragment.ts",
+        "docsEntry": "packages/eslint-plugin/rules/jsx-shorthand-fragment/README.md",
+        "meta": {
+          "fixable": "code",
+          "docs": {
+            "description": "Enforce shorthand fragment syntax.",
             "experimental": false,
             "recommended": false
           }
@@ -680,15 +680,15 @@ export const packages: Readonly<PackageInfo[]> = Object.freeze([
       },
       {
         "name": "list-style",
-        "ruleId": "@stylistic/exp-list-style",
+        "ruleId": "@stylistic/list-style",
         "entry": "packages/eslint-plugin/rules/list-style/list-style.ts",
         "docsEntry": "packages/eslint-plugin/rules/list-style/README.md",
         "meta": {
           "fixable": "whitespace",
           "docs": {
             "description": "Enforce consistent spacing and line break styles inside brackets.",
-            "experimental": true,
-            "recommended": false
+            "experimental": false,
+            "recommended": true
           }
         }
       },
@@ -711,6 +711,7 @@ export const packages: Readonly<PackageInfo[]> = Object.freeze([
         "entry": "packages/eslint-plugin/rules/max-statements-per-line/max-statements-per-line.ts",
         "docsEntry": "packages/eslint-plugin/rules/max-statements-per-line/README.md",
         "meta": {
+          "fixable": "whitespace",
           "docs": {
             "description": "Enforce a maximum number of statements allowed per line",
             "experimental": false,
@@ -977,7 +978,7 @@ export const packages: Readonly<PackageInfo[]> = Object.freeze([
           "docs": {
             "description": "Enforce consistent spacing inside braces",
             "experimental": false,
-            "recommended": true
+            "recommended": false
           }
         }
       },

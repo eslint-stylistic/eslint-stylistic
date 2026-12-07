@@ -105,7 +105,9 @@ function normalizeOptions(options: any): {
   return Object.fromEntries(
     Object.entries(Specialization).map(([k]) => [
       k,
-      typeof options === 'object' && options != null && k in options ? normalizeOptionValue(options[k]) : value,
+      typeof options === 'object' && options != null && k in options
+        ? normalizeOptionValue(options[k])
+        : value,
     ]),
   ) as any
 }
@@ -136,6 +138,8 @@ export default createRule<RuleOptions, MessageIds>({
         ],
       },
     ],
+    // eslint-disable-next-line eslint-plugin/require-meta-default-options
+    defaultOptions: [],
     messages: {
       unexpectedLinebreakBeforeClosingBrace: 'Unexpected line break before this closing brace.',
       unexpectedLinebreakAfterOpeningBrace: 'Unexpected line break after this opening brace.',
@@ -143,10 +147,9 @@ export default createRule<RuleOptions, MessageIds>({
       expectedLinebreakAfterOpeningBrace: 'Expected a line break after this opening brace.',
     },
   },
-
-  create(context) {
+  create(context, [options]) {
     const sourceCode = context.sourceCode
-    const normalizedOptions = normalizeOptions(context.options[0])
+    const normalizedOptions = normalizeOptions(options)
 
     function check(
       node:

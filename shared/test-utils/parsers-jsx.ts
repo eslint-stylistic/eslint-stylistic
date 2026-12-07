@@ -1,5 +1,6 @@
 /* eslint-disable antfu/no-top-level-await */
 import type { InvalidTestCaseBase, ValidTestCaseBase } from './runner'
+import { skipBabel as _skipBabel } from '#test'
 
 export interface InvalidTestCase<RuleOptions = any, MessageIds extends string = string> extends InvalidTestCaseBase<RuleOptions, MessageIds> {
   features?: string[]
@@ -23,11 +24,17 @@ function minEcmaVersion(features: any, parserOptions: any) {
       ...Object.entries(minEcmaVersionForFeatures).flatMap((entry) => {
         const f = entry[0]
         const y = entry[1]
-        return features.has(f) ? y : []
+        return features.has(f)
+          ? y
+          : []
       }),
-    ].filter(Boolean).map(y => (y > 5 && y < 2015 ? y + 2009 : y)), // normalize editions to years
+    ].filter(Boolean).map(y => (y > 5 && y < 2015
+      ? y + 2009
+      : y)), // normalize editions to years
   )
-  return Number.isFinite(result) ? result : undefined
+  return Number.isFinite(result)
+    ? result
+    : undefined
 }
 
 export const BABEL_ESLINT = await import('@babel/eslint-parser').then(m => m.default)
@@ -54,7 +61,10 @@ export function babelParserOptions<RuleOptions = any>(test: Partial<InvalidTestC
       plugins: [
         '@babel/plugin-syntax-do-expressions',
         '@babel/plugin-syntax-function-bind',
-        ['@babel/plugin-syntax-decorators', { legacy: true }],
+        [
+          '@babel/plugin-syntax-decorators',
+          { legacy: true },
+        ],
       ],
       parserOpts: {
         allowSuperOutsideMethod: false,
@@ -93,9 +103,15 @@ function applyAllParsers<RuleOptions = any, MessageIds extends string = string>(
       const extras = [
         `features: [${Array.from(features).join(',')}]`,
         `parser: ${parser}`,
-        testObject.parserOptions ? `parserOptions: ${JSON.stringify(testObject.parserOptions)}` : '',
-        testObject.options ? `options: ${JSON.stringify(testObject.options)}` : '',
-        testObject.settings ? `settings: ${JSON.stringify(testObject.settings)}` : '',
+        testObject.parserOptions
+          ? `parserOptions: ${JSON.stringify(testObject.parserOptions)}`
+          : '',
+        testObject.options
+          ? `options: ${JSON.stringify(testObject.options)}`
+          : '',
+        testObject.settings
+          ? `settings: ${JSON.stringify(testObject.settings)}`
+          : '',
       ]
 
       const extraComment = `\n// ${extras.join(', ')}`
@@ -141,7 +157,7 @@ function applyAllParsers<RuleOptions = any, MessageIds extends string = string>(
       || features.has('ts')
       || features.has('types')
       || features.has('fragment')
-    const skipBabel = features.has('no-babel')
+    const skipBabel = features.has('no-babel') || _skipBabel
     const skipNewBabel = skipBabel
       || features.has('no-babel-new')
       || features.has('flow')
@@ -156,28 +172,34 @@ function applyAllParsers<RuleOptions = any, MessageIds extends string = string>(
     const tsNew = !skipTS && !features.has('no-ts-new')
 
     return [].concat(
-      skipBase ? [] : addComment(
-        Object.assign({}, test, typeof es === 'number' && {
-          languageOptions: {
-            parserOptions: Object.assign({}, test.parserOptions, {
-              ecmaVersion: es,
+      skipBase
+        ? []
+        : addComment(
+            Object.assign({}, test, typeof es === 'number' && {
+              languageOptions: {
+                parserOptions: Object.assign({}, test.parserOptions, {
+                  ecmaVersion: es,
+                }),
+              },
             }),
-          },
-        }),
-        'default',
-      ),
-      skipNewBabel ? [] : addComment(Object.assign({}, test, {
-        languageOptions: {
-          parser: BABEL_ESLINT,
-          parserOptions: babelParserOptions(test, features),
-        },
-      }), '@babel/eslint-parser'),
-      tsNew ? addComment(Object.assign({}, test, {
-        languageOptions: {
-          parser: TYPESCRIPT_ESLINT,
-          parserOptions: tsParserOptions(test, features),
-        },
-      }), '@typescript-eslint/parser') : [],
+            'default',
+          ),
+      skipNewBabel
+        ? []
+        : addComment(Object.assign({}, test, {
+            languageOptions: {
+              parser: BABEL_ESLINT,
+              parserOptions: babelParserOptions(test, features),
+            },
+          }), '@babel/eslint-parser'),
+      tsNew
+        ? addComment(Object.assign({}, test, {
+            languageOptions: {
+              parser: TYPESCRIPT_ESLINT,
+              parserOptions: tsParserOptions(test, features),
+            },
+          }), '@typescript-eslint/parser')
+        : [],
     )
   })
 
@@ -191,5 +213,3 @@ export function valids<RuleOptions>(...tests: (ValidTestCase<RuleOptions> | Vali
 export function invalids<RuleOptions = any, MessageIds extends string = string>(...tests: (InvalidTestCase<RuleOptions, MessageIds> | InvalidTestCase<RuleOptions, MessageIds>[] | undefined | false)[]): InvalidTestCase<RuleOptions, MessageIds>[] {
   return applyAllParsers(tests.flat().filter(Boolean) as InvalidTestCase<RuleOptions, MessageIds>[])
 }
-
-export const skipDueToMultiErrorSorting = true
