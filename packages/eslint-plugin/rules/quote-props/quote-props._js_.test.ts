@@ -142,160 +142,474 @@ run<RuleOptions, MessageIds>({
     '({ \'if\': 0 })',
     '({ \'@\': 0 })',
 
-    { code: '({ \'a\': 0, b(){} })', parserOptions: { ecmaVersion: 6 } },
-    { code: '({ [x]: 0 });', parserOptions: { ecmaVersion: 6 } },
-    { code: '({ x });', parserOptions: { ecmaVersion: 6 } },
-    { code: '({ a: 0, b(){} })', options: ['as-needed'], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ a: 0, [x]: 1 })', options: ['as-needed'], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ a: 0, x })', options: ['as-needed'], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ \'@\': 0, [x]: 1 })', options: ['as-needed'], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ \'@\': 0, x })', options: ['as-needed'], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ a: 0, b: 0 })', options: ['as-needed'] },
-    { code: '({ a: 0, 0: 0 })', options: ['as-needed'] },
-    { code: '({ a: 0, true: 0 })', options: ['as-needed'] },
-    { code: '({ a: 0, null: 0 })', options: ['as-needed'] },
-    { code: '({ a: 0, if: 0 })', options: ['as-needed'] },
-    { code: '({ a: 0, while: 0 })', options: ['as-needed'] },
-    { code: '({ a: 0, volatile: 0 })', options: ['as-needed'] },
-    { code: '({ a: 0, \'-b\': 0 })', options: ['as-needed'] },
-    { code: '({ a: 0, \'@\': 0 })', options: ['as-needed'] },
-    { code: '({ a: 0, \'0x0\': 0 })', options: ['as-needed'] },
-    { code: '({ \' 0\': 0, \'0x0\': 0 })', options: ['as-needed'] },
-    { code: '({ \'0 \': 0 })', options: ['as-needed'] },
-    { code: '({ \'hey//meh\': 0 })', options: ['as-needed'] },
-    { code: '({ \'hey/*meh\': 0 })', options: ['as-needed'] },
-    { code: '({ \'hey/*meh*/\': 0 })', options: ['as-needed'] },
-    { code: '({ \'a\': 0, \'-b\': 0 })', options: ['consistent'] },
-    { code: '({ \'true\': 0, \'b\': 0 })', options: ['consistent'] },
-    { code: '({ null: 0, a: 0 })', options: ['consistent'] },
-    { code: '({ a: 0, b: 0 })', options: ['consistent'] },
-    { code: '({ \'a\': 1, [x]: 0 });', options: ['consistent'], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ \'a\': 1, x });', options: ['consistent'], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ a: 0, b: 0 })', options: ['consistent-as-needed'] },
-    { code: '({ a: 0, null: 0 })', options: ['consistent-as-needed'] },
-    { code: '({ \'a\': 0, \'-b\': 0 })', options: ['consistent-as-needed'] },
-    { code: '({ \'@\': 0, \'B\': 0 })', options: ['consistent-as-needed'] },
-    { code: '({ \'while\': 0, \'B\': 0 })', options: ['consistent-as-needed', { keywords: true }] },
-    { code: '({ \'@\': 0, \'B\': 0 })', options: ['consistent-as-needed', { keywords: true }] },
-    { code: '({ \'@\': 1, [x]: 0 });', options: ['consistent-as-needed'], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ \'@\': 1, x });', options: ['consistent-as-needed'], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ a: 1, [x]: 0 });', options: ['consistent-as-needed'], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ a: 1, x });', options: ['consistent-as-needed'], parserOptions: { ecmaVersion: 6 } },
-    { code: '({ a: 0, \'if\': 0 })', options: ['as-needed', { keywords: true }] },
-    { code: '({ a: 0, \'while\': 0 })', options: ['as-needed', { keywords: true }] },
-    { code: '({ a: 0, \'volatile\': 0 })', options: ['as-needed', { keywords: true }] },
-    { code: '({\'unnecessary\': 1, \'if\': 0})', options: ['as-needed', { keywords: true, unnecessary: false }] },
-    { code: '({\'1\': 1})', options: ['as-needed', { numbers: true }] },
-    { code: '({1: 1, x: 2})', options: ['consistent', { numbers: true }] },
-    { code: '({1: 1, x: 2})', options: ['consistent-as-needed', { numbers: true }] },
-    { code: '({ ...x })', options: ['as-needed'], parserOptions: { ecmaVersion: 2018 } },
-    { code: '({ ...x })', options: ['consistent'], parserOptions: { ecmaVersion: 2018 } },
-    { code: '({ ...x })', options: ['consistent-as-needed'], parserOptions: { ecmaVersion: 2018 } },
-    { code: '({ 1n: 1 })', options: ['as-needed'], parserOptions: { ecmaVersion: 2020 } },
-    { code: '({ 1n: 1 })', options: ['as-needed', { numbers: false }], parserOptions: { ecmaVersion: 2020 } },
-    { code: '({ 1n: 1 })', options: ['consistent'], parserOptions: { ecmaVersion: 2020 } },
-    { code: '({ 1n: 1 })', options: ['consistent-as-needed'], parserOptions: { ecmaVersion: 2020 } },
-    { code: '({ \'99999999999999999\': 1 })', options: ['as-needed'], parserOptions: { ecmaVersion: 2020 } },
-    { code: '({ \'1n\': 1 })', options: ['as-needed'], parserOptions: { ecmaVersion: 2020 } },
-    { code: '({ 1_0: 1 })', options: ['as-needed'], parserOptions: { ecmaVersion: 2021 } },
-    { code: '({ 1_0: 1 })', options: ['as-needed', { numbers: false }], parserOptions: { ecmaVersion: 2021 } },
-    { code: '({ \'1_0\': 1 })', options: ['as-needed'], parserOptions: { ecmaVersion: 2021 } },
-    { code: '({ \'1_0\': 1 })', options: ['as-needed', { numbers: false }], parserOptions: { ecmaVersion: 2021 } },
-    { code: '({ \'1_0\': 1 })', options: ['as-needed', { numbers: true }], parserOptions: { ecmaVersion: 2021 } },
-    { code: '({ 1_0: 1, 1: 1 })', options: ['consistent-as-needed'], parserOptions: { ecmaVersion: 2021 } },
+    {
+      code: '({ \'a\': 0, b(){} })',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ [x]: 0 });',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ x });',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ a: 0, b(){} })',
+      options: ['as-needed'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ a: 0, [x]: 1 })',
+      options: ['as-needed'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ a: 0, x })',
+      options: ['as-needed'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ \'@\': 0, [x]: 1 })',
+      options: ['as-needed'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ \'@\': 0, x })',
+      options: ['as-needed'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ a: 0, b: 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ a: 0, 0: 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ a: 0, true: 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ a: 0, null: 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ a: 0, if: 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ a: 0, while: 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ a: 0, volatile: 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ a: 0, \'-b\': 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ a: 0, \'@\': 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ a: 0, \'0x0\': 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ \' 0\': 0, \'0x0\': 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ \'0 \': 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ \'hey//meh\': 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ \'hey/*meh\': 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ \'hey/*meh*/\': 0 })',
+      options: ['as-needed'],
+    },
+    {
+      code: '({ \'a\': 0, \'-b\': 0 })',
+      options: ['consistent'],
+    },
+    {
+      code: '({ \'true\': 0, \'b\': 0 })',
+      options: ['consistent'],
+    },
+    {
+      code: '({ null: 0, a: 0 })',
+      options: ['consistent'],
+    },
+    {
+      code: '({ a: 0, b: 0 })',
+      options: ['consistent'],
+    },
+    {
+      code: '({ \'a\': 1, [x]: 0 });',
+      options: ['consistent'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ \'a\': 1, x });',
+      options: ['consistent'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ a: 0, b: 0 })',
+      options: ['consistent-as-needed'],
+    },
+    {
+      code: '({ a: 0, null: 0 })',
+      options: ['consistent-as-needed'],
+    },
+    {
+      code: '({ \'a\': 0, \'-b\': 0 })',
+      options: ['consistent-as-needed'],
+    },
+    {
+      code: '({ \'@\': 0, \'B\': 0 })',
+      options: ['consistent-as-needed'],
+    },
+    {
+      code: '({ \'while\': 0, \'B\': 0 })',
+      options: [
+        'consistent-as-needed',
+        { keywords: true },
+      ],
+    },
+    {
+      code: '({ \'@\': 0, \'B\': 0 })',
+      options: [
+        'consistent-as-needed',
+        { keywords: true },
+      ],
+    },
+    {
+      code: '({ \'@\': 1, [x]: 0 });',
+      options: ['consistent-as-needed'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ \'@\': 1, x });',
+      options: ['consistent-as-needed'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ a: 1, [x]: 0 });',
+      options: ['consistent-as-needed'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ a: 1, x });',
+      options: ['consistent-as-needed'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '({ a: 0, \'if\': 0 })',
+      options: [
+        'as-needed',
+        { keywords: true },
+      ],
+    },
+    {
+      code: '({ a: 0, \'while\': 0 })',
+      options: [
+        'as-needed',
+        { keywords: true },
+      ],
+    },
+    {
+      code: '({ a: 0, \'volatile\': 0 })',
+      options: [
+        'as-needed',
+        { keywords: true },
+      ],
+    },
+    {
+      code: '({\'unnecessary\': 1, \'if\': 0})',
+      options: [
+        'as-needed',
+        { keywords: true, unnecessary: false },
+      ],
+    },
+    {
+      code: '({\'1\': 1})',
+      options: [
+        'as-needed',
+        { numbers: true },
+      ],
+    },
+    {
+      code: '({1: 1, x: 2})',
+      options: [
+        'consistent',
+        { numbers: true },
+      ],
+    },
+    {
+      code: '({1: 1, x: 2})',
+      options: [
+        'consistent-as-needed',
+        { numbers: true },
+      ],
+    },
+    {
+      code: '({ ...x })',
+      options: ['as-needed'],
+      parserOptions: { ecmaVersion: 2018 },
+    },
+    {
+      code: '({ ...x })',
+      options: ['consistent'],
+      parserOptions: { ecmaVersion: 2018 },
+    },
+    {
+      code: '({ ...x })',
+      options: ['consistent-as-needed'],
+      parserOptions: { ecmaVersion: 2018 },
+    },
+    {
+      code: '({ 1n: 1 })',
+      options: ['as-needed'],
+      parserOptions: { ecmaVersion: 2020 },
+    },
+    {
+      code: '({ 1n: 1 })',
+      options: [
+        'as-needed',
+        { numbers: false },
+      ],
+      parserOptions: { ecmaVersion: 2020 },
+    },
+    {
+      code: '({ 1n: 1 })',
+      options: ['consistent'],
+      parserOptions: { ecmaVersion: 2020 },
+    },
+    {
+      code: '({ 1n: 1 })',
+      options: ['consistent-as-needed'],
+      parserOptions: { ecmaVersion: 2020 },
+    },
+    {
+      code: '({ \'99999999999999999\': 1 })',
+      options: ['as-needed'],
+      parserOptions: { ecmaVersion: 2020 },
+    },
+    {
+      code: '({ \'1n\': 1 })',
+      options: ['as-needed'],
+      parserOptions: { ecmaVersion: 2020 },
+    },
+    {
+      code: '({ 1_0: 1 })',
+      options: ['as-needed'],
+      parserOptions: { ecmaVersion: 2021 },
+    },
+    {
+      code: '({ 1_0: 1 })',
+      options: [
+        'as-needed',
+        { numbers: false },
+      ],
+      parserOptions: { ecmaVersion: 2021 },
+    },
+    {
+      code: '({ \'1_0\': 1 })',
+      options: ['as-needed'],
+      parserOptions: { ecmaVersion: 2021 },
+    },
+    {
+      code: '({ \'1_0\': 1 })',
+      options: [
+        'as-needed',
+        { numbers: false },
+      ],
+      parserOptions: { ecmaVersion: 2021 },
+    },
+    {
+      code: '({ \'1_0\': 1 })',
+      options: [
+        'as-needed',
+        { numbers: true },
+      ],
+      parserOptions: { ecmaVersion: 2021 },
+    },
+    {
+      code: '({ 1_0: 1, 1: 1 })',
+      options: ['consistent-as-needed'],
+      parserOptions: { ecmaVersion: 2021 },
+    },
     'import "./foo" with { "a": "foo" }',
-    { code: 'import "./foo" with { "a": "foo" }', options: ['always'] },
-    { code: 'import "./foo" with { a: "foo" }', options: ['as-needed'] },
-    { code: 'import "./foo" with { "a": "foo" }', options: ['consistent'] },
-    { code: 'import "./foo" with { a: "foo" }', options: ['consistent-as-needed'] },
+    {
+      code: 'import "./foo" with { "a": "foo" }',
+      options: ['always'],
+    },
+    {
+      code: 'import "./foo" with { a: "foo" }',
+      options: ['as-needed'],
+    },
+    {
+      code: 'import "./foo" with { "a": "foo" }',
+      options: ['consistent'],
+    },
+    {
+      code: 'import "./foo" with { a: "foo" }',
+      options: ['consistent-as-needed'],
+    },
     'import "./foo" with { ":": "foo" }',
-    { code: 'import "./foo" with { ":": "foo" }', options: ['always'] },
-    { code: 'import "./foo" with { ":": "foo" }', options: ['as-needed'] },
-    { code: 'import "./foo" with { ":": "foo" }', options: ['consistent'] },
-    { code: 'import "./foo" with { ":": "foo" }', options: ['consistent-as-needed'] },
+    {
+      code: 'import "./foo" with { ":": "foo" }',
+      options: ['always'],
+    },
+    {
+      code: 'import "./foo" with { ":": "foo" }',
+      options: ['as-needed'],
+    },
+    {
+      code: 'import "./foo" with { ":": "foo" }',
+      options: ['consistent'],
+    },
+    {
+      code: 'import "./foo" with { ":": "foo" }',
+      options: ['consistent-as-needed'],
+    },
     'import "./foo" with { "a": "foo", "b": "foo", "c": "foo" }',
-    { code: 'import "./foo" with { "a": "foo", "b": "foo", "c": "foo" }', options: ['always'] },
-    { code: 'import "./foo" with { a: "foo", b: "foo", c: "foo" }', options: ['as-needed'] },
-    { code: 'import "./foo" with { "a": "foo", "b": "foo", "c": "foo" }', options: ['consistent'] },
-    { code: 'import "./foo" with { a: "foo", b: "foo", c: "foo" }', options: ['consistent-as-needed'] },
+    {
+      code: 'import "./foo" with { "a": "foo", "b": "foo", "c": "foo" }',
+      options: ['always'],
+    },
+    {
+      code: 'import "./foo" with { a: "foo", b: "foo", c: "foo" }',
+      options: ['as-needed'],
+    },
+    {
+      code: 'import "./foo" with { "a": "foo", "b": "foo", "c": "foo" }',
+      options: ['consistent'],
+    },
+    {
+      code: 'import "./foo" with { a: "foo", b: "foo", c: "foo" }',
+      options: ['consistent-as-needed'],
+    },
     'import "./foo" with { "a": "foo", ":": "foo", "c": "foo" }',
-    { code: 'import "./foo" with { "a": "foo", ":": "foo", "c": "foo" }', options: ['always'] },
-    { code: 'import "./foo" with { a: "foo", ":": "foo", c: "foo" }', options: ['as-needed'] },
-    { code: 'import "./foo" with { "a": "foo", ":": "foo", "c": "foo" }', options: ['consistent'] },
-    { code: 'import "./foo" with { "a": "foo", ":": "foo", "c": "foo" }', options: ['consistent-as-needed'] },
+    {
+      code: 'import "./foo" with { "a": "foo", ":": "foo", "c": "foo" }',
+      options: ['always'],
+    },
+    {
+      code: 'import "./foo" with { a: "foo", ":": "foo", c: "foo" }',
+      options: ['as-needed'],
+    },
+    {
+      code: 'import "./foo" with { "a": "foo", ":": "foo", "c": "foo" }',
+      options: ['consistent'],
+    },
+    {
+      code: 'import "./foo" with { "a": "foo", ":": "foo", "c": "foo" }',
+      options: ['consistent-as-needed'],
+    },
     'export {foo} from "./foo" with { "a": "foo" }',
     'export * from "./foo" with { "a": "foo" }',
   ],
   invalid: [...conciseMethods, {
     code: '({ a: 0 })',
     output: '({ "a": 0 })',
-    errors: [{
-      messageId: 'unquotedPropertyFound',
-      data: { property: 'a' },
-    }],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: 'a' },
+      },
+    ],
   }, {
     code: '({ 0: \'0\' })',
     output: '({ "0": \'0\' })',
-    errors: [{
-      messageId: 'unquotedPropertyFound',
-      data: { property: '0' },
-    }],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: '0' },
+      },
+    ],
   }, {
     code: '({ \'a\': 0 })',
     output: '({ a: 0 })',
     options: ['as-needed'],
-    errors: [{
-      messageId: 'unnecessarilyQuotedProperty',
-      data: { property: 'a' },
-    }],
+    errors: [
+      {
+        messageId: 'unnecessarilyQuotedProperty',
+        data: { property: 'a' },
+      },
+    ],
   }, {
     code: '({ \'null\': 0 })',
     output: '({ null: 0 })',
     options: ['as-needed'],
-    errors: [{
-      messageId: 'unnecessarilyQuotedProperty',
-      data: { property: 'null' },
-    }],
+    errors: [
+      {
+        messageId: 'unnecessarilyQuotedProperty',
+        data: { property: 'null' },
+      },
+    ],
   }, {
     code: '({ \'true\': 0 })',
     output: '({ true: 0 })',
     options: ['as-needed'],
-    errors: [{
-      messageId: 'unnecessarilyQuotedProperty',
-      data: { property: 'true' },
-    }],
+    errors: [
+      {
+        messageId: 'unnecessarilyQuotedProperty',
+        data: { property: 'true' },
+      },
+    ],
   }, {
     code: '({ \'0\': 0 })',
     output: '({ 0: 0 })',
     options: ['as-needed'],
-    errors: [{
-      messageId: 'unnecessarilyQuotedProperty',
-      data: { property: '0' },
-    }],
+    errors: [
+      {
+        messageId: 'unnecessarilyQuotedProperty',
+        data: { property: '0' },
+      },
+    ],
   }, {
     code: '({ \'-a\': 0, b: 0 })',
     output: '({ \'-a\': 0, "b": 0 })',
     options: ['consistent'],
-    errors: [{
-      messageId: 'inconsistentlyQuotedProperty',
-      data: { key: 'b' },
-    }],
+    errors: [
+      {
+        messageId: 'inconsistentlyQuotedProperty',
+        data: { key: 'b' },
+      },
+    ],
   }, {
     code: '({ a: 0, \'b\': 0 })',
     output: '({ "a": 0, \'b\': 0 })',
     options: ['consistent'],
-    errors: [{
-      messageId: 'inconsistentlyQuotedProperty',
-      data: { key: 'a' },
-    }],
+    errors: [
+      {
+        messageId: 'inconsistentlyQuotedProperty',
+        data: { key: 'a' },
+      },
+    ],
   }, {
     code: '({ \'-a\': 0, b: 0 })',
     output: '({ \'-a\': 0, "b": 0 })',
     options: ['consistent-as-needed'],
-    errors: [{
-      messageId: 'inconsistentlyQuotedProperty',
-      data: { key: 'b' },
-    }],
+    errors: [
+      {
+        messageId: 'inconsistentlyQuotedProperty',
+        data: { key: 'b' },
+      },
+    ],
   }, {
     code: '({ \'a\': 0, \'b\': 0 })',
     output: '({ a: 0, b: 0 })',
@@ -317,9 +631,11 @@ run<RuleOptions, MessageIds>({
     output: '({ a: 0, x })',
     options: ['consistent-as-needed'],
     parserOptions: { ecmaVersion: 6 },
-    errors: [{
-      messageId: 'redundantQuoting',
-    }],
+    errors: [
+      {
+        messageId: 'redundantQuoting',
+      },
+    ],
   }, {
     code: '({ \'true\': 0, \'null\': 0 })',
     output: '({ true: 0, null: 0 })',
@@ -332,14 +648,19 @@ run<RuleOptions, MessageIds>({
     code: '({ true: 0, \'null\': 0 })',
     output: '({ "true": 0, \'null\': 0 })',
     options: ['consistent'],
-    errors: [{
-      messageId: 'inconsistentlyQuotedProperty',
-      data: { key: 'true' },
-    }],
+    errors: [
+      {
+        messageId: 'inconsistentlyQuotedProperty',
+        data: { key: 'true' },
+      },
+    ],
   }, {
     code: '({ \'a\': 0, \'b\': 0 })',
     output: '({ a: 0, b: 0 })',
-    options: ['consistent-as-needed', { keywords: true }],
+    options: [
+      'consistent-as-needed',
+      { keywords: true },
+    ],
     errors: [
       { messageId: 'redundantQuoting' },
       { messageId: 'redundantQuoting' },
@@ -347,7 +668,10 @@ run<RuleOptions, MessageIds>({
   }, {
     code: '({ while: 0, b: 0 })',
     output: '({ "while": 0, "b": 0 })',
-    options: ['consistent-as-needed', { keywords: true }],
+    options: [
+      'consistent-as-needed',
+      { keywords: true },
+    ],
     errors: [
       {
         messageId: 'requireQuotesDueToReservedWord',
@@ -361,16 +685,24 @@ run<RuleOptions, MessageIds>({
   }, {
     code: '({ while: 0, \'b\': 0 })',
     output: '({ "while": 0, \'b\': 0 })',
-    options: ['consistent-as-needed', { keywords: true }],
-    errors: [{
-      messageId: 'requireQuotesDueToReservedWord',
-      data: { property: 'while' },
+    options: [
+      'consistent-as-needed',
+      { keywords: true },
+    ],
+    errors: [
+      {
+        messageId: 'requireQuotesDueToReservedWord',
+        data: { property: 'while' },
 
-    }],
+      },
+    ],
   }, {
     code: '({ foo: 0, \'bar\': 0 })',
     output: '({ foo: 0, bar: 0 })',
-    options: ['consistent-as-needed', { keywords: true }],
+    options: [
+      'consistent-as-needed',
+      { keywords: true },
+    ],
     errors: [
       { messageId: 'redundantQuoting' },
     ],
@@ -388,10 +720,12 @@ run<RuleOptions, MessageIds>({
       + '  /* i */ "prop3" /* j */ : /* k */ value3 /* l */\n'
       + '})',
     options: ['consistent'],
-    errors: [{
-      messageId: 'inconsistentlyQuotedProperty',
-      data: { key: 'prop2' },
-    }],
+    errors: [
+      {
+        messageId: 'inconsistentlyQuotedProperty',
+        data: { key: 'prop2' },
+      },
+    ],
   }, {
     code:
       '({\n'
@@ -415,191 +749,303 @@ run<RuleOptions, MessageIds>({
     code: '({\'if\': 0})',
     output: '({if: 0})',
     options: ['as-needed'],
-    errors: [{
-      messageId: 'unnecessarilyQuotedProperty',
-      data: { property: 'if' },
-    }],
+    errors: [
+      {
+        messageId: 'unnecessarilyQuotedProperty',
+        data: { property: 'if' },
+      },
+    ],
   }, {
     code: '({\'synchronized\': 0})',
     output: '({synchronized: 0})',
     options: ['as-needed'],
-    errors: [{
-      messageId: 'unnecessarilyQuotedProperty',
-      data: { property: 'synchronized' },
-    }],
+    errors: [
+      {
+        messageId: 'unnecessarilyQuotedProperty',
+        data: { property: 'synchronized' },
+      },
+    ],
   }, {
     code: '({while: 0})',
     output: '({"while": 0})',
-    options: ['as-needed', { keywords: true }],
-    errors: [{
-      messageId: 'unquotedReservedProperty',
-      data: { property: 'while' },
-    }],
+    options: [
+      'as-needed',
+      { keywords: true },
+    ],
+    errors: [
+      {
+        messageId: 'unquotedReservedProperty',
+        data: { property: 'while' },
+      },
+    ],
   }, {
     code: '({\'unnecessary\': 1, if: 0})',
     output: '({\'unnecessary\': 1, "if": 0})',
-    options: ['as-needed', { keywords: true, unnecessary: false }],
-    errors: [{
-      messageId: 'unquotedReservedProperty',
-      data: { property: 'if' },
-    }],
+    options: [
+      'as-needed',
+      { keywords: true, unnecessary: false },
+    ],
+    errors: [
+      {
+        messageId: 'unquotedReservedProperty',
+        data: { property: 'if' },
+      },
+    ],
   }, {
     code: '({1: 1})',
     output: '({"1": 1})',
-    options: ['as-needed', { numbers: true }],
-    errors: [{
-      messageId: 'unquotedNumericProperty',
-      data: { property: '1' },
-    }],
+    options: [
+      'as-needed',
+      { numbers: true },
+    ],
+    errors: [
+      {
+        messageId: 'unquotedNumericProperty',
+        data: { property: '1' },
+      },
+    ],
   }, {
     code: '({1: 1})',
     output: '({"1": 1})',
-    options: ['always', { numbers: false }],
-    errors: [{
-      messageId: 'unquotedPropertyFound',
-      data: { property: '1' },
-    }],
+    options: [
+      'always',
+      { numbers: false },
+    ],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: '1' },
+      },
+    ],
   }, {
     code: '({0x123: 1})',
     output: '({"291": 1})', // 0x123 === 291
     options: ['always'],
-    errors: [{
-      messageId: 'unquotedPropertyFound',
-      data: { property: '291' },
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: '291' },
 
-    }],
+      },
+    ],
   }, {
     code: '({1e2: 1})',
     output: '({"100": 1})',
-    options: ['always', { numbers: false }],
-    errors: [{
-      messageId: 'unquotedPropertyFound',
-      data: { property: '100' },
+    options: [
+      'always',
+      { numbers: false },
+    ],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: '100' },
 
-    }],
+      },
+    ],
   }, {
     code: '({5.: 1})',
     output: '({"5": 1})',
-    options: ['always', { numbers: false }],
-    errors: [{
-      messageId: 'unquotedPropertyFound',
-      data: { property: '5' },
+    options: [
+      'always',
+      { numbers: false },
+    ],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: '5' },
 
-    }],
+      },
+    ],
   }, {
     code: '({ 1n: 1 })',
     output: '({ "1": 1 })',
     options: ['always'],
     parserOptions: { ecmaVersion: 2020 },
-    errors: [{
-      messageId: 'unquotedPropertyFound',
-      data: { property: '1' },
-    }],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: '1' },
+      },
+    ],
   }, {
     code: '({ 1n: 1 })',
     output: '({ "1": 1 })',
-    options: ['as-needed', { numbers: true }],
+    options: [
+      'as-needed',
+      { numbers: true },
+    ],
     parserOptions: { ecmaVersion: 2020 },
-    errors: [{
-      messageId: 'unquotedNumericProperty',
-      data: { property: '1' },
-    }],
+    errors: [
+      {
+        messageId: 'unquotedNumericProperty',
+        data: { property: '1' },
+      },
+    ],
   }, {
     code: '({ 1_0: 1 })',
     output: '({ "10": 1 })',
-    options: ['as-needed', { numbers: true }],
+    options: [
+      'as-needed',
+      { numbers: true },
+    ],
     parserOptions: { ecmaVersion: 2021 },
-    errors: [{
-      messageId: 'unquotedNumericProperty',
-      data: { property: '10' },
-    }],
+    errors: [
+      {
+        messageId: 'unquotedNumericProperty',
+        data: { property: '10' },
+      },
+    ],
   }, {
     code: '({ 1_2.3_4e0_2: 1 })',
     output: '({ "1234": 1 })',
     options: ['always'],
     parserOptions: { ecmaVersion: 2021 },
-    errors: [{
-      messageId: 'unquotedPropertyFound',
-      data: { property: '1234' },
-    }],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: '1234' },
+      },
+    ],
   }, {
     code: '({ 0b1_000: 1 })',
     output: '({ "8": 1 })',
     options: ['always'],
     parserOptions: { ecmaVersion: 2021 },
-    errors: [{
-      messageId: 'unquotedPropertyFound',
-      data: { property: '8' },
-    }],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: '8' },
+      },
+    ],
   }, {
     code: '({ 1_000: a, \'1_000\': b })',
     output: '({ "1000": a, \'1_000\': b })',
     options: ['consistent-as-needed'],
     parserOptions: { ecmaVersion: 2021 },
-    errors: [{
-      messageId: 'inconsistentlyQuotedProperty',
-      data: { key: '1000' },
-    }],
+    errors: [
+      {
+        messageId: 'inconsistentlyQuotedProperty',
+        data: { key: '1000' },
+      },
+    ],
   }, {
     code: 'import "./foo" with { a: "foo" }',
     output: 'import "./foo" with { "a": "foo" }',
-    errors: [{ messageId: 'unquotedPropertyFound', data: { property: 'a' } }],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: 'a' },
+      },
+    ],
   }, {
     code: 'import "./foo" with { a: "foo", "b": "foo", "c": "foo" }',
     output: 'import "./foo" with { "a": "foo", "b": "foo", "c": "foo" }',
-    errors: [{ messageId: 'unquotedPropertyFound', data: { property: 'a' } }],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: 'a' },
+      },
+    ],
   }, {
     code: 'import "./foo" with { a: "foo", ":": "foo", "c": "foo" }',
     output: 'import "./foo" with { "a": "foo", ":": "foo", "c": "foo" }',
-    errors: [{ messageId: 'unquotedPropertyFound', data: { property: 'a' } }],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: 'a' },
+      },
+    ],
   }, {
     code: 'import "./foo" with { a: "foo" }',
     output: 'import "./foo" with { "a": "foo" }',
     options: ['always'],
-    errors: [{ messageId: 'unquotedPropertyFound', data: { property: 'a' } }],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: 'a' },
+      },
+    ],
   }, {
     code: 'import "./foo" with { a: "foo", "b": "foo", "c": "foo" }',
     output: 'import "./foo" with { "a": "foo", "b": "foo", "c": "foo" }',
     options: ['always'],
-    errors: [{ messageId: 'unquotedPropertyFound', data: { property: 'a' } }],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: 'a' },
+      },
+    ],
   }, {
     code: 'import "./foo" with { a: "foo", ":": "foo", "c": "foo" }',
     output: 'import "./foo" with { "a": "foo", ":": "foo", "c": "foo" }',
     options: ['always'],
-    errors: [{ messageId: 'unquotedPropertyFound', data: { property: 'a' } }],
+    errors: [
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: 'a' },
+      },
+    ],
   }, {
     code: 'import "./foo" with { "a": "foo" }',
     output: 'import "./foo" with { a: "foo" }',
     options: ['as-needed'],
-    errors: [{ messageId: 'unnecessarilyQuotedProperty', data: { property: 'a' } }],
+    errors: [
+      {
+        messageId: 'unnecessarilyQuotedProperty',
+        data: { property: 'a' },
+      },
+    ],
   }, {
     code: 'import "./foo" with { a: "foo", "b": "foo", "c": "foo" }',
     output: 'import "./foo" with { a: "foo", b: "foo", c: "foo" }',
     options: ['as-needed'],
     errors: [
-      { messageId: 'unnecessarilyQuotedProperty', data: { property: 'b' } },
-      { messageId: 'unnecessarilyQuotedProperty', data: { property: 'c' } },
+      {
+        messageId: 'unnecessarilyQuotedProperty',
+        data: { property: 'b' },
+      },
+      {
+        messageId: 'unnecessarilyQuotedProperty',
+        data: { property: 'c' },
+      },
     ],
   }, {
     code: 'import "./foo" with { a: "foo", ":": "foo", "c": "foo" }',
     output: 'import "./foo" with { a: "foo", ":": "foo", c: "foo" }',
     options: ['as-needed'],
-    errors: [{ messageId: 'unnecessarilyQuotedProperty', data: { property: 'c' } }],
+    errors: [
+      {
+        messageId: 'unnecessarilyQuotedProperty',
+        data: { property: 'c' },
+      },
+    ],
   }, {
     code: 'import "./foo" with { a: "foo", "b": "foo", "c": "foo" }',
     output: 'import "./foo" with { "a": "foo", "b": "foo", "c": "foo" }',
     options: ['consistent'],
-    errors: [{ messageId: 'inconsistentlyQuotedProperty', data: { key: 'a' } }],
+    errors: [
+      {
+        messageId: 'inconsistentlyQuotedProperty',
+        data: { key: 'a' },
+      },
+    ],
   }, {
     code: 'import "./foo" with { a: "foo", ":": "foo", "c": "foo" }',
     output: 'import "./foo" with { "a": "foo", ":": "foo", "c": "foo" }',
     options: ['consistent'],
-    errors: [{ messageId: 'inconsistentlyQuotedProperty', data: { key: 'a' } }],
+    errors: [
+      {
+        messageId: 'inconsistentlyQuotedProperty',
+        data: { key: 'a' },
+      },
+    ],
   }, {
     code: 'import "./foo" with { "a": "foo" }',
     output: 'import "./foo" with { a: "foo" }',
     options: ['consistent-as-needed'],
-    errors: [{ messageId: 'redundantQuoting' }],
+    errors: [
+      { messageId: 'redundantQuoting' },
+    ],
   }, {
     code: 'import "./foo" with { a: "foo", "b": "foo", "c": "foo" }',
     output: 'import "./foo" with { a: "foo", b: "foo", c: "foo" }',
@@ -613,20 +1059,32 @@ run<RuleOptions, MessageIds>({
     output: 'import "./foo" with { "a": "foo", ":": "foo", "c": "foo" }',
     options: ['consistent-as-needed'],
     errors: [
-      { messageId: 'inconsistentlyQuotedProperty', data: { key: 'a' } },
-      { messageId: 'inconsistentlyQuotedProperty', data: { key: 'c' } },
+      {
+        messageId: 'inconsistentlyQuotedProperty',
+        data: { key: 'a' },
+      },
+      {
+        messageId: 'inconsistentlyQuotedProperty',
+        data: { key: 'c' },
+      },
     ],
   }, {
     code: 'export {foo} from "./foo" with { a: "foo" }',
     output: 'export {foo} from "./foo" with { "a": "foo" }',
     errors: [
-      { messageId: 'unquotedPropertyFound', data: { property: 'a' } },
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: 'a' },
+      },
     ],
   }, {
     code: 'export * from "./foo" with { a: "foo" }',
     output: 'export * from "./foo" with { "a": "foo" }',
     errors: [
-      { messageId: 'unquotedPropertyFound', data: { property: 'a' } },
+      {
+        messageId: 'unquotedPropertyFound',
+        data: { property: 'a' },
+      },
     ],
   }],
 

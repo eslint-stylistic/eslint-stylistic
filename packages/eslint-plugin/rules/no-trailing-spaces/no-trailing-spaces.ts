@@ -29,7 +29,9 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{ skipBlankLines: false, ignoreComments: false }],
+    defaultOptions: [
+      { skipBlankLines: false, ignoreComments: false },
+    ],
     messages: {
       trailingSpace: 'Trailing spaces not allowed.',
     },
@@ -118,7 +120,9 @@ export default createRule<RuleOptions, MessageIds>({
            * Because during the fix time they also reserve one spot in the array.
            * Usually linebreak length is 2 for \r\n (CRLF) and 1 for \n (LF)
            */
-          const linebreakLength = linebreaks && linebreaks[i] ? linebreaks[i].length : 1
+          const linebreakLength = linebreaks && linebreaks[i]
+            ? linebreaks[i].length
+            : 1
           const lineLength = lines[i].length + linebreakLength
 
           const matches = re.exec(lines[i])

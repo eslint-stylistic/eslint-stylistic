@@ -11,37 +11,39 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce props indentation in JSX',
     },
     fixable: 'code',
-    schema: [{
-      anyOf: [
-        {
-          type: 'string',
-          enum: ['tab', 'first'],
-        },
-        {
-          type: 'integer',
-        },
-        {
-          type: 'object',
-          properties: {
-            indentMode: {
-              anyOf: [
-                {
-                  type: 'string',
-                  enum: ['tab', 'first'],
-                },
-                {
-                  type: 'integer',
-                },
-              ],
-            },
-            ignoreTernaryOperator: {
-              type: 'boolean',
-            },
+    schema: [
+      {
+        anyOf: [
+          {
+            type: 'string',
+            enum: ['tab', 'first'],
           },
-          additionalProperties: false,
-        },
-      ],
-    }],
+          {
+            type: 'integer',
+          },
+          {
+            type: 'object',
+            properties: {
+              indentMode: {
+                anyOf: [
+                  {
+                    type: 'string',
+                    enum: ['tab', 'first'],
+                  },
+                  {
+                    type: 'integer',
+                  },
+                ],
+              },
+              ignoreTernaryOperator: {
+                type: 'boolean',
+              },
+            },
+            additionalProperties: false,
+          },
+        ],
+      },
+    ],
     defaultOptions: [4],
     messages: {
       wrongIndent: 'Expected indentation of {{needed}} {{type}} {{characters}} but found {{gotten}}.',
@@ -61,8 +63,14 @@ export default createRule<RuleOptions, MessageIds>({
       ? options
       : { indentMode: options }
 
-    const indentType: 'space' | 'tab' = indentMode === 'tab' ? 'tab' : 'space'
-    const indentSize: number | 'first' = indentMode === 'first' ? 'first' : indentMode === 'tab' ? 1 : indentMode
+    const indentType: 'space' | 'tab' = indentMode === 'tab'
+      ? 'tab'
+      : 'space'
+    const indentSize: number | 'first' = indentMode === 'first'
+      ? 'first'
+      : indentMode === 'tab'
+        ? 1
+        : indentMode
 
     /**
      * Get node indent
@@ -124,7 +132,9 @@ export default createRule<RuleOptions, MessageIds>({
             data: {
               needed: nestedIndent,
               type: indentType,
-              characters: nestedIndent === 1 ? 'character' : 'characters',
+              characters: nestedIndent === 1
+                ? 'character'
+                : 'characters',
               gotten: nodeIndent,
             },
             fix(fixer) {
@@ -133,7 +143,9 @@ export default createRule<RuleOptions, MessageIds>({
                   node.range[0] - node.loc.start.column,
                   node.range[0],
                 ],
-                new Array(nestedIndent + 1).join(indentType === 'space' ? ' ' : '\t'),
+                new Array(nestedIndent + 1).join(indentType === 'space'
+                  ? ' '
+                  : '\t'),
               )
             },
           })

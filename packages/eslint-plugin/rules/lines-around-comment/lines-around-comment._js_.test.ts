@@ -24,236 +24,314 @@ run<RuleOptions, MessageIds>({
     // line comments
     {
       code: 'bar()\n// line line line\n\nvar a = 1;',
-      options: [{ afterLineComment: true }],
+      options: [
+        { afterLineComment: true },
+      ],
     },
     {
       code: 'foo()\n\n// line line line\nvar a = 1;',
-      options: [{ beforeLineComment: true }],
+      options: [
+        { beforeLineComment: true },
+      ],
     },
     {
       code: 'foo()\n\n// line line line\n\nvar a = 1;',
-      options: [{ beforeLineComment: true, afterLineComment: true }],
+      options: [
+        { beforeLineComment: true, afterLineComment: true },
+      ],
     },
     {
       code: 'foo()\n\n// line line line\n// line line\n\nvar a = 1;',
-      options: [{ beforeLineComment: true, afterLineComment: true }],
+      options: [
+        { beforeLineComment: true, afterLineComment: true },
+      ],
     },
     {
       code: '// line line line\n// line line',
-      options: [{ beforeLineComment: true, afterLineComment: true }],
+      options: [
+        { beforeLineComment: true, afterLineComment: true },
+      ],
     },
 
     // block comments
     {
       code: 'bar()\n\n/** A Block comment with a an empty line after\n *\n */\nvar a = 1;',
-      options: [{ afterBlockComment: false, beforeBlockComment: true }],
+      options: [
+        { afterBlockComment: false, beforeBlockComment: true },
+      ],
     },
     {
       code: 'bar()\n\n/** block block block\n * block \n */\nvar a = 1;',
-      options: [{ afterBlockComment: false }],
+      options: [
+        { afterBlockComment: false },
+      ],
     },
     {
       code: '/** \nblock \nblock block\n */\n/* block \n block \n */',
-      options: [{ afterBlockComment: true, beforeBlockComment: true }],
+      options: [
+        { afterBlockComment: true, beforeBlockComment: true },
+      ],
     },
     {
       code: 'bar()\n\n/** block block block\n * block \n */\n\nvar a = 1;',
-      options: [{ afterBlockComment: true, beforeBlockComment: true }],
+      options: [
+        { afterBlockComment: true, beforeBlockComment: true },
+      ],
     },
 
     // inline comments (should not ever warn)
     {
       code: 'foo() // An inline comment with a an empty line after\nvar a = 1;',
-      options: [{ afterLineComment: true, beforeLineComment: true }],
+      options: [
+        { afterLineComment: true, beforeLineComment: true },
+      ],
     },
     {
       code: 'foo();\nbar() /* An inline block comment with a an empty line after\n *\n */\nvar a = 1;',
-      options: [{ beforeBlockComment: true }],
+      options: [
+        { beforeBlockComment: true },
+      ],
     },
 
     // mixed comment (some block & some line)
     {
       code: 'bar()\n\n/** block block block\n * block \n */\n//line line line\nvar a = 1;',
-      options: [{ afterBlockComment: true }],
+      options: [
+        { afterBlockComment: true },
+      ],
     },
     {
       code: 'bar()\n\n/** block block block\n * block \n */\n//line line line\nvar a = 1;',
-      options: [{ beforeLineComment: true }],
+      options: [
+        { beforeLineComment: true },
+      ],
     },
 
     // check for block start comments
     {
       code: 'var a,\n\n// line\nb;',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'function foo(){   \n// line at block start\nvar g = 1;\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'function foo(){// line at block start\nvar g = 1;\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'var foo = function(){\n// line at block start\nvar g = 1;\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'var foo = function(){\n// line at block start\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'if(true){\n// line at block start\nvar g = 1;\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'if(true){\n\n// line at block start\nvar g = 1;\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'if(true){\n// line at block start\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'if(true){ bar(); } else {\n// line at block start\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\n// line at switch case start\nbreak;\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\n\n// line at switch case start\nbreak;\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\n// line at switch case start\nbreak;\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\n\n// line at switch case start\nbreak;\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'function foo(){   \n/* block comment at block start */\nvar g = 1;\n}',
-      options: [{
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'function foo(){/* block comment at block start */\nvar g = 1;\n}',
-      options: [{
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'var foo = function(){\n/* block comment at block start */\nvar g = 1;\n}',
-      options: [{
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'if(true){\n/* block comment at block start */\nvar g = 1;\n}',
-      options: [{
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'if(true){\n\n/* block comment at block start */\nvar g = 1;\n}',
-      options: [{
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'while(true){\n\n/* \nblock comment at block start\n */\nvar g = 1;\n}',
-      options: [{
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'class A {\n/**\n* hi\n */\nconstructor() {}\n}',
-      options: [{
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class A {\n/**\n* hi\n */\nconstructor() {}\n}',
-      options: [{
-        allowClassStart: true,
-      }],
+      options: [
+        {
+          allowClassStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class A {\n/**\n* hi\n */\nconstructor() {}\n}',
-      options: [{
-        allowBlockStart: false,
-        allowClassStart: true,
-      }],
+      options: [
+        {
+          allowBlockStart: false,
+          allowClassStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\n/* block comment at switch case start */\nbreak;\n}',
-      options: [{
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\n\n/* block comment at switch case start */\nbreak;\n}',
-      options: [{
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\n/* block comment at switch case start */\nbreak;\n}',
-      options: [{
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\n\n/* block comment at switch case start */\nbreak;\n}',
-      options: [{
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: $`
@@ -268,10 +346,12 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
@@ -289,10 +369,12 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
@@ -319,10 +401,12 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{
-        beforeBlockComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          allowBlockStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
@@ -353,10 +437,12 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{
-        beforeBlockComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          allowBlockStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
 
@@ -373,12 +459,14 @@ run<RuleOptions, MessageIds>({
         // this comment is allowed by allowBlockEnd: true
         }
       `,
-      options: [{
-        allowBlockStart: true,
-        beforeLineComment: true,
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+          beforeLineComment: true,
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: $`
@@ -391,11 +479,13 @@ run<RuleOptions, MessageIds>({
             break;
         }
       `,
-      options: [{
-        allowBlockStart: true,
-        beforeLineComment: true,
-        afterLineComment: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+          beforeLineComment: true,
+          afterLineComment: true,
+        },
+      ],
     },
     {
       code: $`
@@ -408,220 +498,278 @@ run<RuleOptions, MessageIds>({
                 break;
         }
       `,
-      options: [{
-        allowBlockStart: true,
-        beforeLineComment: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+          beforeLineComment: true,
+        },
+      ],
     },
 
     // check for block end comments
     {
       code: 'var a,\n// line\n\nb;',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'function foo(){\nvar g = 91;\n// line at block end\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'function foo(){\nvar g = 61;\n\n\n// line at block end\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'var foo = function(){\nvar g = 1;\n\n\n// line at block end\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'if(true){\nvar g = 1;\n// line at block end\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'if(true){\nvar g = 1;\n\n// line at block end\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nvar g = 1;\n\n// line at switch case end\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nvar g = 1;\n\n// line at switch case end\n\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\nvar g = 1;\n\n// line at switch case end\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\nvar g = 1;\n\n// line at switch case end\n\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'while(true){\n// line at block start and end\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'while(true){\n// line at block start and end\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'while(true){\n// line at block start and end\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'while(true){\n// line at block start and end\n}',
-      options: [{
-        afterLineComment: true,
-        beforeLineComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          beforeLineComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'while(true){\n// line at block start and end\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
     },
     {
       code: 'function foo(){   \nvar g = 1;\n/* block comment at block end */\n}',
-      options: [{
-        beforeBlockComment: false,
-        afterBlockComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: false,
+          afterBlockComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'function foo(){\nvar g = 1;\n/* block comment at block end */}',
-      options: [{
-        beforeBlockComment: false,
-        afterBlockComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: false,
+          afterBlockComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'var foo = function(){\nvar g = 1;\n/* block comment at block end */\n}',
-      options: [{
-        beforeBlockComment: false,
-        afterBlockComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: false,
+          afterBlockComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'if(true){\nvar g = 1;\n/* block comment at block end */\n}',
-      options: [{
-        beforeBlockComment: false,
-        afterBlockComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: false,
+          afterBlockComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'if(true){\nvar g = 1;\n\n/* block comment at block end */\n}',
-      options: [{
-        afterBlockComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'while(true){\n\nvar g = 1;\n\n/* \nblock comment at block end\n */}',
-      options: [{
-        afterBlockComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'class B {\nconstructor() {}\n\n/**\n* hi\n */\n}',
-      options: [{
-        afterBlockComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowBlockEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class B {\nconstructor() {}\n\n/**\n* hi\n */\n}',
-      options: [{
-        afterBlockComment: true,
-        allowClassEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowClassEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class B {\nconstructor() {}\n\n/**\n* hi\n */\n}',
-      options: [{
-        afterBlockComment: true,
-        allowBlockEnd: false,
-        allowClassEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowBlockEnd: false,
+          allowClassEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nvar g = 1;\n\n/* block comment at switch case end */\n}',
-      options: [{
-        afterBlockComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nvar g = 1;\n\n/* block comment at switch case end */\n\n}',
-      options: [{
-        afterBlockComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\nvar g = 1;\n\n/* block comment at switch case end */\n}',
-      options: [{
-        afterBlockComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\nvar g = 1;\n\n/* block comment at switch case end */\n\n}',
-      options: [{
-        afterBlockComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowBlockEnd: true,
+        },
+      ],
     },
     {
       code: $`
@@ -636,10 +784,12 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
@@ -666,11 +816,13 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{
-        beforeBlockComment: false, // default is `true`
-        afterBlockComment: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: false, // default is `true`
+          afterBlockComment: true,
+          allowBlockEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
 
@@ -680,10 +832,12 @@ run<RuleOptions, MessageIds>({
         'var a,\n\n'
         + '// line\n'
         + 'b;',
-      options: [{
-        beforeLineComment: true,
-        allowObjectStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowObjectStart: true,
+        },
+      ],
     },
     {
       code:
@@ -691,10 +845,12 @@ run<RuleOptions, MessageIds>({
         + '  // line at object start\n'
         + '  g: 1\n'
         + '};',
-      options: [{
-        beforeLineComment: true,
-        allowObjectStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowObjectStart: true,
+        },
+      ],
     },
     {
       code:
@@ -705,10 +861,12 @@ run<RuleOptions, MessageIds>({
         + '    }\n'
         + '  }\n'
         + '}',
-      options: [{
-        beforeLineComment: true,
-        allowObjectStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowObjectStart: true,
+        },
+      ],
     },
     {
       code:
@@ -716,10 +874,12 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at object start*/\n'
         + '  g: 1\n'
         + '};',
-      options: [{
-        beforeBlockComment: true,
-        allowObjectStart: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          allowObjectStart: true,
+        },
+      ],
     },
     {
       code:
@@ -732,10 +892,12 @@ run<RuleOptions, MessageIds>({
         + '    }\n'
         + '  }\n'
         + '}',
-      options: [{
-        beforeLineComment: true,
-        allowObjectStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowObjectStart: true,
+        },
+      ],
     },
     {
       code:
@@ -743,10 +905,12 @@ run<RuleOptions, MessageIds>({
         + '  // line at object start\n'
         + '  g: a\n'
         + '} = {};',
-      options: [{
-        beforeLineComment: true,
-        allowObjectStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowObjectStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -755,10 +919,12 @@ run<RuleOptions, MessageIds>({
         + '  // line at object start\n'
         + '  g\n'
         + '} = {};',
-      options: [{
-        beforeLineComment: true,
-        allowObjectStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowObjectStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -767,10 +933,12 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at object-like start*/\n'
         + '  g: a\n'
         + '} = {};',
-      options: [{
-        beforeBlockComment: true,
-        allowObjectStart: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          allowObjectStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -779,10 +947,12 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at object-like start*/\n'
         + '  g\n'
         + '} = {};',
-      options: [{
-        beforeBlockComment: true,
-        allowObjectStart: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          allowObjectStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
 
@@ -792,10 +962,12 @@ run<RuleOptions, MessageIds>({
         'var a,\n'
         + '// line\n\n'
         + 'b;',
-      options: [{
-        afterLineComment: true,
-        allowObjectEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowObjectEnd: true,
+        },
+      ],
     },
     {
       code:
@@ -803,10 +975,12 @@ run<RuleOptions, MessageIds>({
         + '  g: 1\n'
         + '  // line at object end\n'
         + '};',
-      options: [{
-        afterLineComment: true,
-        allowObjectEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowObjectEnd: true,
+        },
+      ],
     },
     {
       code:
@@ -817,10 +991,12 @@ run<RuleOptions, MessageIds>({
         + '    // hi\n'
         + '  }\n'
         + '}',
-      options: [{
-        afterLineComment: true,
-        allowObjectEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowObjectEnd: true,
+        },
+      ],
     },
     {
       code:
@@ -829,10 +1005,12 @@ run<RuleOptions, MessageIds>({
         + '  \n'
         + '  /* block comment at object end*/\n'
         + '};',
-      options: [{
-        afterBlockComment: true,
-        allowObjectEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowObjectEnd: true,
+        },
+      ],
     },
     {
       code:
@@ -846,10 +1024,12 @@ run<RuleOptions, MessageIds>({
         + '    */\n'
         + '  }\n'
         + '}',
-      options: [{
-        afterBlockComment: true,
-        allowObjectEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowObjectEnd: true,
+        },
+      ],
     },
     {
       code:
@@ -857,10 +1037,12 @@ run<RuleOptions, MessageIds>({
         + '  g: a\n'
         + '  // line at object end\n'
         + '} = {};',
-      options: [{
-        afterLineComment: true,
-        allowObjectEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowObjectEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -869,10 +1051,12 @@ run<RuleOptions, MessageIds>({
         + '  g\n'
         + '  // line at object end\n'
         + '} = {};',
-      options: [{
-        afterLineComment: true,
-        allowObjectEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowObjectEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -882,10 +1066,12 @@ run<RuleOptions, MessageIds>({
         + '  \n'
         + '  /* block comment at object-like end*/\n'
         + '} = {};',
-      options: [{
-        afterBlockComment: true,
-        allowObjectEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowObjectEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -895,10 +1081,12 @@ run<RuleOptions, MessageIds>({
         + '  \n'
         + '  /* block comment at object-like end*/\n'
         + '} = {};',
-      options: [{
-        afterBlockComment: true,
-        allowObjectEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowObjectEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
 
@@ -908,10 +1096,12 @@ run<RuleOptions, MessageIds>({
         'var a,\n\n'
         + '// line\n'
         + 'b;',
-      options: [{
-        beforeLineComment: true,
-        allowArrayStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowArrayStart: true,
+        },
+      ],
     },
     {
       code:
@@ -919,10 +1109,12 @@ run<RuleOptions, MessageIds>({
         + '  // line at array start\n'
         + '  1\n'
         + '];',
-      options: [{
-        beforeLineComment: true,
-        allowArrayStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowArrayStart: true,
+        },
+      ],
     },
     {
       code:
@@ -930,10 +1122,12 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at array start*/\n'
         + '  1\n'
         + '];',
-      options: [{
-        beforeBlockComment: true,
-        allowArrayStart: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          allowArrayStart: true,
+        },
+      ],
     },
     {
       code:
@@ -941,10 +1135,12 @@ run<RuleOptions, MessageIds>({
         + '  // line at array start\n'
         + '  a\n'
         + '] = [];',
-      options: [{
-        beforeLineComment: true,
-        allowArrayStart: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowArrayStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -953,10 +1149,12 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at array start*/\n'
         + '  a\n'
         + '] = [];',
-      options: [{
-        beforeBlockComment: true,
-        allowArrayStart: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          allowArrayStart: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
 
@@ -966,10 +1164,12 @@ run<RuleOptions, MessageIds>({
         'var a,\n'
         + '// line\n\n'
         + 'b;',
-      options: [{
-        afterLineComment: true,
-        allowArrayEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowArrayEnd: true,
+        },
+      ],
     },
     {
       code:
@@ -977,10 +1177,12 @@ run<RuleOptions, MessageIds>({
         + '  1\n'
         + '  // line at array end\n'
         + '];',
-      options: [{
-        afterLineComment: true,
-        allowArrayEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowArrayEnd: true,
+        },
+      ],
     },
     {
       code:
@@ -989,10 +1191,12 @@ run<RuleOptions, MessageIds>({
         + '  \n'
         + '  /* block comment at array end*/\n'
         + '];',
-      options: [{
-        afterBlockComment: true,
-        allowArrayEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowArrayEnd: true,
+        },
+      ],
     },
     {
       code:
@@ -1000,10 +1204,12 @@ run<RuleOptions, MessageIds>({
         + '  a\n'
         + '  // line at array end\n'
         + '] = [];',
-      options: [{
-        afterLineComment: true,
-        allowArrayEnd: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowArrayEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -1013,10 +1219,12 @@ run<RuleOptions, MessageIds>({
         + '  \n'
         + '  /* block comment at array end*/\n'
         + '] = [];',
-      options: [{
-        afterBlockComment: true,
-        allowArrayEnd: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+          allowArrayEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
 
@@ -1029,15 +1237,19 @@ run<RuleOptions, MessageIds>({
         + 'this._values2 = true;\n'
         + '/* eslint-enable no-underscore-dangle */\n'
         + 'bar',
-      options: [{
-        beforeBlockComment: true,
-        afterBlockComment: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          afterBlockComment: true,
+        },
+      ],
       linterOptions: {
         reportUnusedDisableDirectives: false,
       },
     },
     'foo;\n/* eslint */',
+    'foo;\n/* oxlint-disable */',
+    'foo;\n/* oxfmt-ignore */',
     'foo;\n/* jshint */',
     'foo;\n/* jslint */',
     'foo;\n/* istanbul */',
@@ -1047,17 +1259,23 @@ run<RuleOptions, MessageIds>({
     'foo;\n/* jscs */',
     {
       code: 'foo\n/* this is pragmatic */',
-      options: [{ ignorePattern: 'pragma' }],
+      options: [
+        { ignorePattern: 'pragma' },
+      ],
     },
     {
       code: 'foo\n/* this is pragmatic */',
-      options: [{ applyDefaultIgnorePatterns: false, ignorePattern: 'pragma' }],
+      options: [
+        { applyDefaultIgnorePatterns: false, ignorePattern: 'pragma' },
+      ],
     },
 
     // Hashbang comment
     {
       code: '#!comment\n\nvar a = 1;',
-      options: [{ afterHashbangComment: true }],
+      options: [
+        { afterHashbangComment: true },
+      ],
     },
     '#!comment\nvar a = 1;',
     {
@@ -1066,11 +1284,15 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '#!comment\nvar a = 1;',
-      options: [{ afterHashbangComment: false }],
+      options: [
+        { afterHashbangComment: false },
+      ],
     },
     {
       code: '#!comment\nvar a = 1;',
-      options: [{ afterLineComment: true, afterBlockComment: true }],
+      options: [
+        { afterLineComment: true, afterBlockComment: true },
+      ],
     },
   ],
 
@@ -1080,46 +1302,72 @@ run<RuleOptions, MessageIds>({
     {
       code: 'bar()\n/** block block block\n * block \n */\nvar a = 1;',
       output: 'bar()\n\n/** block block block\n * block \n */\nvar a = 1;',
-      errors: [{ messageId: 'before' }],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
 
     // line comments
     {
       code: 'baz()\n// A line comment with no empty line after\nvar a = 1;',
       output: 'baz()\n// A line comment with no empty line after\n\nvar a = 1;',
-      options: [{ afterLineComment: true }],
-      errors: [{ messageId: 'after' }],
+      options: [
+        { afterLineComment: true },
+      ],
+      errors: [
+        { messageId: 'after' },
+      ],
     },
     {
       code: 'baz()\n// A line comment with no empty line after\nvar a = 1;',
       output: 'baz()\n\n// A line comment with no empty line after\nvar a = 1;',
-      options: [{ beforeLineComment: true, afterLineComment: false }],
-      errors: [{ messageId: 'before' }],
+      options: [
+        { beforeLineComment: true, afterLineComment: false },
+      ],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
     {
       code: '// A line comment with no empty line after\nvar a = 1;',
       output: '// A line comment with no empty line after\n\nvar a = 1;',
-      options: [{ beforeLineComment: true, afterLineComment: true }],
-      errors: [{ messageId: 'after', line: 1, column: 1 }],
+      options: [
+        { beforeLineComment: true, afterLineComment: true },
+      ],
+      errors: [
+        { messageId: 'after', line: 1, column: 1 },
+      ],
     },
     {
       code: 'baz()\n// A line comment with no empty line after\nvar a = 1;',
       output: 'baz()\n\n// A line comment with no empty line after\n\nvar a = 1;',
-      options: [{ beforeLineComment: true, afterLineComment: true }],
-      errors: [{ messageId: 'before', line: 2 }, { messageId: 'after', line: 2 }],
+      options: [
+        { beforeLineComment: true, afterLineComment: true },
+      ],
+      errors: [
+        { messageId: 'before', line: 2 },
+        { messageId: 'after', line: 2 },
+      ],
     },
 
     // block comments
     {
       code: 'bar()\n/**\n * block block block\n */\nvar a = 1;',
       output: 'bar()\n\n/**\n * block block block\n */\n\nvar a = 1;',
-      options: [{ afterBlockComment: true, beforeBlockComment: true }],
-      errors: [{ messageId: 'before', line: 2 }, { messageId: 'after', line: 2 }],
+      options: [
+        { afterBlockComment: true, beforeBlockComment: true },
+      ],
+      errors: [
+        { messageId: 'before', line: 2 },
+        { messageId: 'after', line: 2 },
+      ],
     },
     {
       code: 'bar()\n/* first block comment */ /* second block comment */\nvar a = 1;',
       output: 'bar()\n\n/* first block comment */ /* second block comment */\n\nvar a = 1;',
-      options: [{ afterBlockComment: true, beforeBlockComment: true }],
+      options: [
+        { afterBlockComment: true, beforeBlockComment: true },
+      ],
       errors: [
         { messageId: 'before', line: 2 },
         { messageId: 'after', line: 2 },
@@ -1128,7 +1376,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'bar()\n/* first block comment */ /* second block\n comment */\nvar a = 1;',
       output: 'bar()\n\n/* first block comment */ /* second block\n comment */\n\nvar a = 1;',
-      options: [{ afterBlockComment: true, beforeBlockComment: true }],
+      options: [
+        { afterBlockComment: true, beforeBlockComment: true },
+      ],
       errors: [
         { messageId: 'before', line: 2 },
         { messageId: 'after', line: 2 },
@@ -1137,140 +1387,204 @@ run<RuleOptions, MessageIds>({
     {
       code: 'bar()\n/**\n * block block block\n */\nvar a = 1;',
       output: 'bar()\n/**\n * block block block\n */\n\nvar a = 1;',
-      options: [{ afterBlockComment: true, beforeBlockComment: false }],
-      errors: [{ messageId: 'after', line: 2 }],
+      options: [
+        { afterBlockComment: true, beforeBlockComment: false },
+      ],
+      errors: [
+        { messageId: 'after', line: 2 },
+      ],
     },
     {
       code: 'bar()\n/**\n * block block block\n */\nvar a = 1;',
       output: 'bar()\n\n/**\n * block block block\n */\nvar a = 1;',
-      options: [{ afterBlockComment: false, beforeBlockComment: true }],
-      errors: [{ messageId: 'before', line: 2 }],
+      options: [
+        { afterBlockComment: false, beforeBlockComment: true },
+      ],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: 'var a,\n// line\nb;',
       output: 'var a,\n\n// line\nb;',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
-      errors: [{ messageId: 'before', line: 2 }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: 'function foo(){\nvar a = 1;\n// line at block start\nvar g = 1;\n}',
       output: 'function foo(){\nvar a = 1;\n\n// line at block start\nvar g = 1;\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockStart: true,
-      }],
-      errors: [{ messageId: 'before', line: 3 }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code: 'var a,\n// line\nb;',
       output: 'var a,\n// line\n\nb;',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
-      errors: [{ messageId: 'after', line: 2 }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
+      errors: [
+        { messageId: 'after', line: 2 },
+      ],
     },
     {
       code: 'function foo(){\nvar a = 1;\n\n// line at block start\nvar g = 1;\n}',
       output: 'function foo(){\nvar a = 1;\n\n// line at block start\n\nvar g = 1;\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-      }],
-      errors: [{ messageId: 'after', line: 4 }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
+      errors: [
+        { messageId: 'after', line: 4 },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\n// line at switch case start\nbreak;\n}',
       output: 'switch (\'foo\'){\ncase \'foo\':\n\n// line at switch case start\nbreak;\n}',
-      options: [{
-        beforeLineComment: true,
-      }],
-      errors: [{ messageId: 'before', line: 3 }],
+      options: [
+        {
+          beforeLineComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\n// line at switch case start\nbreak;\n}',
       output: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\n\n// line at switch case start\nbreak;\n}',
-      options: [{
-        beforeLineComment: true,
-      }],
-      errors: [{ messageId: 'before', line: 6 }],
+      options: [
+        {
+          beforeLineComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'before', line: 6 },
+      ],
     },
     {
       code: 'while(true){\n// line at block start and end\n}',
       output: 'while(true){\n// line at block start and end\n\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockStart: true,
-      }],
-      errors: [{ messageId: 'after', line: 2 }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockStart: true,
+        },
+      ],
+      errors: [
+        { messageId: 'after', line: 2 },
+      ],
     },
     {
       code: 'while(true){\n// line at block start and end\n}',
       output: 'while(true){\n\n// line at block start and end\n}',
-      options: [{
-        beforeLineComment: true,
-        allowBlockEnd: true,
-      }],
-      errors: [{ messageId: 'before', line: 2 }],
+      options: [
+        {
+          beforeLineComment: true,
+          allowBlockEnd: true,
+        },
+      ],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: 'class A {\n// line at class start\nconstructor() {}\n}',
       output: 'class A {\n\n// line at class start\nconstructor() {}\n}',
-      options: [{
-        beforeLineComment: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: 'class A {\n// line at class start\nconstructor() {}\n}',
       output: 'class A {\n\n// line at class start\nconstructor() {}\n}',
-      options: [{
-        allowBlockStart: true,
-        allowClassStart: false,
-        beforeLineComment: true,
-      }],
+      options: [
+        {
+          allowBlockStart: true,
+          allowClassStart: false,
+          beforeLineComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: 'class B {\nconstructor() {}\n\n// line at class end\n}',
       output: 'class B {\nconstructor() {}\n\n// line at class end\n\n}',
-      options: [{
-        afterLineComment: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', line: 4 }],
+      errors: [
+        { messageId: 'after', line: 4 },
+      ],
     },
     {
       code: 'class B {\nconstructor() {}\n\n// line at class end\n}',
       output: 'class B {\nconstructor() {}\n\n// line at class end\n\n}',
-      options: [{
-        afterLineComment: true,
-        allowBlockEnd: true,
-        allowClassEnd: false,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+          allowBlockEnd: true,
+          allowClassEnd: false,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', line: 4 }],
+      errors: [
+        { messageId: 'after', line: 4 },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nvar g = 1;\n\n// line at switch case end\n}',
       output: 'switch (\'foo\'){\ncase \'foo\':\nvar g = 1;\n\n// line at switch case end\n\n}',
-      options: [{
-        afterLineComment: true,
-      }],
-      errors: [{ messageId: 'after', line: 5 }],
+      options: [
+        {
+          afterLineComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'after', line: 5 },
+      ],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\nvar g = 1;\n\n// line at switch case end\n}',
       output: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\nvar g = 1;\n\n// line at switch case end\n\n}',
-      options: [{
-        afterLineComment: true,
-      }],
-      errors: [{ messageId: 'after', line: 8 }],
+      options: [
+        {
+          afterLineComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'after', line: 8 },
+      ],
     },
     {
       code: $`
@@ -1286,14 +1600,16 @@ run<RuleOptions, MessageIds>({
             static{}
         }
       `,
-      options: [{
-        beforeLineComment: true,
-        afterLineComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-        allowClassStart: true,
-        allowClassEnd: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          afterLineComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+          allowClassStart: true,
+          allowClassEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'after', line: 2 },
@@ -1315,14 +1631,16 @@ run<RuleOptions, MessageIds>({
             static{}
         }
       `,
-      options: [{
-        beforeBlockComment: true,
-        afterBlockComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-        allowClassStart: true,
-        allowClassEnd: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          afterBlockComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+          allowClassStart: true,
+          allowClassEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'after', line: 2 },
@@ -1345,14 +1663,16 @@ run<RuleOptions, MessageIds>({
             {}
         }
       `,
-      options: [{
-        beforeLineComment: true,
-        afterLineComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-        allowClassStart: true,
-        allowClassEnd: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          afterLineComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+          allowClassStart: true,
+          allowClassEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'before', line: 3 },
@@ -1378,14 +1698,16 @@ run<RuleOptions, MessageIds>({
             {}
         }
       `,
-      options: [{
-        beforeBlockComment: true,
-        afterBlockComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-        allowClassStart: true,
-        allowClassEnd: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          afterBlockComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+          allowClassStart: true,
+          allowClassEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'before', line: 3 },
@@ -1410,12 +1732,14 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{
-        beforeLineComment: true,
-        afterLineComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          afterLineComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'after', line: 3 },
@@ -1441,12 +1765,14 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{
-        beforeBlockComment: true,
-        afterBlockComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          afterBlockComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'after', line: 3 },
@@ -1470,12 +1796,14 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{
-        beforeLineComment: true,
-        afterLineComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          afterLineComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'before', line: 4 },
@@ -1501,12 +1829,14 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{
-        beforeBlockComment: true,
-        afterBlockComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          afterBlockComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'before', line: 4 },
@@ -1533,12 +1863,14 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{
-        beforeLineComment: true,
-        afterLineComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          afterLineComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'before', line: 4 },
@@ -1568,12 +1900,14 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{
-        beforeBlockComment: true,
-        afterBlockComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          afterBlockComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'before', line: 4 },
@@ -1594,14 +1928,16 @@ run<RuleOptions, MessageIds>({
             // line comment
         }
       `,
-      options: [{
-        beforeLineComment: true,
-        afterLineComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-        allowClassStart: true,
-        allowClassEnd: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+          afterLineComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+          allowClassStart: true,
+          allowClassEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'before', line: 3 },
@@ -1623,14 +1959,16 @@ run<RuleOptions, MessageIds>({
                comment */
         }
       `,
-      options: [{
-        beforeBlockComment: true,
-        afterBlockComment: true,
-        allowBlockStart: true,
-        allowBlockEnd: true,
-        allowClassStart: true,
-        allowClassEnd: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          afterBlockComment: true,
+          allowBlockStart: true,
+          allowBlockEnd: true,
+          allowClassStart: true,
+          allowClassEnd: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         { messageId: 'before', line: 3 },
@@ -1650,10 +1988,14 @@ run<RuleOptions, MessageIds>({
         + '  // line at object start\n'
         + '  g: 1\n'
         + '};',
-      options: [{
-        beforeLineComment: true,
-      }],
-      errors: [{ messageId: 'before', line: 2 }],
+      options: [
+        {
+          beforeLineComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code:
@@ -1673,10 +2015,14 @@ run<RuleOptions, MessageIds>({
         + '    }\n'
         + '  }\n'
         + '}',
-      options: [{
-        beforeLineComment: true,
-      }],
-      errors: [{ messageId: 'before', line: 3 }],
+      options: [
+        {
+          beforeLineComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code:
@@ -1690,10 +2036,14 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at object start*/\n'
         + '  g: 1\n'
         + '};',
-      options: [{
-        beforeBlockComment: true,
-      }],
-      errors: [{ messageId: 'before', line: 2 }],
+      options: [
+        {
+          beforeBlockComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code:
@@ -1717,10 +2067,14 @@ run<RuleOptions, MessageIds>({
         + '    }\n'
         + '  }\n'
         + '}',
-      options: [{
-        beforeLineComment: true,
-      }],
-      errors: [{ messageId: 'before', line: 3 }],
+      options: [
+        {
+          beforeLineComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code:
@@ -1734,11 +2088,15 @@ run<RuleOptions, MessageIds>({
         + '  // line at object start\n'
         + '  g: a\n'
         + '} = {};',
-      options: [{
-        beforeLineComment: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code:
@@ -1752,11 +2110,15 @@ run<RuleOptions, MessageIds>({
         + '  // line at object start\n'
         + '  g\n'
         + '} = {};',
-      options: [{
-        beforeLineComment: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code:
@@ -1770,11 +2132,15 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at object-like start*/\n'
         + '  g: a\n'
         + '} = {};',
-      options: [{
-        beforeBlockComment: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code:
@@ -1788,11 +2154,15 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at object-like start*/\n'
         + '  g\n'
         + '} = {};',
-      options: [{
-        beforeBlockComment: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
 
     // object end comments
@@ -1808,10 +2178,14 @@ run<RuleOptions, MessageIds>({
         + '  // line at object end\n'
         + '\n'
         + '};',
-      options: [{
-        afterLineComment: true,
-      }],
-      errors: [{ messageId: 'after', line: 3 }],
+      options: [
+        {
+          afterLineComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
     {
       code:
@@ -1831,10 +2205,14 @@ run<RuleOptions, MessageIds>({
         + '\n'
         + '  }\n'
         + '}',
-      options: [{
-        afterLineComment: true,
-      }],
-      errors: [{ messageId: 'after', line: 5 }],
+      options: [
+        {
+          afterLineComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'after', line: 5 },
+      ],
     },
     {
       code:
@@ -1850,10 +2228,14 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at object end*/\n'
         + '\n'
         + '};',
-      options: [{
-        afterBlockComment: true,
-      }],
-      errors: [{ messageId: 'after', line: 4 }],
+      options: [
+        {
+          afterBlockComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'after', line: 4 },
+      ],
     },
     {
       code:
@@ -1879,10 +2261,14 @@ run<RuleOptions, MessageIds>({
         + '\n'
         + '  }\n'
         + '}',
-      options: [{
-        afterBlockComment: true,
-      }],
-      errors: [{ messageId: 'after', line: 6 }],
+      options: [
+        {
+          afterBlockComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'after', line: 6 },
+      ],
     },
     {
       code:
@@ -1896,11 +2282,15 @@ run<RuleOptions, MessageIds>({
         + '  // line at object end\n'
         + '\n'
         + '} = {};',
-      options: [{
-        afterLineComment: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', line: 3 }],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
     {
       code:
@@ -1914,11 +2304,15 @@ run<RuleOptions, MessageIds>({
         + '  // line at object end\n'
         + '\n'
         + '} = {};',
-      options: [{
-        afterLineComment: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', line: 3 }],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
     {
       code:
@@ -1934,11 +2328,15 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at object-like end*/\n'
         + '\n'
         + '} = {};',
-      options: [{
-        afterBlockComment: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', line: 4 }],
+      errors: [
+        { messageId: 'after', line: 4 },
+      ],
     },
     {
       code:
@@ -1954,11 +2352,15 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at object-like end*/\n'
         + '\n'
         + '} = {};',
-      options: [{
-        afterBlockComment: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', line: 4 }],
+      errors: [
+        { messageId: 'after', line: 4 },
+      ],
     },
 
     // array start comments
@@ -1974,10 +2376,14 @@ run<RuleOptions, MessageIds>({
         + '  // line at array start\n'
         + '  1\n'
         + '];',
-      options: [{
-        beforeLineComment: true,
-      }],
-      errors: [{ messageId: 'before', line: 2 }],
+      options: [
+        {
+          beforeLineComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code:
@@ -1991,10 +2397,14 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at array start*/\n'
         + '  1\n'
         + '];',
-      options: [{
-        beforeBlockComment: true,
-      }],
-      errors: [{ messageId: 'before', line: 2 }],
+      options: [
+        {
+          beforeBlockComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code:
@@ -2008,11 +2418,15 @@ run<RuleOptions, MessageIds>({
         + '  // line at array start\n'
         + '  a\n'
         + '] = [];',
-      options: [{
-        beforeLineComment: true,
-      }],
+      options: [
+        {
+          beforeLineComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code:
@@ -2026,11 +2440,15 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at array start*/\n'
         + '  a\n'
         + '] = [];',
-      options: [{
-        beforeBlockComment: true,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
 
     // array end comments
@@ -2046,10 +2464,14 @@ run<RuleOptions, MessageIds>({
         + '  // line at array end\n'
         + '\n'
         + '];',
-      options: [{
-        afterLineComment: true,
-      }],
-      errors: [{ messageId: 'after', line: 3 }],
+      options: [
+        {
+          afterLineComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
     {
       code:
@@ -2065,10 +2487,14 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at array end*/\n'
         + '\n'
         + '];',
-      options: [{
-        afterBlockComment: true,
-      }],
-      errors: [{ messageId: 'after', line: 4 }],
+      options: [
+        {
+          afterBlockComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'after', line: 4 },
+      ],
     },
     {
       code:
@@ -2082,11 +2508,15 @@ run<RuleOptions, MessageIds>({
         + '  // line at array end\n'
         + '\n'
         + '] = [];',
-      options: [{
-        afterLineComment: true,
-      }],
+      options: [
+        {
+          afterLineComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', line: 3 }],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
     {
       code:
@@ -2102,11 +2532,15 @@ run<RuleOptions, MessageIds>({
         + '  /* block comment at array end*/\n'
         + '\n'
         + '] = [];',
-      options: [{
-        afterBlockComment: true,
-      }],
+      options: [
+        {
+          afterBlockComment: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', line: 4 }],
+      errors: [
+        { messageId: 'after', line: 4 },
+      ],
     },
 
     // ignorePattern
@@ -2127,11 +2561,13 @@ run<RuleOptions, MessageIds>({
         + '/* eslint-enable no-underscore-dangle */\n'
         + '\n'
         + 'bar',
-      options: [{
-        beforeBlockComment: true,
-        afterBlockComment: true,
-        applyDefaultIgnorePatterns: false,
-      }],
+      options: [
+        {
+          beforeBlockComment: true,
+          afterBlockComment: true,
+          applyDefaultIgnorePatterns: false,
+        },
+      ],
       linterOptions: {
         reportUnusedDisableDirectives: false,
       },
@@ -2143,62 +2579,102 @@ run<RuleOptions, MessageIds>({
     {
       code: 'foo;\n/* eslint */',
       output: 'foo;\n\n/* eslint */',
-      options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before' }],
+      options: [
+        { applyDefaultIgnorePatterns: false },
+      ],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
     {
       code: 'foo;\n/* jshint */',
       output: 'foo;\n\n/* jshint */',
-      options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before' }],
+      options: [
+        { applyDefaultIgnorePatterns: false },
+      ],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
     {
       code: 'foo;\n/* jslint */',
       output: 'foo;\n\n/* jslint */',
-      options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before' }],
+      options: [
+        { applyDefaultIgnorePatterns: false },
+      ],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
     {
       code: 'foo;\n/* istanbul */',
       output: 'foo;\n\n/* istanbul */',
-      options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before' }],
+      options: [
+        { applyDefaultIgnorePatterns: false },
+      ],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
     {
       code: 'foo;\n/* global */',
       output: 'foo;\n\n/* global */',
-      options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before' }],
+      options: [
+        { applyDefaultIgnorePatterns: false },
+      ],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
     {
       code: 'foo;\n/* globals */',
       output: 'foo;\n\n/* globals */',
-      options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before' }],
+      options: [
+        { applyDefaultIgnorePatterns: false },
+      ],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
     {
       code: 'foo;\n/* exported */',
       output: 'foo;\n\n/* exported */',
-      options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before' }],
+      options: [
+        { applyDefaultIgnorePatterns: false },
+      ],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
     {
       code: 'foo;\n/* jscs */',
       output: 'foo;\n\n/* jscs */',
-      options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before' }],
+      options: [
+        { applyDefaultIgnorePatterns: false },
+      ],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
     {
       code: 'foo\n/* something else */',
       output: 'foo\n\n/* something else */',
-      options: [{ ignorePattern: 'pragma' }],
-      errors: [{ messageId: 'before' }],
+      options: [
+        { ignorePattern: 'pragma' },
+      ],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
     {
       code: 'foo\n/* eslint */',
       output: 'foo\n\n/* eslint */',
-      options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before' }],
+      options: [
+        { applyDefaultIgnorePatterns: false },
+      ],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
 
     // "fallthrough" patterns are not ignored by default
@@ -2206,7 +2682,9 @@ run<RuleOptions, MessageIds>({
       code: 'foo;\n/* fallthrough */',
       output: 'foo;\n\n/* fallthrough */',
       options: [],
-      errors: [{ messageId: 'before' }],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
     {
       code: $`
@@ -2234,20 +2712,28 @@ run<RuleOptions, MessageIds>({
             break;
         }
       `,
-      options: [{
-        allowBlockStart: true,
-        beforeLineComment: true,
-        afterLineComment: true,
-      }],
-      errors: [{ messageId: 'before' }],
+      options: [
+        {
+          allowBlockStart: true,
+          beforeLineComment: true,
+          afterLineComment: true,
+        },
+      ],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
 
     // Hashbang comment
     {
       code: '#!foo\nvar a = 1;',
       output: '#!foo\n\nvar a = 1;',
-      options: [{ afterHashbangComment: true }],
-      errors: [{ messageId: 'after' }],
+      options: [
+        { afterHashbangComment: true },
+      ],
+      errors: [
+        { messageId: 'after' },
+      ],
     },
   ],
 

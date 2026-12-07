@@ -28,7 +28,10 @@ export default createRule<RuleOptions, MessageIds>({
           const closing = (node.parent as Tree.JSXElement | undefined)?.closingElement
           if (!closing)
             return null
-          return [fixer.replaceText(node, '<>'), fixer.replaceText(closing, '</>')]
+          return [
+            fixer.replaceText(node, '<>'),
+            fixer.replaceText(closing, '</>'),
+          ]
         },
       })
     }

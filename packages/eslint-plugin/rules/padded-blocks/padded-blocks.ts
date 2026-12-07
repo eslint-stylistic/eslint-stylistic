@@ -56,7 +56,10 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: ['always', { allowSingleLineBlocks: false }],
+    defaultOptions: [
+      'always',
+      { allowSingleLineBlocks: false },
+    ],
     messages: {
       missingPadBlock: 'Block must be padded by blank lines.',
       extraPadBlock: 'Block must not be padded by blank lines.',

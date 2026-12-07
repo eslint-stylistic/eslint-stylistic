@@ -39,10 +39,12 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{
-      ignoreEOLComments: false,
-      includeTabs: true,
-    }],
+    defaultOptions: [
+      {
+        ignoreEOLComments: false,
+        includeTabs: true,
+      },
+    ],
     messages: {
       multipleSpaces: 'Multiple spaces found before \'{{displayValue}}\'.',
     },
@@ -70,7 +72,9 @@ export default createRule<RuleOptions, MessageIds>({
       const value = valueLines[0]
       const formattedValue = `${value.slice(0, 12)}...`
 
-      return valueLines.length === 1 && value.length <= 12 ? value : formattedValue
+      return valueLines.length === 1 && value.length <= 12
+        ? value
+        : formattedValue
     }
 
     return {

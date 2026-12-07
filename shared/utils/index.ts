@@ -12,7 +12,9 @@ export function warnOnce(text: string) {
 }
 
 export function warnDeprecation(value: string, instead?: string, rule = '') {
-  let message = `You are using deprecated ${value}${rule ? ` in "${rule}"` : ''}`
+  let message = `You are using deprecated ${value}${rule
+    ? ` in "${rule}"`
+    : ''}`
   if (instead)
     message += `, please use ${instead} instead.`
 
@@ -23,7 +25,10 @@ export function warnDeprecatedOptions<T extends Record<string, any>>(options: T 
   if (!Array.isArray(keys))
     keys = [keys]
   keys.forEach((key) => {
-    if (options && Object.hasOwn(options, key))
-      warnDeprecation(`option("${key.toString()}")`, instead ? `"${instead.toString()}"` : undefined, rule)
+    if (options && Object.hasOwn(options, key)) {
+      warnDeprecation(`option("${key.toString()}")`, instead
+        ? `"${instead.toString()}"`
+        : undefined, rule)
+    }
   })
 }

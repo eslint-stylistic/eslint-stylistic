@@ -34,13 +34,17 @@ run<RuleOptions, MessageIds>({
       code: `type Foo = import('foo')\n.Prop`,
       output: `type Foo = import('foo').\nProp`,
       options: ['object'],
-      errors: [{ messageId: 'expectedDotAfterObject' }],
+      errors: [
+        { messageId: 'expectedDotAfterObject' },
+      ],
     },
     {
       code: `type Foo = import('foo').\nProp`,
       output: `type Foo = import('foo')\n.Prop`,
       options: ['property'],
-      errors: [{ messageId: 'expectedDotBeforeProperty' }],
+      errors: [
+        { messageId: 'expectedDotBeforeProperty' },
+      ],
     },
 
     // TSQualifiedName
@@ -48,13 +52,17 @@ run<RuleOptions, MessageIds>({
       code: 'type Foo = Obj\n.Prop',
       output: 'type Foo = Obj.\nProp',
       options: ['object'],
-      errors: [{ messageId: 'expectedDotAfterObject' }],
+      errors: [
+        { messageId: 'expectedDotAfterObject' },
+      ],
     },
     {
       code: 'type Foo = Obj.\nProp',
       output: 'type Foo = Obj\n.Prop',
       options: ['property'],
-      errors: [{ messageId: 'expectedDotBeforeProperty' }],
+      errors: [
+        { messageId: 'expectedDotBeforeProperty' },
+      ],
     },
   ],
 })

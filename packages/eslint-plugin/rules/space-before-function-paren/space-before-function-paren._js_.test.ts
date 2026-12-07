@@ -26,16 +26,43 @@ run<RuleOptions, MessageIds>({
       code: 'var obj = { foo () {} };',
       parserOptions: { ecmaVersion: 6 },
     },
-    { code: 'function* foo () {}', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var foo = function *() {};', parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function* foo () {}',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var foo = function *() {};',
+      parserOptions: { ecmaVersion: 6 },
+    },
 
-    { code: 'function foo() {}', options: ['never'] },
-    { code: 'var foo = function() {}', options: ['never'] },
-    { code: 'var foo = function/**/() {}', options: ['never'] },
-    { code: 'var foo = function/* */() {}', options: ['never'] },
-    { code: 'var foo = function/* *//*  */() {}', options: ['never'] },
-    { code: 'var bar = function foo() {}', options: ['never'] },
-    { code: 'var obj = { get foo() {}, set foo(val) {} };', options: ['never'] },
+    {
+      code: 'function foo() {}',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = function() {}',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = function/**/() {}',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = function/* */() {}',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = function/* *//*  */() {}',
+      options: ['never'],
+    },
+    {
+      code: 'var bar = function foo() {}',
+      options: ['never'],
+    },
+    {
+      code: 'var obj = { get foo() {}, set foo(val) {} };',
+      options: ['never'],
+    },
     {
       code: 'var obj = { foo() {} };',
       options: ['never'],
@@ -60,7 +87,9 @@ run<RuleOptions, MessageIds>({
         var bat = function*() {};
         var obj = { get foo() {}, set foo(val) {}, bar() {} };
       `,
-      options: [{ named: 'never', anonymous: 'always' }],
+      options: [
+        { named: 'never', anonymous: 'always' },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -71,57 +100,150 @@ run<RuleOptions, MessageIds>({
         var bat = function* () {};
         var obj = { get foo () {}, set foo (val) {}, bar () {} };
       `,
-      options: [{ named: 'always', anonymous: 'never' }],
+      options: [
+        { named: 'always', anonymous: 'never' },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class Foo { constructor() {} *method() {} }',
-      options: [{ named: 'never', anonymous: 'always' }],
+      options: [
+        { named: 'never', anonymous: 'always' },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class Foo { constructor () {} *method () {} }',
-      options: [{ named: 'always', anonymous: 'never' }],
+      options: [
+        { named: 'always', anonymous: 'never' },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'var foo = function() {}',
-      options: [{ named: 'always', anonymous: 'ignore' }],
+      options: [
+        { named: 'always', anonymous: 'ignore' },
+      ],
     },
     {
       code: 'var foo = function () {}',
-      options: [{ named: 'always', anonymous: 'ignore' }],
+      options: [
+        { named: 'always', anonymous: 'ignore' },
+      ],
     },
     {
       code: 'var bar = function foo() {}',
-      options: [{ named: 'ignore', anonymous: 'always' }],
+      options: [
+        { named: 'ignore', anonymous: 'always' },
+      ],
     },
     {
       code: 'var bar = function foo () {}',
-      options: [{ named: 'ignore', anonymous: 'always' }],
+      options: [
+        { named: 'ignore', anonymous: 'always' },
+      ],
     },
 
     // Async arrow functions
-    { code: '() => 1', parserOptions: { ecmaVersion: 6 } },
-    { code: 'async a => a', parserOptions: { ecmaVersion: 8 } },
-    { code: 'async a => a', options: [{ asyncArrow: 'always' }], parserOptions: { ecmaVersion: 8 } },
-    { code: 'async a => a', options: [{ asyncArrow: 'never' }], parserOptions: { ecmaVersion: 8 } },
-    { code: 'async () => 1', options: [{ asyncArrow: 'always' }], parserOptions: { ecmaVersion: 8 } },
-    { code: 'async() => 1', options: [{ asyncArrow: 'never' }], parserOptions: { ecmaVersion: 8 } },
-    { code: 'async () => 1', options: [{ asyncArrow: 'ignore' }], parserOptions: { ecmaVersion: 8 } },
-    { code: 'async() => 1', options: [{ asyncArrow: 'ignore' }], parserOptions: { ecmaVersion: 8 } },
-    { code: 'async () => 1', parserOptions: { ecmaVersion: 8 } },
-    { code: 'async () => 1', options: ['always'], parserOptions: { ecmaVersion: 8 } },
-    { code: 'async() => 1', options: ['never'], parserOptions: { ecmaVersion: 8 } },
+    {
+      code: '() => 1',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'async a => a',
+      parserOptions: { ecmaVersion: 8 },
+    },
+    {
+      code: 'async a => a',
+      options: [
+        { asyncArrow: 'always' },
+      ],
+      parserOptions: { ecmaVersion: 8 },
+    },
+    {
+      code: 'async a => a',
+      options: [
+        { asyncArrow: 'never' },
+      ],
+      parserOptions: { ecmaVersion: 8 },
+    },
+    {
+      code: 'async () => 1',
+      options: [
+        { asyncArrow: 'always' },
+      ],
+      parserOptions: { ecmaVersion: 8 },
+    },
+    {
+      code: 'async() => 1',
+      options: [
+        { asyncArrow: 'never' },
+      ],
+      parserOptions: { ecmaVersion: 8 },
+    },
+    {
+      code: 'async () => 1',
+      options: [
+        { asyncArrow: 'ignore' },
+      ],
+      parserOptions: { ecmaVersion: 8 },
+    },
+    {
+      code: 'async() => 1',
+      options: [
+        { asyncArrow: 'ignore' },
+      ],
+      parserOptions: { ecmaVersion: 8 },
+    },
+    {
+      code: 'async () => 1',
+      parserOptions: { ecmaVersion: 8 },
+    },
+    {
+      code: 'async () => 1',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 8 },
+    },
+    {
+      code: 'async() => 1',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 8 },
+    },
 
     // Catch clause
     { code: 'try {} catch (e) {}' },
-    { code: 'try {} catch (e) {}', options: ['always'] },
-    { code: 'try {} catch(e) {}', options: ['never'] },
-    { code: 'try {} catch (e) {}', options: [{ catch: 'always' }] },
-    { code: 'try {} catch(e) {}', options: [{ catch: 'never' }] },
-    { code: 'try {} catch (e) {}', options: [{ catch: 'ignore' }] },
-    { code: 'try {} catch(e) {}', options: [{ catch: 'ignore' }] },
+    {
+      code: 'try {} catch (e) {}',
+      options: ['always'],
+    },
+    {
+      code: 'try {} catch(e) {}',
+      options: ['never'],
+    },
+    {
+      code: 'try {} catch (e) {}',
+      options: [
+        { catch: 'always' },
+      ],
+    },
+    {
+      code: 'try {} catch(e) {}',
+      options: [
+        { catch: 'never' },
+      ],
+    },
+    {
+      code: 'try {} catch (e) {}',
+      options: [
+        { catch: 'ignore' },
+      ],
+    },
+    {
+      code: 'try {} catch(e) {}',
+      options: [
+        { catch: 'ignore' },
+      ],
+    },
   ],
 
   invalid: [
@@ -392,7 +514,9 @@ run<RuleOptions, MessageIds>({
         var bar = function () {}
         var obj = { get foo() {}, set foo(val) {}, bar() {} };
       `,
-      options: [{ named: 'never', anonymous: 'always' }],
+      options: [
+        { named: 'never', anonymous: 'always' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -425,7 +549,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class Foo { constructor () {} *method () {} }',
       output: 'class Foo { constructor() {} *method() {} }',
-      options: [{ named: 'never', anonymous: 'always' }],
+      options: [
+        { named: 'never', anonymous: 'always' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -443,7 +569,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = { bar () {} }',
       output: 'var foo = { bar() {} }',
-      options: [{ named: 'never', anonymous: 'always' }],
+      options: [
+        { named: 'never', anonymous: 'always' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -464,7 +592,9 @@ run<RuleOptions, MessageIds>({
         var bar = function() {}
         var obj = { get foo () {}, set foo (val) {}, bar () {} };
       `,
-      options: [{ named: 'always', anonymous: 'never' }],
+      options: [
+        { named: 'always', anonymous: 'never' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -497,7 +627,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = function() {}',
       output: 'var foo = function () {}',
-      options: [{ named: 'ignore', anonymous: 'always' }],
+      options: [
+        { named: 'ignore', anonymous: 'always' },
+      ],
       errors: [
         {
           messageId: 'missingSpace',
@@ -509,7 +641,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = function () {}',
       output: 'var foo = function() {}',
-      options: [{ named: 'ignore', anonymous: 'never' }],
+      options: [
+        { named: 'ignore', anonymous: 'never' },
+      ],
       errors: [
         {
           messageId: 'unexpectedSpace',
@@ -521,7 +655,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var bar = function foo() {}',
       output: 'var bar = function foo () {}',
-      options: [{ named: 'always', anonymous: 'ignore' }],
+      options: [
+        { named: 'always', anonymous: 'ignore' },
+      ],
       errors: [
         {
           messageId: 'missingSpace',
@@ -533,7 +669,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var bar = function foo () {}',
       output: 'var bar = function foo() {}',
-      options: [{ named: 'never', anonymous: 'ignore' }],
+      options: [
+        { named: 'never', anonymous: 'ignore' },
+      ],
       errors: [
         {
           messageId: 'unexpectedSpace',
@@ -547,67 +685,95 @@ run<RuleOptions, MessageIds>({
     {
       code: 'async() => 1',
       output: 'async () => 1',
-      options: [{ asyncArrow: 'always' }],
+      options: [
+        { asyncArrow: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ message: 'Missing space before function parentheses.' }],
+      errors: [
+        { message: 'Missing space before function parentheses.' },
+      ],
     },
     {
       code: 'async () => 1',
       output: 'async() => 1',
-      options: [{ asyncArrow: 'never' }],
+      options: [
+        { asyncArrow: 'never' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ message: 'Unexpected space before function parentheses.' }],
+      errors: [
+        { message: 'Unexpected space before function parentheses.' },
+      ],
     },
     {
       code: 'async() => 1',
       output: 'async () => 1',
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missingSpace' }],
+      errors: [
+        { messageId: 'missingSpace' },
+      ],
     },
     {
       code: 'async() => 1',
       output: 'async () => 1',
       options: ['always'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missingSpace' }],
+      errors: [
+        { messageId: 'missingSpace' },
+      ],
     },
     {
       code: 'async () => 1',
       output: 'async() => 1',
       options: ['never'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpectedSpace' }],
+      errors: [
+        { messageId: 'unexpectedSpace' },
+      ],
     },
 
     // Catch clause
     {
       code: 'try {} catch(e) {}',
       output: 'try {} catch (e) {}',
-      errors: [{ messageId: 'missingSpace' }],
+      errors: [
+        { messageId: 'missingSpace' },
+      ],
     },
     {
       code: 'try {} catch(e) {}',
       output: 'try {} catch (e) {}',
       options: ['always'],
-      errors: [{ messageId: 'missingSpace' }],
+      errors: [
+        { messageId: 'missingSpace' },
+      ],
     },
     {
       code: 'try {} catch (e) {}',
       output: 'try {} catch(e) {}',
       options: ['never'],
-      errors: [{ messageId: 'unexpectedSpace' }],
+      errors: [
+        { messageId: 'unexpectedSpace' },
+      ],
     },
     {
       code: 'try {} catch(e) {}',
       output: 'try {} catch (e) {}',
-      options: [{ catch: 'always' }],
-      errors: [{ messageId: 'missingSpace' }],
+      options: [
+        { catch: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingSpace' },
+      ],
     },
     {
       code: 'try {} catch (e) {}',
       output: 'try {} catch(e) {}',
-      options: [{ catch: 'never' }],
-      errors: [{ messageId: 'unexpectedSpace' }],
+      options: [
+        { catch: 'never' },
+      ],
+      errors: [
+        { messageId: 'unexpectedSpace' },
+      ],
     },
   ],
 })

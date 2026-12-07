@@ -60,7 +60,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'function Foo<T, T1>() {}',
       output: 'function Foo<T,T1>() {}',
-      options: [{ before: false, after: false }],
+      options: [
+        { before: false, after: false },
+      ],
       errors: [
         {
           messageId: 'unexpected',
@@ -73,7 +75,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'function Foo<T,T1>() {}',
       output: 'function Foo<T ,T1>() {}',
-      options: [{ before: true, after: false }],
+      options: [
+        { before: true, after: false },
+      ],
       errors: [
         {
           messageId: 'missing',
@@ -99,8 +103,18 @@ run<RuleOptions, MessageIds>({
       code: 'type Foo<T,P,> = Bar<T,P>',
       output: 'type Foo<T, P,> = Bar<T, P>',
       errors: [
-        { messageId: 'missing', column: 11, line: 1, data: { loc: 'after' } },
-        { messageId: 'missing', column: 23, line: 1, data: { loc: 'after' } },
+        {
+          messageId: 'missing',
+          column: 11,
+          line: 1,
+          data: { loc: 'after' },
+        },
+        {
+          messageId: 'missing',
+          column: 23,
+          line: 1,
+          data: { loc: 'after' },
+        },
       ],
     },
   ],

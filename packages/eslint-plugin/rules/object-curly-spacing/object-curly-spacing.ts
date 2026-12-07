@@ -10,7 +10,18 @@ import {
 } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
-const SUPPORTED_NODES = ['ObjectPattern', 'ObjectExpression', 'ImportDeclaration', 'ImportAttributes', 'ExportNamedDeclaration', 'ExportAllDeclaration', 'TSMappedType', 'TSTypeLiteral', 'TSInterfaceBody', 'TSEnumBody'] as const
+const SUPPORTED_NODES = [
+  'ObjectPattern',
+  'ObjectExpression',
+  'ImportDeclaration',
+  'ImportAttributes',
+  'ExportNamedDeclaration',
+  'ExportAllDeclaration',
+  'TSMappedType',
+  'TSTypeLiteral',
+  'TSInterfaceBody',
+  'TSEnumBody',
+] as const
 
 type SupportedNodeTypes = typeof SUPPORTED_NODES[number]
 type SupportedNodes = Extract<ASTNode, { type: SupportedNodeTypes }>
@@ -26,7 +37,10 @@ export default createRule<RuleOptions, MessageIds>({
     deprecated: {
       message: 'This rule is deprecated and replaced by list-style.',
       replacedBy: [
-        { plugin: { name: '@stylistic' }, rule: { name: 'list-style' } },
+        {
+          plugin: { name: '@stylistic' },
+          rule: { name: 'list-style' },
+        },
       ],
       deprecatedSince: '6.0.0',
     },
@@ -89,7 +103,9 @@ export default createRule<RuleOptions, MessageIds>({
     function isOptionSet(
       option: keyof NonNullable<RuleOptions[1]>,
     ): boolean {
-      return secondOption ? secondOption[option] === !spaced : false
+      return secondOption
+        ? secondOption[option] === !spaced
+        : false
     }
 
     const options = {

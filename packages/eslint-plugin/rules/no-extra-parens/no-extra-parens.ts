@@ -78,7 +78,15 @@ export default createRule<RuleOptions, MessageIds>({
                 ternaryOperandBinaryExpressions: { type: 'boolean' },
                 nestedBinaryExpressions: { type: 'boolean' },
                 returnAssign: { type: 'boolean' },
-                ignoreJSX: { type: 'string', enum: ['none', 'all', 'single-line', 'multi-line'] },
+                ignoreJSX: {
+                  type: 'string',
+                  enum: [
+                    'none',
+                    'all',
+                    'single-line',
+                    'multi-line',
+                  ],
+                },
                 /** @deprecated */
                 enforceForArrowConditionals: { type: 'boolean' },
                 enforceForSequenceExpressions: { type: 'boolean' },
@@ -712,8 +720,12 @@ export default createRule<RuleOptions, MessageIds>({
           fix: isFixable(node)
             ? (fixer) => {
                 return [
-                  fixer.replaceText(leftParenToken, requiresLeadingSpace(node) ? ' ' : ''),
-                  fixer.replaceText(rightParenToken, requiresTrailingSpace(node) ? ' ' : ''),
+                  fixer.replaceText(leftParenToken, requiresLeadingSpace(node)
+                    ? ' '
+                    : ''),
+                  fixer.replaceText(rightParenToken, requiresTrailingSpace(node)
+                    ? ' '
+                    : ''),
                 ]
               }
             : null,
@@ -855,10 +867,16 @@ export default createRule<RuleOptions, MessageIds>({
      * @param node The ExpressionStatement.expression or ExportDefaultDeclaration.declaration node
      */
     function checkExpressionOrExportStatement(node: Tree.ExportDefaultDeclaration | Tree.ExpressionStatement | Tree.DefaultExportDeclarations) {
-      const firstToken = isParenthesised(node) ? sourceCode.getTokenBefore(node)! : sourceCode.getFirstToken(node)!
+      const firstToken = isParenthesised(node)
+        ? sourceCode.getTokenBefore(node)!
+        : sourceCode.getFirstToken(node)!
       const secondToken = sourceCode.getTokenAfter(firstToken, isNotOpeningParenToken)!
-      const thirdToken = secondToken ? sourceCode.getTokenAfter(secondToken) : null
-      const tokenAfterClosingParens = secondToken ? sourceCode.getTokenAfter(secondToken, isNotClosingParenToken) : null
+      const thirdToken = secondToken
+        ? sourceCode.getTokenAfter(secondToken)
+        : null
+      const tokenAfterClosingParens = secondToken
+        ? sourceCode.getTokenAfter(secondToken, isNotClosingParenToken)
+        : null
 
       if (
         isOpeningParenToken(firstToken)
@@ -896,6 +914,19 @@ export default createRule<RuleOptions, MessageIds>({
         report(node.value)
     }
 
+    function checkSpread(node: Tree.SpreadElement | Tree.JSXSpreadAttribute) {
+      if (isTypeAssertion(node.argument))
+        return
+
+      if (ALLOW_NODES_IN_SPREAD && ALLOW_NODES_IN_SPREAD.has(node.argument.type))
+        return
+
+      if (!hasExcessParensWithPrecedence(node.argument, PRECEDENCE_OF_ASSIGNMENT_EXPR))
+        return
+
+      report(node.argument)
+    }
+
     function checkTSBinaryType(node: Tree.TSUnionType | Tree.TSIntersectionType) {
       node.types.forEach((type) => {
         const shouldReport = IGNORE_NESTED_BINARY && isNodeOfTypes([AST_NODE_TYPES.TSUnionType, AST_NODE_TYPES.TSIntersectionType])(type)
@@ -922,6 +953,12 @@ export default createRule<RuleOptions, MessageIds>({
         })
       },
       ArrowFunctionExpression(node) {
+        const firstBodyToken = sourceCode.getFirstToken(node.body, isNotOpeningParenToken)!
+        const tokenBeforeFirst = sourceCode.getTokenBefore(firstBodyToken)!
+
+        if (isOpeningParenToken(tokenBeforeFirst) && isOpeningBraceToken(firstBodyToken))
+          tokensToIgnore.add(firstBodyToken)
+
         if (isTypeAssertion(node.body))
           return
 
@@ -937,12 +974,6 @@ export default createRule<RuleOptions, MessageIds>({
 
         if (node.body.type === 'BlockStatement')
           return
-
-        const firstBodyToken = sourceCode.getFirstToken(node.body, isNotOpeningParenToken)!
-        const tokenBeforeFirst = sourceCode.getTokenBefore(firstBodyToken)!
-
-        if (isOpeningParenToken(tokenBeforeFirst) && isOpeningBraceToken(firstBodyToken))
-          tokensToIgnore.add(firstBodyToken)
 
         if (hasExcessParensWithPrecedence(node.body, PRECEDENCE_OF_ASSIGNMENT_EXPR))
           report(node.body)
@@ -1173,6 +1204,7 @@ export default createRule<RuleOptions, MessageIds>({
           report(source)
         }
       },
+      'JSXSpreadAttribute': checkSpread,
       'LogicalExpression': checkBinaryLogical,
       MemberExpression(node) {
         const isObjectTypeAssertion = isTypeAssertion(node.object)
@@ -1296,18 +1328,7 @@ export default createRule<RuleOptions, MessageIds>({
             report(expression)
         })
       },
-      SpreadElement(node) {
-        if (isTypeAssertion(node.argument))
-          return
-
-        if (ALLOW_NODES_IN_SPREAD && ALLOW_NODES_IN_SPREAD.has(node.argument.type))
-          return
-
-        if (!hasExcessParensWithPrecedence(node.argument, PRECEDENCE_OF_ASSIGNMENT_EXPR))
-          return
-
-        report(node.argument)
-      },
+      'SpreadElement': checkSpread,
       SwitchCase(node) {
         if (node.test && !isTypeAssertion(node.test) && hasExcessParens(node.test))
           report(node.test)
@@ -1385,6 +1406,34 @@ export default createRule<RuleOptions, MessageIds>({
       TSArrayType(node) {
         if (hasExcessParensWithPrecedence(node.elementType, precedence(node)))
           report(node.elementType)
+      },
+      TSIndexedAccessType(node) {
+        if (hasExcessParensWithPrecedence(node.objectType, precedence(node)))
+          report(node.objectType)
+
+        if (hasExcessParens(node.indexType))
+          report(node.indexType)
+      },
+      // The check type and extends type are not checked, as a nested conditional type needs its parens there.
+      TSConditionalType(node) {
+        if (hasExcessParens(node.trueType))
+          report(node.trueType)
+
+        if (hasExcessParens(node.falseType))
+          report(node.falseType)
+      },
+      TSTypeParameter(node) {
+        if (node.constraint && hasExcessParens(node.constraint))
+          report(node.constraint)
+
+        if (node.default && hasExcessParens(node.default))
+          report(node.default)
+      },
+      TSTypeParameterInstantiation(node) {
+        node.params.forEach((param) => {
+          if (hasExcessParens(param))
+            report(param)
+        })
       },
       'TSIntersectionType': checkTSBinaryType,
       'TSUnionType': checkTSBinaryType,

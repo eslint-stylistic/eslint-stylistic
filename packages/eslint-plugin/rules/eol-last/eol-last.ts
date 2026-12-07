@@ -54,7 +54,9 @@ export default createRule<RuleOptions, MessageIds>({
       })
     }
     else if (mode === 'never' && endsWithNewline) {
-      const startLoc = sourceCode.getLocFromIndex(src.length - (src.endsWith(CRLF) ? 2 : 1))
+      const startLoc = sourceCode.getLocFromIndex(src.length - (src.endsWith(CRLF)
+        ? 2
+        : 1))
       const endLoc = sourceCode.getLocFromIndex(src.length)
 
       // File is newline-terminated, but shouldn't be

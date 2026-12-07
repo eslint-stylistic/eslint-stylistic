@@ -14,45 +14,95 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Disallow missing parentheses around multiline JSX',
     },
     fixable: 'code',
-    schema: [{
-      type: 'object',
-      // true/false are for backwards compatibility
-      properties: {
-        declaration: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
+    schema: [
+      {
+        type: 'object',
+        // true/false are for backwards compatibility
+        properties: {
+          declaration: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          assignment: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          return: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          arrow: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          condition: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          logical: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          prop: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          propertyValue: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
         },
-        assignment: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        return: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        arrow: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        condition: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        logical: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        prop: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        propertyValue: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
+        additionalProperties: false,
       },
-      additionalProperties: false,
-    }],
+    ],
     defaultOptions: [
       {
         declaration: 'parens',
@@ -141,9 +191,13 @@ export default createRule<RuleOptions, MessageIds>({
               fix: fixer => fixer.replaceTextRange(
                 [
                   tokenBefore.range[0],
-                  tokenAfter && (tokenAfter.value === ';' || tokenAfter.value === '}') ? tokenAfter.range[0] : node.range[1],
+                  tokenAfter && (tokenAfter.value === ';' || tokenAfter.value === '}')
+                    ? tokenAfter.range[0]
+                    : node.range[1],
                 ],
-                `${trimTokenBeforeNewline(tokenBefore)}(\n${indentBefore}${textBefore}${textBefore.length > 0 ? `\n${indentBefore}` : ''}${sourceCode.getText(node)}\n${indentAfter})`,
+                `${trimTokenBeforeNewline(tokenBefore)}(\n${indentBefore}${textBefore}${textBefore.length > 0
+                  ? `\n${indentBefore}`
+                  : ''}${sourceCode.getText(node)}\n${indentAfter})`,
               ),
             })
           }

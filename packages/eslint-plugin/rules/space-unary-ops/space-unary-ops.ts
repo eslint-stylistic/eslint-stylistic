@@ -36,7 +36,9 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{ words: true, nonwords: false }],
+    defaultOptions: [
+      { words: true, nonwords: false },
+    ],
     messages: {
       unexpectedBefore: 'Unexpected space before unary operator \'{{operator}}\'.',
       unexpectedAfter: 'Unexpected space after unary operator \'{{operator}}\'.',
@@ -288,7 +290,9 @@ export default createRule<RuleOptions, MessageIds>({
         return
       }
 
-      const operator = ('prefix' in node && node.prefix) ? tokens[0].value : tokens[1].value
+      const operator = ('prefix' in node && node.prefix)
+        ? tokens[0].value
+        : tokens[1].value
 
       const shouldHaveSpace = overrides[operator] ?? nonwords
 

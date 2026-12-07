@@ -33,7 +33,16 @@ function getCommentLineNums(comments: Tree.Comment[]): number[] {
 }
 
 type AllowBoundary = 'Start' | 'End'
-const ALLOW_TARGETS = ['Block', 'Class', 'Object', 'Array', 'Interface', 'Type', 'Enum', 'Module'] as const
+const ALLOW_TARGETS = [
+  'Block',
+  'Class',
+  'Object',
+  'Array',
+  'Interface',
+  'Type',
+  'Enum',
+  'Module',
+] as const
 type AllowTarget = (typeof ALLOW_TARGETS)[number]
 type AllowOptionName<T extends AllowTarget = AllowTarget> = `allow${T}${AllowBoundary}`
 
@@ -80,8 +89,14 @@ function getAllowOptionName<T extends AllowTarget>(
 
 const ALLOW_SCHEMA_PROPERTIES = Object.fromEntries(
   ALLOW_TARGETS.flatMap(target => [
-    [getAllowOptionName(target, 'Start'), { type: 'boolean' }],
-    [getAllowOptionName(target, 'End'), { type: 'boolean' }],
+    [
+      getAllowOptionName(target, 'Start'),
+      { type: 'boolean' },
+    ],
+    [
+      getAllowOptionName(target, 'End'),
+      { type: 'boolean' },
+    ],
   ]),
 )
 
@@ -144,7 +159,9 @@ export default createRule<RuleOptions, MessageIds>({
       applyDefaultIgnorePatterns,
       ignorePattern = '',
     } = normalizedOptions
-    const customIgnoreRegExp = ignorePattern ? new RegExp(ignorePattern, 'u') : null
+    const customIgnoreRegExp = ignorePattern
+      ? new RegExp(ignorePattern, 'u')
+      : null
 
     const sourceCode = context.sourceCode
     const comments = sourceCode.getAllComments()
