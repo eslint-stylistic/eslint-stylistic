@@ -206,7 +206,7 @@ export default createRule<RuleOptions, MessageIds>({
     function checkConsistencyForObject(properties: Tree.ObjectLiteralElement[], checkQuotesRedundancy: boolean): void {
       checkConsistency(
         properties.filter(
-          (property): property is Tree.PropertyNonComputedName =>
+          (property): property is Tree.ObjectExpressionPropertyNonComputedName | Tree.ObjectExpressionAccessorNonComputedName =>
             property.type !== 'SpreadElement'
             // When called from `quote-props._ts_.ts`, it may be a `TypeElement`.
             // Therefore, we need to check whether the `key` exists.
