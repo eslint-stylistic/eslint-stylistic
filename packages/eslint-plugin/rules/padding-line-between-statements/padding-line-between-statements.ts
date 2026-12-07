@@ -497,7 +497,9 @@ const MaybeMultilineStatementType: Record<string, NodeTestObject> = {
  * @private
  */
 const StatementTypes: Record<string, NodeTestObject> = {
-  '*': { test: (): boolean => true },
+  '*': {
+    test: (): boolean => true,
+  },
   'exports': { test: isCJSExport },
   'require': { test: isCJSRequire },
   'directive': { test: isDirectivePrologue },

@@ -11,7 +11,9 @@ const RIGHT_UNEXPECTED_ERROR: TestCaseError<MessageIds> = { messageId: 'unexpect
 
 const CONSISTENT: RuleOptions = ['consistent']
 const NEVER: RuleOptions = ['never']
-const MULTILINE_REQUIRE: RuleOptions = [{ singleline: 'consistent', multiline: 'require' }]
+const MULTILINE_REQUIRE: RuleOptions = [
+  { singleline: 'consistent', multiline: 'require' },
+]
 
 run<RuleOptions, MessageIds>({
   name: 'jsx-curly-newline',

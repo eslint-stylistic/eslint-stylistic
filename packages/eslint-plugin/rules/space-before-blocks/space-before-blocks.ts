@@ -53,8 +53,19 @@ export default createRule<RuleOptions, MessageIds>({
     const sourceCode = context.sourceCode
 
     const categoryConfig = typeof config === 'string'
-      ? { functions: config, keywords: config, classes: config, modules: config }
-      : { functions: 'always', keywords: 'always', classes: 'always', modules: 'always', ...config }
+      ? {
+          functions: config,
+          keywords: config,
+          classes: config,
+          modules: config,
+        }
+      : {
+          functions: 'always',
+          keywords: 'always',
+          classes: 'always',
+          modules: 'always',
+          ...config,
+        }
 
     /**
      * Checks whether the given node represents the body of a function.

@@ -139,6 +139,7 @@ const KNOWN_NODES = new Set([
   AST_NODE_TYPES.TSArrayType,
   AST_NODE_TYPES.TSAsExpression,
   AST_NODE_TYPES.TSSatisfiesExpression,
+  AST_NODE_TYPES.TSTypeAssertion,
   AST_NODE_TYPES.TSCallSignatureDeclaration,
   AST_NODE_TYPES.TSConditionalType,
   AST_NODE_TYPES.TSConstructorType,
@@ -382,6 +383,18 @@ export default createRule<RuleOptions, MessageIds>({
           tabLength: {
             type: 'number',
           },
+          jsx: {
+            oneOf: [
+              {
+                type: 'integer',
+                minimum: 0,
+              },
+              {
+                type: 'string',
+                enum: ['half'],
+              },
+            ],
+          },
         },
         additionalProperties: false,
       },
@@ -432,8 +445,19 @@ export default createRule<RuleOptions, MessageIds>({
       return {}
     }
 
-    const indentType: IndentContext['indentType'] = indentOption === 'tab' ? 'tab' : 'space'
-    const indentSize = indentOption === 'tab' ? 1 : indentOption!
+    const indentType: IndentContext['indentType'] = indentOption === 'tab'
+      ? 'tab'
+      : 'space'
+    const indentSize = indentOption === 'tab'
+      ? 1
+      : indentOption!
+    const jsxOption = userOptions?.jsx
+    const jsxIndentSize = jsxOption === 'half'
+      ? Math.max(1, Math.round(indentSize / 2))
+      : (jsxOption ?? indentSize)
+    // Offset ratio applied to JSX structures, so nested JSX uses `jsxIndentSize`
+    // instead of the base `indentSize`. `1` when the option is not set.
+    const jsxOffset = jsxIndentSize / indentSize
     const variableIndent = userOptions!.VariableDeclarator!
     const options = {
       ...userOptions,
@@ -449,7 +473,9 @@ export default createRule<RuleOptions, MessageIds>({
 
     const sourceCode = context.sourceCode
     const tokenInfo = new TokenInfo(sourceCode)
-    const offsets = new OffsetStorage(tokenInfo, indentSize, indentType === 'space' ? ' ' : '\t', sourceCode.text.length)
+    const offsets = new OffsetStorage(tokenInfo, indentSize, indentType === 'space'
+      ? ' '
+      : '\t', sourceCode.text.length)
     const parameterParens = new WeakSet()
 
     const ctx: IndentContext = {
@@ -470,9 +496,15 @@ export default createRule<RuleOptions, MessageIds>({
      * @returns An error message for this line
      */
     function createErrorMessageData(expectedAmount: number, actualSpaces: number, actualTabs: number) {
-      const expectedStatement = `${expectedAmount} ${indentType}${expectedAmount === 1 ? '' : 's'}` // e.g. "2 tabs"
-      const foundSpacesWord = `space${actualSpaces === 1 ? '' : 's'}` // e.g. "space"
-      const foundTabsWord = `tab${actualTabs === 1 ? '' : 's'}` // e.g. "tabs"
+      const expectedStatement = `${expectedAmount} ${indentType}${expectedAmount === 1
+        ? ''
+        : 's'}` // e.g. "2 tabs"
+      const foundSpacesWord = `space${actualSpaces === 1
+        ? ''
+        : 's'}` // e.g. "space"
+      const foundTabsWord = `tab${actualTabs === 1
+        ? ''
+        : 's'}` // e.g. "tabs"
       let foundStatement
 
       if (actualSpaces > 0) {
@@ -480,10 +512,14 @@ export default createRule<RuleOptions, MessageIds>({
          * Abbreviate the message if the expected indentation is also spaces.
          * e.g. 'Expected 4 spaces but found 2' rather than 'Expected 4 spaces but found 2 spaces'
          */
-        foundStatement = indentType === 'space' ? actualSpaces : `${actualSpaces} ${foundSpacesWord}`
+        foundStatement = indentType === 'space'
+          ? actualSpaces
+          : `${actualSpaces} ${foundSpacesWord}`
       }
       else if (actualTabs > 0) {
-        foundStatement = indentType === 'tab' ? actualTabs : `${actualTabs} ${foundTabsWord}`
+        foundStatement = indentType === 'tab'
+          ? actualTabs
+          : `${actualTabs} ${foundTabsWord}`
       }
       else {
         foundStatement = '0'
@@ -533,7 +569,9 @@ export default createRule<RuleOptions, MessageIds>({
       'ObjectPattern': node => checkObjectLikeNode(ctx, node, node.properties),
 
       ArrowFunctionExpression(node) {
-        const maybeOpeningParen = sourceCode.getFirstToken(node, { skip: node.async ? 1 : 0 })!
+        const maybeOpeningParen = sourceCode.getFirstToken(node, {
+          skip: node.async ? 1 : 0,
+        })!
 
         if (isOpeningParenToken(maybeOpeningParen)) {
           const openingParen = maybeOpeningParen
@@ -870,7 +908,9 @@ export default createRule<RuleOptions, MessageIds>({
 
           const numSpaces = tokenBeforeText.slice(0, numIndentation).filter(char => char === ' ').length
           const numTabs = numIndentation - numSpaces
-          const indentOffset = numTabs + Math.ceil(numSpaces / (indentType === 'tab' ? options.tabLength : indentSize))
+          const indentOffset = numTabs + Math.ceil(numSpaces / (indentType === 'tab'
+            ? options.tabLength
+            : indentSize))
           const innerIndentation = endsOnSameLine
             ? indentOffset
             : indentOffset + 1
@@ -884,10 +924,14 @@ export default createRule<RuleOptions, MessageIds>({
         if (node.declarations.length === 0)
           return
 
-        const kind = node.kind === 'await using' ? 'using' : node.kind
+        const kind = node.kind === 'await using'
+          ? 'using'
+          : node.kind
         const variableIndent = options.VariableDeclarator[kind] ?? 1
         const alignFirstVariable = variableIndent === 'first'
-        let numericVariableIndent = typeof variableIndent === 'number' ? variableIndent : 1
+        let numericVariableIndent = typeof variableIndent === 'number'
+          ? variableIndent
+          : 1
 
         const firstToken = sourceCode.getFirstToken(node)!
         const lastToken = sourceCode.getLastToken(node)!
@@ -908,7 +952,9 @@ export default createRule<RuleOptions, MessageIds>({
             const firstTokenOfFirstTokenLine = tokenInfo.getFirstTokenOfLine(firstToken)!
             const firstVariableIndentWidth = tokenInfo.getTokenIndent(firstTokenOfFirstElement).length - tokenInfo.getTokenIndent(firstTokenOfFirstTokenLine).length
 
-            numericVariableIndent = indentSize === 0 ? 0 : firstVariableIndentWidth / indentSize
+            numericVariableIndent = indentSize === 0
+              ? 0
+              : firstVariableIndentWidth / indentSize
           }
 
           /**
@@ -970,7 +1016,7 @@ export default createRule<RuleOptions, MessageIds>({
         const parentIndent = new RegExp(`^[${offsets._indentType}]+`).exec(parentIndentText)
         const parentIndentSize = parentIndent ? parentIndent[0].length : 0
 
-        const targetIndent = parentIndentSize + indentSize
+        const targetIndent = parentIndentSize + jsxIndentSize
 
         nodeIndentsPerLine.forEach((nodeIndent) => {
           if (nodeIndent === targetIndent)
@@ -1005,7 +1051,7 @@ export default createRule<RuleOptions, MessageIds>({
             node.children,
             sourceCode.getFirstToken(node.openingElement)!,
             sourceCode.getFirstToken(node.closingElement)!,
-            1,
+            jsxOffset,
           )
         }
       },
@@ -1022,27 +1068,27 @@ export default createRule<RuleOptions, MessageIds>({
           closingToken = sourceCode.getLastToken(node)!
         }
         offsets.setDesiredOffsets(node.name.range, firstToken, 0)
-        addElementListIndent(ctx, node.attributes, firstToken, closingToken, 1)
+        addElementListIndent(ctx, node.attributes, firstToken, closingToken, jsxOffset)
       },
 
       JSXClosingElement(node) {
         const firstToken = sourceCode.getFirstToken(node)
 
-        offsets.setDesiredOffsets(node.name.range, firstToken, 1)
+        offsets.setDesiredOffsets(node.name.range, firstToken, jsxOffset)
       },
 
       JSXFragment(node) {
         const firstOpeningToken = sourceCode.getFirstToken(node.openingFragment)!
         const firstClosingToken = sourceCode.getFirstToken(node.closingFragment)!
 
-        addElementListIndent(ctx, node.children, firstOpeningToken, firstClosingToken, 1)
+        addElementListIndent(ctx, node.children, firstOpeningToken, firstClosingToken, jsxOffset)
       },
 
       JSXOpeningFragment(node) {
         const firstToken = sourceCode.getFirstToken(node)!
         const closingToken = sourceCode.getLastToken(node)!
 
-        offsets.setDesiredOffsets(node.range, firstToken, 1)
+        offsets.setDesiredOffsets(node.range, firstToken, jsxOffset)
         offsets.matchOffsetOf(firstToken, closingToken)
       },
 
@@ -1050,11 +1096,13 @@ export default createRule<RuleOptions, MessageIds>({
         const firstToken = sourceCode.getFirstToken(node)!
         const closingToken = sourceCode.getLastToken(node)!
 
-        offsets.setDesiredOffsets(node.range, firstToken, 1)
+        offsets.setDesiredOffsets(node.range, firstToken, jsxOffset)
 
         const slashToken = sourceCode.getLastToken(node, token => token.value === '/')
         if (slashToken) {
-          const tokenToMatch = isTokenOnSameLine(slashToken, closingToken) ? slashToken : closingToken
+          const tokenToMatch = isTokenOnSameLine(slashToken, closingToken)
+            ? slashToken
+            : closingToken
 
           offsets.matchOffsetOf(firstToken, tokenToMatch)
         }
@@ -1067,7 +1115,7 @@ export default createRule<RuleOptions, MessageIds>({
         offsets.setDesiredOffsets(
           [openingCurly.range[1], closingCurly.range[0]],
           openingCurly,
-          1,
+          jsxOffset,
         )
       },
 
@@ -1078,7 +1126,7 @@ export default createRule<RuleOptions, MessageIds>({
         offsets.setDesiredOffsets(
           [openingCurly.range[1], closingCurly.range[0]],
           openingCurly,
-          1,
+          jsxOffset,
         )
       },
 
@@ -1090,6 +1138,10 @@ export default createRule<RuleOptions, MessageIds>({
           return
 
         const colon = sourceCode.getFirstToken(node)!
+        // type predicates (`x is T`, `asserts x is T`) have no colon before their type annotation
+        if (!isColonToken(colon))
+          return
+
         const right = sourceCode.getTokenAfter(colon)!
         offsets.setDesiredOffset(right, colon, 1)
       },
@@ -1171,6 +1223,13 @@ export default createRule<RuleOptions, MessageIds>({
         const closingToken = sourceCode.getLastToken(node)!
 
         addElementListIndent(ctx, node.params, firstToken, closingToken, 1)
+      },
+
+      TSTypeAssertion(node) {
+        const openingToken = sourceCode.getFirstToken(node)!
+        const closingToken = sourceCode.getTokenAfter(node.typeAnnotation, token => token.value === '>')!
+
+        addElementListIndent(ctx, [node.typeAnnotation], openingToken, closingToken, 1)
       },
 
       TSTypeParameterInstantiation(node) {
@@ -1307,7 +1366,9 @@ export default createRule<RuleOptions, MessageIds>({
 
           if (isCommentToken(firstTokenOfLine)) {
             const tokenBefore = precedingTokens.get(firstTokenOfLine)
-            const tokenAfter = tokenBefore ? sourceCode.getTokenAfter(tokenBefore) : sourceCode.ast.tokens[0]
+            const tokenAfter = tokenBefore
+              ? sourceCode.getTokenAfter(tokenBefore)
+              : sourceCode.ast.tokens[0]
             const mayAlignWithBefore = tokenBefore && !hasBlankLinesBetween(tokenInfo, tokenBefore, firstTokenOfLine)
             const mayAlignWithAfter = tokenAfter && !hasBlankLinesBetween(tokenInfo, firstTokenOfLine, tokenAfter)
 

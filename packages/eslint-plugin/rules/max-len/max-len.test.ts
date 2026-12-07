@@ -41,32 +41,60 @@ run<RuleOptions, MessageIds>({
     '\n// Blank line on top\nvar foo = module.exports = {};\n',
     {
       code: 'var foo = module.exports = {}; // really long trailing comment',
-      options: [40, 4, { ignoreComments: true }],
+      options: [
+        40,
+        4,
+        { ignoreComments: true },
+      ],
     },
     {
       code: 'foo(); \t// strips entire comment *and* trailing whitespace',
-      options: [6, 4, { ignoreComments: true }],
+      options: [
+        6,
+        4,
+        { ignoreComments: true },
+      ],
     },
     {
       code: '// really long comment on its own line sitting here',
-      options: [40, 4, { ignoreComments: true }],
+      options: [
+        40,
+        4,
+        { ignoreComments: true },
+      ],
     },
     {
       code: 'var foo = module.exports = {}; /* inline some other comments */ //more',
-      options: [40, 4, { ignoreComments: true }],
+      options: [
+        40,
+        4,
+        { ignoreComments: true },
+      ],
     },
     'var /*inline-comment*/ i = 1;',
     {
       code: 'var /*inline-comment*/ i = 1; // with really long trailing comment',
-      options: [40, 4, { ignoreComments: true }],
+      options: [
+        40,
+        4,
+        { ignoreComments: true },
+      ],
     },
     {
       code: 'foo(\'http://example.com/this/is/?a=longish&url=in#here\');',
-      options: [40, 4, { ignoreUrls: true }],
+      options: [
+        40,
+        4,
+        { ignoreUrls: true },
+      ],
     },
     {
       code: 'foo(bar(bazz(\'this is a long\'), \'line of\'), \'stuff\');',
-      options: [40, 4, { ignorePattern: 'foo.+bazz\\(' }],
+      options: [
+        40,
+        4,
+        { ignorePattern: 'foo.+bazz\\(' },
+      ],
     },
     {
       code:
@@ -74,79 +102,146 @@ run<RuleOptions, MessageIds>({
         + '   comment with longish lines in various places\n'
         + '   but\n'
         + '   with a short line-length */',
-      options: [10, 4, { ignoreComments: true }],
+      options: [
+        10,
+        4,
+        { ignoreComments: true },
+      ],
     },
     {
       code:
         '// I like short comments\n'
         + 'function butLongSourceLines() { weird(eh()) }',
-      options: [80, { tabWidth: 4, comments: 30 }],
+      options: [
+        80,
+        { tabWidth: 4, comments: 30 },
+      ],
     },
     {
       code:
         '// I like longer comments and shorter code\n'
         + 'function see() { odd(eh()) }',
-      options: [30, { tabWidth: 4, comments: 80 }],
+      options: [
+        30,
+        { tabWidth: 4, comments: 80 },
+      ],
     },
     {
       code:
         '// Full line comment\n'
         + 'someCode(); // With a long trailing comment.',
-      options: [{ code: 30, tabWidth: 4, comments: 20, ignoreTrailingComments: true }],
+      options: [
+        {
+          code: 30,
+          tabWidth: 4,
+          comments: 20,
+          ignoreTrailingComments: true,
+        },
+      ],
     },
     {
       code: 'var foo = module.exports = {}; // really long trailing comment',
-      options: [40, 4, { ignoreTrailingComments: true }],
+      options: [
+        40,
+        4,
+        { ignoreTrailingComments: true },
+      ],
     },
     {
       code: 'var foo = module.exports = {}; /* inline some other comments */ //more',
-      options: [40, 4, { ignoreTrailingComments: true }],
+      options: [
+        40,
+        4,
+        { ignoreTrailingComments: true },
+      ],
     },
     {
       code: 'var foo = module.exports = {}; // really long trailing comment',
-      options: [40, 4, { ignoreComments: true, ignoreTrailingComments: false }],
+      options: [
+        40,
+        4,
+        { ignoreComments: true, ignoreTrailingComments: false },
+      ],
     },
 
     // ignoreStrings, ignoreTemplateLiterals and ignoreRegExpLiterals options
     {
       code: 'var foo = veryLongIdentifier;\nvar bar = \'this is a very long string\';',
-      options: [29, 4, { ignoreStrings: true }],
+      options: [
+        29,
+        4,
+        { ignoreStrings: true },
+      ],
     },
     {
       code: 'var foo = veryLongIdentifier;\nvar bar = "this is a very long string";',
-      options: [29, 4, { ignoreStrings: true }],
+      options: [
+        29,
+        4,
+        { ignoreStrings: true },
+      ],
     },
     {
       code: 'var str = "this is a very long string\\\nwith continuation";',
-      options: [29, 4, { ignoreStrings: true }],
+      options: [
+        29,
+        4,
+        { ignoreStrings: true },
+      ],
     },
     {
       code: 'var str = "this is a very long string\\\nwith continuation\\\nand with another very very long continuation\\\nand ending";',
-      options: [29, 4, { ignoreStrings: true }],
+      options: [
+        29,
+        4,
+        { ignoreStrings: true },
+      ],
     },
     {
       code: 'var foo = <div className="this is a very long string"></div>;',
-      options: [29, 4, { ignoreStrings: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        29,
+        4,
+        { ignoreStrings: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var foo = veryLongIdentifier;\nvar bar = `this is a very long string`;',
-      options: [29, 4, { ignoreTemplateLiterals: true }],
+      options: [
+        29,
+        4,
+        { ignoreTemplateLiterals: true },
+      ],
       parserOptions,
     },
     {
       code: 'var foo = veryLongIdentifier;\nvar bar = `this is a very long string\nand this is another line that is very long`;',
-      options: [29, 4, { ignoreTemplateLiterals: true }],
+      options: [
+        29,
+        4,
+        { ignoreTemplateLiterals: true },
+      ],
       parserOptions,
     },
     {
       code: 'var foo = veryLongIdentifier;\nvar bar = `this is a very long string\nand this is another line that is very long\nand here is another\n and another!`;',
-      options: [29, 4, { ignoreTemplateLiterals: true }],
+      options: [
+        29,
+        4,
+        { ignoreTemplateLiterals: true },
+      ],
       parserOptions,
     },
     {
       code: 'var foo = /this is a very long pattern/;',
-      options: [29, 4, { ignoreRegExpLiterals: true }],
+      options: [
+        29,
+        4,
+        { ignoreRegExpLiterals: true },
+      ],
     },
 
     // check indented comment lines - https://github.com/eslint/eslint/issues/6322
@@ -154,41 +249,65 @@ run<RuleOptions, MessageIds>({
       code: 'function foo() {\n'
         + '//this line has 29 characters\n'
         + '}',
-      options: [40, 4, { comments: 29 }],
+      options: [
+        40,
+        4,
+        { comments: 29 },
+      ],
     },
     {
       code: 'function foo() {\n'
         + '    //this line has 33 characters\n'
         + '}',
-      options: [40, 4, { comments: 33 }],
+      options: [
+        40,
+        4,
+        { comments: 33 },
+      ],
     },
     {
       code: 'function foo() {\n'
         + '/*this line has 29 characters\n'
         + 'and this one has 21*/\n'
         + '}',
-      options: [40, 4, { comments: 29 }],
+      options: [
+        40,
+        4,
+        { comments: 29 },
+      ],
     },
     {
       code: 'function foo() {\n'
         + '    /*this line has 33 characters\n'
         + '    and this one has 25*/\n'
         + '}',
-      options: [40, 4, { comments: 33 }],
+      options: [
+        40,
+        4,
+        { comments: 33 },
+      ],
     },
     {
       code: 'function foo() {\n'
         + '    var a; /*this line has 40 characters\n'
         + '    and this one has 36 characters*/\n'
         + '}',
-      options: [40, 4, { comments: 36 }],
+      options: [
+        40,
+        4,
+        { comments: 36 },
+      ],
     },
     {
       code: 'function foo() {\n'
         + '    /*this line has 33 characters\n'
         + '    and this one has 43 characters*/ var a;\n'
         + '}',
-      options: [43, 4, { comments: 33 }],
+      options: [
+        43,
+        4,
+        { comments: 33 },
+      ],
     },
 
     // blank line
@@ -203,12 +322,18 @@ run<RuleOptions, MessageIds>({
     // Astral symbols in pattern (only matched by unicode regexes)
     {
       code: 'var longNameLongName = \'𝌆𝌆\'',
-      options: [5, { ignorePattern: '𝌆{2}' }],
+      options: [
+        5,
+        { ignorePattern: '𝌆{2}' },
+      ],
     },
 
     {
       code: '\tfoo',
-      options: [4, { tabWidth: 0 }],
+      options: [
+        4,
+        { tabWidth: 0 },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/12213
@@ -216,52 +341,82 @@ run<RuleOptions, MessageIds>({
       code: 'var jsx = (<>\n'
         + '  { /* this line has 38 characters */}\n'
         + '</>)',
-      options: [15, { comments: 38 }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        15,
+        { comments: 38 },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
         + '\t\t{ /* this line has 40 characters */}\n'
         + '</>)',
-      options: [15, 4, { comments: 44 }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        15,
+        4,
+        { comments: 44 },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
         + '  <> text </>{ /* this line has 49 characters */}\n'
         + '</>)',
-      options: [13, { ignoreComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        13,
+        { ignoreComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
         + '  {/* this line has 37 characters */}\n'
         + '  <> </> {/* this line has 44 characters */}\n'
         + '</>)',
-      options: [44, { comments: 37 }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        44,
+        { comments: 37 },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
         + '  {/* this line has 37 characters */}\n'
         + '  <> </> {/* this line has 44 characters */}\n'
         + '</>)',
-      options: [37, { ignoreTrailingComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        37,
+        { ignoreTrailingComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = <Foo\n'
         + '         attr = {a && b/* this line has 57 characters */}\n'
         + '></Foo>;',
       options: [57],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = <Foo\n'
         + '         attr = {/* this line has 57 characters */a && b}\n'
         + '></Foo>;',
       options: [57],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = <Foo\n'
@@ -269,46 +424,70 @@ run<RuleOptions, MessageIds>({
         + '          {a & b/* this line has 50 characters */}\n'
         + '></Foo>;',
       options: [50],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
         + '  <> </> {/* this line with two separate comments */} {/* have 80 characters */}\n'
         + '</>)',
       options: [80],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
         + '  {/* this line has 37 characters */}\n'
         + '  <> </> {/* this line with two separate comments */} {/* have 80 characters */}\n'
         + '</>)',
-      options: [37, { ignoreTrailingComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        37,
+        { ignoreTrailingComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
         + '  {/* this line has 37 characters */}\n'
         + '  <> </> {/* this line with two separate comments */} {/* have 80 characters */}\n'
         + '</>)',
-      options: [37, { ignoreComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        37,
+        { ignoreComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
         + '  {/* this line has 37 characters */}\n'
         + '  <> </> {/* this line with two separate comments */} {/* have > 80 characters */ /* another comment in same braces */}\n'
         + '</>)',
-      options: [37, { ignoreTrailingComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        37,
+        { ignoreTrailingComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
         + '  {/* this line has 37 characters */}\n'
         + '  <> </> {/* this line with two separate comments */} {/* have > 80 characters */ /* another comment in same braces */}\n'
         + '</>)',
-      options: [37, { ignoreComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        37,
+        { ignoreComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
@@ -316,8 +495,13 @@ run<RuleOptions, MessageIds>({
         + '       this line has 34 characters\n'
         + '   */}\n'
         + '</>)',
-      options: [33, { comments: 34 }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        33,
+        { comments: 34 },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
@@ -325,24 +509,39 @@ run<RuleOptions, MessageIds>({
         + '       this line has 34 characters\n'
         + '   */}\n'
         + '</>)',
-      options: [33, { ignoreComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        33,
+        { ignoreComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
         + '  {a & b /* this line has 34 characters\n'
         + '   */}\n'
         + '</>)',
-      options: [33, { ignoreTrailingComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        33,
+        { ignoreTrailingComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var jsx = (<>\n'
         + '  {a & b /* this line has 34 characters\n'
         + '   */}\n'
         + '</>)',
-      options: [33, { ignoreComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        33,
+        { ignoreComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
   ],
 
@@ -412,7 +611,11 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var /*this is a long non-removed inline comment*/ i = 1;',
-      options: [20, 4, { ignoreComments: true }],
+      options: [
+        20,
+        4,
+        { ignoreComments: true },
+      ],
       errors: [
         {
           messageId: 'max',
@@ -428,7 +631,11 @@ run<RuleOptions, MessageIds>({
       code:
         'var foobar = \'this line isn\\\'t matched by the regexp\';\n'
         + 'var fizzbuzz = \'but this one is matched by the regexp\';\n',
-      options: [20, 4, { ignorePattern: 'fizzbuzz' }],
+      options: [
+        20,
+        4,
+        { ignorePattern: 'fizzbuzz' },
+      ],
       errors: [
         {
           messageId: 'max',
@@ -442,7 +649,11 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var longLine = \'will trigger\'; // even with a comment',
-      options: [10, 4, { ignoreComments: true }],
+      options: [
+        10,
+        4,
+        { ignoreComments: true },
+      ],
       errors: [
         {
           messageId: 'max',
@@ -498,7 +709,11 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '// A comment that exceeds the max comment length.',
-      options: [80, 4, { comments: 20 }],
+      options: [
+        80,
+        4,
+        { comments: 20 },
+      ],
       errors: [
         {
           messageId: 'maxComment',
@@ -512,7 +727,11 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '// A comment that exceeds the max comment length and the max code length, but will fail for being too long of a comment',
-      options: [40, 4, { comments: 80 }],
+      options: [
+        40,
+        4,
+        { comments: 80 },
+      ],
       errors: [
         {
           messageId: 'maxComment',
@@ -526,7 +745,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '// A comment that exceeds the max comment length.',
-      options: [{ code: 20 }],
+      options: [
+        { code: 20 },
+      ],
       errors: [
         {
           messageId: 'max',
@@ -540,7 +761,11 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '//This is very long comment with more than 40 characters which is invalid',
-      options: [40, 4, { ignoreTrailingComments: true }],
+      options: [
+        40,
+        4,
+        { ignoreTrailingComments: true },
+      ],
       errors: [
         {
           messageId: 'max',
@@ -558,7 +783,11 @@ run<RuleOptions, MessageIds>({
       code: 'function foo() {\n'
         + '//this line has 29 characters\n'
         + '}',
-      options: [40, 4, { comments: 28 }],
+      options: [
+        40,
+        4,
+        { comments: 28 },
+      ],
       errors: [
         {
           messageId: 'maxComment',
@@ -574,7 +803,11 @@ run<RuleOptions, MessageIds>({
       code: 'function foo() {\n'
         + '    //this line has 33 characters\n'
         + '}',
-      options: [40, 4, { comments: 32 }],
+      options: [
+        40,
+        4,
+        { comments: 32 },
+      ],
       errors: [
         {
           messageId: 'maxComment',
@@ -591,7 +824,11 @@ run<RuleOptions, MessageIds>({
         + '/*this line has 29 characters\n'
         + 'and this one has 32 characters*/\n'
         + '}',
-      options: [40, 4, { comments: 28 }],
+      options: [
+        40,
+        4,
+        { comments: 28 },
+      ],
       errors: [
         {
           messageId: 'maxComment',
@@ -616,7 +853,11 @@ run<RuleOptions, MessageIds>({
         + '    /*this line has 33 characters\n'
         + '    and this one has 36 characters*/\n'
         + '}',
-      options: [40, 4, { comments: 32 }],
+      options: [
+        40,
+        4,
+        { comments: 32 },
+      ],
       errors: [
         {
           messageId: 'maxComment',
@@ -641,7 +882,11 @@ run<RuleOptions, MessageIds>({
         + '    var a; /*this line has 40 characters\n'
         + '    and this one has 36 characters*/\n'
         + '}',
-      options: [39, 4, { comments: 35 }],
+      options: [
+        39,
+        4,
+        { comments: 35 },
+      ],
       errors: [
         {
           messageId: 'max',
@@ -666,7 +911,11 @@ run<RuleOptions, MessageIds>({
         + '    /*this line has 33 characters\n'
         + '    and this one has 43 characters*/ var a;\n'
         + '}',
-      options: [42, 4, { comments: 32 }],
+      options: [
+        42,
+        4,
+        { comments: 32 },
+      ],
       errors: [
         {
           messageId: 'maxComment',
@@ -691,7 +940,10 @@ run<RuleOptions, MessageIds>({
     {
       code: '// This commented line has precisely 51 characters.\n'
         + 'var x = \'This line also has exactly 51 characters\';',
-      options: [20, { ignoreComments: true }],
+      options: [
+        20,
+        { ignoreComments: true },
+      ],
       errors: [
         {
           messageId: 'max',
@@ -707,7 +959,10 @@ run<RuleOptions, MessageIds>({
     // ignoreStrings and ignoreTemplateLiterals options
     {
       code: 'var foo = veryLongIdentifier;\nvar bar = \'this is a very long string\';',
-      options: [29, { ignoreStrings: false, ignoreTemplateLiterals: true }],
+      options: [
+        29,
+        { ignoreStrings: false, ignoreTemplateLiterals: true },
+      ],
       errors: [
         {
           messageId: 'max',
@@ -721,7 +976,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var foo = veryLongIdentifier;\nvar bar = /this is a very very long pattern/;',
-      options: [29, { ignoreStrings: false, ignoreRegExpLiterals: false }],
+      options: [
+        29,
+        { ignoreStrings: false, ignoreRegExpLiterals: false },
+      ],
       errors: [
         {
           messageId: 'max',
@@ -735,7 +993,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var foo = veryLongIdentifier;\nvar bar = new RegExp(\'this is a very very long pattern\');',
-      options: [29, { ignoreStrings: false, ignoreRegExpLiterals: true }],
+      options: [
+        29,
+        { ignoreStrings: false, ignoreRegExpLiterals: true },
+      ],
       errors: [
         {
           messageId: 'max',
@@ -749,7 +1010,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var foo = veryLongIdentifier;\nvar bar = "this is a very long string";',
-      options: [29, { ignoreStrings: false, ignoreTemplateLiterals: true }],
+      options: [
+        29,
+        { ignoreStrings: false, ignoreTemplateLiterals: true },
+      ],
       errors: [
         {
           messageId: 'max',
@@ -763,7 +1027,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var foo = veryLongIdentifier;\nvar bar = `this is a very long string`;',
-      options: [29, { ignoreStrings: false, ignoreTemplateLiterals: false }],
+      options: [
+        29,
+        { ignoreStrings: false, ignoreTemplateLiterals: false },
+      ],
       parserOptions,
       errors: [
         {
@@ -778,7 +1045,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var foo = veryLongIdentifier;\nvar bar = `this is a very long string\nand this is another line that is very long`;',
-      options: [29, { ignoreStrings: false, ignoreTemplateLiterals: false }],
+      options: [
+        29,
+        { ignoreStrings: false, ignoreTemplateLiterals: false },
+      ],
       parserOptions,
       errors: [
         {
@@ -801,8 +1071,14 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var foo = <div>this is a very very very long string</div>;',
-      options: [29, 4, { ignoreStrings: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        29,
+        4,
+        { ignoreStrings: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -851,8 +1127,13 @@ run<RuleOptions, MessageIds>({
       code: 'var jsx = (<>\n'
         + '  { /* this line has 38 characters */}\n'
         + '</>)',
-      options: [15, { comments: 37 }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        15,
+        { comments: 37 },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'maxComment',
@@ -868,8 +1149,14 @@ run<RuleOptions, MessageIds>({
       code: 'var jsx = (<>\n'
         + '\t\t{ /* this line has 40 characters */}\n'
         + '</>)',
-      options: [15, 4, { comments: 40 }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        15,
+        4,
+        { comments: 40 },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'maxComment',
@@ -885,8 +1172,13 @@ run<RuleOptions, MessageIds>({
       code: 'var jsx = (<>\n'
         + '{ 38/* this line has 38 characters */}\n'
         + '</>)',
-      options: [15, { comments: 38 }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        15,
+        { comments: 38 },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -902,8 +1194,13 @@ run<RuleOptions, MessageIds>({
       code: 'var jsx = (<>\n'
         + '{ 38/* this line has 38 characters */}\n'
         + '</>)',
-      options: [37, { ignoreTrailingComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        37,
+        { ignoreTrailingComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -919,8 +1216,13 @@ run<RuleOptions, MessageIds>({
       code: 'var jsx = (<>\n'
         + '{ 38/* this line has 38 characters */}\n'
         + '</>)',
-      options: [37, { ignoreComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        37,
+        { ignoreComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -936,8 +1238,13 @@ run<RuleOptions, MessageIds>({
       code: 'var jsx = (<>\n'
         + '   <> 50 </>{ 50/* this line has 50 characters */}\n'
         + '</>)',
-      options: [49, { comments: 100 }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        49,
+        { comments: 100 },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -954,8 +1261,13 @@ run<RuleOptions, MessageIds>({
         + '         {/* this line has 44 characters */}\n'
         + '  <> </> {/* this line has 44 characters */}\n'
         + '</>)',
-      options: [37, { ignoreTrailingComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        37,
+        { ignoreTrailingComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -972,7 +1284,9 @@ run<RuleOptions, MessageIds>({
         + '         attr = {a && b/* this line has 57 characters */}\n'
         + '></Foo>;',
       options: [56],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -989,7 +1303,9 @@ run<RuleOptions, MessageIds>({
         + '         attr = {/* this line has 57 characters */a && b}\n'
         + '></Foo>;',
       options: [56],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -1005,8 +1321,13 @@ run<RuleOptions, MessageIds>({
       code: 'var jsx = <Foo\n'
         + '         attr = {a & b/* this line has 56 characters */}\n'
         + '></Foo>;',
-      options: [55, { ignoreTrailingComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        55,
+        { ignoreTrailingComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -1023,8 +1344,13 @@ run<RuleOptions, MessageIds>({
         + '         attr = \n'
         + '          {a & b /* this line has 51 characters */}\n'
         + '></Foo>;',
-      options: [30, { comments: 44 }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        30,
+        { comments: 44 },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -1042,7 +1368,9 @@ run<RuleOptions, MessageIds>({
         + '  <> </> {/* this line with two separate comments */} {/* have 80 characters */}\n'
         + '</>)',
       options: [79],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -1058,8 +1386,13 @@ run<RuleOptions, MessageIds>({
       code: 'var jsx = (<>\n'
         + '  <> </> {/* this line with two separate comments */} {/* have 87 characters */} <> </>\n'
         + '</>)',
-      options: [85, { ignoreTrailingComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        85,
+        { ignoreTrailingComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -1076,8 +1409,13 @@ run<RuleOptions, MessageIds>({
         + '  {/* this line has 37 characters */}\n'
         + '  <> </> {/* this line with two separate comments */} {/* have 87 characters */} <> </>\n'
         + '</>)',
-      options: [37, { ignoreComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        37,
+        { ignoreComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -1095,7 +1433,9 @@ run<RuleOptions, MessageIds>({
         + '  <> </> {/* this line with two separate comments */} {/* have > 80 characters */ /* another comment in same braces */}\n'
         + '</>)',
       options: [37],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -1112,8 +1452,13 @@ run<RuleOptions, MessageIds>({
         + '  {/* this line has 37 characters */}\n'
         + '  <> </> {/* this is not treated as a comment */ a & b} {/* trailing */ /* comments */}\n'
         + '</>)',
-      options: [37, { ignoreTrailingComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        37,
+        { ignoreTrailingComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -1130,8 +1475,13 @@ run<RuleOptions, MessageIds>({
         + '  {/* this line has 37 characters */}\n'
         + '  <> </> {/* this is not treated as a comment */ a & b} {/* trailing */ /* comments */}\n'
         + '</>)',
-      options: [37, { ignoreComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        37,
+        { ignoreComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -1148,8 +1498,13 @@ run<RuleOptions, MessageIds>({
         + '12345678901234{/*\n'
         + '*/}\n'
         + '</>)',
-      options: [14, { ignoreTrailingComments: true }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        14,
+        { ignoreTrailingComments: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',
@@ -1166,8 +1521,13 @@ run<RuleOptions, MessageIds>({
         + '{/*\n'
         + 'this line has 31 characters */}\n'
         + '</>)',
-      options: [30, { comments: 100 }],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      options: [
+        30,
+        { comments: 100 },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         {
           messageId: 'max',

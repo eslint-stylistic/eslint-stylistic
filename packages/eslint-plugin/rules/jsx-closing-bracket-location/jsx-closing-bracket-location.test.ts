@@ -80,19 +80,25 @@ run<RuleOptions, MessageIds>({
       code: `
         <App foo />
       `,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
     },
     {
       code: `
         <App foo />
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
     },
     {
       code: `
         <App foo />
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
     },
     {
       code: `
@@ -114,7 +120,9 @@ run<RuleOptions, MessageIds>({
         <App
           foo />
       `,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
     },
     {
       code: `
@@ -122,7 +130,9 @@ run<RuleOptions, MessageIds>({
           foo
         />
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
     },
     {
       code: `
@@ -130,7 +140,9 @@ run<RuleOptions, MessageIds>({
           foo
         />
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
     },
     {
       code: `
@@ -138,7 +150,9 @@ run<RuleOptions, MessageIds>({
           foo
           />
       `,
-      options: [{ location: 'props-aligned' }],
+      options: [
+        { location: 'props-aligned' },
+      ],
     },
     {
       code: `
@@ -151,7 +165,9 @@ run<RuleOptions, MessageIds>({
           foo
         ></App>
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
     },
     {
       code: `
@@ -159,7 +175,9 @@ run<RuleOptions, MessageIds>({
           foo
         ></App>
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
     },
     {
       code: `
@@ -167,7 +185,9 @@ run<RuleOptions, MessageIds>({
           foo
           ></App>
       `,
-      options: [{ location: 'props-aligned' }],
+      options: [
+        { location: 'props-aligned' },
+      ],
     },
     {
       code: `
@@ -176,7 +196,9 @@ run<RuleOptions, MessageIds>({
             console.log('bar');
           }} />
       `,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
     },
     {
       code: `
@@ -186,7 +208,9 @@ run<RuleOptions, MessageIds>({
           }}
           />
       `,
-      options: [{ location: 'props-aligned' }],
+      options: [
+        { location: 'props-aligned' },
+      ],
     },
     {
       code: `
@@ -196,7 +220,9 @@ run<RuleOptions, MessageIds>({
           }}
         />
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
     },
     {
       code: `
@@ -206,7 +232,9 @@ run<RuleOptions, MessageIds>({
           }}
         />
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
     },
     {
       code: `
@@ -214,7 +242,9 @@ run<RuleOptions, MessageIds>({
           console.log('bar');
         }}/>
       `,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
     },
     {
       code: `
@@ -223,7 +253,9 @@ run<RuleOptions, MessageIds>({
               }}
               />
       `,
-      options: [{ location: 'props-aligned' }],
+      options: [
+        { location: 'props-aligned' },
+      ],
     },
     {
       code: `
@@ -232,7 +264,9 @@ run<RuleOptions, MessageIds>({
         }}
         />
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
     },
     {
       code: `
@@ -241,7 +275,9 @@ run<RuleOptions, MessageIds>({
         }}
         />
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
     },
     {
       code: `
@@ -250,7 +286,9 @@ run<RuleOptions, MessageIds>({
             foo />
         </Provider>
       `,
-      options: [{ selfClosing: 'after-props' }],
+      options: [
+        { selfClosing: 'after-props' },
+      ],
     },
     {
       code: `
@@ -261,7 +299,9 @@ run<RuleOptions, MessageIds>({
             foo />
         </Provider>
       `,
-      options: [{ selfClosing: 'after-props' }],
+      options: [
+        { selfClosing: 'after-props' },
+      ],
     },
     {
       code: `
@@ -272,7 +312,9 @@ run<RuleOptions, MessageIds>({
           />
         </Provider>
       `,
-      options: [{ nonEmpty: 'after-props' }],
+      options: [
+        { nonEmpty: 'after-props' },
+      ],
     },
     {
       code: `
@@ -282,7 +324,9 @@ run<RuleOptions, MessageIds>({
             />
         </Provider>
       `,
-      options: [{ selfClosing: 'props-aligned' }],
+      options: [
+        { selfClosing: 'props-aligned' },
+      ],
     },
     {
       code: `
@@ -294,7 +338,9 @@ run<RuleOptions, MessageIds>({
           />
         </Provider>
       `,
-      options: [{ nonEmpty: 'props-aligned' }],
+      options: [
+        { nonEmpty: 'props-aligned' },
+      ],
     },
     {
       code: `
@@ -306,7 +352,9 @@ run<RuleOptions, MessageIds>({
                  </App>
         }
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
     },
     {
       code: `
@@ -316,7 +364,9 @@ run<RuleOptions, MessageIds>({
                  />
         }
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
     },
     {
       code: `
@@ -324,7 +374,9 @@ run<RuleOptions, MessageIds>({
           foo
                 />
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
     },
     {
       code: `
@@ -336,7 +388,9 @@ run<RuleOptions, MessageIds>({
           />
         }
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
     },
     {
       code: `
@@ -346,7 +400,9 @@ run<RuleOptions, MessageIds>({
           }}
         />
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
     },
     {
       code: `
@@ -360,7 +416,9 @@ run<RuleOptions, MessageIds>({
           />
         </Provider>
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
     },
     {
       code: `
@@ -374,7 +432,9 @@ run<RuleOptions, MessageIds>({
           />}
         </Provider>
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
     },
     {
       code: `
@@ -422,7 +482,9 @@ run<RuleOptions, MessageIds>({
           Some text
         </div>
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
     },
   ),
 
@@ -482,7 +544,9 @@ run<RuleOptions, MessageIds>({
           foo
           />
       `,
-      options: [{ location: 'props-aligned' }],
+      options: [
+        { location: 'props-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -505,7 +569,9 @@ run<RuleOptions, MessageIds>({
           foo
         />
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -528,7 +594,9 @@ run<RuleOptions, MessageIds>({
           foo
         />
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -551,7 +619,9 @@ run<RuleOptions, MessageIds>({
         <App
           foo/>
       `,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -570,7 +640,9 @@ run<RuleOptions, MessageIds>({
           foo
           />
       `,
-      options: [{ location: 'props-aligned' }],
+      options: [
+        { location: 'props-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -593,7 +665,9 @@ run<RuleOptions, MessageIds>({
         <App
           foo/>
       `,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -612,7 +686,9 @@ run<RuleOptions, MessageIds>({
           foo
         />
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -636,7 +712,9 @@ run<RuleOptions, MessageIds>({
           foo
         />
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -659,7 +737,9 @@ run<RuleOptions, MessageIds>({
         <App
           foo></App>
       `,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -678,7 +758,9 @@ run<RuleOptions, MessageIds>({
           foo
           ></App>
       `,
-      options: [{ location: 'props-aligned' }],
+      options: [
+        { location: 'props-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -701,7 +783,9 @@ run<RuleOptions, MessageIds>({
         <App
           foo></App>
       `,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -720,7 +804,9 @@ run<RuleOptions, MessageIds>({
           foo
         ></App>
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -744,7 +830,9 @@ run<RuleOptions, MessageIds>({
           foo
         ></App>
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -775,7 +863,9 @@ run<RuleOptions, MessageIds>({
             />
         </Provider>
       `,
-      options: [{ selfClosing: 'props-aligned' }],
+      options: [
+        { selfClosing: 'props-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -921,7 +1011,9 @@ run<RuleOptions, MessageIds>({
           />
         </Provider>
       `,
-      options: [{ nonEmpty: 'props-aligned' }],
+      options: [
+        { nonEmpty: 'props-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -950,7 +1042,9 @@ run<RuleOptions, MessageIds>({
             foo />
         </Provider>
       `,
-      options: [{ selfClosing: 'after-props' }],
+      options: [
+        { selfClosing: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -980,7 +1074,9 @@ run<RuleOptions, MessageIds>({
           />
         </Provider>
       `,
-      options: [{ nonEmpty: 'after-props' }],
+      options: [
+        { nonEmpty: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1008,7 +1104,9 @@ run<RuleOptions, MessageIds>({
           />
         }
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1032,7 +1130,9 @@ run<RuleOptions, MessageIds>({
           foo
         />
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1061,7 +1161,9 @@ run<RuleOptions, MessageIds>({
           />
         )
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1088,7 +1190,9 @@ run<RuleOptions, MessageIds>({
           />
         )
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1113,7 +1217,9 @@ run<RuleOptions, MessageIds>({
           <Something />
         )
       `,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1139,7 +1245,9 @@ run<RuleOptions, MessageIds>({
           Some text
         </div>
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1162,7 +1270,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\tfoo
 \t\t\t\t\t/>
 \t\t\t`,
-      options: [{ location: 'props-aligned' }],
+      options: [
+        { location: 'props-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1185,7 +1295,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\tfoo
 \t\t\t\t/>
 \t\t\t`,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1208,7 +1320,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\tfoo
 \t\t\t\t/>
 \t\t\t`,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1231,7 +1345,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t<App
 \t\t\t\t\tfoo/>
 \t\t\t`,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1250,7 +1366,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\tfoo
 \t\t\t\t\t/>
 \t\t\t`,
-      options: [{ location: 'props-aligned' }],
+      options: [
+        { location: 'props-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1273,7 +1391,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t<App
 \t\t\t\t\tfoo/>
 \t\t\t`,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1292,7 +1412,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\tfoo
 \t\t\t\t/>
 \t\t\t`,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1316,7 +1438,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\tfoo
 \t\t\t\t/>
 \t\t\t`,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1339,7 +1463,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t<App
 \t\t\t\t\tfoo></App>
 \t\t\t`,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1358,7 +1484,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\tfoo
 \t\t\t\t\t></App>
 \t\t\t`,
-      options: [{ location: 'props-aligned' }],
+      options: [
+        { location: 'props-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1381,7 +1509,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t<App
 \t\t\t\t\tfoo></App>
 \t\t\t`,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1400,7 +1530,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\tfoo
 \t\t\t\t></App>
 \t\t\t`,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1424,7 +1556,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\tfoo
 \t\t\t\t></App>
 \t\t\t`,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1455,7 +1589,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\t\t/>
 \t\t\t\t</Provider>
 \t\t\t`,
-      options: [{ selfClosing: 'props-aligned' }],
+      options: [
+        { selfClosing: 'props-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1601,7 +1737,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\t/>
 \t\t\t\t</Provider>
 \t\t\t`,
-      options: [{ nonEmpty: 'props-aligned' }],
+      options: [
+        { nonEmpty: 'props-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1630,7 +1768,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\t\tfoo />
 \t\t\t\t</Provider>
 \t\t\t`,
-      options: [{ selfClosing: 'after-props' }],
+      options: [
+        { selfClosing: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1660,7 +1800,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\t/>
 \t\t\t\t</Provider>
 \t\t\t`,
-      options: [{ nonEmpty: 'after-props' }],
+      options: [
+        { nonEmpty: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1688,7 +1830,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\t/>
 \t\t\t\t}
 \t\t\t`,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1712,7 +1856,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\tfoo
 \t\t\t\t/>
 \t\t\t`,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1741,7 +1887,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\t/>
 \t\t\t\t)
 \t\t\t`,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1768,7 +1916,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\t/>
 \t\t\t\t)
 \t\t\t`,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1793,7 +1943,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\t<Something />
 \t\t\t\t)
 \t\t\t`,
-      options: [{ location: 'line-aligned' }],
+      options: [
+        { location: 'line-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1819,7 +1971,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\tSome text
 \t\t\t\t</div>
 \t\t\t`,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1847,7 +2001,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\t\t\t\t{props}
 \t\t\t\t\t\t\t</div>
 \t\t\t`,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1875,7 +2031,9 @@ run<RuleOptions, MessageIds>({
             {props}
           </div>
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1899,7 +2057,9 @@ run<RuleOptions, MessageIds>({
             foo
           />
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1923,7 +2083,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\t\t\tfoo
 \t\t\t\t\t\t/>
 \t\t\t`,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1951,7 +2113,9 @@ run<RuleOptions, MessageIds>({
           // comment
         />
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -1987,7 +2151,9 @@ run<RuleOptions, MessageIds>({
            */
         />
       `,
-      options: [{ location: 'tag-aligned' }],
+      options: [
+        { location: 'tag-aligned' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -2013,7 +2179,9 @@ run<RuleOptions, MessageIds>({
           // comment
           type="text"/>
       `,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -2041,7 +2209,9 @@ run<RuleOptions, MessageIds>({
           // comment
         />
       `,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -2067,7 +2237,9 @@ run<RuleOptions, MessageIds>({
           // comment
         />
       `,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',
@@ -2099,7 +2271,9 @@ run<RuleOptions, MessageIds>({
 \t\t\t\t\ttext
 \t\t\t\t</a>
       `,
-      options: [{ location: 'after-props' }],
+      options: [
+        { location: 'after-props' },
+      ],
       errors: [
         {
           messageId: 'bracketLocation',

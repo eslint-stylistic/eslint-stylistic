@@ -34,7 +34,10 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: ['never', { enforceForClassMembers: true }],
+    defaultOptions: [
+      'never',
+      { enforceForClassMembers: true },
+    ],
     messages: {
       unexpectedSpaceBefore: 'There should be no space before \'{{tokenValue}}\'.',
       unexpectedSpaceAfter: 'There should be no space after \'{{tokenValue}}\'.',

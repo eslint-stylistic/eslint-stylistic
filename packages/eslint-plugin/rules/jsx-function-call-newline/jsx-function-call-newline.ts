@@ -20,10 +20,12 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce line breaks before and after JSX elements when they are used as arguments to a function.',
     },
     fixable: 'whitespace',
-    schema: [{
-      type: 'string',
-      enum: ['always', 'multiline'],
-    }],
+    schema: [
+      {
+        type: 'string',
+        enum: ['always', 'multiline'],
+      },
+    ],
     defaultOptions: ['multiline'],
     messages: {
       missingLineBreak: 'Missing line break around JSX',

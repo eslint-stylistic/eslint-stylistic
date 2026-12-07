@@ -17,18 +17,22 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Require a newline after each call in a method chain',
     },
     fixable: 'whitespace',
-    schema: [{
-      type: 'object',
-      properties: {
-        ignoreChainWithDepth: {
-          type: 'integer',
-          minimum: 1,
-          maximum: 10,
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          ignoreChainWithDepth: {
+            type: 'integer',
+            minimum: 1,
+            maximum: 10,
+          },
         },
+        additionalProperties: false,
       },
-      additionalProperties: false,
-    }],
-    defaultOptions: [{ ignoreChainWithDepth: 2 }],
+    ],
+    defaultOptions: [
+      { ignoreChainWithDepth: 2 },
+    ],
     messages: {
       expected: 'Expected line break before `{{callee}}`.',
     },
@@ -69,7 +73,9 @@ export default createRule<RuleOptions, MessageIds>({
     function getPropertyText(node: Tree.MemberExpression) {
       const prefix = getPrefix(node)
       const lines = sourceCode.getText(node.property).split(LINEBREAK_MATCHER)
-      const suffix = node.computed && lines.length === 1 ? ']' : ''
+      const suffix = node.computed && lines.length === 1
+        ? ']'
+        : ''
 
       return prefix + lines[0] + suffix
     }

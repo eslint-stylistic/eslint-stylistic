@@ -8,22 +8,34 @@ run<RuleOptions, MessageIds>({
   valid: [
     {
       code: 'class A { accessor [ b ]; }',
-      options: ['never', { enforceForClassMembers: false }],
+      options: [
+        'never',
+        { enforceForClassMembers: false },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
       code: 'class A { accessor [b]; }',
-      options: ['always', { enforceForClassMembers: false }],
+      options: [
+        'always',
+        { enforceForClassMembers: false },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
       code: 'A = class { accessor [b] = 1 }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class A { accessor [b] = 1 }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -34,7 +46,10 @@ run<RuleOptions, MessageIds>({
           ] = 1
         }
       `,
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     `type Foo = A[B]`,
@@ -44,7 +59,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A { accessor [ a ] = 0 }',
       output: 'class A { accessor [a] = 0 }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       errors: [
         { messageId: 'unexpectedSpaceAfter', column: 21, endColumn: 22 },
         { messageId: 'unexpectedSpaceBefore', column: 23, endColumn: 24 },
@@ -53,7 +71,10 @@ run<RuleOptions, MessageIds>({
     {
       code: `class A { accessor [a] = 0 }`,
       output: `class A { accessor [ a ] = 0 }`,
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       errors: [
         { messageId: 'missingSpaceAfter', column: 20, endColumn: 21 },
         { messageId: 'missingSpaceBefore', column: 22, endColumn: 23 },
@@ -63,8 +84,14 @@ run<RuleOptions, MessageIds>({
       code: `type Foo = A[ B ]`,
       output: `type Foo = A[B]`,
       errors: [
-        { messageId: 'unexpectedSpaceAfter', data: { tokenValue: '[' } },
-        { messageId: 'unexpectedSpaceBefore', data: { tokenValue: ']' } },
+        {
+          messageId: 'unexpectedSpaceAfter',
+          data: { tokenValue: '[' },
+        },
+        {
+          messageId: 'unexpectedSpaceBefore',
+          data: { tokenValue: ']' },
+        },
       ],
     },
     {
@@ -72,8 +99,14 @@ run<RuleOptions, MessageIds>({
       output: `type Foo = A[ B ]`,
       options: ['always'],
       errors: [
-        { messageId: 'missingSpaceAfter', data: { tokenValue: '[' } },
-        { messageId: 'missingSpaceBefore', data: { tokenValue: ']' } },
+        {
+          messageId: 'missingSpaceAfter',
+          data: { tokenValue: '[' },
+        },
+        {
+          messageId: 'missingSpaceBefore',
+          data: { tokenValue: ']' },
+        },
       ],
     },
   ],

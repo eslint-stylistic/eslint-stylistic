@@ -71,8 +71,12 @@ export default createRule<RuleOptions, MessageIds>({
         const node = after ? leftToken : rightToken
 
         const messageId = spaceRequired
-          ? (side === 'before' ? 'missingBefore' : 'missingAfter')
-          : (side === 'before' ? 'unexpectedBefore' : 'unexpectedAfter')
+          ? (side === 'before'
+              ? 'missingBefore'
+              : 'missingAfter')
+          : (side === 'before'
+              ? 'unexpectedBefore'
+              : 'unexpectedAfter')
 
         context.report({
           node,
