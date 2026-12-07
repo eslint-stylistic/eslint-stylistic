@@ -1,15 +1,7 @@
-/**
- * @fileoverview Enforce PascalCase for user-defined JSX components
- * @author Jake Marsh
- *
- * Rewritten to TypeScript by:
- * @author Sukka [https://skk.moe]
- */
-
 import type { MessageIds, RuleOptions } from './types'
+import picomatch from 'picomatch'
 import { getElementType, isDOMComponent } from '#utils/ast/jsx'
 import { createRule } from '#utils/create-rule'
-import picomatch from 'picomatch'
 
 function testDigit(char: string) {
   const charCode = char.charCodeAt(0)
@@ -60,60 +52,52 @@ function testAllCaps(name: string) {
   return true
 }
 
-// ------------------------------------------------------------------------------
-// Rule Definition
-// ------------------------------------------------------------------------------
-
-const messages = {
-  usePascalCase: 'Imported JSX component {{name}} must be in PascalCase',
-  usePascalOrSnakeCase: 'Imported JSX component {{name}} must be in PascalCase or SCREAMING_SNAKE_CASE',
-}
-
 export default createRule<RuleOptions, MessageIds>({
   name: 'jsx-pascal-case',
   meta: {
     type: 'suggestion',
-
     docs: {
       description: 'Enforce PascalCase for user-defined JSX components',
-      // category: 'Stylistic Issues',
     },
-
-    messages,
-
-    schema: [{
-      type: 'object',
-      properties: {
-        allowAllCaps: {
-          type: 'boolean',
-        },
-        allowLeadingUnderscore: {
-          type: 'boolean',
-        },
-        allowNamespace: {
-          type: 'boolean',
-        },
-        ignore: {
-          items: {
-            type: 'string',
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          allowAllCaps: {
+            type: 'boolean',
           },
-          type: 'array',
-          uniqueItems: true,
+          allowLeadingUnderscore: {
+            type: 'boolean',
+          },
+          allowNamespace: {
+            type: 'boolean',
+          },
+          ignore: {
+            items: {
+              type: 'string',
+            },
+            type: 'array',
+            uniqueItems: true,
+          },
         },
+        additionalProperties: false,
       },
-      additionalProperties: false,
-    }],
+    ],
+    defaultOptions: [
+      { allowAllCaps: false, allowLeadingUnderscore: false, allowNamespace: false },
+    ],
+    messages: {
+      usePascalCase: 'Imported JSX component {{name}} must be in PascalCase',
+      usePascalOrSnakeCase: 'Imported JSX component {{name}} must be in PascalCase or SCREAMING_SNAKE_CASE',
+    },
   },
-
-  create(context) {
-    const configuration = context.options[0] || {}
-
+  create(context, [configuration]) {
     const {
-      allowAllCaps = false,
-      allowLeadingUnderscore = false,
-      allowNamespace = false,
+      allowAllCaps,
+      allowLeadingUnderscore,
+      allowNamespace,
       ignore = [],
-    } = configuration
+    } = configuration!
 
     // pre-compile ignore glob patterns, avoid re-compiling on each JSXOpeningElement
     const isMatchIgnore = picomatch(ignore, { noglobstar: true })
@@ -144,7 +128,9 @@ export default createRule<RuleOptions, MessageIds>({
 
           const isIgnored = ignoreCheck(splitName)
 
-          const checkName = allowLeadingUnderscore && splitName.startsWith('_') ? splitName.slice(1) : splitName
+          const checkName = allowLeadingUnderscore && splitName.startsWith('_')
+            ? splitName.slice(1)
+            : splitName
           const isPascalCase = testPascalCase(checkName)
           const isAllowedAllCaps = allowAllCaps && testAllCaps(checkName)
 

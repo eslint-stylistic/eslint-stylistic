@@ -12,13 +12,20 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'array-element-newline',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce line breaks after each array element',
     },
-
     fixable: 'whitespace',
-
+    deprecated: {
+      message: 'This rule is deprecated and replaced by list-style.',
+      replacedBy: [
+        {
+          plugin: { name: '@stylistic' },
+          rule: { name: 'list-style' },
+        },
+      ],
+      deprecatedSince: '6.0.0',
+    },
     schema: {
       definitions: {
         basicConfig: {
@@ -70,13 +77,12 @@ export default createRule<RuleOptions, MessageIds>({
         },
       ],
     },
-
+    defaultOptions: [],
     messages: {
       unexpectedLineBreak: 'There should be no linebreak here.',
       missingLineBreak: 'There should be a linebreak after this element.',
     },
   },
-
   create(context) {
     const sourceCode = context.sourceCode
 

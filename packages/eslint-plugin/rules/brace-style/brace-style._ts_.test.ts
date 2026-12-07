@@ -1,6 +1,3 @@
-// this rule tests the position of braces, which prettier will want to fix and break the tests
-/* /plugin-test-formatting": ["error", { formatWithPrettier: false }] */
-
 import type { MessageIds, RuleOptions } from './types'
 import { $, run } from '#test'
 import rule from './brace-style'
@@ -18,7 +15,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'with (foo) {  bar(); }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: $`
@@ -70,15 +70,23 @@ run<RuleOptions, MessageIds>({
     {
       code: 'with (foo) \n { \n bar(); }',
       output: 'with (foo) { \n bar(); \n}',
-      errors: [{ messageId: 'nextLineOpen' }, { messageId: 'singleLineClose' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+        { messageId: 'singleLineClose' },
+      ],
     },
 
     // allowSingleLine: true
     {
       code: 'with (foo) { bar(); \n }',
       output: 'with (foo) {\n bar(); \n }',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'blockSameLine' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'blockSameLine' },
+      ],
     },
     {
       code: $`
@@ -90,7 +98,9 @@ run<RuleOptions, MessageIds>({
         module "Foo" {
         }
       `,
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: $`
@@ -103,13 +113,17 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: ['stroustrup'],
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'module "Foo" { \n }',
       output: 'module "Foo" \n{ \n }',
       options: ['allman'],
-      errors: [{ messageId: 'sameLineOpen' }],
+      errors: [
+        { messageId: 'sameLineOpen' },
+      ],
     },
     {
       code: $`
@@ -121,7 +135,9 @@ run<RuleOptions, MessageIds>({
         namespace Foo {
         }
       `,
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: $`
@@ -134,13 +150,17 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: ['stroustrup'],
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'namespace Foo { \n }',
       output: 'namespace Foo \n{ \n }',
       options: ['allman'],
-      errors: [{ messageId: 'sameLineOpen' }],
+      errors: [
+        { messageId: 'sameLineOpen' },
+      ],
     },
   ],
 })

@@ -19,28 +19,36 @@ export default createRule<RuleOptions, MessageIds>({
         properties: {
           int32Hint: {
             type: 'boolean',
-            default: false,
+          },
+          ignoreOperators: {
+            type: 'array',
+            items: {
+              type: 'string',
+            },
+            uniqueItems: true,
           },
           ignoreTypes: {
             type: 'boolean',
-            default: false,
           },
         },
         additionalProperties: false,
+      },
+    ],
+    defaultOptions: [
+      {
+        int32Hint: false,
+        ignoreOperators: [],
+        ignoreTypes: false,
       },
     ],
     messages: {
       missingSpace: 'Operator \'{{operator}}\' must be spaced.',
     },
   },
-  defaultOptions: [
-    {
-      int32Hint: false,
-      ignoreTypes: false,
-    },
-  ],
   create(context, [options]) {
-    const { int32Hint, ignoreTypes } = options!
+    const { int32Hint, ignoreOperators, ignoreTypes } = options!
+    const ignoredOperators = new Set(ignoreOperators)
+
     const sourceCode = context.sourceCode
 
     function report(node: ASTNode, operator: Token): void {
@@ -100,18 +108,27 @@ export default createRule<RuleOptions, MessageIds>({
         | Tree.LogicalExpression,
     ) {
       const leftNode = ('typeAnnotation' in node.left && node.left.typeAnnotation)
-        ? node.left.typeAnnotation : node.left
+        ? node.left.typeAnnotation
+        : node.left
       const rightNode = node.right
 
       // search for = in AssignmentPattern nodes
-      const operator = ('operator' in node && node.operator) ? node.operator : '='
+      const operator = ('operator' in node && node.operator)
+        ? node.operator
+        : '='
 
       const nonSpacedNode = getFirstNonSpacedToken(leftNode, rightNode, operator)
 
-      if (nonSpacedNode) {
-        if (!(int32Hint && sourceCode.getText(node).endsWith('|0')))
-          report(node, nonSpacedNode)
-      }
+      if (!nonSpacedNode)
+        return
+
+      if (int32Hint && sourceCode.getText(node).endsWith('|0'))
+        return
+
+      if (ignoredOperators.has(operator))
+        return
+
+      report(node, nonSpacedNode)
     }
 
     function isSpaceChar(token: Token): boolean {
@@ -131,6 +148,9 @@ export default createRule<RuleOptions, MessageIds>({
         rightNode,
         isSpaceChar,
       )!
+
+      if (ignoredOperators.has(operator.value))
+        return
 
       const prev = sourceCode.getTokenBefore(operator)!
       const next = sourceCode.getTokenAfter(operator)!
@@ -177,7 +197,12 @@ export default createRule<RuleOptions, MessageIds>({
           skipFunctionParenthesis,
         )
 
-        if (!ignoreTypes && operator != null && UNIONS.includes(operator.value)) {
+        if (
+          !ignoreTypes
+          && operator != null
+          && UNIONS.includes(operator.value)
+          && !ignoredOperators.has(operator.value)
+        ) {
           const prev = sourceCode.getTokenBefore(operator)
           const next = sourceCode.getTokenAfter(operator)
 
@@ -224,6 +249,9 @@ export default createRule<RuleOptions, MessageIds>({
       TSConditionalType(node) {
         checkAndReportAssignmentSpace(node, node.extendsType, node.trueType)
         checkAndReportAssignmentSpace(node, node.trueType, node.falseType)
+      },
+      TSTypeParameter(node) {
+        checkAndReportAssignmentSpace(node, node.constraint ?? node.name, node.default)
       },
     }
   },

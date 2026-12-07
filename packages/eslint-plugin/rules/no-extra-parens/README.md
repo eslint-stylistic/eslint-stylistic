@@ -371,7 +371,9 @@ const quux = (function () {}.apply());
 
 #### allowParensAfterCommentPattern
 
-To make this rule allow extra parentheses preceded by specific comments, set this option to a string pattern that will be passed to the [`RegExp` constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/RegExp).
+Parentheses preceded by a JSDoc `@type` comment (e.g. `/** @type {Foo} */ (expr)`) are always allowed by default, without needing this option.
+
+To allow extra parentheses preceded by other specific comments, set this option to a string pattern that will be passed to the [`RegExp` constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/RegExp).
 
 Examples of **correct** code for this rule with the `"all"` and `{ "allowParensAfterCommentPattern": "@type" }` options:
 
@@ -442,7 +444,7 @@ const fruits = {
 
 #### ignoredNodes
 
-The following configuration ignores `ConditionalExpression` in `ArrowFunctionExpression` nodes like [`enforceForArrowConditionals`](#enforceforarrowconditionals-deprecated):
+The following configuration resolves the conflict against 'no-confusing-arrow' by ignoring `ConditionalExpression` in `ArrowFunctionExpression` nodes like [`enforceForArrowConditionals`](#enforceforarrowconditionals-deprecated):
 
 Examples of **correct** code for this rule with the `"all", { "ignoredNodes": ["ArrowFunctionExpression[body.type=ConditionalExpression]"] }` option:
 
@@ -508,6 +510,33 @@ async function example() {
     const promiseArray = Promise.resolve([1, 2, 3]);
     console.log(...(await promiseArray));
 }
+```
+
+:::
+
+The following configuration does the same for `JSXSpreadAttribute` nodes:
+
+Examples of **correct** code for this rule with the `"all", { "ignoredNodes": ["JSXSpreadAttribute[argument.type=ConditionalExpression]", "JSXSpreadAttribute[argument.type=LogicalExpression]"] }` option:
+
+::: correct { "ecmaFeatures": { "jsx": true } }
+
+```jsx
+/* eslint @stylistic/no-extra-parens: [
+    "error",
+    "all",
+    {
+        "ignoredNodes": [
+            "JSXSpreadAttribute[argument.type=ConditionalExpression]",
+            "JSXSpreadAttribute[argument.type=LogicalExpression]",
+        ]
+    }
+ ] */
+
+const a = <Foo {...isActive ? activeProps : {}} />;
+const b = <Foo {...(isActive ? activeProps : {})} />;
+
+const c = <Foo {...isActive && activeProps} />;
+const d = <Foo {...(isActive && activeProps)} />;
 ```
 
 :::

@@ -3,25 +3,22 @@ import type { MessageIds, RuleOptions } from './types'
 import { isClosingBracketToken, isOpeningBracketToken, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
-type SupportedNode
-  = | Tree.Property
-    | Tree.PropertyDefinition
-    | Tree.AccessorProperty
-    | Tree.MemberExpression
-    | Tree.MethodDefinition
-    | Tree.TSIndexedAccessType
+type SupportedNode =
+  | Tree.Property
+  | Tree.PropertyDefinition
+  | Tree.AccessorProperty
+  | Tree.MemberExpression
+  | Tree.MethodDefinition
+  | Tree.TSIndexedAccessType
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'computed-property-spacing',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce consistent spacing inside computed property brackets',
     },
-
     fixable: 'whitespace',
-
     schema: [
       {
         type: 'string',
@@ -32,13 +29,15 @@ export default createRule<RuleOptions, MessageIds>({
         properties: {
           enforceForClassMembers: {
             type: 'boolean',
-            default: true,
           },
         },
         additionalProperties: false,
       },
     ],
-
+    defaultOptions: [
+      'never',
+      { enforceForClassMembers: true },
+    ],
     messages: {
       unexpectedSpaceBefore: 'There should be no space before \'{{tokenValue}}\'.',
       unexpectedSpaceAfter: 'There should be no space after \'{{tokenValue}}\'.',
@@ -47,11 +46,12 @@ export default createRule<RuleOptions, MessageIds>({
       missingSpaceAfter: 'A space is required after \'{{tokenValue}}\'.',
     },
   },
-
-  create(context) {
+  create(context, [style, options]) {
     const sourceCode = context.sourceCode
-    const propertyNameMustBeSpaced = context.options[0] === 'always' // default is "never"
-    const enforceForClassMembers = !context.options[1] || context.options[1].enforceForClassMembers
+    const propertyNameMustBeSpaced = style === 'always'
+    const {
+      enforceForClassMembers,
+    } = options!
 
     /**
      * Reports that there shouldn't be a space after the first token

@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: 0bUA9LKlGHp70kf6oIxuqxxkJCCQLNYIgkxagF1Rld8 */
+/* @checksum: j9W4HabkC26CKdL2wfOGscuvuW9E135rtEvE5k7-YyE */
 
 export interface JsxNewlineSchema0 {
   prevent?: boolean
@@ -10,7 +10,7 @@ export interface JsxNewlineSchema0 {
 export type JsxNewlineRuleOptions = [JsxNewlineSchema0?]
 
 export type RuleOptions = JsxNewlineRuleOptions
-export type MessageIds
-  = | 'require'
-    | 'prevent'
-    | 'allowMultilines'
+export type MessageIds =
+  | 'require'
+  | 'prevent'
+  | 'allowMultilines'

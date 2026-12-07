@@ -1,6 +1,3 @@
-// this rule tests the delimiter, which prettier will want to fix and break the tests
-/* /plugin-test-formatting": ["error", { formatWithPrettier: false }] */
-
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
 import rule from './member-delimiter-style'
@@ -156,7 +153,9 @@ interface Foo {
             delimiter: 'comma',
           },
           overrides: {
-            interface: { multiline: { delimiter: 'semi' } },
+            interface: {
+              multiline: { delimiter: 'semi' },
+            },
           },
         },
       ],
@@ -222,7 +221,9 @@ interface Foo {
             delimiter: 'semi',
           },
           overrides: {
-            interface: { multiline: { delimiter: 'comma' } },
+            interface: {
+              multiline: { delimiter: 'comma' },
+            },
           },
         },
       ],
@@ -309,7 +310,11 @@ type Foo = {
     age: number;
 }
       `,
-      options: [{ multiline: { delimiter: 'semi', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'semi', requireLast: true },
+        },
+      ],
     },
     {
       code: `
@@ -318,7 +323,11 @@ type Foo = {
     age: number;
 }
       `,
-      options: [{ multiline: { delimiter: 'semi' } }],
+      options: [
+        {
+          multiline: { delimiter: 'semi' },
+        },
+      ],
     },
     {
       code: `
@@ -327,7 +336,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'semi', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'semi', requireLast: false },
+        },
+      ],
     },
     {
       code: `
@@ -336,7 +349,11 @@ type Foo = {
     age: number,
 }
       `,
-      options: [{ multiline: { delimiter: 'comma', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma', requireLast: true },
+        },
+      ],
     },
     {
       code: `
@@ -345,7 +362,11 @@ type Foo = {
     age: number,
 }
       `,
-      options: [{ multiline: { delimiter: 'comma' } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma' },
+        },
+      ],
     },
     {
       code: `
@@ -354,7 +375,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'comma', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma', requireLast: false },
+        },
+      ],
     },
     {
       code: `
@@ -363,7 +388,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: true },
+        },
+      ],
     },
     {
       code: `
@@ -372,7 +401,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: false },
+        },
+      ],
     },
     {
       code: `
@@ -408,7 +441,9 @@ type Foo = {
             delimiter: 'comma',
           },
           overrides: {
-            typeLiteral: { multiline: { delimiter: 'semi' } },
+            typeLiteral: {
+              multiline: { delimiter: 'semi' },
+            },
           },
         },
       ],
@@ -474,7 +509,9 @@ type Foo = {
             delimiter: 'semi',
           },
           overrides: {
-            typeLiteral: { multiline: { delimiter: 'comma' } },
+            typeLiteral: {
+              multiline: { delimiter: 'comma' },
+            },
           },
         },
       ],
@@ -566,8 +603,12 @@ type Bar = {
             delimiter: 'none',
           },
           overrides: {
-            interface: { multiline: { delimiter: 'semi' } },
-            typeLiteral: { multiline: { delimiter: 'comma' } },
+            interface: {
+              multiline: { delimiter: 'semi' },
+            },
+            typeLiteral: {
+              multiline: { delimiter: 'comma' },
+            },
           },
         },
       ],
@@ -855,7 +896,11 @@ type Test = {
 };
       `,
       output: null,
-      options: [{ multiline: { delimiter: 'none' } }],
+      options: [
+        {
+          multiline: { delimiter: 'none' },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedSemi',
@@ -877,7 +922,11 @@ interface Foo {
     age: number;
 }
       `,
-      options: [{ multiline: { delimiter: 'semi' } }],
+      options: [
+        {
+          multiline: { delimiter: 'semi' },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedSemi',
@@ -904,7 +953,11 @@ interface Foo {
     age: number;
 }
       `,
-      options: [{ multiline: { delimiter: 'semi', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'semi', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedSemi',
@@ -931,7 +984,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'semi', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'semi', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedSemi',
@@ -953,7 +1010,11 @@ interface Foo {
     age: number;
 }
       `,
-      options: [{ multiline: { delimiter: 'semi', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'semi', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedSemi',
@@ -975,7 +1036,11 @@ interface Foo {
     age: number,
 }
       `,
-      options: [{ multiline: { delimiter: 'comma' } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma' },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -1002,7 +1067,11 @@ interface Foo {
     age: number,
 }
       `,
-      options: [{ multiline: { delimiter: 'comma', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -1029,7 +1098,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'comma', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -1051,7 +1124,11 @@ interface Foo {
     age: number,
 }
       `,
-      options: [{ multiline: { delimiter: 'comma' } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma' },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -1078,7 +1155,11 @@ interface Foo {
     age: number,
 }
       `,
-      options: [{ multiline: { delimiter: 'comma', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -1105,7 +1186,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'comma', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -1127,7 +1212,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'comma', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -1154,7 +1243,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none' } }],
+      options: [
+        {
+          multiline: { delimiter: 'none' },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedSemi',
@@ -1181,7 +1274,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedSemi',
@@ -1208,7 +1305,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedSemi',
@@ -1230,7 +1331,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedSemi',
@@ -1252,7 +1357,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none' } }],
+      options: [
+        {
+          multiline: { delimiter: 'none' },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedComma',
@@ -1279,7 +1388,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedComma',
@@ -1306,7 +1419,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedComma',
@@ -1328,7 +1445,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedComma',
@@ -1354,7 +1475,9 @@ interface Foo {
         {
           multiline: { delimiter: 'comma' },
           overrides: {
-            interface: { multiline: { delimiter: 'semi' } },
+            interface: {
+              multiline: { delimiter: 'semi' },
+            },
           },
         },
       ],
@@ -1455,7 +1578,9 @@ interface Foo {
         {
           multiline: { delimiter: 'semi' },
           overrides: {
-            interface: { multiline: { delimiter: 'comma' } },
+            interface: {
+              multiline: { delimiter: 'comma' },
+            },
           },
         },
       ],
@@ -1562,7 +1687,9 @@ interface Foo {
         {
           multiline: { delimiter: 'semi' },
           overrides: {
-            interface: { multiline: { delimiter: 'comma' } },
+            interface: {
+              multiline: { delimiter: 'comma' },
+            },
           },
         },
       ],
@@ -1708,7 +1835,9 @@ interface Foo {
         {
           multiline: { delimiter: 'semi' },
           overrides: {
-            interface: { multiline: { delimiter: 'none' } },
+            interface: {
+              multiline: { delimiter: 'none' },
+            },
           },
         },
       ],
@@ -1846,7 +1975,9 @@ interface Foo {
         {
           multiline: { delimiter: 'semi' },
           overrides: {
-            interface: { multiline: { delimiter: 'none' } },
+            interface: {
+              multiline: { delimiter: 'none' },
+            },
           },
         },
       ],
@@ -2006,7 +2137,11 @@ type Foo = {
     age: number;
 }
       `,
-      options: [{ multiline: { delimiter: 'semi' } }],
+      options: [
+        {
+          multiline: { delimiter: 'semi' },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedSemi',
@@ -2033,7 +2168,11 @@ type Foo = {
     age: number;
 }
       `,
-      options: [{ multiline: { delimiter: 'semi', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'semi', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedSemi',
@@ -2060,7 +2199,11 @@ type Foo = {
     age: number;
 }
       `,
-      options: [{ multiline: { delimiter: 'semi', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'semi', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedSemi',
@@ -2082,7 +2225,11 @@ type Foo = {
     age: number,
 }
       `,
-      options: [{ multiline: { delimiter: 'comma' } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma' },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -2109,7 +2256,11 @@ type Foo = {
     age: number,
 }
       `,
-      options: [{ multiline: { delimiter: 'comma', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -2136,7 +2287,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'comma', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -2158,7 +2313,11 @@ type Foo = {
     age: number,
 }
       `,
-      options: [{ multiline: { delimiter: 'comma' } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma' },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -2185,7 +2344,11 @@ type Foo = {
     age: number,
 }
       `,
-      options: [{ multiline: { delimiter: 'comma', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -2212,7 +2375,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'comma', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -2234,7 +2401,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'comma', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'comma', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedComma',
@@ -2261,7 +2432,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none' } }],
+      options: [
+        {
+          multiline: { delimiter: 'none' },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedSemi',
@@ -2288,7 +2463,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedSemi',
@@ -2315,7 +2494,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedSemi',
@@ -2337,7 +2520,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedSemi',
@@ -2359,7 +2546,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none' } }],
+      options: [
+        {
+          multiline: { delimiter: 'none' },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedComma',
@@ -2386,7 +2577,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: true } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedComma',
@@ -2413,7 +2608,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedComma',
@@ -2435,7 +2634,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'none', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'none', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedComma',
@@ -2461,7 +2664,9 @@ type Foo = {
         {
           multiline: { delimiter: 'comma' },
           overrides: {
-            typeLiteral: { multiline: { delimiter: 'semi' } },
+            typeLiteral: {
+              multiline: { delimiter: 'semi' },
+            },
           },
         },
       ],
@@ -2562,7 +2767,9 @@ type Foo = {
         {
           multiline: { delimiter: 'semi' },
           overrides: {
-            typeLiteral: { multiline: { delimiter: 'comma' } },
+            typeLiteral: {
+              multiline: { delimiter: 'comma' },
+            },
           },
         },
       ],
@@ -2669,7 +2876,9 @@ type Foo = {
         {
           multiline: { delimiter: 'semi' },
           overrides: {
-            typeLiteral: { multiline: { delimiter: 'comma' } },
+            typeLiteral: {
+              multiline: { delimiter: 'comma' },
+            },
           },
         },
       ],
@@ -2815,7 +3024,9 @@ type Foo = {
         {
           multiline: { delimiter: 'semi' },
           overrides: {
-            typeLiteral: { multiline: { delimiter: 'none' } },
+            typeLiteral: {
+              multiline: { delimiter: 'none' },
+            },
           },
         },
       ],
@@ -2953,7 +3164,9 @@ type Foo = {
         {
           multiline: { delimiter: 'comma' },
           overrides: {
-            typeLiteral: { multiline: { delimiter: 'none' } },
+            typeLiteral: {
+              multiline: { delimiter: 'none' },
+            },
           },
         },
       ],
@@ -3101,8 +3314,12 @@ type Bar = {
         {
           multiline: { delimiter: 'none', requireLast: true },
           overrides: {
-            interface: { multiline: { delimiter: 'comma' } },
-            typeLiteral: { multiline: { delimiter: 'semi' } },
+            interface: {
+              multiline: { delimiter: 'comma' },
+            },
+            typeLiteral: {
+              multiline: { delimiter: 'semi' },
+            },
           },
         },
       ],
@@ -3159,7 +3376,11 @@ interface Foo {
     [key: string]: any;
 }
       `,
-      options: [{ singleline: { delimiter: 'comma' } }],
+      options: [
+        {
+          singleline: { delimiter: 'comma' },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedSemi',
@@ -3171,7 +3392,11 @@ interface Foo {
     {
       code: 'interface Foo { a: any, [key: string]: any }',
       output: 'interface Foo { a: any; [key: string]: any }',
-      options: [{ singleline: { delimiter: 'semi' } }],
+      options: [
+        {
+          singleline: { delimiter: 'semi' },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedSemi',
@@ -3257,7 +3482,11 @@ type Foo = {
     [key: string]: any;
 }
       `,
-      options: [{ singleline: { delimiter: 'semi' } }],
+      options: [
+        {
+          singleline: { delimiter: 'semi' },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedSemi',
@@ -3269,7 +3498,11 @@ type Foo = {
     {
       code: 'type Foo = { [key: string]: any }',
       output: 'type Foo = { [key: string]: any; }',
-      options: [{ singleline: { delimiter: 'semi', requireLast: true } }],
+      options: [
+        {
+          singleline: { delimiter: 'semi', requireLast: true },
+        },
+      ],
       errors: [
         {
           messageId: 'expectedSemi',
@@ -3303,7 +3536,9 @@ type Foo = {
           multiline: { requireLast: true },
           singleline: { delimiter: 'comma' },
           overrides: {
-            typeLiteral: { singleline: { delimiter: 'semi' } },
+            typeLiteral: {
+              singleline: { delimiter: 'semi' },
+            },
           },
         },
       ],
@@ -3328,7 +3563,11 @@ interface Foo {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'semi', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'semi', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedSemi',
@@ -3395,7 +3634,11 @@ type Foo = {
     age: number
 }
       `,
-      options: [{ multiline: { delimiter: 'semi', requireLast: false } }],
+      options: [
+        {
+          multiline: { delimiter: 'semi', requireLast: false },
+        },
+      ],
       errors: [
         {
           messageId: 'unexpectedSemi',

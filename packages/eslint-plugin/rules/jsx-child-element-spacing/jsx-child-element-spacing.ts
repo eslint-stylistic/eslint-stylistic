@@ -38,11 +38,6 @@ const INLINE_ELEMENTS = new Set([
   'var',
 ])
 
-const messages = {
-  spacingAfterPrev: 'Ambiguous spacing after previous element {{element}}',
-  spacingBeforeNext: 'Ambiguous spacing before next element {{element}}',
-}
-
 export default createRule<RuleOptions, MessageIds>({
   name: 'jsx-child-element-spacing',
   meta: {
@@ -50,12 +45,16 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce or disallow spaces inside of curly braces in JSX attributes and expressions',
     },
-    messages,
     schema: [],
+    messages: {
+      spacingAfterPrev: 'Ambiguous spacing after previous element {{element}}',
+      spacingBeforeNext: 'Ambiguous spacing before next element {{element}}',
+    },
   },
   create(context) {
-    const TEXT_FOLLOWING_ELEMENT_PATTERN = /^[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*\S/
-    const TEXT_PRECEDING_ELEMENT_PATTERN = /\S[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*$/
+    // A zero-width non-joiner makes the text boundary intentional and preserves adjacent spaces.
+    const TEXT_FOLLOWING_ELEMENT_PATTERN = /^[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*[^\s\u200C]/
+    const TEXT_PRECEDING_ELEMENT_PATTERN = /[^\s\u200C][\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*$/
 
     const elementName = (node: Tree.JSXElement) => (
       node.openingElement
@@ -81,7 +80,7 @@ export default createRule<RuleOptions, MessageIds>({
           && (!nextChild || isInlineElement(nextChild))
           && true
         ) {
-          if (lastChild && String(child.value).match(TEXT_FOLLOWING_ELEMENT_PATTERN)) {
+          if (lastChild && TEXT_FOLLOWING_ELEMENT_PATTERN.test(String(child.value))) {
             context.report({
               messageId: 'spacingAfterPrev',
               node: lastChild,
@@ -91,7 +90,7 @@ export default createRule<RuleOptions, MessageIds>({
               },
             })
           }
-          else if (nextChild && String(child.value).match(TEXT_PRECEDING_ELEMENT_PATTERN)) {
+          else if (nextChild && TEXT_PRECEDING_ELEMENT_PATTERN.test(String(child.value))) {
             context.report({
               messageId: 'spacingBeforeNext',
               node: nextChild,

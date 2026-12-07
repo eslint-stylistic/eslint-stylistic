@@ -10,32 +10,40 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce placing object properties on separate lines',
     },
+    fixable: 'whitespace',
+    deprecated: {
+      message: 'This rule is deprecated and replaced by list-style.',
+      replacedBy: [
+        {
+          plugin: { name: '@stylistic' },
+          rule: { name: 'list-style' },
+        },
+      ],
+      deprecatedSince: '6.0.0',
+    },
     schema: [
       {
         type: 'object',
         properties: {
           allowAllPropertiesOnSameLine: {
             type: 'boolean',
-            default: false,
           },
         },
         additionalProperties: false,
       },
     ],
-    fixable: 'whitespace',
+    defaultOptions: [
+      {
+        allowAllPropertiesOnSameLine: false,
+      },
+    ],
     messages: {
       propertiesOnNewlineAll: 'Object properties must go on a new line if they aren\'t all on the same line.',
       propertiesOnNewline: 'Object properties must go on a new line.',
     },
   },
-  defaultOptions: [
-    {
-      allowAllPropertiesOnSameLine: false,
-    },
-  ],
-
-  create(context) {
-    const allowSameLine = context.options[0] && (context.options[0].allowAllPropertiesOnSameLine)
+  create(context, [options]) {
+    const allowSameLine = options!.allowAllPropertiesOnSameLine
 
     const messageId = allowSameLine
       ? 'propertiesOnNewlineAll'

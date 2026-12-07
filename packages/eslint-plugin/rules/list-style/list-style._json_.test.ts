@@ -26,15 +26,17 @@ run<RuleOptions, MessageIds>({
           "foo": {"a": "1", "b": "2"}
         }
       `,
-      options: [{
-        overrides: {
-          JSONObjectExpression: {
-            singleLine: {
-              spacing: 'never',
+      options: [
+        {
+          overrides: {
+            JSONObjectExpression: {
+              singleLine: {
+                spacing: 'never',
+              },
             },
           },
         },
-      }],
+      ],
     },
     $`
       {
@@ -47,6 +49,22 @@ run<RuleOptions, MessageIds>({
   ],
   invalid: [
     {
+      code: `{ "array": [ ], "object": {} }`,
+      output: `{ "array": [], "object": { } }`,
+      options: [
+        {
+          empty: 'never',
+          overrides: {
+            JSONObjectExpression: { empty: 'always' },
+          },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotSpacing' },
+        { messageId: 'shouldSpacing' },
+      ],
+    },
+    {
       code: $`
         {
           "foo": ["bar",
@@ -55,7 +73,7 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         {
-          "foo": ["bar",  "baz"],
+          "foo": ["bar","baz"],
         }
       `,
       errors: [
@@ -91,7 +109,7 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         {
-          "foo": {"a": "1",  "b": "2"}
+          "foo": {"a": "1","b": "2"}
         }
       `,
       errors: [
@@ -109,7 +127,7 @@ run<RuleOptions, MessageIds>({
       output: $`
         {
           "foo": {
-            "a": "1",         
+            "a": "1",
         "b": "2"
           }
         }
@@ -134,8 +152,8 @@ run<RuleOptions, MessageIds>({
         {
           "foo": { "a": "1",
             // comment
-            "b": "2"  },
-          "bar": ["1",  "2"]
+            "b": "2"},
+          "bar": ["1","2"]
         }
       `,
       errors: [

@@ -7,6 +7,8 @@ run<RuleOptions, MessageIds>({
   rule,
   lang: 'ts',
   valid: [
+    'if (a) {}',
+    'if (\na\n) {}',
     'const a = { foo: "bar", bar: 2 }',
     'const a = {\nfoo: "bar",\nbar: 2\n}',
     'const a = [1, 2, 3]',
@@ -29,6 +31,16 @@ run<RuleOptions, MessageIds>({
     'a\n.filter(items => {\n\n})',
     'new Foo(a, b)',
     'new Foo(\na,\nb\n)',
+    // a parenthesized last argument, e.g. a JSDoc type cast
+    'someFunction(\n/** @type {SomeType} */ ({ value: "something" })\n)',
+    'someFunction(\na,\n(b)\n)',
+    'new Foo(\na,\n(b)\n)',
+    'new (Foo())(a, b)',
+    'new Foo\nbar()',
+    {
+      code: 'const ignoredArray = [ ]\nconst ignoredObject = {}\nignoredCall( )',
+    },
+    'foo( /* comment */ )',
     'function foo<T = {\na: 1,\nb: 2\n}>(a, b) {}',
     'foo(() =>\nbar())',
     `call<{\nfoo: 'bar'\n}>('')`,
@@ -36,6 +48,13 @@ run<RuleOptions, MessageIds>({
     'const [, a] = foo;',
     'const [a,] = foo;',
     'const [, a,] = foo;',
+    'const [a, b]: string[] = foo',
+    $`
+      const [
+        a,
+        b,
+      ]: string[] = foo
+    `,
     $`
       export { name, version } from 'package.json' with {
         type: 'json'
@@ -51,7 +70,11 @@ run<RuleOptions, MessageIds>({
           2,
         ];
       `,
-      options: [{ singleLine: { maxItems: 1 } }],
+      options: [
+        {
+          singleLine: { maxItems: 1 },
+        },
+      ],
     },
     {
       code: $`
@@ -66,23 +89,43 @@ run<RuleOptions, MessageIds>({
           b: 2,
         };
       `,
-      options: [{ multiLine: { minItems: 2 } }],
+      options: [
+        {
+          multiLine: { minItems: 2 },
+        },
+      ],
     },
     // overrides
     {
       code: $`
         import { name, version } from 'package.json' with {type: 'json'}
       `,
-      options: [{
-        overrides: {
-          '{}': {
-            singleLine: { spacing: 'always' },
-          },
-          'ImportAttributes': {
-            singleLine: { spacing: 'never' },
+      options: [
+        {
+          overrides: {
+            '{}': {
+              singleLine: { spacing: 'always' },
+            },
+            'ImportAttributes': {
+              singleLine: { spacing: 'never' },
+            },
           },
         },
-      }],
+      ],
+    },
+    {
+      code: $`
+        if (node.callee.type !== 'Identifier'
+          || (node.callee.name !== 't' && node.callee.name !== 'n')
+        ) {}
+      `,
+      options: [
+        {
+          overrides: {
+            IfStatement: 'off',
+          },
+        },
+      ],
     },
     $`
       (Object.keys(options) as KeysOptions[])
@@ -144,6 +187,13 @@ run<RuleOptions, MessageIds>({
         z
       )
     `,
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1030#issuecomment-3797379905
+    $`
+      foo?.(
+        [],
+        {},
+      )
+    `,
     // https://github.com/antfu/eslint-plugin-antfu/issues/22
     $`
       import Icon, {
@@ -171,8 +221,320 @@ run<RuleOptions, MessageIds>({
         ]
       })
     `,
+    {
+      code: $`
+        foo(
+          // comment
+        )
+        const array = [
+          // comment
+        ]
+      `,
+      options: [
+        {
+          multiLine: { minItems: 1 },
+        },
+      ],
+    },
+    `import value from 'foo' with {}`,
+    `export * from 'foo' with {}`,
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1350
+    {
+      code: $`
+        const foo = {kind: 'Foo', bar: [{a: 1}]}
+        const {a, b} = foo
+        import {name} from 'package.json' with {type: 'json'}
+      `,
+      options: [
+        {
+          singleLine: { spacing: 'never' },
+        },
+      ],
+    },
+    {
+      code: $`
+        const foo = { kind: 'Foo', bar: [{ a: 1 }] }
+        log(foo)
+      `,
+      options: [
+        {
+          singleLine: { spacing: 'never' },
+          overrides: {
+            '{}': {
+              singleLine: { spacing: 'always' },
+            },
+          },
+        },
+      ],
+    },
+    {
+      code: 'const foo = { kind: [1, 2] }',
+      options: [
+        {
+          singleLine: { maxItems: 3 },
+        },
+      ],
+    },
   ],
   invalid: [
+    // wrapping replaces the whitespace between the tokens, so no trailing spaces are left behind (#1355)
+    {
+      code: 'import {\n    alpha, beta, gamma,\n    type Foo\n} from \'pkg\'',
+      output: 'import {\n    alpha,\nbeta,\ngamma,\n    type Foo\n} from \'pkg\'',
+      errors: [
+        { messageId: 'shouldWrap', line: 2, column: 11 },
+        { messageId: 'shouldWrap', line: 2, column: 17 },
+      ],
+    },
+    // opening parens before a wrapped item are kept
+    {
+      code: 'someFunction(\na, (b))',
+      output: 'someFunction(\na,\n(b)\n)',
+      errors: [
+        { messageId: 'shouldWrap', line: 2, column: 3 },
+        { messageId: 'shouldWrap', line: 2, column: 7 },
+      ],
+    },
+    {
+      code: 'const foo = { kind: \'Foo\', bar: [{ a: 1 }] }',
+      output: 'const foo = {kind: \'Foo\', bar: [{a: 1}]}',
+      options: [
+        {
+          singleLine: { spacing: 'never' },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotSpacing', line: 1, column: 14 },
+        { messageId: 'shouldNotSpacing', line: 1, column: 35 },
+        { messageId: 'shouldNotSpacing', line: 1, column: 40 },
+        { messageId: 'shouldNotSpacing', line: 1, column: 43 },
+      ],
+    },
+    {
+      code: 'someFunction(\na,\n(b))',
+      output: 'someFunction(\na,\n(b)\n)',
+      errors: [
+        { messageId: 'shouldWrap' },
+      ],
+    },
+    {
+      code: 'someFunction(\n/** @type {SomeType} */ ({ value: "something" }))',
+      output: 'someFunction(\n/** @type {SomeType} */ ({ value: "something" })\n)',
+      errors: [
+        { messageId: 'shouldWrap' },
+      ],
+    },
+    {
+      code: $`
+        const array = [ ]
+        const object = {}
+        const [] = array
+        const {} = object
+        type Tuple = [ ]
+        type Literal = {}
+        interface Empty {}
+        enum EmptyEnum {}
+      `,
+      output: $`
+        const array = []
+        const object = { }
+        const [] = array
+        const { } = object
+        type Tuple = []
+        type Literal = { }
+        interface Empty { }
+        enum EmptyEnum { }
+      `,
+      options: [
+        {
+          empty: 'never',
+          overrides: {
+            '{}': { empty: 'always' },
+          },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotSpacing', line: 1, column: 16 },
+        { messageId: 'shouldSpacing', line: 2, column: 17 },
+        { messageId: 'shouldSpacing', line: 4, column: 8 },
+        { messageId: 'shouldNotSpacing', line: 5, column: 15 },
+        { messageId: 'shouldSpacing', line: 6, column: 17 },
+        { messageId: 'shouldSpacing', line: 7, column: 18 },
+        { messageId: 'shouldSpacing', line: 8, column: 17 },
+      ],
+    },
+    {
+      code: $`
+        function declaration( ) {}
+        const expression = function ( ) {}
+        const arrow = ( ) => {}
+        declaration( )
+        new expression( )
+        type FunctionType = ( ) => void
+        declare function declared( ): void
+      `,
+      output: $`
+        function declaration() {}
+        const expression = function () {}
+        const arrow = () => {}
+        declaration()
+        new expression()
+        type FunctionType = () => void
+        declare function declared(): void
+      `,
+      options: [
+        { empty: 'never' },
+      ],
+      errors: [
+        { messageId: 'shouldNotSpacing', line: 1, column: 22 },
+        { messageId: 'shouldNotSpacing', line: 2, column: 30 },
+        { messageId: 'shouldNotSpacing', line: 3, column: 16 },
+        { messageId: 'shouldNotSpacing', line: 4, column: 13 },
+        { messageId: 'shouldNotSpacing', line: 5, column: 16 },
+        { messageId: 'shouldNotSpacing', line: 6, column: 22 },
+        { messageId: 'shouldNotSpacing', line: 7, column: 27 },
+      ],
+    },
+    {
+      code: `import { } from 'foo' with {}\nexport { } from 'bar' with {}`,
+      output: `import {} from 'foo' with { }\nexport {} from 'bar' with { }`,
+      options: [
+        {
+          overrides: {
+            ImportAttributes: { empty: 'always' },
+            ImportDeclaration: { empty: 'never' },
+            ExportNamedDeclaration: { empty: 'never' },
+          },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotSpacing', line: 1, column: 9 },
+        { messageId: 'shouldSpacing', line: 1, column: 29 },
+        { messageId: 'shouldNotSpacing', line: 2, column: 9 },
+        { messageId: 'shouldSpacing', line: 2, column: 29 },
+      ],
+    },
+    {
+      code: `import { } from 'x'`,
+      output: `import {} from 'x'`,
+      options: [
+        { empty: 'never' },
+      ],
+      errors: [
+        { messageId: 'shouldNotSpacing', line: 1, column: 9 },
+      ],
+    },
+    {
+      code: `export { }`,
+      output: `export {}`,
+      options: [
+        { empty: 'never' },
+      ],
+      errors: [
+        { messageId: 'shouldNotSpacing', line: 1, column: 9 },
+      ],
+    },
+    {
+      code: $`
+        const array = [
+        ]
+        const object = {
+        }
+        function foo(
+        ) {}
+        foo(
+        )
+        interface Empty {
+        }
+      `,
+      output: $`
+        const array = []
+        const object = { }
+        function foo() {}
+        foo()
+        interface Empty { }
+      `,
+      options: [
+        {
+          empty: 'never',
+          multiLine: { minItems: 1 },
+          overrides: {
+            '{}': { empty: 'always' },
+          },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotWrap', line: 1, column: 16 },
+        { messageId: 'shouldNotWrap', line: 3, column: 17 },
+        { messageId: 'shouldNotWrap', line: 5, column: 14 },
+        { messageId: 'shouldNotWrap', line: 7, column: 5 },
+        { messageId: 'shouldNotWrap', line: 9, column: 18 },
+      ],
+    },
+    {
+      code: `foo( /* comment */ )\nconst object = {/* comment */}`,
+      output: `foo(/* comment */)\nconst object = { /* comment */ }`,
+      options: [
+        {
+          empty: 'never',
+          overrides: {
+            '{}': { empty: 'always' },
+          },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotSpacing', line: 1, column: 5 },
+        { messageId: 'shouldNotSpacing', line: 1, column: 19 },
+        { messageId: 'shouldSpacing', line: 2, column: 17 },
+        { messageId: 'shouldSpacing', line: 2, column: 30 },
+      ],
+    },
+    {
+      code: $`
+        foo(/* comment */
+        )
+      `,
+      output: $`
+        foo(
+        /* comment */
+        )
+      `,
+      options: [
+        {
+          empty: 'never',
+          multiLine: { minItems: 1 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldWrap', line: 1, column: 5 },
+      ],
+    },
+    {
+      code: $`
+        if (
+        a) {}
+      `,
+      output: $`
+        if (
+        a
+        ) {}
+      `,
+      errors: [
+        { messageId: 'shouldWrap', line: 2, column: 2 },
+      ],
+    },
+    {
+      code: $`
+        if (a
+        ) {}
+      `,
+      output: $`
+        if (a) {}
+      `,
+      errors: [
+        { messageId: 'shouldNotWrap', line: 1, column: 6 },
+      ],
+    },
     {
       code: $`
         const a = {
@@ -180,8 +542,8 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         const a = {
-        foo: "bar", 
-        bar: 2 
+        foo: "bar",
+        bar: 2
         }
       `,
       errors: [
@@ -196,7 +558,7 @@ run<RuleOptions, MessageIds>({
         }
       `,
       output: $`
-        const a = {foo: "bar", bar: 2}
+        const a = {foo: "bar",bar: 2}
       `,
       errors: [
         { messageId: 'shouldNotWrap', line: 1, column: 23 },
@@ -210,8 +572,8 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         const a = [
-        1, 
-        2, 
+        1,
+        2,
         3
         ]
       `,
@@ -228,7 +590,7 @@ run<RuleOptions, MessageIds>({
         ]
       `,
       output: $`
-        const a = [1, 2, 3]
+        const a = [1,2, 3]
       `,
       errors: [
         { messageId: 'shouldNotWrap', line: 1, column: 14 },
@@ -242,8 +604,8 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         import {
-        foo, 
-        bar 
+        foo,
+        bar
         } from "foo"
       `,
       errors: [
@@ -257,7 +619,7 @@ run<RuleOptions, MessageIds>({
         bar } from "foo"
       `,
       output: $`
-        import { foo, bar } from "foo"
+        import { foo,bar } from "foo"
       `,
       errors: [
         { messageId: 'shouldNotWrap', line: 1, column: 14 },
@@ -270,7 +632,7 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         log(
-        a, 
+        a,
         b
         )
       `,
@@ -296,7 +658,7 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         function foo(
-        a, 
+        a,
         b
         ) {}
       `,
@@ -312,7 +674,7 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         const foo = (
-        a, 
+        a,
         b
         ) => {}
       `,
@@ -329,7 +691,7 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         const foo = (
-        a, 
+        a,
         b
         ): {
         a:b
@@ -348,17 +710,19 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         const foo = (
-        a, 
+        a,
         b
         ): {a:b} => {}
       `,
-      options: [{
-        overrides: {
-          '{}': {
-            singleLine: { spacing: 'never' },
+      options: [
+        {
+          overrides: {
+            '{}': {
+              singleLine: { spacing: 'never' },
+            },
           },
         },
-      }],
+      ],
       errors: [
         { messageId: 'shouldWrap', line: 2, column: 3 },
         { messageId: 'shouldWrap', line: 2, column: 5 },
@@ -415,7 +779,7 @@ run<RuleOptions, MessageIds>({
         }
       `,
       output: $`
-        export interface Foo {        a: 1,  b: Pick<Bar, 'baz'>,  c: 3,}
+        export interface Foo {        a: 1,b: Pick<Bar, 'baz'>,c: 3,}
       `,
       errors: [
         { messageId: 'shouldNotWrap', line: 1, column: 35 },
@@ -565,7 +929,7 @@ run<RuleOptions, MessageIds>({
         X,
         Y
         >(
-        1, 
+        1,
         2
         )
       `,
@@ -661,7 +1025,7 @@ run<RuleOptions, MessageIds>({
     {
       description: 'CRLF',
       code: 'const a = {foo: "bar", \r\nbar: 2\r\n}',
-      output: 'const a = {foo: "bar", bar: 2}',
+      output: 'const a = {foo: "bar",bar: 2}',
       errors: [
         { messageId: 'shouldNotWrap', line: 1, column: 23 },
         { messageId: 'shouldNotWrap', line: 2, column: 7 },
@@ -736,10 +1100,10 @@ run<RuleOptions, MessageIds>({
       output: $`
         interface Foo {
           bar: (
-            foo: string, 
+            foo: string,
         bar: {
-              bar: string, 
-        baz: string 
+              bar: string,
+        baz: string
         }
         ) => void
         }
@@ -867,15 +1231,19 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         const foo = [
-        1, 
+        1,
         2
         ];
-        const bar = { 
-        a: 1, 
-        b: 2 
+        const bar = {
+        a: 1,
+        b: 2
         };
       `,
-      options: [{ singleLine: { maxItems: 1 } }],
+      options: [
+        {
+          singleLine: { maxItems: 1 },
+        },
+      ],
       errors: [
         { messageId: 'shouldWrap', line: 1, column: 14 },
         { messageId: 'shouldWrap', line: 1, column: 16 },
@@ -897,10 +1265,14 @@ run<RuleOptions, MessageIds>({
         };
       `,
       output: $`
-        const foo = [1, 2];
-        const bar = { a: 1, b: 2 };
+        const foo = [1,2];
+        const bar = {a: 1,b: 2};
       `,
-      options: [{ multiLine: { minItems: 3 } }],
+      options: [
+        {
+          multiLine: { minItems: 3 },
+        },
+      ],
       errors: [
         { messageId: 'shouldNotWrap', line: 1, column: 14 },
         { messageId: 'shouldNotWrap', line: 2, column: 3 },
@@ -921,6 +1293,15 @@ run<RuleOptions, MessageIds>({
       `,
       errors: [
         { messageId: 'shouldNotWrap', line: 1, column: 7 },
+      ],
+    },
+    {
+      description: 'indent by tab',
+      code: `const foo = [1,\n\t2,\n\t3];`,
+      output: `const foo = [1,2,3];`,
+      errors: [
+        { messageId: 'shouldNotWrap', line: 1, column: 16 },
+        { messageId: 'shouldNotWrap', line: 2, column: 4 },
       ],
     },
   ],

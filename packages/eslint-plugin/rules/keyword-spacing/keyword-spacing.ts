@@ -1,6 +1,6 @@
 import type { ASTNode, JSONSchema, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { AST_NODE_TYPES, isKeywordToken, isNotOpeningParenToken, isTokenOnSameLine, isTypeKeyword, KEYWORDS } from '#utils/ast'
+import { AST_NODE_TYPES, AST_TOKEN_TYPES, isKeywordToken, isNotOpeningParenToken, isTokenOnSameLine, isTypeKeyword, KEYWORDS } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 const PREV_TOKEN = /^[)\]}>]$/u
@@ -23,8 +23,12 @@ export default createRule<RuleOptions, MessageIds>({
       {
         type: 'object',
         properties: {
-          before: { type: 'boolean', default: true },
-          after: { type: 'boolean', default: true },
+          before: {
+            type: 'boolean',
+          },
+          after: {
+            type: 'boolean',
+          },
           overrides: {
             type: 'object',
             properties: KEYWORDS.reduce<Record<string, JSONSchema.JSONSchema4>>((retv, key) => {
@@ -44,6 +48,9 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
+    defaultOptions: [
+      { before: true, after: true, overrides: {} },
+    ],
     messages: {
       expectedBefore: 'Expected space(s) before "{{value}}".',
       expectedAfter: 'Expected space(s) after "{{value}}".',
@@ -51,8 +58,7 @@ export default createRule<RuleOptions, MessageIds>({
       unexpectedAfter: 'Unexpected space(s) after "{{value}}".',
     },
   },
-  defaultOptions: [{}],
-  create(context) {
+  create(context, [options]) {
     const sourceCode = context.sourceCode
 
     const tokensToIgnore = new WeakSet()
@@ -88,13 +94,13 @@ export default createRule<RuleOptions, MessageIds>({
         && !isOpenParenOfTemplate(prevToken)
         && !tokensToIgnore.has(prevToken)
         && isTokenOnSameLine(prevToken, token)
-        && !sourceCode.isSpaceBetween(prevToken, token)
-      ) {
+        && !sourceCode.isSpaceBetween(prevToken, token)) {
         context.report({
           loc: token.loc,
           messageId: 'expectedBefore',
-          // @ts-expect-error index signature for string is missing
-          data: token,
+          data: {
+            value: sourceCode.getText(token),
+          },
           fix(fixer) {
             return fixer.insertTextBefore(token, ' ')
           },
@@ -108,20 +114,20 @@ export default createRule<RuleOptions, MessageIds>({
      * @param pattern A pattern of the previous token to check.
      */
     function unexpectSpaceBefore(token: Token, pattern: RegExp) {
-      const prevToken = sourceCode.getTokenBefore(token)
+      const prevToken = sourceCode.getTokenBefore(token, { includeComments: true })
 
       if (prevToken
         && (CHECK_TYPE.test(prevToken.type) || pattern.test(prevToken.value))
         && !isOpenParenOfTemplate(prevToken)
         && !tokensToIgnore.has(prevToken)
         && isTokenOnSameLine(prevToken, token)
-        && sourceCode.isSpaceBetween(prevToken, token)
-      ) {
+        && sourceCode.isSpaceBetween(prevToken, token)) {
         context.report({
           loc: { start: prevToken.loc.end, end: token.loc.start },
           messageId: 'unexpectedBefore',
-          // @ts-expect-error index signature for string is missing
-          data: token,
+          data: {
+            value: sourceCode.getText(token),
+          },
           fix(fixer) {
             return fixer.removeRange([prevToken.range[1], token.range[0]])
           },
@@ -142,13 +148,13 @@ export default createRule<RuleOptions, MessageIds>({
         && !isCloseParenOfTemplate(nextToken)
         && !tokensToIgnore.has(nextToken)
         && isTokenOnSameLine(token, nextToken)
-        && !sourceCode.isSpaceBetween(token, nextToken)
-      ) {
+        && !sourceCode.isSpaceBetween(token, nextToken)) {
         context.report({
           loc: token.loc,
           messageId: 'expectedAfter',
-          // @ts-expect-error index signature for string is missing
-          data: token,
+          data: {
+            value: sourceCode.getText(token),
+          },
           fix(fixer) {
             return fixer.insertTextAfter(token, ' ')
           },
@@ -162,20 +168,20 @@ export default createRule<RuleOptions, MessageIds>({
      * @param pattern A pattern of the next token to check.
      */
     function unexpectSpaceAfter(token: Token, pattern: RegExp) {
-      const nextToken = sourceCode.getTokenAfter(token)
+      const nextToken = sourceCode.getTokenAfter(token, { includeComments: true })
 
       if (nextToken
         && (CHECK_TYPE.test(nextToken.type) || pattern.test(nextToken.value))
         && !isCloseParenOfTemplate(nextToken)
         && !tokensToIgnore.has(nextToken)
         && isTokenOnSameLine(token, nextToken)
-        && sourceCode.isSpaceBetween(token, nextToken)
-      ) {
+        && sourceCode.isSpaceBetween(token, nextToken)) {
         context.report({
           loc: { start: token.loc.end, end: nextToken.loc.start },
           messageId: 'unexpectedAfter',
-          // @ts-expect-error index signature for string is missing
-          data: token,
+          data: {
+            value: sourceCode.getText(token),
+          },
           fix(fixer) {
             return fixer.removeRange([token.range[1], nextToken.range[0]])
           },
@@ -192,26 +198,30 @@ export default createRule<RuleOptions, MessageIds>({
      *      Keys are keywords (there are for every keyword).
      *      Values are instances of `{"before": function, "after": function}`.
      */
-    function parseOptions(options: Options = {}): Record<string, {
+    function parseOptions(options: Options): Record<string, {
       before: (token: Token, pattern?: RegExp) => void
       after: (token: Token, pattern?: RegExp) => void
     }> {
-      const before = options.before !== false
-      const after = options.after !== false
+      const { before, after, overrides } = options
       const defaultValue = {
         before: before ? expectSpaceBefore : unexpectSpaceBefore,
         after: after ? expectSpaceAfter : unexpectSpaceAfter,
       }
-      const overrides = (options && options.overrides) || {} as any
       const retv = Object.create(null)
 
       for (let i = 0; i < KEYWORDS.length; ++i) {
         const key = KEYWORDS[i]
+        // TODO: fix it
+        // @ts-expect-error index signature for string is missing
         const override = overrides[key]
 
         if (override) {
-          const thisBefore = ('before' in override) ? override.before : before
-          const thisAfter = ('after' in override) ? override.after : after
+          const thisBefore = ('before' in override)
+            ? override.before
+            : before
+          const thisAfter = ('after' in override)
+            ? override.after
+            : after
 
           retv[key] = {
             before: thisBefore ? expectSpaceBefore : unexpectSpaceBefore,
@@ -226,7 +236,7 @@ export default createRule<RuleOptions, MessageIds>({
       return retv
     }
 
-    const checkMethodMap = parseOptions(context.options[0]!)
+    const checkMethodMap = parseOptions(options!)
 
     /**
      * Reports a given token if usage of spacing followed by the token is
@@ -335,8 +345,7 @@ export default createRule<RuleOptions, MessageIds>({
 
       if (firstToken
         && ((isKeywordToken(firstToken) && firstToken.value === 'function')
-          || firstToken.value === 'async')
-      ) {
+          || firstToken.value === 'async')) {
         checkSpacingBefore(firstToken)
       }
     }
@@ -347,7 +356,7 @@ export default createRule<RuleOptions, MessageIds>({
      * @param node A node to report.
      */
     function checkSpacingForClass(node: Tree.ClassDeclaration | Tree.ClassExpression) {
-      checkSpacingAroundFirstToken(node)
+      checkSpacingBeforeFirstToken(node)
       checkSpacingAroundTokenBefore(node.superClass)
     }
 
@@ -456,8 +465,7 @@ export default createRule<RuleOptions, MessageIds>({
           (('method' in node && node.method) || node.type === 'MethodDefinition')
           && 'async' in node.value && node.value.async
         )
-        || node.type === AST_NODE_TYPES.AccessorProperty
-      ) {
+        || node.type === AST_NODE_TYPES.AccessorProperty) {
         const token = sourceCode.getTokenBefore(
           node.key,
           (tok) => {
@@ -524,31 +532,35 @@ export default createRule<RuleOptions, MessageIds>({
         checkSpacingAroundFirstToken(node)
 
         const inToken = sourceCode.getTokenBefore(node.right, isNotOpeningParenToken)!
-        const previousToken = sourceCode.getTokenBefore(inToken)
+        const previousToken = sourceCode.getTokenBefore(inToken)!
 
-        // @ts-expect-error espree has PrivateIdentifier in tokens
-        // https://github.com/eslint/espree/blob/1584ddb00f0b4e3ada764ac86ae20e1480003de3/lib/token-translator.js#L22C23-L22C23
-        // but Tree.Token has not
         if (previousToken.type !== 'PrivateIdentifier')
           checkSpacingBefore(inToken)
 
         checkSpacingAfter(inToken)
       },
       ForOfStatement(node) {
+        const forToken = sourceCode.getFirstToken(node)!
         if (node.await) {
-          checkSpacingBefore(sourceCode.getFirstToken(node, 0)!)
-          checkSpacingAfter(sourceCode.getFirstToken(node, 1)!)
+          const awaitToken = sourceCode.getFirstToken(node, 1)!
+          // treat `for await` as `for`
+          checkSpacingAround({
+            type: AST_TOKEN_TYPES.Keyword,
+            value: 'for',
+            loc: {
+              start: forToken.loc.start,
+              end: awaitToken.loc.end,
+            },
+            range: [forToken.range[0], awaitToken.range[1]],
+          } satisfies Token)
         }
         else {
-          checkSpacingAroundFirstToken(node)
+          checkSpacingAround(forToken)
         }
 
         const ofToken = sourceCode.getTokenBefore(node.right, isNotOpeningParenToken)!
-        const previousToken = sourceCode.getTokenBefore(ofToken)
+        const previousToken = sourceCode.getTokenBefore(ofToken)!
 
-        // @ts-expect-error espree has PrivateIdentifier in tokens
-        // https://github.com/eslint/espree/blob/1584ddb00f0b4e3ada764ac86ae20e1480003de3/lib/token-translator.js#L22C23-L22C23
-        // but Tree.Token has not
         if (previousToken.type !== 'PrivateIdentifier')
           checkSpacingBefore(ofToken)
 

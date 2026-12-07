@@ -3,8 +3,8 @@
  * @author Alan Pierce
  */
 
-import type { ASTNode, ESToken, RuleFixer, SourceCode, Token } from '#types'
 import type { AST } from 'eslint'
+import type { ASTNode, ESToken, RuleFixer, SourceCode, Token } from '#types'
 import { getUpperFunction } from './ast'
 
 /**
@@ -102,7 +102,7 @@ export class FixTracker {
    * @param nodeOrToken The node or token to remove.
    * @returns The fix command.
    */
-  remove(nodeOrToken: ASTNode | ESToken | Token | ASTNode) {
+  remove(nodeOrToken: ASTNode | ESToken | Token) {
     return this.replaceTextRange(nodeOrToken.range, '')
   }
 }

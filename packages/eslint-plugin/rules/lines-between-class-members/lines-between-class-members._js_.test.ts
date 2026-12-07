@@ -37,7 +37,10 @@ run<RuleOptions, MessageIds>({
 
     'class C {\naaa;\n\n#bbb;\n\nccc(){}\n\n#ddd(){}\n}',
 
-    { code: 'class foo{ bar(){}\nbaz(){}}', options: ['never'] },
+    {
+      code: 'class foo{ bar(){}\nbaz(){}}',
+      options: ['never'],
+    },
     {
       code: 'class foo{ bar(){}\n/*comments*/baz(){}}',
       options: ['never'],
@@ -59,7 +62,10 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
     },
 
-    { code: 'class foo{ bar(){}\n\nbaz(){}}', options: ['always'] },
+    {
+      code: 'class foo{ bar(){}\n\nbaz(){}}',
+      options: ['always'],
+    },
     {
       code: 'class foo{ bar(){}\n\n/*comments*/baz(){}}',
       options: ['always'],
@@ -71,24 +77,42 @@ run<RuleOptions, MessageIds>({
 
     {
       code: 'class foo{ bar(){}\nbaz(){}}',
-      options: ['always', { exceptAfterSingleLine: true }],
+      options: [
+        'always',
+        { exceptAfterSingleLine: true },
+      ],
     },
     {
       code: 'class foo{ bar(){\n}\n\nbaz(){}}',
-      options: ['always', { exceptAfterSingleLine: true }],
+      options: [
+        'always',
+        { exceptAfterSingleLine: true },
+      ],
     },
     {
       code: 'class foo{\naaa;\n#bbb;\nccc(){\n}\n\n#ddd(){\n}\n}',
-      options: ['always', { exceptAfterSingleLine: true }],
+      options: [
+        'always',
+        { exceptAfterSingleLine: true },
+      ],
     },
 
     // semicolon-less style (semicolons are at the beginning of lines)
-    { code: 'class C { foo\n\n;bar }', options: ['always'] },
+    {
+      code: 'class C { foo\n\n;bar }',
+      options: ['always'],
+    },
     {
       code: 'class C { foo\n;bar }',
-      options: ['always', { exceptAfterSingleLine: true }],
+      options: [
+        'always',
+        { exceptAfterSingleLine: true },
+      ],
     },
-    { code: 'class C { foo\n;bar }', options: ['never'] },
+    {
+      code: 'class C { foo\n;bar }',
+      options: ['never'],
+    },
 
     // enforce option with blankLine: "always"
     {
@@ -384,7 +408,11 @@ run<RuleOptions, MessageIds>({
               }
             `,
       options: [
-        { enforce: [{ blankLine: 'always', prev: '*', next: '*' }] },
+        {
+          enforce: [
+            { blankLine: 'always', prev: '*', next: '*' },
+          ],
+        },
       ],
     },
 
@@ -597,7 +625,9 @@ run<RuleOptions, MessageIds>({
             `,
       options: [
         {
-          enforce: [{ blankLine: 'never', prev: 'field', next: '*' }],
+          enforce: [
+            { blankLine: 'never', prev: 'field', next: '*' },
+          ],
         },
       ],
     },
@@ -647,7 +677,9 @@ run<RuleOptions, MessageIds>({
             `,
       options: [
         {
-          enforce: [{ blankLine: 'never', prev: '*', next: 'field' }],
+          enforce: [
+            { blankLine: 'never', prev: '*', next: 'field' },
+          ],
         },
       ],
     },
@@ -668,7 +700,11 @@ run<RuleOptions, MessageIds>({
               }
             `,
       options: [
-        { enforce: [{ blankLine: 'never', prev: '*', next: '*' }] },
+        {
+          enforce: [
+            { blankLine: 'never', prev: '*', next: '*' },
+          ],
+        },
       ],
     },
 
@@ -859,13 +895,19 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class foo{ bar(){\n}\nbaz(){}}',
       output: 'class foo{ bar(){\n}\n\nbaz(){}}',
-      options: ['always', { exceptAfterSingleLine: true }],
+      options: [
+        'always',
+        { exceptAfterSingleLine: true },
+      ],
       errors: [alwaysError],
     },
     {
       code: 'class foo{ bar(){\n}\n/* comment */\nbaz(){}}',
       output: 'class foo{ bar(){\n}\n\n/* comment */\nbaz(){}}',
-      options: ['always', { exceptAfterSingleLine: true }],
+      options: [
+        'always',
+        { exceptAfterSingleLine: true },
+      ],
       errors: [alwaysError],
     },
     {
@@ -961,7 +1003,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class C {\nfield1 = () => {\n}\nfield2\nfield3\n}',
       output: 'class C {\nfield1 = () => {\n}\n\nfield2\nfield3\n}',
-      options: ['always', { exceptAfterSingleLine: true }],
+      options: [
+        'always',
+        { exceptAfterSingleLine: true },
+      ],
       errors: [alwaysError],
     },
     {
@@ -1571,7 +1616,11 @@ run<RuleOptions, MessageIds>({
               }
             `,
       options: [
-        { enforce: [{ blankLine: 'always', prev: '*', next: '*' }] },
+        {
+          enforce: [
+            { blankLine: 'always', prev: '*', next: '*' },
+          ],
+        },
       ],
       errors: [
         {
@@ -2212,7 +2261,11 @@ method2() {}
               }
             `,
       options: [
-        { enforce: [{ blankLine: 'never', prev: '*', next: '*' }] },
+        {
+          enforce: [
+            { blankLine: 'never', prev: '*', next: '*' },
+          ],
+        },
       ],
       errors: [
         {

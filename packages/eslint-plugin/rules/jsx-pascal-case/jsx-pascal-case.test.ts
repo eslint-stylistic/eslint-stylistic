@@ -1,11 +1,3 @@
-/**
- * @fileoverview Tests for jsx-pascal-case
- * @author Jake Marsh
- *
- * Rewritten to TypeScript by:
- * @author Sukka [https://skk.moe]
- */
-
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
 import { invalids, valids } from '#test/parsers-jsx'
@@ -67,11 +59,15 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<YMCA />',
-      options: [{ allowAllCaps: true }],
+      options: [
+        { allowAllCaps: true },
+      ],
     },
     {
       code: '<TEST_COMPONENT />',
-      options: [{ allowAllCaps: true }],
+      options: [
+        { allowAllCaps: true },
+      ],
     },
     {
       code: '<Modal.Header />',
@@ -85,15 +81,27 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<IGNORED />',
-      options: [{ ignore: ['IGNORED'] }],
+      options: [
+        {
+          ignore: ['IGNORED'],
+        },
+      ],
     },
     {
       code: '<Foo_DEPRECATED />',
-      options: [{ ignore: ['*_D*D'] }],
+      options: [
+        {
+          ignore: ['*_D*D'],
+        },
+      ],
     },
     {
       code: '<Foo_DEPRECATED />',
-      options: [{ ignore: ['*_+(DEPRECATED|IGNORED)'] }],
+      options: [
+        {
+          ignore: ['*_+(DEPRECATED|IGNORED)'],
+        },
+      ],
     },
     {
       code: '<$ />',
@@ -109,15 +117,21 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<Styled.h1 />',
-      options: [{ allowNamespace: true }],
+      options: [
+        { allowNamespace: true },
+      ],
     },
     {
       code: '<_TEST_COMPONENT />',
-      options: [{ allowAllCaps: true, allowLeadingUnderscore: true }],
+      options: [
+        { allowAllCaps: true, allowLeadingUnderscore: true },
+      ],
     },
     {
       code: '<_TestComponent />',
-      options: [{ allowLeadingUnderscore: true }],
+      options: [
+        { allowLeadingUnderscore: true },
+      ],
     },
   ]),
 
@@ -151,7 +165,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<_TEST_COMPONENT />',
-      options: [{ allowAllCaps: true }],
+      options: [
+        { allowAllCaps: true },
+      ],
       errors: [
         {
           messageId: 'usePascalOrSnakeCase',
@@ -161,7 +177,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<TEST_COMPONENT_ />',
-      options: [{ allowAllCaps: true }],
+      options: [
+        { allowAllCaps: true },
+      ],
       errors: [
         {
           messageId: 'usePascalOrSnakeCase',
@@ -171,7 +189,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<TEST-COMPONENT />',
-      options: [{ allowAllCaps: true }],
+      options: [
+        { allowAllCaps: true },
+      ],
       errors: [
         {
           messageId: 'usePascalOrSnakeCase',
@@ -181,7 +201,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<__ />',
-      options: [{ allowAllCaps: true }],
+      options: [
+        { allowAllCaps: true },
+      ],
       errors: [
         {
           messageId: 'usePascalOrSnakeCase',
@@ -191,7 +213,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<_div />',
-      options: [{ allowLeadingUnderscore: true }],
+      options: [
+        { allowLeadingUnderscore: true },
+      ],
       errors: [
         {
           messageId: 'usePascalCase',
@@ -201,7 +225,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<__ />',
-      options: [{ allowAllCaps: true, allowLeadingUnderscore: true }],
+      options: [
+        { allowAllCaps: true, allowLeadingUnderscore: true },
+      ],
       errors: [
         {
           messageId: 'usePascalOrSnakeCase',
@@ -220,7 +246,11 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<Foo_DEPRECATED />',
-      options: [{ ignore: ['*_FOO'] }],
+      options: [
+        {
+          ignore: ['*_FOO'],
+        },
+      ],
       errors: [
         {
           messageId: 'usePascalCase',
@@ -248,7 +278,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<STYLED.h1 />',
-      options: [{ allowNamespace: true }],
+      options: [
+        { allowNamespace: true },
+      ],
       errors: [
         {
           messageId: 'usePascalCase',

@@ -15,15 +15,17 @@ export default createRule<RuleOptions, MessageIds>({
     },
     fixable: 'whitespace',
     schema: [
-      { type: 'string', enum: ['always', 'never'] },
+      {
+        type: 'string',
+        enum: ['always', 'never'],
+      },
     ],
+    defaultOptions: ['always'],
     messages: {
       missing: 'Requires a space {{location}} \'{{token}}\'.',
       extra: 'Unexpected space(s) {{location}} \'{{token}}\'.',
     },
   },
-  defaultOptions: ['always'],
-
   create(context, [whenToApplyOption]) {
     const sourceCode = context.sourceCode
     const always = whenToApplyOption !== 'never'
@@ -33,6 +35,13 @@ export default createRule<RuleOptions, MessageIds>({
      * @returns The token of the open brace.
      */
     function getOpenBrace(node: SupportedNodes): Tree.PunctuatorToken {
+      // skip the discriminant, which may itself contain braces, e.g. `switch (a || {}) {}`
+      if (node.type === 'SwitchStatement') {
+        return sourceCode.getTokenAfter(node.discriminant, {
+          filter: token => isOpeningBraceToken(token),
+        }) as Tree.PunctuatorToken
+      }
+
       // guaranteed for enums
       // This is the only change made here from the base rule
       return sourceCode.getFirstToken(node, {

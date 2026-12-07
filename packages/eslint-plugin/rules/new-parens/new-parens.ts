@@ -11,11 +11,9 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'new-parens',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce or disallow parentheses when invoking a constructor with no arguments',
     },
-
     fixable: 'code',
     schema: [
       {
@@ -24,9 +22,11 @@ export default createRule<RuleOptions, MessageIds>({
       },
       {
         type: 'object',
+        additionalProperties: false,
         properties: {
           overrides: {
             type: 'object',
+            additionalProperties: false,
             properties: {
               anonymousClasses: {
                 type: 'string',
@@ -37,17 +37,17 @@ export default createRule<RuleOptions, MessageIds>({
         },
       },
     ],
+    defaultOptions: ['always'],
     messages: {
       missing: 'Missing \'()\' invoking a constructor.',
       unnecessary: 'Unnecessary \'()\' invoking a constructor with no arguments.',
     },
   },
-
-  create(context) {
-    const options = context.options
-    const always = options[0] !== 'never' // Default is always
-    const alwaysIfAnon = options[1]?.overrides?.anonymousClasses == null ? always : options[1]?.overrides.anonymousClasses !== 'never'
-    const ignoreAnonClasses = options[1]?.overrides?.anonymousClasses === 'ignore'
+  create(context, [style, extra]) {
+    const always = style !== 'never' // Default is always
+    const anonymousClasses = extra?.overrides?.anonymousClasses
+    const ignoreAnonClasses = anonymousClasses === 'ignore'
+    const alwaysIfAnon = anonymousClasses == null ? always : anonymousClasses !== 'never'
 
     const sourceCode = context.sourceCode
 

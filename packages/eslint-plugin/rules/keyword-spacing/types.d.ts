@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: Q7K6VP_oN2h7THuZyzE_zA-NUKmbHhFvuIZiYB1wLZ4 */
+/* @checksum: EsdUxNSUMDAlKsTMQn_0_F5I-z6zrPwyu4LlFoVAKlA */
 
 export interface KeywordSpacingSchema0 {
   before?: boolean
@@ -310,8 +310,8 @@ export type KeywordSpacingRuleOptions = [
 ]
 
 export type RuleOptions = KeywordSpacingRuleOptions
-export type MessageIds
-  = | 'expectedBefore'
-    | 'expectedAfter'
-    | 'unexpectedBefore'
-    | 'unexpectedAfter'
+export type MessageIds =
+  | 'expectedBefore'
+  | 'expectedAfter'
+  | 'unexpectedBefore'
+  | 'unexpectedAfter'

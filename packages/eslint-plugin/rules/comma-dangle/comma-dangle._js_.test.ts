@@ -4,7 +4,7 @@
  */
 
 import type { MessageIds, RuleOptions } from './types'
-import { $, run } from '#test'
+import { $, run, skipBabel } from '#test'
 import { languageOptionsForBabelFlow } from '#test/parsers-flow'
 import rule from './comma-dangle'
 
@@ -23,48 +23,172 @@ run<RuleOptions, MessageIds>({
     '[\n,\n]',
     '[]',
     '[\n]',
-    { code: 'var foo = [\n      (bar ? baz : qux),\n    ];', options: ['always-multiline'] },
-    { code: 'var foo = { bar: \'baz\' }', options: ['never'] },
-    { code: 'var foo = {\nbar: \'baz\'\n}', options: ['never'] },
-    { code: 'var foo = [ \'baz\' ]', options: ['never'] },
-    { code: 'var { a, b } = foo;', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [ a, b ] = foo;', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var { a,\n b, \n} = foo;', options: ['only-multiline'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [ a,\n b, \n] = foo;', options: ['only-multiline'], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var foo = [\n      (bar ? baz : qux),\n    ];',
+      options: ['always-multiline'],
+    },
+    {
+      code: 'var foo = { bar: \'baz\' }',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = {\nbar: \'baz\'\n}',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [ \'baz\' ]',
+      options: ['never'],
+    },
+    {
+      code: 'var { a, b } = foo;',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [ a, b ] = foo;',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var { a,\n b, \n} = foo;',
+      options: ['only-multiline'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [ a,\n b, \n] = foo;',
+      options: ['only-multiline'],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
-    { code: '[(1),]', options: ['always'] },
-    { code: 'var x = { foo: (1),};', options: ['always'] },
-    { code: 'var foo = { bar: \'baz\', }', options: ['always'] },
-    { code: 'var foo = {\nbar: \'baz\',\n}', options: ['always'] },
-    { code: 'var foo = {\nbar: \'baz\'\n,}', options: ['always'] },
-    { code: 'var foo = [ \'baz\', ]', options: ['always'] },
-    { code: 'var foo = [\n\'baz\',\n]', options: ['always'] },
-    { code: 'var foo = [\n\'baz\'\n,]', options: ['always'] },
-    { code: '[,,]', options: ['always'] },
-    { code: '[\n,\n,\n]', options: ['always'] },
-    { code: '[,]', options: ['always'] },
-    { code: '[\n,\n]', options: ['always'] },
-    { code: '[]', options: ['always'] },
-    { code: '[\n]', options: ['always'] },
+    {
+      code: '[(1),]',
+      options: ['always'],
+    },
+    {
+      code: 'var x = { foo: (1),};',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = { bar: \'baz\', }',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = {\nbar: \'baz\',\n}',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = {\nbar: \'baz\'\n,}',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [ \'baz\', ]',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [\n\'baz\',\n]',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [\n\'baz\'\n,]',
+      options: ['always'],
+    },
+    {
+      code: '[,,]',
+      options: ['always'],
+    },
+    {
+      code: '[\n,\n,\n]',
+      options: ['always'],
+    },
+    {
+      code: '[,]',
+      options: ['always'],
+    },
+    {
+      code: '[\n,\n]',
+      options: ['always'],
+    },
+    {
+      code: '[]',
+      options: ['always'],
+    },
+    {
+      code: '[\n]',
+      options: ['always'],
+    },
 
-    { code: 'var foo = { bar: \'baz\' }', options: ['always-multiline'] },
-    { code: 'var foo = { bar: \'baz\' }', options: ['only-multiline'] },
-    { code: 'var foo = {\nbar: \'baz\',\n}', options: ['always-multiline'] },
-    { code: 'var foo = {\nbar: \'baz\',\n}', options: ['only-multiline'] },
-    { code: 'var foo = [ \'baz\' ]', options: ['always-multiline'] },
-    { code: 'var foo = [ \'baz\' ]', options: ['only-multiline'] },
-    { code: 'var foo = [\n\'baz\',\n]', options: ['always-multiline'] },
-    { code: 'var foo = [\n\'baz\',\n]', options: ['only-multiline'] },
-    { code: 'var foo = { bar:\n\n\'bar\' }', options: ['always-multiline'] },
-    { code: 'var foo = { bar:\n\n\'bar\' }', options: ['only-multiline'] },
-    { code: 'var foo = {a: 1, b: 2, c: 3, d: 4}', options: ['always-multiline'] },
-    { code: 'var foo = {a: 1, b: 2, c: 3, d: 4}', options: ['only-multiline'] },
-    { code: 'var foo = {a: 1, b: 2,\n c: 3, d: 4}', options: ['always-multiline'] },
-    { code: 'var foo = {a: 1, b: 2,\n c: 3, d: 4}', options: ['only-multiline'] },
-    { code: 'var foo = {x: {\nfoo: \'bar\',\n}}', options: ['always-multiline'] },
-    { code: 'var foo = {x: {\nfoo: \'bar\',\n}}', options: ['only-multiline'] },
-    { code: 'var foo = new Map([\n[key, {\na: 1,\nb: 2,\nc: 3,\n}],\n])', options: ['always-multiline'] },
-    { code: 'var foo = new Map([\n[key, {\na: 1,\nb: 2,\nc: 3,\n}],\n])', options: ['only-multiline'] },
+    {
+      code: 'var foo = { bar: \'baz\' }',
+      options: ['always-multiline'],
+    },
+    {
+      code: 'var foo = { bar: \'baz\' }',
+      options: ['only-multiline'],
+    },
+    {
+      code: 'var foo = {\nbar: \'baz\',\n}',
+      options: ['always-multiline'],
+    },
+    {
+      code: 'var foo = {\nbar: \'baz\',\n}',
+      options: ['only-multiline'],
+    },
+    {
+      code: 'var foo = [ \'baz\' ]',
+      options: ['always-multiline'],
+    },
+    {
+      code: 'var foo = [ \'baz\' ]',
+      options: ['only-multiline'],
+    },
+    {
+      code: 'var foo = [\n\'baz\',\n]',
+      options: ['always-multiline'],
+    },
+    {
+      code: 'var foo = [\n\'baz\',\n]',
+      options: ['only-multiline'],
+    },
+    {
+      code: 'var foo = { bar:\n\n\'bar\' }',
+      options: ['always-multiline'],
+    },
+    {
+      code: 'var foo = { bar:\n\n\'bar\' }',
+      options: ['only-multiline'],
+    },
+    {
+      code: 'var foo = {a: 1, b: 2, c: 3, d: 4}',
+      options: ['always-multiline'],
+    },
+    {
+      code: 'var foo = {a: 1, b: 2, c: 3, d: 4}',
+      options: ['only-multiline'],
+    },
+    {
+      code: 'var foo = {a: 1, b: 2,\n c: 3, d: 4}',
+      options: ['always-multiline'],
+    },
+    {
+      code: 'var foo = {a: 1, b: 2,\n c: 3, d: 4}',
+      options: ['only-multiline'],
+    },
+    {
+      code: 'var foo = {x: {\nfoo: \'bar\',\n}}',
+      options: ['always-multiline'],
+    },
+    {
+      code: 'var foo = {x: {\nfoo: \'bar\',\n}}',
+      options: ['only-multiline'],
+    },
+    {
+      code: 'var foo = new Map([\n[key, {\na: 1,\nb: 2,\nc: 3,\n}],\n])',
+      options: ['always-multiline'],
+    },
+    {
+      code: 'var foo = new Map([\n[key, {\na: 1,\nb: 2,\nc: 3,\n}],\n])',
+      options: ['only-multiline'],
+    },
 
     // https://github.com/eslint/eslint/issues/3627
     {
@@ -342,128 +466,144 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'function foo(a) {} ',
-      options: [{ functions: 'never' }],
+      options: [
+        { functions: 'never' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'foo(a)',
-      options: [{ functions: 'never' }],
+      options: [
+        { functions: 'never' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'function foo(a,) {}',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'function bar(a, ...b) {}',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'foo(a,)',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'foo(a,)',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 9 },
     },
     {
       code: 'bar(...a,)',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'function foo(a) {} ',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'foo(a)',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'function foo(\na,\nb,\n) {} ',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'function foo(\na,\n...b\n) {} ',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'foo(\na,\nb,\n)',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'foo(\na,\n...b,\n)',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'function foo(a) {} ',
-      options: [{ functions: 'only-multiline' }],
+      options: [
+        { functions: 'only-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'foo(a)',
-      options: [{ functions: 'only-multiline' }],
+      options: [
+        { functions: 'only-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'function foo(\na,\nb,\n) {} ',
-      options: [{ functions: 'only-multiline' }],
+      options: [
+        { functions: 'only-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'foo(\na,\nb,\n)',
-      options: [{ functions: 'only-multiline' }],
+      options: [
+        { functions: 'only-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'function foo(\na,\nb\n) {} ',
-      options: [{ functions: 'only-multiline' }],
+      options: [
+        { functions: 'only-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
     {
       code: 'foo(\na,\nb\n)',
-      options: [{ functions: 'only-multiline' }],
+      options: [
+        { functions: 'only-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
     },
 
-    // https://github.com/eslint/eslint/issues/7370
-    {
-      code: 'function foo({a}: {a: string,}) {}',
-      options: ['never'],
-      languageOptions: languageOptionsForBabelFlow,
-    },
-    {
-      code: 'function foo({a,}: {a: string}) {}',
-      options: ['always'],
-      languageOptions: {
-        ...languageOptionsForBabelFlow,
-        sourceType: 'script',
-        ecmaVersion: 5,
-      },
-    },
-    {
-      code: 'function foo(a): {b: boolean,} {}',
-      options: [{ functions: 'never' }],
-      languageOptions: languageOptionsForBabelFlow,
-    },
-    {
-      code: 'function foo(a,): {b: boolean} {}',
-      options: [{ functions: 'always' }],
-      languageOptions: languageOptionsForBabelFlow,
-    },
-
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/158
-    { code: 'a => 42;', options: ['always'], parserOptions: { ecmaVersion: 'latest' } },
+    {
+      code: 'a => 42;',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 'latest' },
+    },
 
     // dynamic import
     {
@@ -579,12 +719,16 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'import(source)',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 'latest' },
     },
     {
       code: 'import(source,)',
-      options: [{ functions: 'never', dynamicImports: 'always' }],
+      options: [
+        { functions: 'never', dynamicImports: 'always' },
+      ],
       parserOptions: { ecmaVersion: 'latest' },
     },
 
@@ -624,7 +768,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'import foo from "foo" with {type: "json",}',
-      options: [{ functions: 'never', importAttributes: 'always' }],
+      options: [
+        { functions: 'never', importAttributes: 'always' },
+      ],
       parserOptions: { ecmaVersion: 'latest' },
     },
     {
@@ -662,7 +808,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'export {foo} from "foo" with {type: "json",}',
-      options: [{ functions: 'never', importAttributes: 'always' }],
+      options: [
+        { functions: 'never', importAttributes: 'always' },
+      ],
       parserOptions: { ecmaVersion: 'latest' },
     },
     {
@@ -700,7 +848,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'export * from "foo" with {type: "json",}',
-      options: [{ functions: 'never', importAttributes: 'always' }],
+      options: [
+        { functions: 'never', importAttributes: 'always' },
+      ],
       parserOptions: { ecmaVersion: 'latest' },
     },
   ],
@@ -1282,79 +1432,105 @@ run<RuleOptions, MessageIds>({
       code: 'import {foo} from \'foo\';',
       output: 'import {foo,} from \'foo\';',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'import foo, {abc} from \'foo\';',
       output: 'import foo, {abc,} from \'foo\';',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'export {foo} from \'foo\';',
       output: 'export {foo,} from \'foo\';',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'import {foo,} from \'foo\';',
       output: 'import {foo} from \'foo\';',
       options: ['never'],
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'import {foo,} from \'foo\';',
       output: 'import {foo} from \'foo\';',
       options: ['only-multiline'],
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'import foo, {abc,} from \'foo\';',
       output: 'import foo, {abc} from \'foo\';',
       options: ['never'],
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'import foo, {abc,} from \'foo\';',
       output: 'import foo, {abc} from \'foo\';',
       options: ['only-multiline'],
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'export {foo,} from \'foo\';',
       output: 'export {foo} from \'foo\';',
       options: ['never'],
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'export {foo,} from \'foo\';',
       output: 'export {foo} from \'foo\';',
       options: ['only-multiline'],
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'import {foo,} from \'foo\';',
       output: 'import {foo} from \'foo\';',
       options: ['always-multiline'],
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'export {foo,} from \'foo\';',
       output: 'export {foo} from \'foo\';',
       options: ['always-multiline'],
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'import {\n  foo\n} from \'foo\';',
       output: 'import {\n  foo,\n} from \'foo\';',
       options: ['always-multiline'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'export {\n  foo\n} from \'foo\';',
       output: 'export {\n  foo,\n} from \'foo\';',
       options: ['always-multiline'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/6233
@@ -1362,269 +1538,399 @@ run<RuleOptions, MessageIds>({
       code: 'var foo = {a: (1)}',
       output: 'var foo = {a: (1),}',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'var foo = [(1)]',
       output: 'var foo = [(1),]',
       options: ['always'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'var foo = [\n1,\n(2)\n]',
       output: 'var foo = [\n1,\n(2),\n]',
       options: ['always-multiline'],
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
 
     // trailing commas in functions
     {
       code: 'function foo(a,) {}',
       output: 'function foo(a) {}',
-      options: [{ functions: 'never' }],
+      options: [
+        { functions: 'never' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '(function foo(a,) {})',
       output: '(function foo(a) {})',
-      options: [{ functions: 'never' }],
+      options: [
+        { functions: 'never' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '(a,) => a',
       output: '(a) => a',
-      options: [{ functions: 'never' }],
+      options: [
+        { functions: 'never' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '(a,) => (a)',
       output: '(a) => (a)',
-      options: [{ functions: 'never' }],
+      options: [
+        { functions: 'never' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '({foo(a,) {}})',
       output: '({foo(a) {}})',
-      options: [{ functions: 'never' }],
+      options: [
+        { functions: 'never' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'class A {foo(a,) {}}',
       output: 'class A {foo(a) {}}',
-      options: [{ functions: 'never' }],
+      options: [
+        { functions: 'never' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo(a,)',
       output: 'foo(a)',
-      options: [{ functions: 'never' }],
+      options: [
+        { functions: 'never' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo(...a,)',
       output: 'foo(...a)',
-      options: [{ functions: 'never' }],
+      options: [
+        { functions: 'never' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
 
     {
       code: 'function foo(a) {}',
       output: 'function foo(a,) {}',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: '(function foo(a) {})',
       output: '(function foo(a,) {})',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: '(a) => a',
       output: '(a,) => a',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: '(a) => (a)',
       output: '(a,) => (a)',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: '({foo(a) {}})',
       output: '({foo(a,) {}})',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'class A {foo(a) {}}',
       output: 'class A {foo(a,) {}}',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'foo(a)',
       output: 'foo(a,)',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'foo(...a)',
       output: 'foo(...a,)',
-      options: [{ functions: 'always' }],
+      options: [
+        { functions: 'always' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
 
     {
       code: 'function foo(a,) {}',
       output: 'function foo(a) {}',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '(function foo(a,) {})',
       output: '(function foo(a) {})',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo(a,)',
       output: 'foo(a)',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo(...a,)',
       output: 'foo(...a)',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'function foo(\na,\nb\n) {}',
       output: 'function foo(\na,\nb,\n) {}',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'foo(\na,\nb\n)',
       output: 'foo(\na,\nb,\n)',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'foo(\n...a,\n...b\n)',
       output: 'foo(\n...a,\n...b,\n)',
-      options: [{ functions: 'always-multiline' }],
+      options: [
+        { functions: 'always-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
 
     {
       code: 'function foo(a,) {}',
       output: 'function foo(a) {}',
-      options: [{ functions: 'only-multiline' }],
+      options: [
+        { functions: 'only-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '(function foo(a,) {})',
       output: '(function foo(a) {})',
-      options: [{ functions: 'only-multiline' }],
+      options: [
+        { functions: 'only-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo(a,)',
       output: 'foo(a)',
-      options: [{ functions: 'only-multiline' }],
+      options: [
+        { functions: 'only-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo(...a,)',
       output: 'foo(...a)',
-      options: [{ functions: 'only-multiline' }],
+      options: [
+        { functions: 'only-multiline' },
+      ],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'function foo(a,) {}',
       output: 'function foo(a) {}',
       options: ['never'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '(function foo(a,) {})',
       output: '(function foo(a) {})',
       options: ['never'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '(a,) => a',
       output: '(a) => a',
       options: ['never'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '(a,) => (a)',
       output: '(a) => (a)',
       options: ['never'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '({foo(a,) {}})',
       output: '({foo(a) {}})',
       options: ['never'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'class A {foo(a,) {}}',
       output: 'class A {foo(a) {}}',
       options: ['never'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo(a,)',
       output: 'foo(a)',
       options: ['never'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo(...a,)',
       output: 'foo(...a)',
       options: ['never'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
 
     {
@@ -1632,28 +1938,36 @@ run<RuleOptions, MessageIds>({
       output: 'function foo(a,) {}',
       options: ['always'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: '(function foo(a) {})',
       output: '(function foo(a,) {})',
       options: ['always'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: '(a) => a',
       output: '(a,) => a',
       options: ['always'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: '(a) => (a)',
       output: '(a,) => (a)',
       options: ['always'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: '({foo(a) {}})',
@@ -1670,21 +1984,27 @@ run<RuleOptions, MessageIds>({
       output: 'class A {foo(a,) {}}',
       options: ['always'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'foo(a)',
       output: 'foo(a,)',
       options: ['always'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'foo(...a)',
       output: 'foo(...a,)',
       options: ['always'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
 
     {
@@ -1692,49 +2012,63 @@ run<RuleOptions, MessageIds>({
       output: 'function foo(a) {}',
       options: ['always-multiline'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '(function foo(a,) {})',
       output: '(function foo(a) {})',
       options: ['always-multiline'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo(a,)',
       output: 'foo(a)',
       options: ['always-multiline'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo(...a,)',
       output: 'foo(...a)',
       options: ['always-multiline'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'function foo(\na,\nb\n) {}',
       output: 'function foo(\na,\nb,\n) {}',
       options: ['always-multiline'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'foo(\na,\nb\n)',
       output: 'foo(\na,\nb,\n)',
       options: ['always-multiline'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
     {
       code: 'foo(\n...a,\n...b\n)',
       output: 'foo(\n...a,\n...b,\n)',
       options: ['always-multiline'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
 
     {
@@ -1742,35 +2076,45 @@ run<RuleOptions, MessageIds>({
       output: 'function foo(a) {}',
       options: ['only-multiline'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '(function foo(a,) {})',
       output: '(function foo(a) {})',
       options: ['only-multiline'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo(a,)',
       output: 'foo(a)',
       options: ['only-multiline'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo(...a,)',
       output: 'foo(...a)',
       options: ['only-multiline'],
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'function foo(a) {}',
       output: 'function foo(a,) {}',
       options: ['always'],
       parserOptions: { ecmaVersion: 9 },
-      errors: [{ messageId: 'missing' }],
+      errors: [
+        { messageId: 'missing' },
+      ],
     },
 
     // separated options
@@ -1789,13 +2133,15 @@ run<RuleOptions, MessageIds>({
         let d = 0;export {d,};
         (function foo(e,) {})(f,);
       `,
-      options: [{
-        objects: 'never',
-        arrays: 'ignore',
-        imports: 'ignore',
-        exports: 'ignore',
-        functions: 'ignore',
-      }],
+      options: [
+        {
+          objects: 'never',
+          arrays: 'ignore',
+          imports: 'ignore',
+          exports: 'ignore',
+          functions: 'ignore',
+        },
+      ],
       parserOptions: { ecmaVersion: 8, sourceType: 'module' },
       errors: [
         { messageId: 'unexpected', line: 1 },
@@ -1817,13 +2163,15 @@ run<RuleOptions, MessageIds>({
         let d = 0;export {d,};
         (function foo(e,) {})(f,);
       `,
-      options: [{
-        objects: 'ignore',
-        arrays: 'never',
-        imports: 'ignore',
-        exports: 'ignore',
-        functions: 'ignore',
-      }],
+      options: [
+        {
+          objects: 'ignore',
+          arrays: 'never',
+          imports: 'ignore',
+          exports: 'ignore',
+          functions: 'ignore',
+        },
+      ],
       parserOptions: { ecmaVersion: 8, sourceType: 'module' },
       errors: [
         { messageId: 'unexpected', line: 2 },
@@ -1845,13 +2193,15 @@ run<RuleOptions, MessageIds>({
         let d = 0;export {d,};
         (function foo(e,) {})(f,);
       `,
-      options: [{
-        objects: 'ignore',
-        arrays: 'ignore',
-        imports: 'never',
-        exports: 'ignore',
-        functions: 'ignore',
-      }],
+      options: [
+        {
+          objects: 'ignore',
+          arrays: 'ignore',
+          imports: 'never',
+          exports: 'ignore',
+          functions: 'ignore',
+        },
+      ],
       parserOptions: { ecmaVersion: 8, sourceType: 'module' },
       errors: [
         { messageId: 'unexpected', line: 3 },
@@ -1872,13 +2222,15 @@ run<RuleOptions, MessageIds>({
         let d = 0;export {d};
         (function foo(e,) {})(f,);
       `,
-      options: [{
-        objects: 'ignore',
-        arrays: 'ignore',
-        imports: 'ignore',
-        exports: 'never',
-        functions: 'ignore',
-      }],
+      options: [
+        {
+          objects: 'ignore',
+          arrays: 'ignore',
+          imports: 'ignore',
+          exports: 'never',
+          functions: 'ignore',
+        },
+      ],
       parserOptions: { ecmaVersion: 8, sourceType: 'module' },
       errors: [
         { messageId: 'unexpected', line: 4 },
@@ -1899,13 +2251,15 @@ run<RuleOptions, MessageIds>({
         let d = 0;export {d,};
         (function foo(e) {})(f);
       `,
-      options: [{
-        objects: 'ignore',
-        arrays: 'ignore',
-        imports: 'ignore',
-        exports: 'ignore',
-        functions: 'never',
-      }],
+      options: [
+        {
+          objects: 'ignore',
+          arrays: 'ignore',
+          imports: 'ignore',
+          exports: 'ignore',
+          functions: 'never',
+        },
+      ],
       parserOptions: { ecmaVersion: 8, sourceType: 'module' },
       errors: [
         { messageId: 'unexpected', line: 5 },
@@ -1913,46 +2267,14 @@ run<RuleOptions, MessageIds>({
       ],
     },
 
-    // https://github.com/eslint/eslint/issues/7370
-    {
-      code: 'function foo({a}: {a: string,}) {}',
-      output: 'function foo({a,}: {a: string,}) {}',
-      options: ['always'],
-      languageOptions: {
-        ...languageOptionsForBabelFlow,
-        sourceType: 'script',
-        ecmaVersion: 5,
-      },
-      errors: [{ messageId: 'missing' }],
-    },
-    {
-      code: 'function foo({a,}: {a: string}) {}',
-      output: 'function foo({a}: {a: string}) {}',
-      options: ['never'],
-      languageOptions: languageOptionsForBabelFlow,
-      errors: [{ messageId: 'unexpected' }],
-    },
-    {
-      code: 'function foo(a): {b: boolean,} {}',
-      output: 'function foo(a,): {b: boolean,} {}',
-      options: [{ functions: 'always' }],
-      languageOptions: languageOptionsForBabelFlow,
-      errors: [{ messageId: 'missing' }],
-    },
-    {
-      code: 'function foo(a,): {b: boolean} {}',
-      output: 'function foo(a): {b: boolean} {}',
-      options: [{ functions: 'never' }],
-      languageOptions: languageOptionsForBabelFlow,
-      errors: [{ messageId: 'unexpected' }],
-    },
-
     // https://github.com/eslint/eslint/issues/11502
     {
       code: 'foo(a,)',
       output: 'foo(a)',
       parserOptions: { ecmaVersion: 8 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/15660
@@ -1981,7 +2303,9 @@ run<RuleOptions, MessageIds>({
             SafeAreaView,
         } from 'react-native';
       `,
-      options: [{ imports: 'always-multiline' }],
+      options: [
+        { imports: 'always-multiline' },
+      ],
       errors: 2,
     },
     {
@@ -2009,7 +2333,9 @@ run<RuleOptions, MessageIds>({
             SafeAreaView
         } from 'react-native';
       `,
-      options: [{ imports: 'never' }],
+      options: [
+        { imports: 'never' },
+      ],
       errors: 2,
     },
 
@@ -2100,7 +2426,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'import(source)',
       output: 'import(source,)',
-      options: [{ functions: 'never', dynamicImports: 'always' }],
+      options: [
+        { functions: 'never', dynamicImports: 'always' },
+      ],
       parserOptions: { ecmaVersion: 'latest' },
     },
 
@@ -2151,7 +2479,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'import foo from "foo" with {type: "json"}',
       output: 'import foo from "foo" with {type: "json",}',
-      options: [{ functions: 'never', importAttributes: 'always' }],
+      options: [
+        { functions: 'never', importAttributes: 'always' },
+      ],
       parserOptions: { ecmaVersion: 'latest' },
     },
     {
@@ -2200,7 +2530,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'export {foo} from "foo" with {type: "json"}',
       output: 'export {foo} from "foo" with {type: "json",}',
-      options: [{ functions: 'never', importAttributes: 'always' }],
+      options: [
+        { functions: 'never', importAttributes: 'always' },
+      ],
       parserOptions: { ecmaVersion: 'latest' },
     },
     {
@@ -2249,8 +2581,95 @@ run<RuleOptions, MessageIds>({
     {
       code: 'export * from "foo" with {type: "json"}',
       output: 'export * from "foo" with {type: "json",}',
-      options: [{ functions: 'never', importAttributes: 'always' }],
+      options: [
+        { functions: 'never', importAttributes: 'always' },
+      ],
       parserOptions: { ecmaVersion: 'latest' },
     },
   ],
 })
+
+if (!skipBabel) {
+  run<RuleOptions, MessageIds>({
+    name: 'comma-dangle_babel',
+    rule,
+    valid: [
+      // https://github.com/eslint/eslint/issues/7370
+      {
+        code: 'function foo({a}: {a: string,}) {}',
+        options: ['never'],
+        languageOptions: languageOptionsForBabelFlow,
+      },
+      {
+        code: 'function foo({a,}: {a: string}) {}',
+        options: ['always'],
+        languageOptions: {
+          ...languageOptionsForBabelFlow,
+          sourceType: 'script',
+          ecmaVersion: 5,
+        },
+      },
+      {
+        code: 'function foo(a): {b: boolean,} {}',
+        options: [
+          { functions: 'never' },
+        ],
+        languageOptions: languageOptionsForBabelFlow,
+      },
+      {
+        code: 'function foo(a,): {b: boolean} {}',
+        options: [
+          { functions: 'always' },
+        ],
+        languageOptions: languageOptionsForBabelFlow,
+      },
+    ],
+    invalid: [
+      // https://github.com/eslint/eslint/issues/7370
+      {
+        code: 'function foo({a}: {a: string,}) {}',
+        output: 'function foo({a,}: {a: string,}) {}',
+        options: ['always'],
+        languageOptions: {
+          ...languageOptionsForBabelFlow,
+          sourceType: 'script',
+          ecmaVersion: 5,
+        },
+        errors: [
+          { messageId: 'missing' },
+        ],
+      },
+      {
+        code: 'function foo({a,}: {a: string}) {}',
+        output: 'function foo({a}: {a: string}) {}',
+        options: ['never'],
+        languageOptions: languageOptionsForBabelFlow,
+        errors: [
+          { messageId: 'unexpected' },
+        ],
+      },
+      {
+        code: 'function foo(a): {b: boolean,} {}',
+        output: 'function foo(a,): {b: boolean,} {}',
+        options: [
+          { functions: 'always' },
+        ],
+        languageOptions: languageOptionsForBabelFlow,
+        errors: [
+          { messageId: 'missing' },
+        ],
+      },
+      {
+        code: 'function foo(a,): {b: boolean} {}',
+        output: 'function foo(a): {b: boolean} {}',
+        options: [
+          { functions: 'never' },
+        ],
+        languageOptions: languageOptionsForBabelFlow,
+        errors: [
+          { messageId: 'unexpected' },
+        ],
+      },
+    ],
+  })
+}

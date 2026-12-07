@@ -7,9 +7,7 @@ export type NewParensSchema0 = 'always' | 'never'
 export interface NewParensSchema1 {
   overrides?: {
     anonymousClasses?: 'always' | 'never' | 'ignore'
-    [k: string]: unknown
   }
-  [k: string]: unknown
 }
 
 export type NewParensRuleOptions = [

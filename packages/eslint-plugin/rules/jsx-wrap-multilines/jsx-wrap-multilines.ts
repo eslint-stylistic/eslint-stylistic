@@ -1,101 +1,137 @@
-/**
- * @fileoverview Prevent missing parentheses around multilines JSX
- * @author Yannick Croissant
- */
-
 import type { ASTNode, Token } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { isParenthesized, isSingleLine, isTokenOnSameLine } from '#utils/ast'
 import { isJSX } from '#utils/ast/jsx'
 import { createRule } from '#utils/create-rule'
 
-const DEFAULTS: Required<Exclude<RuleOptions[0], undefined>> = {
-  declaration: 'parens',
-  assignment: 'parens',
-  return: 'parens',
-  arrow: 'parens',
-  condition: 'ignore',
-  logical: 'ignore',
-  prop: 'ignore',
-  propertyValue: 'ignore',
-}
-
-const messages = {
-  missingParens: 'Missing parentheses around multilines JSX',
-  parensOnNewLines: 'Parentheses around JSX should be on separate lines',
-}
+type Type = keyof Exclude<RuleOptions[0], undefined>
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'jsx-wrap-multilines',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Disallow missing parentheses around multiline JSX',
     },
-
     fixable: 'code',
-
-    messages,
-
-    schema: [{
-      type: 'object',
-      // true/false are for backwards compatibility
-      properties: {
-        declaration: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
+    schema: [
+      {
+        type: 'object',
+        // true/false are for backwards compatibility
+        properties: {
+          declaration: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          assignment: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          return: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          arrow: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          condition: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          logical: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          prop: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          propertyValue: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
         },
-        assignment: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        return: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        arrow: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        condition: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        logical: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        prop: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        propertyValue: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
+        additionalProperties: false,
       },
-      additionalProperties: false,
-    }],
+    ],
+    defaultOptions: [
+      {
+        declaration: 'parens',
+        assignment: 'parens',
+        return: 'parens',
+        arrow: 'parens',
+        condition: 'ignore',
+        logical: 'ignore',
+        prop: 'ignore',
+        propertyValue: 'ignore',
+      },
+    ],
+    messages: {
+      missingParens: 'Missing parentheses around multilines JSX',
+      parensOnNewLines: 'Parentheses around JSX should be on separate lines',
+    },
   },
-
-  create(context) {
-    function getOption(type: keyof typeof DEFAULTS) {
-      const userOptions = context.options[0] || {}
-      if (type in userOptions)
-        return userOptions[type]
-      return DEFAULTS[type]
-    }
-
-    function isEnabled(type: keyof typeof DEFAULTS) {
-      const option = getOption(type)
+  create(context, [options]) {
+    function isEnabled(type: Type) {
+      const option = options![type]
       return option && option !== 'ignore'
     }
 
-    function needsOpeningNewLine(node: ASTNode) {
-      const previousToken = context.sourceCode.getTokenBefore(node)!
+    const { sourceCode } = context
 
-      if (!isParenthesized(node, context.sourceCode))
+    function needsOpeningNewLine(node: ASTNode) {
+      const previousToken = sourceCode.getTokenBefore(node)!
+
+      if (!isParenthesized(node, sourceCode))
         return false
 
       if (isTokenOnSameLine(previousToken, node))
@@ -105,9 +141,9 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     function needsClosingNewLine(node: ASTNode) {
-      const nextToken = context.sourceCode.getTokenAfter(node)!
+      const nextToken = sourceCode.getTokenAfter(node)!
 
-      if (!isParenthesized(node, context.sourceCode))
+      if (!isParenthesized(node, sourceCode))
         return false
 
       if (isTokenOnSameLine(node, nextToken))
@@ -123,14 +159,13 @@ export default createRule<RuleOptions, MessageIds>({
       return `${tokenBefore.value.trim()}${isBracket ? '' : ' '}`
     }
 
-    function check(node: ASTNode | null, type: keyof typeof DEFAULTS) {
+    function check(node: ASTNode | null, type: Type) {
       if (!node || !isJSX(node))
         return
 
-      const sourceCode = context.sourceCode
-      const option = getOption(type)
+      const option = options![type]
 
-      if ((option === true || option === 'parens') && !isParenthesized(node, context.sourceCode) && !isSingleLine(node)) {
+      if ((option === true || option === 'parens') && !isParenthesized(node, sourceCode) && !isSingleLine(node)) {
         context.report({
           node,
           messageId: 'missingParens',
@@ -139,7 +174,7 @@ export default createRule<RuleOptions, MessageIds>({
       }
 
       if (option === 'parens-new-line' && !isSingleLine(node)) {
-        if (!isParenthesized(node, context.sourceCode)) {
+        if (!isParenthesized(node, sourceCode)) {
           const tokenBefore = sourceCode.getTokenBefore(node)!
           const tokenAfter = sourceCode.getTokenAfter(node)!
           const start = node.loc.start
@@ -156,9 +191,13 @@ export default createRule<RuleOptions, MessageIds>({
               fix: fixer => fixer.replaceTextRange(
                 [
                   tokenBefore.range[0],
-                  tokenAfter && (tokenAfter.value === ';' || tokenAfter.value === '}') ? tokenAfter.range[0] : node.range[1],
+                  tokenAfter && (tokenAfter.value === ';' || tokenAfter.value === '}')
+                    ? tokenAfter.range[0]
+                    : node.range[1],
                 ],
-                `${trimTokenBeforeNewline(tokenBefore)}(\n${indentBefore}${textBefore}${textBefore.length > 0 ? `\n${indentBefore}` : ''}${sourceCode.getText(node)}\n${indentAfter})`,
+                `${trimTokenBeforeNewline(tokenBefore)}(\n${indentBefore}${textBefore}${textBefore.length > 0
+                  ? `\n${indentBefore}`
+                  : ''}${sourceCode.getText(node)}\n${indentAfter})`,
               ),
             })
           }
@@ -200,7 +239,7 @@ export default createRule<RuleOptions, MessageIds>({
         if (!isEnabled(type))
           return
 
-        if (!isEnabled('condition') && node.init && node.init.type === 'ConditionalExpression') {
+        if (!isEnabled('condition') && node.init?.type === 'ConditionalExpression') {
           check(node.init.consequent, type)
           check(node.init.alternate, type)
           return
@@ -251,7 +290,7 @@ export default createRule<RuleOptions, MessageIds>({
 
       JSXAttribute(node) {
         const type = 'prop'
-        if (isEnabled(type) && node.value && node.value.type === 'JSXExpressionContainer')
+        if (isEnabled(type) && node.value?.type === 'JSXExpressionContainer')
           check(node.value.expression, type)
       },
 
