@@ -23,31 +23,45 @@ run<RuleOptions, MessageIds>({
     'var a = 5,\n    b = 3;',
     {
       code: 'var a = 5,\n    b = 3;',
-      options: [{ skipBlankLines: true }],
+      options: [
+        { skipBlankLines: true },
+      ],
     },
     {
       code: '     ',
-      options: [{ skipBlankLines: true }],
+      options: [
+        { skipBlankLines: true },
+      ],
     },
     {
       code: '\t',
-      options: [{ skipBlankLines: true }],
+      options: [
+        { skipBlankLines: true },
+      ],
     },
     {
       code: '     \n    var c = 1;',
-      options: [{ skipBlankLines: true }],
+      options: [
+        { skipBlankLines: true },
+      ],
     },
     {
       code: '\t\n\tvar c = 2;',
-      options: [{ skipBlankLines: true }],
+      options: [
+        { skipBlankLines: true },
+      ],
     },
     {
       code: '\n   var c = 3;',
-      options: [{ skipBlankLines: true }],
+      options: [
+        { skipBlankLines: true },
+      ],
     },
     {
       code: '\n\tvar c = 4;',
-      options: [{ skipBlankLines: true }],
+      options: [
+        { skipBlankLines: true },
+      ],
     },
     {
       code: 'let str = `${a}\n   \n${b}`;',
@@ -55,16 +69,22 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'let str = `${a}\n   \n${b}`;\n   \n   ',
-      options: [{ skipBlankLines: true }],
+      options: [
+        { skipBlankLines: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: '// Trailing comment test. ',
-      options: [{ ignoreComments: true }],
+      options: [
+        { ignoreComments: true },
+      ],
     },
     {
       code: '// Trailing comment test.',
-      options: [{ ignoreComments: false }],
+      options: [
+        { ignoreComments: false },
+      ],
     },
     {
       code: '// Trailing comment test.',
@@ -72,273 +92,302 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '/* \nTrailing comments test. \n*/',
-      options: [{ ignoreComments: true }],
+      options: [
+        { ignoreComments: true },
+      ],
     },
     {
       code: '#!/usr/bin/env node ',
-      options: [{ ignoreComments: true }],
+      options: [
+        { ignoreComments: true },
+      ],
     },
     {
       code: '/* \n */ // ',
-      options: [{ ignoreComments: true }],
+      options: [
+        { ignoreComments: true },
+      ],
     },
     {
       code: '/* \n */ /* \n */',
-      options: [{ ignoreComments: true }],
+      options: [
+        { ignoreComments: true },
+      ],
     },
   ],
 
   invalid: [
     {
       code:
-            'var short2 = true;\r\n'
-            + '\r\n'
-            + 'module.exports = {\r\n'
-            + '  short: short,    \r\n'
-            + '  short2: short\r\n'
-            + '}',
+        'var short2 = true;\r\n'
+        + '\r\n'
+        + 'module.exports = {\r\n'
+        + '  short: short,    \r\n'
+        + '  short2: short\r\n'
+        + '}',
       output:
-            'var short2 = true;\r\n'
-            + '\r\n'
-            + 'module.exports = {\r\n'
-            + '  short: short,\r\n'
-            + '  short2: short\r\n'
-            + '}',
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+        'var short2 = true;\r\n'
+        + '\r\n'
+        + 'module.exports = {\r\n'
+        + '  short: short,\r\n'
+        + '  short2: short\r\n'
+        + '}',
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code:
-            'var short2 = true;\n'
-            + '\r\n'
-            + 'module.exports = {\r\n'
-            + '  short: short,    \r\n'
-            + '  short2: short\n'
-            + '}',
+        'var short2 = true;\n'
+        + '\r\n'
+        + 'module.exports = {\r\n'
+        + '  short: short,    \r\n'
+        + '  short2: short\n'
+        + '}',
       output:
-            'var short2 = true;\n'
-            + '\r\n'
-            + 'module.exports = {\r\n'
-            + '  short: short,\r\n'
-            + '  short2: short\n'
-            + '}',
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+        'var short2 = true;\n'
+        + '\r\n'
+        + 'module.exports = {\r\n'
+        + '  short: short,\r\n'
+        + '  short2: short\n'
+        + '}',
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code:
-            'var short2 = true;\n'
-            + '\n'
-            + 'module.exports = {\n'
-            + '  short: short,    \n'
-            + '  short2: short\n'
-            + '}\n',
+        'var short2 = true;\n'
+        + '\n'
+        + 'module.exports = {\n'
+        + '  short: short,    \n'
+        + '  short2: short\n'
+        + '}\n',
       output:
-            'var short2 = true;\n'
-            + '\n'
-            + 'module.exports = {\n'
-            + '  short: short,\n'
-            + '  short2: short\n'
-            + '}\n',
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+        'var short2 = true;\n'
+        + '\n'
+        + 'module.exports = {\n'
+        + '  short: short,\n'
+        + '  short2: short\n'
+        + '}\n',
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code:
-            'var short2 = true;\n'
-            + '\n'
-            + 'module.exports = {\n'
-            + '  short,    \n'
-            + '  short2\n'
-            + '}\n',
+        'var short2 = true;\n'
+        + '\n'
+        + 'module.exports = {\n'
+        + '  short,    \n'
+        + '  short2\n'
+        + '}\n',
       output:
-            'var short2 = true;\n'
-            + '\n'
-            + 'module.exports = {\n'
-            + '  short,\n'
-            + '  short2\n'
-            + '}\n',
+        'var short2 = true;\n'
+        + '\n'
+        + 'module.exports = {\n'
+        + '  short,\n'
+        + '  short2\n'
+        + '}\n',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code:
-            '\n'
-            + 'measAr.push("<dl></dl>",  \n'
-            + '         " </dt><dd class =\'pta-res\'>");',
+        '\n'
+        + 'measAr.push("<dl></dl>",  \n'
+        + '         " </dt><dd class =\'pta-res\'>");',
       output:
-            '\n'
-            + 'measAr.push("<dl></dl>",\n'
-            + '         " </dt><dd class =\'pta-res\'>");',
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+        '\n'
+        + 'measAr.push("<dl></dl>",\n'
+        + '         " </dt><dd class =\'pta-res\'>");',
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code:
-            'measAr.push("<dl></dl>",  \n'
-            + '         " </dt><dd class =\'pta-res\'>");',
+        'measAr.push("<dl></dl>",  \n'
+        + '         " </dt><dd class =\'pta-res\'>");',
       output:
-            'measAr.push("<dl></dl>",\n'
-            + '         " </dt><dd class =\'pta-res\'>");',
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+        'measAr.push("<dl></dl>",\n'
+        + '         " </dt><dd class =\'pta-res\'>");',
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code: 'var a = 5;      \n',
       output: 'var a = 5;\n',
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code: 'var a = 5; \n b = 3; ',
       output: 'var a = 5;\n b = 3;',
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }, {
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code: 'var a = 5; \n\n b = 3; ',
       output: 'var a = 5;\n\n b = 3;',
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }, {
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code: 'var a = 5;\t\n  b = 3;',
       output: 'var a = 5;\n  b = 3;',
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code: '     \n    var c = 1;',
       output: '\n    var c = 1;',
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code: '\t\n\tvar c = 2;',
       output: '\n\tvar c = 2;',
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code: 'var a = 5;      \n',
       output: 'var a = 5;\n',
       options: [{}],
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code: 'var a = 5; \n b = 3; ',
       output: 'var a = 5;\n b = 3;',
       options: [{}],
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-        line: 1,
-        column: 11,
-        endLine: 1,
-        endColumn: 12,
-      }, {
-        messageId: 'trailingSpace',
-        type: 'Program',
-        line: 2,
-        column: 8,
-        endLine: 2,
-        endColumn: 9,
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+          line: 1,
+          column: 11,
+          endLine: 1,
+          endColumn: 12,
+        },
+        {
+          messageId: 'trailingSpace',
+          line: 2,
+          column: 8,
+          endLine: 2,
+          endColumn: 9,
+        },
+      ],
     },
     {
       code: 'var a = 5;\t\n  b = 3;',
       output: 'var a = 5;\n  b = 3;',
       options: [{}],
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-        line: 1,
-        column: 11,
-        endLine: 1,
-        endColumn: 12,
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+          line: 1,
+          column: 11,
+          endLine: 1,
+          endColumn: 12,
+        },
+      ],
     },
     {
       code: '     \n    var c = 1;',
       output: '\n    var c = 1;',
       options: [{}],
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-        line: 1,
-        column: 1,
-        endLine: 1,
-        endColumn: 6,
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 6,
+        },
+      ],
     },
     {
       code: '\t\n\tvar c = 2;',
       output: '\n\tvar c = 2;',
       options: [{}],
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+        },
+      ],
     },
     {
       code: 'var a = \'bar\';  \n \n\t',
       output: 'var a = \'bar\';\n \n\t',
-      options: [{
-        skipBlankLines: true,
-      }],
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-        line: 1,
-        column: 15, // there are invalid spaces in columns 15 and 16
-        endLine: 1,
-        endColumn: 17,
-      }],
+      options: [
+        {
+          skipBlankLines: true,
+        },
+      ],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+          line: 1,
+          column: 15, // there are invalid spaces in columns 15 and 16
+          endLine: 1,
+          endColumn: 17,
+        },
+      ],
     },
     {
       code: 'var a = \'foo\';   \nvar b = \'bar\';  \n  \n',
       output: 'var a = \'foo\';\nvar b = \'bar\';\n  \n',
-      options: [{
-        skipBlankLines: true,
-      }],
+      options: [
+        {
+          skipBlankLines: true,
+        },
+      ],
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 1,
           column: 15,
           endLine: 1,
@@ -346,7 +395,6 @@ run<RuleOptions, MessageIds>({
         },
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 2,
           column: 15,
           endLine: 2,
@@ -358,14 +406,15 @@ run<RuleOptions, MessageIds>({
       code: 'let str = `${a}\n  \n${b}`;  \n',
       output: 'let str = `${a}\n  \n${b}`;\n',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{
-        messageId: 'trailingSpace',
-        type: 'Program',
-        line: 3,
-        column: 7,
-        endLine: 3,
-        endColumn: 9,
-      }],
+      errors: [
+        {
+          messageId: 'trailingSpace',
+          line: 3,
+          column: 7,
+          endLine: 3,
+          endColumn: 9,
+        },
+      ],
     },
     {
       code: 'let str = `\n${a}\n  \n${b}`;  \n\t',
@@ -374,7 +423,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 4,
           column: 7,
           endLine: 4,
@@ -382,7 +430,6 @@ run<RuleOptions, MessageIds>({
         },
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 5,
           column: 1,
           endLine: 5,
@@ -397,7 +444,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 4,
           column: 7,
           endLine: 4,
@@ -408,14 +454,15 @@ run<RuleOptions, MessageIds>({
     {
       code: 'let str = `${a}\n  \n${b}`;  \n  \n',
       output: 'let str = `${a}\n  \n${b}`;\n  \n',
-      options: [{
-        skipBlankLines: true,
-      }],
+      options: [
+        {
+          skipBlankLines: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 3,
           column: 7,
           endLine: 3,
@@ -428,11 +475,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '    \nabcdefg ',
       output: '    \nabcdefg',
-      options: [{ skipBlankLines: true }],
+      options: [
+        { skipBlankLines: true },
+      ],
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 2,
           column: 8,
           endLine: 2,
@@ -446,7 +494,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 1,
           column: 1,
           endLine: 1,
@@ -454,7 +501,6 @@ run<RuleOptions, MessageIds>({
         },
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 2,
           column: 8,
           endLine: 2,
@@ -467,11 +513,12 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = \'bar\'; ',
       output: 'var foo = \'bar\';',
-      options: [{ ignoreComments: true }],
+      options: [
+        { ignoreComments: true },
+      ],
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 1,
           column: 17,
           endLine: 1,
@@ -482,11 +529,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '/* */ ',
       output: '/* */',
-      options: [{ ignoreComments: true }],
+      options: [
+        { ignoreComments: true },
+      ],
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 1,
           column: 6,
         },
@@ -495,11 +543,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '/* */foo ',
       output: '/* */foo',
-      options: [{ ignoreComments: true }],
+      options: [
+        { ignoreComments: true },
+      ],
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 1,
           column: 9,
         },
@@ -508,11 +557,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '/* \n */ ',
       output: '/* \n */',
-      options: [{ ignoreComments: true }],
+      options: [
+        { ignoreComments: true },
+      ],
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 2,
           column: 4,
         },
@@ -521,11 +571,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '/* \n */ foo ',
       output: '/* \n */ foo',
-      options: [{ ignoreComments: true }],
+      options: [
+        { ignoreComments: true },
+      ],
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 2,
           column: 8,
         },
@@ -534,11 +585,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '// Trailing comment test. ',
       output: '// Trailing comment test.',
-      options: [{ ignoreComments: false }],
+      options: [
+        { ignoreComments: false },
+      ],
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 1,
           column: 26,
           endLine: 1,
@@ -549,11 +601,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '/* \nTrailing comments test. \n*/',
       output: '/*\nTrailing comments test.\n*/',
-      options: [{ ignoreComments: false }],
+      options: [
+        { ignoreComments: false },
+      ],
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 1,
           column: 3,
           endLine: 1,
@@ -561,7 +614,6 @@ run<RuleOptions, MessageIds>({
         },
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 2,
           column: 24,
           endLine: 2,
@@ -572,11 +624,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '#!/usr/bin/env node ',
       output: '#!/usr/bin/env node',
-      options: [{ ignoreComments: false }],
+      options: [
+        { ignoreComments: false },
+      ],
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 1,
           column: 20,
           endLine: 1,
@@ -591,7 +644,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'trailingSpace',
-          type: 'Program',
           line: 1,
           column: 34,
           endLine: 1,

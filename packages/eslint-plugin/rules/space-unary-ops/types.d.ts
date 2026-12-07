@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: G9RVJDXZp1P_2jDjDkZI4P6p50O5qo0gyHUwlZ4JZOg */
+/* @checksum: sHmAHfAD-dTU0BMSRETEuscZ_pJ7XrVxC-5M7bNjsa8 */
 
 export interface SpaceUnaryOpsSchema0 {
   words?: boolean
@@ -15,10 +15,10 @@ export type SpaceUnaryOpsRuleOptions = [
 ]
 
 export type RuleOptions = SpaceUnaryOpsRuleOptions
-export type MessageIds
-  = | 'unexpectedBefore'
-    | 'unexpectedAfter'
-    | 'unexpectedAfterWord'
-    | 'wordOperator'
-    | 'operator'
-    | 'beforeUnaryExpressions'
+export type MessageIds =
+  | 'unexpectedBefore'
+  | 'unexpectedAfter'
+  | 'unexpectedAfterWord'
+  | 'requireAfterWord'
+  | 'requireAfter'
+  | 'requireBefore'

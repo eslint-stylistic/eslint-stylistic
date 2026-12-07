@@ -1,6 +1,4 @@
 ---
-title: no-confusing-arrow
-rule_type: suggestion
 related_rules:
   - no-constant-condition
   - arrow-parens
@@ -70,6 +68,8 @@ This rule accepts two options argument with the following defaults:
 }
 ```
 
+### allowParens
+
 `allowParens` is a boolean setting that can be `true`(default) or `false`:
 
 1. `true` relaxes the rule and accepts parenthesis as a valid "confusion-preventing" syntax.
@@ -87,6 +87,8 @@ var x = (a) => (1 ? 2 : 3);
 ```
 
 :::
+
+### onlyOneSimpleParam
 
 `onlyOneSimpleParam` is a boolean setting that can be `true` or `false`(default):
 

@@ -645,24 +645,34 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: RETURN_SINGLE_LINE,
-      options: [{ return: true }],
+      options: [
+        { return: true },
+      ],
     },
     {
       code: RETURN_SINGLE_LINE_FRAGMENT,
       features: ['fragment'],
-      options: [{ return: true }],
+      options: [
+        { return: true },
+      ],
     },
     {
       code: RETURN_PAREN,
-      options: [{ return: true }],
+      options: [
+        { return: true },
+      ],
     },
     {
       code: RETURN_NO_PAREN,
-      options: [{ return: 'ignore' }],
+      options: [
+        { return: 'ignore' },
+      ],
     },
     {
       code: RETURN_NO_PAREN,
-      options: [{ return: false }],
+      options: [
+        { return: false },
+      ],
     },
     {
       code: DECLARATION_TERNARY_SINGLE_LINE,
@@ -676,19 +686,27 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: DECLARATION_TERNARY_SINGLE_LINE,
-      options: [{ declaration: true }],
+      options: [
+        { declaration: true },
+      ],
     },
     {
       code: DECLARATION_TERNARY_PAREN,
-      options: [{ declaration: true }],
+      options: [
+        { declaration: true },
+      ],
     },
     {
       code: DECLARATION_TERNARY_NO_PAREN,
-      options: [{ declaration: 'ignore' }],
+      options: [
+        { declaration: 'ignore' },
+      ],
     },
     {
       code: DECLARATION_TERNARY_NO_PAREN,
-      options: [{ declaration: false }],
+      options: [
+        { declaration: false },
+      ],
     },
     {
       code: ASSIGNMENT_TERNARY_SINGLE_LINE,
@@ -698,19 +716,27 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: ASSIGNMENT_TERNARY_SINGLE_LINE,
-      options: [{ assignment: true }],
+      options: [
+        { assignment: true },
+      ],
     },
     {
       code: ASSIGNMENT_TERNARY_PAREN,
-      options: [{ assignment: true }],
+      options: [
+        { assignment: true },
+      ],
     },
     {
       code: ASSIGNMENT_TERNARY_NO_PAREN,
-      options: [{ assignment: 'ignore' }],
+      options: [
+        { assignment: 'ignore' },
+      ],
     },
     {
       code: ASSIGNMENT_TERNARY_NO_PAREN,
-      options: [{ assignment: false }],
+      options: [
+        { assignment: false },
+      ],
     },
     {
       code: DECLARATION_SINGLE_LINE,
@@ -724,32 +750,46 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: DECLARATION_SINGLE_LINE,
-      options: [{ declaration: true }],
+      options: [
+        { declaration: true },
+      ],
     },
     {
       code: DECLARATION_PAREN,
-      options: [{ declaration: true }],
+      options: [
+        { declaration: true },
+      ],
     },
     {
       code: DECLARATION_NO_PAREN,
-      options: [{ declaration: 'ignore' }],
+      options: [
+        { declaration: 'ignore' },
+      ],
     },
     {
       code: DECLARATION_NO_PAREN_FRAGMENT,
       features: ['fragment'],
-      options: [{ declaration: 'ignore' }],
+      options: [
+        { declaration: 'ignore' },
+      ],
     },
     {
       code: DECLARATION_NO_PAREN,
-      options: [{ declaration: false }],
+      options: [
+        { declaration: false },
+      ],
     },
     {
       code: ASSIGNMENT_SINGLE_LINE,
-      options: [{ declaration: 'ignore' }],
+      options: [
+        { declaration: 'ignore' },
+      ],
     },
     {
       code: ASSIGNMENT_SINGLE_LINE,
-      options: [{ declaration: false }],
+      options: [
+        { declaration: false },
+      ],
     },
     {
       code: ASSIGNMENT_PAREN,
@@ -760,20 +800,28 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: ASSIGNMENT_PAREN,
-      options: [{ assignment: true }],
+      options: [
+        { assignment: true },
+      ],
     },
     {
       code: ASSIGNMENT_NO_PAREN,
-      options: [{ assignment: 'ignore' }],
+      options: [
+        { assignment: 'ignore' },
+      ],
     },
     {
       code: ASSIGNMENT_NO_PAREN_FRAGMENT,
       features: ['fragment'],
-      options: [{ assignment: 'ignore' }],
+      options: [
+        { assignment: 'ignore' },
+      ],
     },
     {
       code: ASSIGNMENT_NO_PAREN,
-      options: [{ assignment: false }],
+      options: [
+        { assignment: false },
+      ],
     },
     {
       code: ARROW_PAREN,
@@ -787,51 +835,71 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: ARROW_PAREN,
-      options: [{ arrow: true }],
+      options: [
+        { arrow: true },
+      ],
     },
     {
       code: ARROW_SINGLE_LINE,
-      options: [{ arrow: true }],
+      options: [
+        { arrow: true },
+      ],
     },
     {
       code: ARROW_NO_PAREN,
-      options: [{ arrow: 'ignore' }],
+      options: [
+        { arrow: 'ignore' },
+      ],
     },
     {
       code: ARROW_NO_PAREN_NEWLINE_TABS,
-      options: [{ arrow: 'ignore' }],
+      options: [
+        { arrow: 'ignore' },
+      ],
     },
     {
       code: ARROW_PAREN_NEWLINE_TABS,
-      options: [{ arrow: 'parens-new-line' }],
+      options: [
+        { arrow: 'parens-new-line' },
+      ],
     },
     {
       code: ARROW_NO_PAREN_FRAGMENT,
       features: ['fragment'],
-      options: [{ arrow: 'ignore' }],
+      options: [
+        { arrow: 'ignore' },
+      ],
     },
     {
       code: ARROW_NO_PAREN,
-      options: [{ arrow: false }],
+      options: [
+        { arrow: false },
+      ],
     },
     {
       code: CONDITION_SINGLE_LINE,
     },
     {
       code: CONDITION_SINGLE_LINE,
-      options: [{ condition: true }],
+      options: [
+        { condition: true },
+      ],
     },
     {
       code: CONDITION_NO_PAREN,
     },
     {
       code: CONDITION_PAREN,
-      options: [{ condition: true }],
+      options: [
+        { condition: true },
+      ],
     },
     {
       code: CONDITION_PAREN_FRAGMENT,
       features: ['fragment'],
-      options: [{ condition: true }],
+      options: [
+        { condition: true },
+      ],
     },
     {
       code: LOGICAL_SINGLE_LINE,
@@ -841,12 +909,16 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: LOGICAL_PAREN,
-      options: [{ logical: true }],
+      options: [
+        { logical: true },
+      ],
     },
     {
       code: LOGICAL_PAREN_FRAGMENT,
       features: ['fragment'],
-      options: [{ logical: true }],
+      options: [
+        { logical: true },
+      ],
     },
     {
       code: ATTR_SINGLE_LINE,
@@ -856,53 +928,77 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: ATTR_PAREN,
-      options: [{ prop: true }],
+      options: [
+        { prop: true },
+      ],
     },
     {
       code: ATTR_PAREN_FRAGMENT,
       features: ['fragment'],
-      options: [{ prop: true }],
+      options: [
+        { prop: true },
+      ],
     },
     {
       code: RETURN_PAREN_NEW_LINE,
-      options: [{ return: 'parens-new-line' }],
+      options: [
+        { return: 'parens-new-line' },
+      ],
     },
     {
       code: RETURN_PAREN_NEW_LINE_FRAGMENT,
       features: ['fragment'],
-      options: [{ return: 'parens-new-line' }],
+      options: [
+        { return: 'parens-new-line' },
+      ],
     },
     {
       code: DECLARATION_TERNARY_PAREN_NEW_LINE,
-      options: [{ declaration: 'parens-new-line' }],
+      options: [
+        { declaration: 'parens-new-line' },
+      ],
     },
     {
       code: ASSIGNMENT_TERNARY_PAREN_NEW_LINE,
-      options: [{ assignment: 'parens-new-line' }],
+      options: [
+        { assignment: 'parens-new-line' },
+      ],
     },
     {
       code: DECLARATION_PAREN_NEW_LINE,
-      options: [{ declaration: 'parens-new-line' }],
+      options: [
+        { declaration: 'parens-new-line' },
+      ],
     },
     {
       code: ASSIGNMENT_PAREN_NEW_LINE,
-      options: [{ assignment: 'parens-new-line' }],
+      options: [
+        { assignment: 'parens-new-line' },
+      ],
     },
     {
       code: ARROW_PAREN_NEW_LINE,
-      options: [{ arrow: 'parens-new-line' }],
+      options: [
+        { arrow: 'parens-new-line' },
+      ],
     },
     {
       code: CONDITION_PAREN_NEW_LINE,
-      options: [{ condition: 'parens-new-line' }],
+      options: [
+        { condition: 'parens-new-line' },
+      ],
     },
     {
       code: LOGICAL_PAREN_NEW_LINE,
-      options: [{ logical: 'parens-new-line' }],
+      options: [
+        { logical: 'parens-new-line' },
+      ],
     },
     {
       code: ATTR_PAREN_NEW_LINE,
-      options: [{ prop: 'parens-new-line' }],
+      options: [
+        { prop: 'parens-new-line' },
+      ],
     },
     {
       code: `
@@ -910,7 +1006,9 @@ run<RuleOptions, MessageIds>({
           foo: <div><p>Hello</p></div>
         }
       `,
-      options: [{ propertyValue: 'parens' }],
+      options: [
+        { propertyValue: 'parens' },
+      ],
     },
   ),
 
@@ -918,26 +1016,38 @@ run<RuleOptions, MessageIds>({
     {
       code: RETURN_NO_PAREN,
       output: RETURN_PAREN,
-      errors: [{ messageId: 'missingParens' }],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: RETURN_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: RETURN_PAREN_FRAGMENT,
-      errors: [{ messageId: 'missingParens' }],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: RETURN_NO_PAREN,
       output: RETURN_PAREN,
-      options: [{ return: true }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { return: true },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: RETURN_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: RETURN_PAREN_FRAGMENT,
-      options: [{ return: true }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { return: true },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: DECLARATION_TERNARY_NO_PAREN,
@@ -959,7 +1069,9 @@ run<RuleOptions, MessageIds>({
     {
       code: DECLARATION_TERNARY_NO_PAREN,
       output: DECLARATION_TERNARY_PAREN,
-      options: [{ declaration: true }],
+      options: [
+        { declaration: true },
+      ],
       errors: [
         { messageId: 'missingParens' },
         { messageId: 'missingParens' },
@@ -969,7 +1081,9 @@ run<RuleOptions, MessageIds>({
       code: DECLARATION_TERNARY_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: DECLARATION_TERNARY_PAREN_FRAGMENT,
-      options: [{ declaration: true }],
+      options: [
+        { declaration: true },
+      ],
       errors: [
         { messageId: 'missingParens' },
         { messageId: 'missingParens' },
@@ -995,7 +1109,9 @@ run<RuleOptions, MessageIds>({
     {
       code: ASSIGNMENT_TERNARY_NO_PAREN,
       output: ASSIGNMENT_TERNARY_PAREN,
-      options: [{ assignment: true }],
+      options: [
+        { assignment: true },
+      ],
       errors: [
         { messageId: 'missingParens' },
         { messageId: 'missingParens' },
@@ -1005,7 +1121,9 @@ run<RuleOptions, MessageIds>({
       code: ASSIGNMENT_TERNARY_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: ASSIGNMENT_TERNARY_PAREN_FRAGMENT,
-      options: [{ assignment: true }],
+      options: [
+        { assignment: true },
+      ],
       errors: [
         { messageId: 'missingParens' },
         { messageId: 'missingParens' },
@@ -1014,159 +1132,249 @@ run<RuleOptions, MessageIds>({
     {
       code: DECLARATION_NO_PAREN,
       output: DECLARATION_PAREN,
-      errors: [{ messageId: 'missingParens' }],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: DECLARATION_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: DECLARATION_PAREN_FRAGMENT,
-      errors: [{ messageId: 'missingParens' }],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: DECLARATION_NO_PAREN,
       output: DECLARATION_PAREN,
-      options: [{ declaration: true }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { declaration: true },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ASSIGNMENT_NO_PAREN,
       output: ASSIGNMENT_PAREN,
-      errors: [{ messageId: 'missingParens' }],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ASSIGNMENT_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: ASSIGNMENT_PAREN_FRAGMENT,
-      errors: [{ messageId: 'missingParens' }],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ASSIGNMENT_NO_PAREN,
       output: ASSIGNMENT_PAREN,
-      options: [{ assignment: true }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { assignment: true },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ARROW_NO_PAREN,
       output: ARROW_PAREN,
-      errors: [{ messageId: 'missingParens' }],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ARROW_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: ARROW_PAREN_FRAGMENT,
-      errors: [{ messageId: 'missingParens' }],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ARROW_NO_PAREN,
       output: ARROW_PAREN,
-      options: [{ arrow: true }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { arrow: true },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ARROW_NO_PAREN_NEWLINE_TABS,
       output: ARROW_PAREN_NEWLINE_TABS,
-      options: [{ arrow: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { arrow: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: CONDITION_NO_PAREN,
       output: CONDITION_PAREN,
-      options: [{ condition: 'parens' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { condition: 'parens' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: CONDITION_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: CONDITION_PAREN_FRAGMENT,
-      options: [{ condition: 'parens' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { condition: 'parens' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: CONDITION_NO_PAREN,
       output: CONDITION_PAREN,
-      options: [{ condition: true }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { condition: true },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: LOGICAL_NO_PAREN,
       output: LOGICAL_PAREN,
-      options: [{ logical: 'parens' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { logical: 'parens' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: LOGICAL_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: LOGICAL_PAREN_FRAGMENT,
-      options: [{ logical: 'parens' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { logical: 'parens' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: LOGICAL_NO_PAREN,
       output: LOGICAL_PAREN,
-      options: [{ logical: true }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { logical: true },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ATTR_NO_PAREN,
       output: ATTR_PAREN,
-      options: [{ prop: 'parens' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { prop: 'parens' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ATTR_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: ATTR_PAREN_FRAGMENT,
-      options: [{ prop: 'parens' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { prop: 'parens' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ATTR_NO_PAREN,
       output: ATTR_PAREN,
-      options: [{ prop: true }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { prop: true },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: RETURN_NO_PAREN,
       output: addNewLineSymbols(RETURN_PAREN),
-      options: [{ return: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { return: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: RETURN_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: addNewLineSymbols(RETURN_PAREN_FRAGMENT),
-      options: [{ return: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { return: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: RETURN_PAREN,
       output: addNewLineSymbols(RETURN_PAREN),
-      options: [{ return: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { return: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: RETURN_PAREN_NEW_LINE_OPENING,
       output: RETURN_PAREN_NEW_LINE_OPENING_FIXED,
-      options: [{ return: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { return: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: RETURN_PAREN_NEW_LINE_CLOSING,
       output: RETURN_PAREN_NEW_LINE_CLOSING_FIXED,
-      options: [{ return: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { return: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: RETURN_PAREN_FRAGMENT,
       features: ['fragment'],
       output: addNewLineSymbols(RETURN_PAREN_FRAGMENT),
-      options: [{ return: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { return: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: DECLARATION_TERNARY_NO_PAREN,
       output: addNewLineSymbols(DECLARATION_TERNARY_PAREN),
-      options: [{ declaration: 'parens-new-line' }],
+      options: [
+        { declaration: 'parens-new-line' },
+      ],
       errors: [
         { messageId: 'missingParens' },
         { messageId: 'missingParens' },
@@ -1176,7 +1384,9 @@ run<RuleOptions, MessageIds>({
       code: DECLARATION_TERNARY_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: addNewLineSymbols(DECLARATION_TERNARY_PAREN_FRAGMENT),
-      options: [{ declaration: 'parens-new-line' }],
+      options: [
+        { declaration: 'parens-new-line' },
+      ],
       errors: [
         { messageId: 'missingParens' },
         { messageId: 'missingParens' },
@@ -1186,7 +1396,9 @@ run<RuleOptions, MessageIds>({
       code: DECLARATION_TERNARY_PAREN_FRAGMENT,
       features: ['fragment'],
       output: addNewLineSymbols(DECLARATION_TERNARY_PAREN_FRAGMENT),
-      options: [{ declaration: 'parens-new-line' }],
+      options: [
+        { declaration: 'parens-new-line' },
+      ],
       errors: [
         { messageId: 'parensOnNewLines' },
         { messageId: 'parensOnNewLines' },
@@ -1195,7 +1407,9 @@ run<RuleOptions, MessageIds>({
     {
       code: DECLARATION_TERNARY_PAREN,
       output: addNewLineSymbols(DECLARATION_TERNARY_PAREN),
-      options: [{ declaration: 'parens-new-line' }],
+      options: [
+        { declaration: 'parens-new-line' },
+      ],
       errors: [
         { messageId: 'parensOnNewLines' },
         { messageId: 'parensOnNewLines' },
@@ -1205,7 +1419,9 @@ run<RuleOptions, MessageIds>({
       code: DECLARATION_TERNARY_PAREN_FRAGMENT,
       features: ['fragment'],
       output: addNewLineSymbols(DECLARATION_TERNARY_PAREN_FRAGMENT),
-      options: [{ declaration: 'parens-new-line' }],
+      options: [
+        { declaration: 'parens-new-line' },
+      ],
       errors: [
         { messageId: 'parensOnNewLines' },
         { messageId: 'parensOnNewLines' },
@@ -1214,7 +1430,9 @@ run<RuleOptions, MessageIds>({
     {
       code: ASSIGNMENT_TERNARY_NO_PAREN,
       output: addNewLineSymbols(ASSIGNMENT_TERNARY_PAREN),
-      options: [{ assignment: 'parens-new-line' }],
+      options: [
+        { assignment: 'parens-new-line' },
+      ],
       errors: [
         { messageId: 'missingParens' },
         { messageId: 'missingParens' },
@@ -1224,7 +1442,9 @@ run<RuleOptions, MessageIds>({
       code: ASSIGNMENT_TERNARY_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: addNewLineSymbols(ASSIGNMENT_TERNARY_PAREN_FRAGMENT),
-      options: [{ assignment: 'parens-new-line' }],
+      options: [
+        { assignment: 'parens-new-line' },
+      ],
       errors: [
         { messageId: 'missingParens' },
         { messageId: 'missingParens' },
@@ -1233,7 +1453,9 @@ run<RuleOptions, MessageIds>({
     {
       code: ASSIGNMENT_TERNARY_PAREN,
       output: addNewLineSymbols(ASSIGNMENT_TERNARY_PAREN),
-      options: [{ assignment: 'parens-new-line' }],
+      options: [
+        { assignment: 'parens-new-line' },
+      ],
       errors: [
         { messageId: 'parensOnNewLines' },
         { messageId: 'parensOnNewLines' },
@@ -1243,7 +1465,9 @@ run<RuleOptions, MessageIds>({
       code: ASSIGNMENT_TERNARY_PAREN_FRAGMENT,
       features: ['fragment'],
       output: addNewLineSymbols(ASSIGNMENT_TERNARY_PAREN_FRAGMENT),
-      options: [{ assignment: 'parens-new-line' }],
+      options: [
+        { assignment: 'parens-new-line' },
+      ],
       errors: [
         { messageId: 'parensOnNewLines' },
         { messageId: 'parensOnNewLines' },
@@ -1252,129 +1476,207 @@ run<RuleOptions, MessageIds>({
     {
       code: DECLARATION_NO_PAREN,
       output: addNewLineSymbols(DECLARATION_PAREN),
-      options: [{ declaration: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { declaration: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: DECLARATION_PAREN,
       output: addNewLineSymbols(DECLARATION_PAREN),
-      options: [{ declaration: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { declaration: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: ASSIGNMENT_NO_PAREN,
       output: addNewLineSymbols(ASSIGNMENT_PAREN),
-      options: [{ assignment: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { assignment: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ASSIGNMENT_PAREN,
       output: addNewLineSymbols(ASSIGNMENT_PAREN),
-      options: [{ assignment: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { assignment: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: ARROW_PAREN,
       output: addNewLineSymbols(ARROW_PAREN),
-      options: [{ arrow: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { arrow: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: ARROW_PAREN_FRAGMENT,
       features: ['fragment'],
       output: addNewLineSymbols(ARROW_PAREN_FRAGMENT),
-      options: [{ arrow: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { arrow: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: ARROW_NO_PAREN,
       output: addNewLineSymbols(ARROW_PAREN),
-      options: [{ arrow: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { arrow: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ARROW_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: addNewLineSymbols(ARROW_PAREN_FRAGMENT),
-      options: [{ arrow: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { arrow: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: CONDITION_PAREN,
       output: addNewLineSymbols(CONDITION_PAREN),
-      options: [{ condition: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { condition: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: CONDITION_PAREN_FRAGMENT,
       features: ['fragment'],
       output: addNewLineSymbols(CONDITION_PAREN_FRAGMENT),
-      options: [{ condition: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { condition: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: CONDITION_NO_PAREN,
       output: addNewLineSymbols(CONDITION_PAREN),
-      options: [{ condition: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { condition: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: CONDITION_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: addNewLineSymbols(CONDITION_PAREN_FRAGMENT),
-      options: [{ condition: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { condition: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: LOGICAL_PAREN,
       output: addNewLineSymbols(LOGICAL_PAREN),
-      options: [{ logical: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { logical: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: LOGICAL_NO_PAREN,
       output: LOGICAL_PAREN_NEW_LINE_AUTOFIX,
-      options: [{ logical: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { logical: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: LOGICAL_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: LOGICAL_PAREN_NEW_LINE_AUTOFIX_FRAGMENT,
-      options: [{ logical: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { logical: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ATTR_PAREN,
       output: addNewLineSymbols(ATTR_PAREN),
-      options: [{ prop: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { prop: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: ATTR_PAREN_FRAGMENT,
       features: ['fragment'],
       output: addNewLineSymbols(ATTR_PAREN_FRAGMENT),
-      options: [{ prop: 'parens-new-line' }],
-      errors: [{ messageId: 'parensOnNewLines' }],
+      options: [
+        { prop: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'parensOnNewLines' },
+      ],
     },
     {
       code: ATTR_NO_PAREN,
       output: ATTR_PAREN_NEW_LINE_AUTOFIX,
-      options: [{ prop: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { prop: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ATTR_NO_PAREN_FRAGMENT,
       features: ['fragment'],
       output: ATTR_PAREN_NEW_LINE_AUTOFIX_FRAGMENT,
-      options: [{ prop: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { prop: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: SFC_NO_PARENS_NO_NEWLINE,
       output: SFC_NO_PARENS_AUTOFIX,
       options: [OPTIONS_ALL_NEW_LINES],
-      errors: [{ messageId: 'missingParens' }],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ARROW_WITH_EXPORT,
@@ -1390,13 +1692,19 @@ run<RuleOptions, MessageIds>({
           prop: 'ignore',
         },
       ],
-      errors: [{ messageId: 'missingParens' }],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: ARROW_WITH_LOGICAL,
       output: ARROW_WITH_LOGICAL_AUTOFIX,
-      options: [{ logical: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { logical: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: `
@@ -1416,8 +1724,12 @@ run<RuleOptions, MessageIds>({
         </div>
       );
       `,
-      options: [{ declaration: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { declaration: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: `
@@ -1438,8 +1750,12 @@ run<RuleOptions, MessageIds>({
         baz: 2,
       }
       `,
-      options: [{ propertyValue: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { propertyValue: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: `
@@ -1474,8 +1790,13 @@ const obj = {
 ),
 }
       `,
-      options: [{ propertyValue: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }, { messageId: 'missingParens' }],
+      options: [
+        { propertyValue: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: `
@@ -1492,8 +1813,12 @@ const obj = {
        </div>),
 }
       `,
-      options: [{ propertyValue: 'parens' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { propertyValue: 'parens' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: `
@@ -1514,8 +1839,12 @@ const obj = {
   }
 }
       `,
-      options: [{ propertyValue: 'parens' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { propertyValue: 'parens' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: `
@@ -1533,8 +1862,12 @@ const obj = {
       </>
     )
           `,
-      options: [{ arrow: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { arrow: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
     {
       code: `
@@ -1555,8 +1888,12 @@ const obj = {
         </div>
       )};
           `,
-      options: [{ propertyValue: 'parens-new-line' }],
-      errors: [{ messageId: 'missingParens' }],
+      options: [
+        { propertyValue: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
     },
   ),
 })

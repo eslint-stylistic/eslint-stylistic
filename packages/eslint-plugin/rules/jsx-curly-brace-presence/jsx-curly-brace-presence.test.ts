@@ -1,12 +1,5 @@
-/**
- * @fileoverview Enforce curly braces or disallow unnecessary curly braces in JSX
- * @author Jacky Ho
- */
-
-// For better readability on tests involving quotes
-
 import type { MessageIds, RuleOptions } from './types'
-import { run } from '#test'
+import { run, skipBabel } from '#test'
 import { BABEL_ESLINT, babelParserOptions, invalids, valids } from '#test/parsers-jsx'
 import rule from './jsx-curly-brace-presence'
 
@@ -21,6 +14,28 @@ run<RuleOptions, MessageIds>({
 
   valid: valids<RuleOptions>(
     {
+      code: '<div>\n{"a"}\n{"b"}\n</div>',
+      options: ['never'],
+    },
+    {
+      code: '<div>\n  {"a"}\n\n  {"b"}\n  {"c"}\n</div>',
+      options: [
+        { children: 'never' },
+      ],
+    },
+    {
+      code: '<div>\r\n\t{"a"}\r\n\t{"b"}\r\n</div>',
+    },
+    {
+      code: '<div>{`a`}\n{`b`}</div>',
+      options: ['never'],
+    },
+    {
+      code: '<>{"a"}\n{"b"}</>',
+      options: ['never'],
+      features: ['fragment'],
+    },
+    {
       code: '<App {...props}>foo</App>',
     },
     {
@@ -29,7 +44,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<App {...props}>foo</App>',
-      options: [{ props: 'never' }],
+      options: [
+        { props: 'never' },
+      ],
     },
     /**
      * There is no way to inject the space into JSX without an expression container
@@ -49,27 +66,39 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<App>{\' \'}</App>',
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: '<App>{\'    \'}</App>',
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: '<App>{\' \'}</App>',
-      options: [{ children: 'always' }],
+      options: [
+        { children: 'always' },
+      ],
     },
     {
       code: '<App>{\'        \'}</App>',
-      options: [{ children: 'always' }],
+      options: [
+        { children: 'always' },
+      ],
     },
     {
       code: '<App {...props}>foo</App>',
-      options: [{ props: 'always' }],
+      options: [
+        { props: 'always' },
+      ],
     },
     {
       code: '<App>{`Hello ${word} World`}</App>',
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: `
@@ -78,7 +107,9 @@ run<RuleOptions, MessageIds>({
           <span>bar</span>
         </React.Fragment>
       `,
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: `
@@ -88,27 +119,39 @@ run<RuleOptions, MessageIds>({
         </>
       `,
       features: ['fragment'],
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: '<App>{`Hello \\n World`}</App>',
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: '<App>{`Hello ${word} World`}{`foo`}</App>',
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: '<App prop={`foo ${word} bar`}>foo</App>',
-      options: [{ props: 'never' }],
+      options: [
+        { props: 'never' },
+      ],
     },
     {
       code: '<App prop={`foo ${word} bar`} />',
-      options: [{ props: 'never' }],
+      options: [
+        { props: 'never' },
+      ],
     },
     {
       code: '<App>{<myApp></myApp>}</App>',
-      options: [{ children: 'always' }],
+      options: [
+        { children: 'always' },
+      ],
     },
     {
       code: '<App>{[]}</App>',
@@ -136,67 +179,99 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: `<MyComponent prop='bar'>foo</MyComponent>`,
-      options: [{ props: 'never' }],
+      options: [
+        { props: 'never' },
+      ],
     },
     {
       code: `<MyComponent prop="bar">foo</MyComponent>`,
-      options: [{ props: 'never' }],
+      options: [
+        { props: 'never' },
+      ],
     },
     {
       code: '<MyComponent>foo</MyComponent>',
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: '<MyComponent>{<App/>}{"123"}</MyComponent>',
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: `<App>{"foo 'bar' \\"foo\\" bar"}</App>`,
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: `<MyComponent prop={'bar'}>foo</MyComponent>`,
-      options: [{ props: 'always' }],
+      options: [
+        { props: 'always' },
+      ],
     },
     {
       code: `<MyComponent>{'foo'}</MyComponent>`,
-      options: [{ children: 'always' }],
+      options: [
+        { children: 'always' },
+      ],
     },
     {
       code: `<MyComponent prop={"bar"}>foo</MyComponent>`,
-      options: [{ props: 'always' }],
+      options: [
+        { props: 'always' },
+      ],
     },
     {
       code: `<MyComponent>{"foo"}</MyComponent>`,
-      options: [{ children: 'always' }],
+      options: [
+        { children: 'always' },
+      ],
     },
     {
       code: `<MyComponent>{'foo'}</MyComponent>`,
-      options: [{ children: 'ignore' }],
+      options: [
+        { children: 'ignore' },
+      ],
     },
     {
       code: `<MyComponent prop={'bar'}>foo</MyComponent>`,
-      options: [{ props: 'ignore' }],
+      options: [
+        { props: 'ignore' },
+      ],
     },
     {
       code: '<MyComponent>foo</MyComponent>',
-      options: [{ children: 'ignore' }],
+      options: [
+        { children: 'ignore' },
+      ],
     },
     {
       code: `<MyComponent prop='bar'>foo</MyComponent>`,
-      options: [{ props: 'ignore' }],
+      options: [
+        { props: 'ignore' },
+      ],
     },
     {
       code: `<MyComponent prop="bar">foo</MyComponent>`,
-      options: [{ props: 'ignore' }],
+      options: [
+        { props: 'ignore' },
+      ],
     },
     {
       code: `<MyComponent prop='bar'>{'foo'}</MyComponent>`,
-      options: [{ children: 'always', props: 'never' }],
+      options: [
+        { children: 'always', props: 'never' },
+      ],
     },
     {
       code: `<MyComponent prop={'bar'}>foo</MyComponent>`,
-      options: [{ children: 'never', props: 'always' }],
+      options: [
+        { children: 'never', props: 'always' },
+      ],
     },
     {
       code: `<MyComponent prop={'bar'}>{'foo'}</MyComponent>`,
@@ -314,7 +389,9 @@ run<RuleOptions, MessageIds>({
           %
         </MyComponent>
       `,
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: `
@@ -324,7 +401,9 @@ run<RuleOptions, MessageIds>({
           { ' space before' }
         </MyComponent>
       `,
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: `
@@ -334,7 +413,9 @@ run<RuleOptions, MessageIds>({
           { \` space before\` }
         </MyComponent>
       `,
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: `
@@ -343,7 +424,9 @@ run<RuleOptions, MessageIds>({
           <div>bar</div>
         </MyComponent>
       `,
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: `
@@ -363,7 +446,9 @@ run<RuleOptions, MessageIds>({
           </div>
         </MyComponent>
       `,
-      options: [{ children: 'always' }],
+      options: [
+        { children: 'always' },
+      ],
     },
     {
       code: `
@@ -372,7 +457,9 @@ run<RuleOptions, MessageIds>({
           &nbsp;
         </App>
       `,
-      options: [{ children: 'always' }],
+      options: [
+        { children: 'always' },
+      ],
     },
     {
       code: `
@@ -388,7 +475,9 @@ run<RuleOptions, MessageIds>({
           return <span>/*</span>;
         };
       `,
-      options: [{ props: 'never', children: 'never' }],
+      options: [
+        { props: 'never', children: 'never' },
+      ],
       features: ['no-ts-old'], // the old TS parser hangs forever on this one
     },
     {
@@ -399,7 +488,9 @@ run<RuleOptions, MessageIds>({
           return <span>{"/*"}</span>;
         };
       `,
-      options: [{ props: 'never', children: 'never' }],
+      options: [
+        { props: 'never', children: 'never' },
+      ],
       features: ['no-ts-old'], // the old TS parser hangs forever on this one
     },
     {
@@ -433,12 +524,16 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: `<App horror=<div /> />`,
-      options: [{ propElementValues: 'ignore' }],
+      options: [
+        { propElementValues: 'ignore' },
+      ],
       features: ['no-ts'],
     },
     {
       code: `<App horror={<div />} />`,
-      options: [{ propElementValues: 'ignore' }],
+      options: [
+        { propElementValues: 'ignore' },
+      ],
     },
     {
       code: `
@@ -467,62 +562,122 @@ run<RuleOptions, MessageIds>({
 
   invalid: invalids<RuleOptions, MessageIds>(
     {
+      code: '<div title={"x"}>\n{"a"}\n{"b"}\n</div>',
+      output: '<div title="x">\n{"a"}\n{"b"}\n</div>',
+      options: ['never'],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
+    },
+    {
+      code: '<div>{"a"} {"b"}</div>',
+      output: '<div>a b</div>',
+      options: ['never'],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+        { messageId: 'unnecessaryCurly' },
+      ],
+    },
+    {
+      code: '<div>{"a"}\t{"b"}</div>',
+      output: '<div>a\tb</div>',
+      options: ['never'],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+        { messageId: 'unnecessaryCurly' },
+      ],
+    },
+    {
       code: '<App prop={`foo`} />',
       output: '<App prop="foo" />',
-      options: [{ props: 'never' }],
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      options: [
+        { props: 'never' },
+      ],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
     },
     {
       code: '<App>{<myApp></myApp>}</App>',
       output: '<App><myApp></myApp></App>',
-      options: [{ children: 'never' }],
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      options: [
+        { children: 'never' },
+      ],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
     },
     {
       code: '<App>{<myApp></myApp>}</App>',
       output: '<App><myApp></myApp></App>',
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
     },
     {
       code: '<App prop={`foo`}>foo</App>',
       output: '<App prop="foo">foo</App>',
-      options: [{ props: 'never' }],
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      options: [
+        { props: 'never' },
+      ],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
     },
     {
       code: '<App>{`foo`}</App>',
       output: '<App>foo</App>',
-      options: [{ children: 'never' }],
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      options: [
+        { children: 'never' },
+      ],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
     },
     {
       code: '<>{`foo`}</>',
       output: '<>foo</>',
       features: ['fragment'],
-      options: [{ children: 'never' }],
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      options: [
+        { children: 'never' },
+      ],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
     },
     {
       code: `<MyComponent>{'foo'}</MyComponent>`,
       output: '<MyComponent>foo</MyComponent>',
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
     },
     {
       code: `<MyComponent prop={'bar'}>foo</MyComponent>`,
       output: `<MyComponent prop="bar">foo</MyComponent>`,
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
     },
     {
       code: `<MyComponent>{'foo'}</MyComponent>`,
       output: '<MyComponent>foo</MyComponent>',
-      options: [{ children: 'never' }],
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      options: [
+        { children: 'never' },
+      ],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
     },
     {
       code: `<MyComponent prop={'bar'}>foo</MyComponent>`,
       output: '<MyComponent prop="bar">foo</MyComponent>',
-      options: [{ props: 'never' }],
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      options: [
+        { props: 'never' },
+      ],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
     },
     {
       code: `
@@ -535,8 +690,12 @@ run<RuleOptions, MessageIds>({
           %
         </MyComponent>
       `,
-      options: [{ children: 'never' }],
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      options: [
+        { children: 'never' },
+      ],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
     },
     {
       code: `
@@ -557,7 +716,9 @@ run<RuleOptions, MessageIds>({
           baz
         </MyComponent>
       `,
-      options: [{ children: 'never' }],
+      options: [
+        { children: 'never' },
+      ],
       errors: [
         { messageId: 'unnecessaryCurly' },
         { messageId: 'unnecessaryCurly' },
@@ -585,116 +746,133 @@ run<RuleOptions, MessageIds>({
           {'some-complicated-exp'}
         </MyComponent>
       `,
-      features: ['no-default', 'no-ts-new', 'no-babel-new'], // TODO: FIXME: remove no-default and no-ts-new and fix
-      options: [{ children: 'never' }],
-      errors: [
-        { messageId: 'unnecessaryCurly', line: 3 },
-        { messageId: 'unnecessaryCurly', line: 5 },
+      options: [
+        { children: 'never' },
       ],
-    },
-    { // require('@babel/eslint-parser/package.json').peerDependencies.eslint
-      // TODO: figure out how to make all other parsers work this well
-      code: `
-        <MyComponent>
-          {'foo'}
-          <div>
-            {'bar'}
-          </div>
-          {'baz'}
-          {'some-complicated-exp'}
-        </MyComponent>
-      `,
-      output: `
-        <MyComponent>
-          foo
-          <div>
-            bar
-          </div>
-          baz
-          some-complicated-exp
-        </MyComponent>
-      `,
-      parser: BABEL_ESLINT,
-      parserOptions: babelParserOptions({}, new Set()),
-      options: [{ children: 'never' }],
       errors: [
         { messageId: 'unnecessaryCurly', line: 3 },
         { messageId: 'unnecessaryCurly', line: 5 },
-        { messageId: 'unnecessaryCurly', line: 7 },
-        { messageId: 'unnecessaryCurly', line: 8 },
       ],
     },
     {
       code: `<MyComponent prop='bar'>foo</MyComponent>`,
       output: '<MyComponent prop={"bar"}>foo</MyComponent>',
-      options: [{ props: 'always' }],
-      errors: [{ messageId: 'missingCurly' }],
+      options: [
+        { props: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
     },
     {
       code: `<MyComponent prop="foo 'bar'">foo</MyComponent>`,
       output: `<MyComponent prop={"foo 'bar'"}>foo</MyComponent>`,
-      options: [{ props: 'always' }],
-      errors: [{ messageId: 'missingCurly' }],
+      options: [
+        { props: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
     },
     {
       code: `<MyComponent prop='foo "bar"'>foo</MyComponent>`,
       output: `<MyComponent prop={"foo \\"bar\\""}>foo</MyComponent>`,
-      options: [{ props: 'always' }],
-      errors: [{ messageId: 'missingCurly' }],
+      options: [
+        { props: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
     },
     {
       code: '<MyComponent>foo bar </MyComponent>',
       output: `<MyComponent>{"foo bar "}</MyComponent>`,
-      options: [{ children: 'always' }],
-      errors: [{ messageId: 'missingCurly' }],
+      options: [
+        { children: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
     },
     {
       code: `<MyComponent prop="foo 'bar' \\n ">foo</MyComponent>`,
       output: `<MyComponent prop={"foo 'bar' \\\\n "}>foo</MyComponent>`,
-      options: [{ props: 'always' }],
-      errors: [{ messageId: 'missingCurly' }],
+      options: [
+        { props: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
     },
     {
       code: '<MyComponent>foo bar \\r </MyComponent>',
       output: '<MyComponent>{"foo bar \\\\r "}</MyComponent>',
-      options: [{ children: 'always' }],
-      errors: [{ messageId: 'missingCurly' }],
+      options: [
+        { children: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
     },
     {
       code: `<MyComponent>foo bar 'foo'</MyComponent>`,
       output: `<MyComponent>{"foo bar 'foo'"}</MyComponent>`,
-      options: [{ children: 'always' }],
-      errors: [{ messageId: 'missingCurly' }],
+      options: [
+        { children: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
     },
     {
       code: '<MyComponent>foo bar "foo"</MyComponent>',
       output: '<MyComponent>{"foo bar \\"foo\\""}</MyComponent>',
-      options: [{ children: 'always' }],
-      errors: [{ messageId: 'missingCurly' }],
+      options: [
+        { children: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
     },
     {
       code: '<MyComponent>foo bar <App/></MyComponent>',
       output: '<MyComponent>{"foo bar "}<App/></MyComponent>',
-      options: [{ children: 'always' }],
-      errors: [{ messageId: 'missingCurly' }],
+      options: [
+        { children: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
     },
     {
       code: '<MyComponent>foo \\n bar</MyComponent>',
       output: '<MyComponent>{"foo \\\\n bar"}</MyComponent>',
-      options: [{ children: 'always' }],
-      errors: [{ messageId: 'missingCurly' }],
+      options: [
+        { children: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
     },
     {
       code: '<MyComponent>foo \\u1234 bar</MyComponent>',
       output: '<MyComponent>{"foo \\\\u1234 bar"}</MyComponent>',
-      options: [{ children: 'always' }],
-      errors: [{ messageId: 'missingCurly' }],
+      options: [
+        { children: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
     },
     {
       code: `<MyComponent prop='foo \\u1234 bar' />`,
       output: '<MyComponent prop={"foo \\\\u1234 bar"} />',
-      options: [{ props: 'always' }],
-      errors: [{ messageId: 'missingCurly' }],
+      options: [
+        { props: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
     },
     {
       code: `<MyComponent prop={'bar'}>{'foo'}</MyComponent>`,
@@ -721,7 +899,9 @@ run<RuleOptions, MessageIds>({
         { messageId: 'unnecessaryCurly' },
         { messageId: 'unnecessaryCurly' },
       ],
-      options: [{ props: 'never' }],
+      options: [
+        { props: 'never' },
+      ],
     },
     {
       code: `<App prop='foo' attr="bar" />`,
@@ -730,43 +910,69 @@ run<RuleOptions, MessageIds>({
         { messageId: 'missingCurly' },
         { messageId: 'missingCurly' },
       ],
-      options: [{ props: 'always' }],
+      options: [
+        { props: 'always' },
+      ],
     },
     {
       code: `<App prop='foo' attr={"bar"} />`,
       output: `<App prop={"foo"} attr={"bar"} />`,
-      errors: [{ messageId: 'missingCurly' }],
-      options: [{ props: 'always' }],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: [
+        { props: 'always' },
+      ],
     },
     {
       code: `<App prop={'foo'} attr='bar' />`,
       output: `<App prop={'foo'} attr={"bar"} />`,
-      errors: [{ messageId: 'missingCurly' }],
-      options: [{ props: 'always' }],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: [
+        { props: 'always' },
+      ],
     },
     {
       code: `<App prop='foo &middot; bar' />`,
-      errors: [{ messageId: 'missingCurly' }],
-      options: [{ props: 'always' }],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: [
+        { props: 'always' },
+      ],
       output: `<App prop={"foo &middot; bar"} />`,
     },
     {
       code: '<App>foo &middot; bar</App>',
-      errors: [{ messageId: 'missingCurly' }],
-      options: [{ children: 'always' }],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: [
+        { children: 'always' },
+      ],
       output: '<App>{"foo &middot; bar"}</App>',
     },
     {
       code: `<App>{'foo "bar"'}</App>`,
       output: `<App>foo "bar"</App>`,
-      errors: [{ messageId: 'unnecessaryCurly' }],
-      options: [{ children: 'never' }],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: `<App>{"foo 'bar'"}</App>`,
       output: `<App>foo 'bar'</App>`,
-      errors: [{ messageId: 'unnecessaryCurly' }],
-      options: [{ children: 'never' }],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
+      options: [
+        { children: 'never' },
+      ],
     },
     {
       code: `
@@ -858,7 +1064,9 @@ run<RuleOptions, MessageIds>({
         { messageId: 'missingCurly' },
         { messageId: 'missingCurly' },
       ],
-      options: [{ children: 'always' }],
+      options: [
+        { children: 'always' },
+      ],
     },
     {
       code: `
@@ -875,8 +1083,12 @@ run<RuleOptions, MessageIds>({
           &nbsp;
         </App>
       `,
-      errors: [{ messageId: 'missingCurly' }],
-      options: [{ children: 'always' }],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: [
+        { children: 'always' },
+      ],
     },
     {
       code: `
@@ -888,7 +1100,9 @@ run<RuleOptions, MessageIds>({
       errors: [
         { messageId: 'unnecessaryCurly' },
       ],
-      options: [{ props: 'never' }],
+      options: [
+        { props: 'never' },
+      ],
     },
     {
       code: `
@@ -897,34 +1111,90 @@ run<RuleOptions, MessageIds>({
       output: `
         <Box mb="1rem {}" />
       `,
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
       options: ['never'],
     },
     {
       code: '<MyComponent prop={"{ style: true }"}>bar</MyComponent>',
       output: '<MyComponent prop="{ style: true }">bar</MyComponent>',
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
       options: ['never'],
     },
     {
       code: '<MyComponent prop={"< style: true >"}>foo</MyComponent>',
       output: '<MyComponent prop="< style: true >">foo</MyComponent>',
-      errors: [{ messageId: 'unnecessaryCurly' }],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
       options: ['never'],
     },
     {
       code: `<App horror=<div /> />`,
       output: `<App horror={<div />} />`,
-      errors: [{ messageId: 'missingCurly' }],
-      options: [{ props: 'always', children: 'always', propElementValues: 'always' }],
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: [
+        { props: 'always', children: 'always', propElementValues: 'always' },
+      ],
       features: ['no-ts'],
     },
     {
       code: `<App horror={<div />} />`,
       output: `<App horror=<div /> />`,
-      errors: [{ messageId: 'unnecessaryCurly' }],
-      options: [{ props: 'never', children: 'never', propElementValues: 'never' }],
+      errors: [
+        { messageId: 'unnecessaryCurly' },
+      ],
+      options: [
+        { props: 'never', children: 'never', propElementValues: 'never' },
+      ],
       features: ['no-ts'],
     },
   ),
 })
+
+if (!skipBabel) {
+  run<RuleOptions, MessageIds>({
+    name: 'jsx-curly-brace-presence_babel',
+    rule,
+    valid: [],
+    invalid: [
+      { // require('@babel/eslint-parser/package.json').peerDependencies.eslint
+      // TODO: figure out how to make all other parsers work this well
+        code: `
+        <MyComponent>
+          {'foo'}
+          <div>
+            {'bar'}
+          </div>
+          {'baz'}
+          {'some-complicated-exp'}
+        </MyComponent>
+      `,
+        output: `
+        <MyComponent>
+          foo
+          <div>
+            bar
+          </div>
+          {'baz'}
+          {'some-complicated-exp'}
+        </MyComponent>
+      `,
+        parser: BABEL_ESLINT,
+        parserOptions: babelParserOptions({}, new Set()),
+        options: [
+          { children: 'never' },
+        ],
+        errors: [
+          { messageId: 'unnecessaryCurly', line: 3 },
+          { messageId: 'unnecessaryCurly', line: 5 },
+        ],
+      },
+    ],
+  })
+}

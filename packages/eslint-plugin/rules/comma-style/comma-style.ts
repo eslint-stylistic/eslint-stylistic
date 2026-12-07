@@ -20,13 +20,10 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'comma-style',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce consistent comma style',
     },
-
     fixable: 'code',
-
     schema: [
       {
         type: 'string',
@@ -45,27 +42,16 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-
+    defaultOptions: ['last'],
     messages: {
       unexpectedLineBeforeAndAfterComma: 'Bad line breaking before and after \',\'.',
       expectedCommaFirst: '\',\' should be placed first.',
       expectedCommaLast: '\',\' should be placed last.',
     },
   },
-
-  create(context) {
-    const style = context.options[0] || 'last'
+  create(context, [style, options]) {
     const sourceCode = context.sourceCode
-    const exceptions = {} as Record<NodeTypes, boolean>
-
-    if (context.options.length === 2 && Object.prototype.hasOwnProperty.call(context.options[1], 'exceptions')) {
-      context.options[1] ??= { exceptions: {} }
-      const rawExceptions = context.options[1].exceptions!
-      const keys = Object.keys(rawExceptions)
-
-      for (let i = 0; i < keys.length; i++)
-        exceptions[keys[i] as keyof typeof exceptions] = rawExceptions[keys[i]]
-    }
+    const exceptions = (options?.exceptions ?? {}) as Record<NodeTypes, boolean>
 
     /**
      * Modified text based on the style
@@ -101,8 +87,8 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function getFixerFunction(styleType: string, tokenBeforeComma: Token, commaToken: Token, tokenAfterComma: Token) {
       const text
-                = sourceCode.text.slice(tokenBeforeComma.range[1], commaToken.range[0])
-                  + sourceCode.text.slice(commaToken.range[1], tokenAfterComma.range[0])
+        = sourceCode.text.slice(tokenBeforeComma.range[1], commaToken.range[0])
+          + sourceCode.text.slice(commaToken.range[1], tokenAfterComma.range[0])
       const range = [tokenBeforeComma.range[1], tokenAfterComma.range[0]] as const
 
       return function (fixer: RuleFixer) {
@@ -129,7 +115,7 @@ export default createRule<RuleOptions, MessageIds>({
         && !isTokenOnSameLine(tokenBeforeComma, commaToken)) {
         const comment = sourceCode.getCommentsAfter(commaToken)[0]
         const styleType = comment && comment.type === 'Block' && isTokenOnSameLine(commaToken, comment)
-          ? style
+          ? style!
           : 'between'
 
         // lone comma
@@ -260,39 +246,39 @@ export default createRule<RuleOptions, MessageIds>({
       })
     }
 
-    type NodeType
-      = | Tree.VariableDeclaration
-        | Tree.ArrayExpression
-        | Tree.ObjectExpression
-        | Tree.ObjectPattern
-        | Tree.ArrayPattern
-        | Tree.FunctionDeclaration
-        | Tree.FunctionExpression
-        | Tree.CallExpression
-        | Tree.ImportDeclaration
-        | Tree.NewExpression
-        | Tree.ArrowFunctionExpression
-        | Tree.ExportAllDeclaration
-        | Tree.ExportNamedDeclaration
-        | Tree.ImportExpression
-        | Tree.SequenceExpression
-        | Tree.ClassDeclaration
-        | Tree.ClassExpression
-        | Tree.TSDeclareFunction
-        | Tree.TSFunctionType
-        | Tree.TSConstructorType
-        | Tree.TSEmptyBodyFunctionExpression
-        | Tree.TSEnumBody
-        | Tree.TSTypeLiteral
-        | Tree.TSIndexSignature
-        | Tree.TSMethodSignature
-        | Tree.TSCallSignatureDeclaration
-        | Tree.TSConstructSignatureDeclaration
-        | Tree.TSInterfaceBody
-        | Tree.TSInterfaceDeclaration
-        | Tree.TSTupleType
-        | Tree.TSTypeParameterDeclaration
-        | Tree.TSTypeParameterInstantiation
+    type NodeType =
+      | Tree.VariableDeclaration
+      | Tree.ArrayExpression
+      | Tree.ObjectExpression
+      | Tree.ObjectPattern
+      | Tree.ArrayPattern
+      | Tree.FunctionDeclaration
+      | Tree.FunctionExpression
+      | Tree.CallExpression
+      | Tree.ImportDeclaration
+      | Tree.NewExpression
+      | Tree.ArrowFunctionExpression
+      | Tree.ExportAllDeclaration
+      | Tree.ExportNamedDeclaration
+      | Tree.ImportExpression
+      | Tree.SequenceExpression
+      | Tree.ClassDeclaration
+      | Tree.ClassExpression
+      | Tree.TSDeclareFunction
+      | Tree.TSFunctionType
+      | Tree.TSConstructorType
+      | Tree.TSEmptyBodyFunctionExpression
+      | Tree.TSEnumBody
+      | Tree.TSTypeLiteral
+      | Tree.TSIndexSignature
+      | Tree.TSMethodSignature
+      | Tree.TSCallSignatureDeclaration
+      | Tree.TSConstructSignatureDeclaration
+      | Tree.TSInterfaceBody
+      | Tree.TSInterfaceDeclaration
+      | Tree.TSTupleType
+      | Tree.TSTypeParameterDeclaration
+      | Tree.TSTypeParameterInstantiation
 
     const nodes: RuleListener = {}
 

@@ -13,7 +13,10 @@ run<RuleOptions, MessageIds>({
   valid: [
 
     // default/always
-    { code: '{ foo(); }', options: ['always'] },
+    {
+      code: '{ foo(); }',
+      options: ['always'],
+    },
     '{ foo(); }',
     '{ foo();\n}',
     '{\nfoo(); }',
@@ -22,47 +25,152 @@ run<RuleOptions, MessageIds>({
     'if (a) {} else { foo(); }',
     'switch (a) {}',
     'switch (a) { case 0: foo(); }',
+    'switch (a || {}) { case 0: foo(); }',
+    'switch ({ a }.a) {}',
+    'switch (((a) || {})) { case 0: foo(); }',
     'while (a) { foo(); }',
     'do { foo(); } while (a);',
     'for (;;) { foo(); }',
     'for (var a in b) { foo(); }',
-    { code: 'for (var a of b) { foo(); }', parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'for (var a of b) { foo(); }',
+      parserOptions: { ecmaVersion: 6 },
+    },
     'try { foo(); } catch (e) { foo(); }',
     'function foo() { bar(); }',
     '(function() { bar(); });',
-    { code: '(() => { bar(); });', parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '(() => { bar(); });',
+      parserOptions: { ecmaVersion: 6 },
+    },
     'if (a) { /* comment */ foo(); /* comment */ }',
     'if (a) { //comment\n foo(); }',
-    { code: 'class C { static {} }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class C { static { foo; } }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class C { static { /* comment */foo;/* comment */ } }', parserOptions: { ecmaVersion: 2022 } },
+    {
+      code: 'class C { static {} }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class C { static { foo; } }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class C { static { /* comment */foo;/* comment */ } }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
 
     // never
-    { code: '{foo();}', options: ['never'] },
-    { code: '{foo();\n}', options: ['never'] },
-    { code: '{\nfoo();}', options: ['never'] },
-    { code: '{\r\nfoo();\r\n}', options: ['never'] },
-    { code: 'if (a) {foo();}', options: ['never'] },
-    { code: 'if (a) {} else {foo();}', options: ['never'] },
-    { code: 'switch (a) {}', options: ['never'] },
-    { code: 'switch (a) {case 0: foo();}', options: ['never'] },
-    { code: 'while (a) {foo();}', options: ['never'] },
-    { code: 'do {foo();} while (a);', options: ['never'] },
-    { code: 'for (;;) {foo();}', options: ['never'] },
-    { code: 'for (var a in b) {foo();}', options: ['never'] },
-    { code: 'for (var a of b) {foo();}', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'try {foo();} catch (e) {foo();}', options: ['never'] },
-    { code: 'function foo() {bar();}', options: ['never'] },
-    { code: '(function() {bar();});', options: ['never'] },
-    { code: '(() => {bar();});', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'if (a) {/* comment */ foo(); /* comment */}', options: ['never'] },
-    { code: 'if (a) { //comment\n foo();}', options: ['never'] },
-    { code: 'class C { static { } }', options: ['never'], parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class C { static {foo;} }', options: ['never'], parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class C { static {/* comment */ foo; /* comment */} }', options: ['never'], parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class C { static { // line comment is allowed\n foo;\n} }', options: ['never'], parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class C { static {\nfoo;\n} }', options: ['never'], parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class C { static { \n foo; \n } }', options: ['never'], parserOptions: { ecmaVersion: 2022 } },
+    {
+      code: '{foo();}',
+      options: ['never'],
+    },
+    {
+      code: '{foo();\n}',
+      options: ['never'],
+    },
+    {
+      code: '{\nfoo();}',
+      options: ['never'],
+    },
+    {
+      code: '{\r\nfoo();\r\n}',
+      options: ['never'],
+    },
+    {
+      code: 'if (a) {foo();}',
+      options: ['never'],
+    },
+    {
+      code: 'if (a) {} else {foo();}',
+      options: ['never'],
+    },
+    {
+      code: 'switch (a) {}',
+      options: ['never'],
+    },
+    {
+      code: 'switch (a) {case 0: foo();}',
+      options: ['never'],
+    },
+    {
+      code: 'switch (a || { }) {case 0: foo();}',
+      options: ['never'],
+    },
+    {
+      code: 'while (a) {foo();}',
+      options: ['never'],
+    },
+    {
+      code: 'do {foo();} while (a);',
+      options: ['never'],
+    },
+    {
+      code: 'for (;;) {foo();}',
+      options: ['never'],
+    },
+    {
+      code: 'for (var a in b) {foo();}',
+      options: ['never'],
+    },
+    {
+      code: 'for (var a of b) {foo();}',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'try {foo();} catch (e) {foo();}',
+      options: ['never'],
+    },
+    {
+      code: 'function foo() {bar();}',
+      options: ['never'],
+    },
+    {
+      code: '(function() {bar();});',
+      options: ['never'],
+    },
+    {
+      code: '(() => {bar();});',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'if (a) {/* comment */ foo(); /* comment */}',
+      options: ['never'],
+    },
+    {
+      code: 'if (a) { //comment\n foo();}',
+      options: ['never'],
+    },
+    {
+      code: 'class C { static { } }',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class C { static {foo;} }',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class C { static {/* comment */ foo; /* comment */} }',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class C { static { // line comment is allowed\n foo;\n} }',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class C { static {\nfoo;\n} }',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class C { static { \n foo; \n } }',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 2022 },
+    },
   ],
 
   invalid: [
@@ -73,100 +181,228 @@ run<RuleOptions, MessageIds>({
       output: '{ foo(); }',
       options: ['always'],
       errors: [
-        { type: 'BlockStatement', line: 1, column: 1, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 8, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 1,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 8,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
       code: '{foo();}',
       output: '{ foo(); }',
       errors: [
-        { type: 'BlockStatement', line: 1, column: 1, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 8, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 1,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 8,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
       code: '{ foo();}',
       output: '{ foo(); }',
       errors: [
-        { type: 'BlockStatement', line: 1, column: 9, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 9,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
       code: '{foo(); }',
       output: '{ foo(); }',
       errors: [
-        { type: 'BlockStatement', line: 1, column: 1, messageId: 'missing', data: { location: 'after', token: '{' } },
+        {
+          line: 1,
+          column: 1,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
       ],
     },
     {
       code: '{\nfoo();}',
       output: '{\nfoo(); }',
       errors: [
-        { type: 'BlockStatement', line: 2, column: 7, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 2,
+          column: 7,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
       code: '{foo();\n}',
       output: '{ foo();\n}',
       errors: [
-        { type: 'BlockStatement', line: 1, column: 1, messageId: 'missing', data: { location: 'after', token: '{' } },
+        {
+          line: 1,
+          column: 1,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
       ],
     },
     {
       code: 'if (a) {foo();}',
       output: 'if (a) { foo(); }',
       errors: [
-        { type: 'BlockStatement', line: 1, column: 8, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 15, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 8,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 15,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
       code: 'if (a) {} else {foo();}',
       output: 'if (a) {} else { foo(); }',
       errors: [
-        { type: 'BlockStatement', line: 1, column: 16, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 23, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 16,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 23,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
       code: 'switch (a) {case 0: foo();}',
       output: 'switch (a) { case 0: foo(); }',
       errors: [
-        { type: 'SwitchStatement', line: 1, column: 12, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'SwitchStatement', line: 1, column: 27, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 12,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 27,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
+      ],
+    },
+    {
+      code: 'switch (a || {}) {case 0: foo();}',
+      output: 'switch (a || {}) { case 0: foo(); }',
+      errors: [
+        {
+          line: 1,
+          column: 18,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 33,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
       code: 'while (a) {foo();}',
       output: 'while (a) { foo(); }',
       errors: [
-        { type: 'BlockStatement', line: 1, column: 11, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 18, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 11,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 18,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
       code: 'do {foo();} while (a);',
       output: 'do { foo(); } while (a);',
       errors: [
-        { type: 'BlockStatement', line: 1, column: 4, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 11, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 4,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 11,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
       code: 'for (;;) {foo();}',
       output: 'for (;;) { foo(); }',
       errors: [
-        { type: 'BlockStatement', line: 1, column: 10, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 17, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 10,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 17,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
       code: 'for (var a in b) {foo();}',
       output: 'for (var a in b) { foo(); }',
       errors: [
-        { type: 'BlockStatement', line: 1, column: 18, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 25, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 18,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 25,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
@@ -174,8 +410,18 @@ run<RuleOptions, MessageIds>({
       output: 'for (var a of b) { foo(); }',
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { type: 'BlockStatement', line: 1, column: 18, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 25, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 18,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 25,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
@@ -183,7 +429,6 @@ run<RuleOptions, MessageIds>({
       output: 'try { foo(); } catch (e) { foo(); } finally { foo(); }',
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'missing',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -192,7 +437,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 6,
         },
         {
-          type: 'BlockStatement',
           messageId: 'missing',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -201,7 +445,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 13,
         },
         {
-          type: 'BlockStatement',
           messageId: 'missing',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -210,7 +453,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 25,
         },
         {
-          type: 'BlockStatement',
           messageId: 'missing',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -219,7 +461,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 32,
         },
         {
-          type: 'BlockStatement',
           messageId: 'missing',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -228,7 +469,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 42,
         },
         {
-          type: 'BlockStatement',
           messageId: 'missing',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -242,16 +482,36 @@ run<RuleOptions, MessageIds>({
       code: 'function foo() {bar();}',
       output: 'function foo() { bar(); }',
       errors: [
-        { type: 'BlockStatement', line: 1, column: 16, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 23, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 16,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 23,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
       code: '(function() {bar();});',
       output: '(function() { bar(); });',
       errors: [
-        { type: 'BlockStatement', line: 1, column: 13, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 20, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 13,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 20,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
@@ -259,8 +519,18 @@ run<RuleOptions, MessageIds>({
       output: '(() => { bar(); });',
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { type: 'BlockStatement', line: 1, column: 8, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 15, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 8,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 15,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
@@ -268,8 +538,18 @@ run<RuleOptions, MessageIds>({
       output: 'if (a) { /* comment */ foo(); /* comment */ }',
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { type: 'BlockStatement', line: 1, column: 8, messageId: 'missing', data: { location: 'after', token: '{' } },
-        { type: 'BlockStatement', line: 1, column: 43, messageId: 'missing', data: { location: 'before', token: '}' } },
+        {
+          line: 1,
+          column: 8,
+          messageId: 'missing',
+          data: { location: 'after', token: '{' },
+        },
+        {
+          line: 1,
+          column: 43,
+          messageId: 'missing',
+          data: { location: 'before', token: '}' },
+        },
       ],
     },
     {
@@ -278,7 +558,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'missing',
           data: {
             location: 'after',
@@ -299,7 +578,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          type: 'StaticBlock',
           messageId: 'missing',
           data: {
             location: 'after',
@@ -318,7 +596,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          type: 'StaticBlock',
           messageId: 'missing',
           data: {
             location: 'before',
@@ -337,7 +614,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          type: 'StaticBlock',
           messageId: 'missing',
           data: {
             location: 'after',
@@ -349,7 +625,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 19,
         },
         {
-          type: 'StaticBlock',
           messageId: 'missing',
           data: {
             location: 'before',
@@ -368,7 +643,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          type: 'StaticBlock',
           messageId: 'missing',
           data: {
             location: 'after',
@@ -380,7 +654,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 19,
         },
         {
-          type: 'StaticBlock',
           messageId: 'missing',
           data: {
             location: 'before',
@@ -399,7 +672,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          type: 'StaticBlock',
           messageId: 'missing',
           data: {
             location: 'after',
@@ -411,7 +683,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 19,
         },
         {
-          type: 'StaticBlock',
           messageId: 'missing',
           data: {
             location: 'before',
@@ -430,7 +701,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          type: 'StaticBlock',
           messageId: 'missing',
           data: {
             location: 'after',
@@ -442,7 +712,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 10,
         },
         {
-          type: 'StaticBlock',
           messageId: 'missing',
           data: {
             location: 'before',
@@ -464,7 +733,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -473,7 +741,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 3,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -489,7 +756,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: {
             location: 'after',
@@ -508,7 +774,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: {
             location: 'before',
@@ -527,7 +792,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: {
             location: 'before',
@@ -546,7 +810,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: {
             location: 'after',
@@ -565,7 +828,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -574,7 +836,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 10,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -590,7 +851,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -599,7 +859,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 18,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -615,7 +874,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'SwitchStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -624,7 +882,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 14,
         },
         {
-          type: 'SwitchStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -635,12 +892,34 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: 'switch (a || { }) { case 0: foo(); }',
+      output: 'switch (a || { }) {case 0: foo();}',
+      options: ['never'],
+      errors: [
+        {
+          messageId: 'extra',
+          data: { location: 'after', token: '{' },
+          line: 1,
+          column: 20,
+          endLine: 1,
+          endColumn: 21,
+        },
+        {
+          messageId: 'extra',
+          data: { location: 'before', token: '}' },
+          line: 1,
+          column: 35,
+          endLine: 1,
+          endColumn: 36,
+        },
+      ],
+    },
+    {
       code: 'while (a) { foo(); }',
       output: 'while (a) {foo();}',
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -649,7 +928,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 13,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -665,7 +943,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -674,7 +951,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 6,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -690,7 +966,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -699,7 +974,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 12,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -715,7 +989,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -724,7 +997,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 20,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -741,7 +1013,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -750,7 +1021,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 20,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -766,7 +1036,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -775,7 +1044,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 7,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -784,7 +1052,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 14,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -793,7 +1060,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 28,
         },
         {
-          type: 'BlockStatement',
           line: 1,
           column: 34,
           messageId: 'extra',
@@ -802,7 +1068,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 35,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -811,7 +1076,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 47,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -827,7 +1091,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -836,7 +1099,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 18,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -852,7 +1114,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -861,7 +1122,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 15,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -878,7 +1138,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -887,7 +1146,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 10,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -903,7 +1161,6 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -912,7 +1169,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 10,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -929,7 +1185,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -946,7 +1201,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -963,7 +1217,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'after', token: '{' },
           line: 1,
@@ -972,7 +1225,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 12,
         },
         {
-          type: 'BlockStatement',
           messageId: 'extra',
           data: { location: 'before', token: '}' },
           line: 1,
@@ -991,7 +1243,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          type: 'StaticBlock',
           messageId: 'extra',
           data: {
             location: 'after',
@@ -1011,7 +1262,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          type: 'StaticBlock',
           messageId: 'extra',
           data: {
             location: 'before',
@@ -1031,7 +1281,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          type: 'StaticBlock',
           messageId: 'extra',
           data: {
             location: 'after',
@@ -1043,7 +1292,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 20,
         },
         {
-          type: 'StaticBlock',
           messageId: 'extra',
           data: {
             location: 'before',
@@ -1063,7 +1311,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          type: 'StaticBlock',
           messageId: 'extra',
           data: {
             location: 'after',
@@ -1075,7 +1322,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 20,
         },
         {
-          type: 'StaticBlock',
           messageId: 'extra',
           data: {
             location: 'before',
@@ -1095,7 +1341,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          type: 'StaticBlock',
           messageId: 'extra',
           data: {
             location: 'after',
@@ -1107,7 +1352,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 20,
         },
         {
-          type: 'StaticBlock',
           messageId: 'extra',
           data: {
             location: 'before',
@@ -1127,7 +1371,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          type: 'StaticBlock',
           messageId: 'extra',
           data: {
             location: 'after',
@@ -1139,7 +1382,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 5,
         },
         {
-          type: 'StaticBlock',
           messageId: 'extra',
           data: {
             location: 'before',

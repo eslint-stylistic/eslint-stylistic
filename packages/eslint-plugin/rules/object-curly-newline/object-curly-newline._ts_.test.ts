@@ -13,15 +13,24 @@ function createValidRule(input: string[], options?: RuleOptions[0]) {
   // add comment for better experience in `vitest` extension
   const code = `${input.join('\n')}// ${JSON.stringify(options) || 'default'}`
 
-  return Object.entries(prefixOfNodes).flatMap(([key, prefix]) =>
-    options
-      ? [
-          { code: `${prefix}${code}`, options: [options] },
-          { code: `${prefix}${code}`, options: [{ [key]: options }] },
-        ]
-      : [
-          { code: `${prefix}${code}` },
-        ],
+  return Object.entries(prefixOfNodes).flatMap(
+    ([key, prefix]) =>
+      options
+        ? [
+            {
+              code: `${prefix}${code}`,
+              options: [options],
+            },
+            {
+              code: `${prefix}${code}`,
+              options: [
+                { [key]: options },
+              ],
+            },
+          ]
+        : [
+            { code: `${prefix}${code}` },
+          ],
   )
 }
 
@@ -33,13 +42,27 @@ function createInvalidRule(input: string[], out: string[], err: TestCaseError<Me
   return Object.entries(prefixOfNodes).flatMap(([key, prefix]) => {
     const errors = err.map(e => ({
       ...e,
-      column: e.line === 1 && typeof e.column === 'number' ? e.column + prefix.length : e.column,
+      column: e.line === 1 && typeof e.column === 'number'
+        ? e.column + prefix.length
+        : e.column,
     }))
 
     return options
       ? [
-          { code: `${prefix}${code}`, output: `${prefix}${output}`, errors, options: [options] },
-          { code: `${prefix}${code}`, output: `${prefix}${output}`, errors, options: [{ [key]: options }] },
+          {
+            code: `${prefix}${code}`,
+            output: `${prefix}${output}`,
+            errors,
+            options: [options],
+          },
+          {
+            code: `${prefix}${code}`,
+            output: `${prefix}${output}`,
+            errors,
+            options: [
+              { [key]: options },
+            ],
+          },
         ]
       : [
           { code: `${prefix}${code}`, output: `${prefix}${output}`, errors },
@@ -273,7 +296,9 @@ run<RuleOptions, MessageIds>({
       code: $`
         enum Foo { A, B }
       `,
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: $`
@@ -282,7 +307,9 @@ run<RuleOptions, MessageIds>({
           B,
         }
       `,
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: $`
@@ -290,7 +317,9 @@ run<RuleOptions, MessageIds>({
           A, B
         }
       `,
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
     },
     {
       code: $`
@@ -299,7 +328,9 @@ run<RuleOptions, MessageIds>({
           B,
         }
       `,
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
     },
     {
       code: $`
@@ -307,7 +338,9 @@ run<RuleOptions, MessageIds>({
           A, B
         }
       `,
-      options: [{ consistent: true }],
+      options: [
+        { consistent: true },
+      ],
     },
     {
       code: $`
@@ -316,7 +349,9 @@ run<RuleOptions, MessageIds>({
           B,
         }
       `,
-      options: [{ consistent: true }],
+      options: [
+        { consistent: true },
+      ],
     },
     {
       code: $`
@@ -324,7 +359,9 @@ run<RuleOptions, MessageIds>({
           A, B
         }
       `,
-      options: [{ multiline: true, minProperties: 2 }],
+      options: [
+        { multiline: true, minProperties: 2 },
+      ],
     },
     {
       code: $`
@@ -333,7 +370,9 @@ run<RuleOptions, MessageIds>({
           B,
         }
       `,
-      options: [{ multiline: true, minProperties: 2 }],
+      options: [
+        { multiline: true, minProperties: 2 },
+      ],
     },
     {
       code: $`
@@ -341,7 +380,9 @@ run<RuleOptions, MessageIds>({
           A, B
         }
       `,
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
     },
     {
       code: $`
@@ -350,7 +391,9 @@ run<RuleOptions, MessageIds>({
           B,
         }
       `,
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
     },
     {
       code: $`
@@ -359,7 +402,9 @@ run<RuleOptions, MessageIds>({
           B,
         }
       `,
-      options: [{ minProperties: 2, consistent: true }],
+      options: [
+        { minProperties: 2, consistent: true },
+      ],
     },
     {
       code: $`
@@ -368,7 +413,9 @@ run<RuleOptions, MessageIds>({
           B,
         }
       `,
-      options: [{ multiline: true, minProperties: 2, consistent: true }],
+      options: [
+        { multiline: true, minProperties: 2, consistent: true },
+      ],
     },
   ],
   invalid: [
@@ -933,7 +980,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       output: 'enum Foo {A,B}',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 10, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -950,7 +999,9 @@ run<RuleOptions, MessageIds>({
           B
         }
       `,
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 10, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 4, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -965,7 +1016,9 @@ run<RuleOptions, MessageIds>({
         A,B
         }
       `,
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 10, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 1, column: 14, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -982,7 +1035,9 @@ run<RuleOptions, MessageIds>({
           B
         }
       `,
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 10, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 4, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -996,7 +1051,9 @@ run<RuleOptions, MessageIds>({
           A,B}
       `,
       output: 'enum Foo {A,B}',
-      options: [{ consistent: true }],
+      options: [
+        { consistent: true },
+      ],
       errors: [
         { line: 1, column: 10, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
       ],
@@ -1010,7 +1067,9 @@ run<RuleOptions, MessageIds>({
         A,B
         }
       `,
-      options: [{ multiline: true, minProperties: 2, consistent: true }],
+      options: [
+        { multiline: true, minProperties: 2, consistent: true },
+      ],
       errors: [
         { line: 1, column: 10, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 1, column: 14, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1027,7 +1086,9 @@ run<RuleOptions, MessageIds>({
           B
         }
       `,
-      options: [{ multiline: true, minProperties: 2, consistent: true }],
+      options: [
+        { multiline: true, minProperties: 2, consistent: true },
+      ],
       errors: [
         { line: 1, column: 10, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 4, messageId: 'expectedLinebreakBeforeClosingBrace' },

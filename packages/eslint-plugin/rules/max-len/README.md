@@ -1,6 +1,4 @@
 ---
-title: max-len
-rule_type: layout
 related_rules:
   - complexity
   - max-depth
@@ -28,7 +26,7 @@ This rule can have up to two numbers as positional arguments (for `code` and `ta
 - `"code"` (default `80`) enforces a maximum line length
 - `"tabWidth"` (default `4`) specifies the character width for tab characters
 - `"comments"` enforces a maximum line length for comments; defaults to value of `code`
-- `"ignorePattern"` ignores lines matching a regular expression; can only match a single line and need to be double escaped when written in YAML or JSON
+- `"ignorePattern"` ignores lines matching a pattern; can only match a single line, needs to be double escaped when written in YAML or JSON and must be a `string` that can be passed to the `RegExp` constructor.
 - `"ignoreComments": true` ignores all trailing comments and comments on their own line
 - `"ignoreTrailingComments": true` ignores only trailing comments
 - `"ignoreUrls": true` ignores lines that contain a URL
@@ -199,6 +197,10 @@ var longRegExpLiteral = /this is a really really really really really long regul
 
 ### ignorePattern
 
+> [!NOTE]
+>
+> This option must be a `string` that can be passed to the `RegExp` constructor.
+
 Examples of **correct** code for this rule with the `ignorePattern` option:
 
 ::: correct
@@ -213,3 +215,15 @@ var dep = require('really/really/really/really/really/really/really/really/long/
 ```
 
 :::
+
+## Autofix limitations
+
+`max-len` reports lines that exceed the configured limit, but it does not wrap them automatically. Some autofixable layout rules can remove line breaks or increase indentation. As a result, running `eslint --fix` may leave or introduce `max-len` violations.
+
+ESLint does not coordinate a rule's fixes with the configured limit of `max-len`. Therefore, the output of `--fix` is not guaranteed to satisfy this rule.
+
+### Ways to avoid this
+
+- Use a dedicated formatter such as [Prettier](https://prettier.io/), [dprint](https://dprint.dev/), or [oxfmt](https://oxc.rs/) for layout, and disable overlapping autofixable layout rules. Formatters generally treat line width as a wrapping preference rather than a hard limit, so you may still need to relax or disable `max-len`.
+- If you keep ESLint layout fixers enabled, choose compatible rule options and a suitable `max-len` limit, then manually resolve any remaining violations.
+- Use options such as [`ignoreComments`](#ignorecomments), [`ignoreStrings`](#ignorestrings), [`ignoreUrls`](#ignoreurls), or [`ignorePattern`](#ignorepattern) when specific kinds of long lines are acceptable.
