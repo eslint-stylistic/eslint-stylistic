@@ -367,6 +367,9 @@ export default createRule<RuleOptions, MessageIds>({
               },
             ],
           },
+          offsetMultilineExpressions: {
+            type: 'boolean',
+          },
           ignoredNodes: {
             type: 'array',
             items: {
@@ -431,6 +434,7 @@ export default createRule<RuleOptions, MessageIds>({
         ImportDeclaration: 1,
         flatTernaryExpressions: false,
         offsetTernaryExpressions: false,
+        offsetMultilineExpressions: false,
         ignoredNodes: [],
         ignoreComments: false,
         tabLength: 4,

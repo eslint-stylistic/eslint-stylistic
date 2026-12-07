@@ -104,6 +104,7 @@ This rule has an object option:
   - `CallExpression`: Aligns with `offsetTernaryExpressions` by default.
   - `AwaitExpression`: Aligns with `offsetTernaryExpressions` by default.
   - `NewExpression`: Aligns with `offsetTernaryExpressions` by default.
+- `"offsetMultilineExpressions": true` (`false` by default) requires indentation for multiline nodes in the "list" (e.g. ArrayExpression, ObjectExpression, CallExpression parameter, and more).
 - `"assignmentOperator"` (default: 1) enforces indentation level for the assignment operator and value in variable/type declarations and assignment expressions when they are on different lines than the left side of the assignment (e.g. variable name). This can also be set to `"off"` to disable the checking.
 - `"ignoreComments"` (default: false) can be used when comments do not need to be aligned with nodes on the previous or next line.
 - `"tabLength"` (default: 4) when using tabbed indentation, the indentation used to calculate the insertion value of the template string
@@ -1204,6 +1205,68 @@ enum Bar {
   A
     = 1,
 }
+```
+
+:::
+
+### offsetMultilineExpressions
+
+For some historical reasons, if the first item in a list spread across multiple lines, the whole list's indentation could break. Like this:
+
+::: correct
+
+```js
+/* eslint @stylistic/indent: ["error", 2] */
+
+const arr = [{
+  foo: 1
+},
+2,
+3,
+]
+
+const obj = {foo() {
+
+},
+bar: 1,
+baz,
+}
+
+console.log('hello'
+  + 'world',
+'!!!'
+)
+```
+
+:::
+
+After v5.3.0, We added the `offsetMultilineExpressions` option to fix this while keeping old behavior possible.
+
+When enabled, the rule automatically fixes the indentation to look like this:
+
+::: correct
+
+```js
+/* eslint @stylistic/indent: ["error", 2, { "offsetMultilineExpressions": true }] */
+
+const arr = [{
+    foo: 1
+  },
+  2,
+  3,
+]
+
+const obj = {foo() {
+
+  },
+  bar: 1,
+  baz,
+}
+
+console.log('hello'
+  + 'world',
+  '!!!'
+)
 ```
 
 :::

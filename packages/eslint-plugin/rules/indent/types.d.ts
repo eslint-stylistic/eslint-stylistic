@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: d1ILFfRVYuHFYeadDamFYBWeX2L5zK3mjfWu10bMpww */
+/* @checksum: ym7qq3F4i_WjFSaxgM3w7-eet4ujf3iywT5QjLWxzVU */
 
 export type IndentSchema0 = 'tab' | number
 
@@ -44,6 +44,7 @@ export interface IndentSchema1 {
       AwaitExpression?: boolean
       NewExpression?: boolean
     }
+  offsetMultilineExpressions?: boolean
   ignoredNodes?: string[]
   ignoreComments?: boolean
   tabLength?: number
