@@ -1,22 +1,7 @@
-import { basename, dirname } from 'node:path'
 import { env } from 'node:process'
 import { codecovRollupPlugin } from '@codecov/rollup-plugin'
-import { globSync } from 'tinyglobby'
 import { defineConfig } from 'tsdown'
 import pkg from './package.json' with { type: 'json' }
-
-const rulesEntry = globSync(
-  'rules/**/*.ts',
-  {
-    onlyFiles: true,
-    ignore: [
-      'rules/index.ts',
-      '**/*._*_.ts',
-      '**/*.d.ts',
-      '**/*.test.ts',
-    ],
-  },
-)
 
 export default defineConfig([
   {
@@ -39,38 +24,15 @@ export default defineConfig([
         './rule-options': {
           types: './dist/dts/rule-options.d.ts',
         },
-        './rules/*': './dist/rules/*',
       }),
     },
     deps: {
       onlyBundle: [
-        // https://github.com/eslint-stylistic/eslint-stylistic/pull/838
-        '@typescript-eslint/utils',
         'escape-string-regexp',
       ],
     },
     outputOptions: {
       comments: false,
-      codeSplitting: {
-        groups: [
-          {
-            name: 'vendor',
-            test: /node_modules/,
-          },
-          {
-            name: 'utils',
-            test: /shared\/utils/,
-          },
-          ...rulesEntry.map(file => ({
-            name: `rules/${basename(dirname(file))}`,
-            test: new RegExp(`rules[\\/]${basename(dirname(file))}[\\/]`),
-          })),
-          {
-            name: 'configs',
-            test: /configs/,
-          },
-        ],
-      },
     },
     plugins: [
       codecovRollupPlugin({

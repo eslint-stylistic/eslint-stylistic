@@ -1,7 +1,17 @@
+import type picomatchType from 'picomatch'
 import type { MessageIds, RuleOptions } from './types'
-import picomatch from 'picomatch'
+import { createRequire } from 'node:module'
 import { getElementType, isDOMComponent } from '#utils/ast/jsx'
 import { createRule } from '#utils/create-rule'
+
+let _picomatch: typeof picomatchType | undefined
+function getPicomatch(): typeof picomatchType {
+  if (!_picomatch) {
+    const req = createRequire(import.meta.url)
+    _picomatch = req('picomatch') as typeof picomatchType
+  }
+  return _picomatch
+}
 
 function testDigit(char: string) {
   const charCode = char.charCodeAt(0)
@@ -100,10 +110,12 @@ export default createRule<RuleOptions, MessageIds>({
     } = configuration!
 
     // pre-compile ignore glob patterns, avoid re-compiling on each JSXOpeningElement
-    const isMatchIgnore = picomatch(ignore, { noglobstar: true })
+    const isMatchIgnore = ignore.length > 0
+      ? getPicomatch()(ignore, { noglobstar: true })
+      : null
 
     function ignoreCheck(name: string) {
-      return isMatchIgnore(name) || ignore.includes(name)
+      return isMatchIgnore !== null && (isMatchIgnore(name) || ignore.includes(name))
     }
 
     return {

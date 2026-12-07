@@ -25,8 +25,7 @@
     },
     "./rule-options": {
       "types": "./dist/dts/rule-options.d.ts"
-    },
-    "./rules/*": "./dist/rules/*"
+    }
   },
   "types": "./dist/dts/index.d.ts",
   "files": [
@@ -60,7 +59,6 @@
     "picomatch": "catalog:prod"
   },
   "inlinedDependencies": {
-    "@typescript-eslint/utils": "8.74.0",
     "escape-string-regexp": "5.0.0"
   }
 }
