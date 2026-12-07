@@ -1,7 +1,8 @@
-import type { EcmaVersion, Tree } from '#types'
+import type { EcmaVersion, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions, ValueWithIgnore } from './types'
 import { AST_NODE_TYPES, getNextLocation, isCommaToken } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex, lowerBoundToken } from '#utils/token-index'
 
 type Extract<T> = T extends Record<any, any> ? T : never
 type Option = RuleOptions[0]
@@ -15,6 +16,8 @@ const OPTION_VALUE_SCHEME = [
   'never',
   'only-multiline',
 ]
+
+const CLOSE_BRACES = new Set(['}', ']', ')', '>'])
 
 type TargetASTNode =
   | Tree.ArrayExpression
@@ -151,163 +154,63 @@ export default createRule<RuleOptions, MessageIds>({
       && context.filename?.endsWith('.tsx')
 
     const sourceCode = context.sourceCode
-    const closeBraces = ['}', ']', ')', '>']
-
-    interface VerifyInfo {
-      /** A node to check. */
-      node: TargetASTNode
-      /** The last item of the node. */
-      lastItem: ItemASTNode | null
-    }
-
-    const predicate: Record<ValueWithIgnore, (info: VerifyInfo) => void> = {
-      'always': forceTrailingComma,
-      'always-multiline': forceTrailingCommaIfMultiline,
-      'only-multiline': allowTrailingCommaIfMultiline,
-      'never': forbidTrailingComma,
-      // https://github.com/typescript-eslint/typescript-eslint/issues/7220
-      'ignore': () => {},
-    }
+    const sourceText = sourceCode.text
+    const tokenIndex = getTokenIndex(sourceCode)
+    const allTokens = tokenIndex.tokens
 
     function last<T>(nodes: T[] | undefined): T | null {
-      if (!nodes)
+      if (!nodes || nodes.length === 0)
         return null
       return nodes[nodes.length - 1] ?? null
     }
 
     /**
-     * Gets the trailing comma token of the given node.
-     * If the trailing comma does not exist, this returns the token which is
-     * the insertion point of the trailing comma token.
-     * @param info The information to verify.
-     * @returns The trailing comma token or the insertion point.
+     * Gets the index in `allTokens` of the trailing comma token (or insertion point token), or -1.
      */
-    function getTrailingToken(info: VerifyInfo) {
-      switch (info.node.type) {
-        case 'ObjectExpression':
-        case 'ArrayExpression':
-        case 'CallExpression':
-        case 'NewExpression':
-        case 'ImportExpression':
-          return sourceCode.getLastToken(info.node, 1)
-        default: {
-          const lastItem = info.lastItem
-          if (!lastItem)
-            return null
-          const nextToken = sourceCode.getTokenAfter(lastItem)!
-
-          if (isCommaToken(nextToken))
-            return nextToken
-
-          return sourceCode.getLastToken(lastItem)
-        }
-      }
-    }
-
-    /**
-     * Checks whether or not a given node is multiline.
-     * This rule handles a given node as multiline when the closing parenthesis
-     * and the last element are not on the same line.
-     * @param info The information to verify.
-     * @returns `true` if the node is multiline.
-     */
-    function isMultiline(info: VerifyInfo) {
-      const lastItem = info.lastItem
-
-      if (!lastItem)
-        return false
-      const penultimateToken = getTrailingToken(info)
-      if (!penultimateToken)
-        return false
-      const lastToken = sourceCode.getTokenAfter(penultimateToken)
-      if (!lastToken)
-        return false
-
-      return lastToken.loc.end.line !== penultimateToken.loc.end.line
-    }
-
-    /**
-     * Checks whether or not a trailing comma is allowed in a given node.
-     * If the `lastItem` is `RestElement` or `RestProperty`, it disallows trailing commas.
-     * @param lastItem The node of the last element in the given node.
-     * @returns `true` if a trailing comma is allowed.
-     */
-    function isTrailingCommaAllowed(lastItem: ItemASTNode) {
-      return lastItem.type !== 'RestElement'
-    }
-
-    /**
-     * Reports a trailing comma if it exists.
-     * @param info The information to verify.
-     */
-    function forbidTrailingComma(info: VerifyInfo): void {
-      /**
-       * We allow tailing comma in TSTypeParameterDeclaration in TSX,
-       * because it's used to differentiate JSX tags from generics.
-       *
-       * https://github.com/microsoft/TypeScript/issues/15713#issuecomment-499474386
-       * https://github.com/eslint-stylistic/eslint-stylistic/issues/35
-       */
-      if (isTSX && info.node.type === AST_NODE_TYPES.TSTypeParameterDeclaration && info.node.params.length === 1)
-        return
-
-      const lastItem = info.lastItem
-
-      if (!lastItem)
-        return
-
-      const trailingToken = getTrailingToken(info)
-
-      if (trailingToken && isCommaToken(trailingToken)) {
-        context.report({
-          node: lastItem,
-          loc: trailingToken.loc,
-          messageId: 'unexpected',
-          * fix(fixer) {
-            yield fixer.remove(trailingToken)
-
-            /**
-             * Extend the range of the fix to include surrounding tokens to ensure
-             * that the element after which the comma is removed stays _last_.
-             * This intentionally makes conflicts in fix ranges with rules that may be
-             * adding or removing elements in the same autofix pass.
-             * https://github.com/eslint/eslint/issues/15660
-             */
-            yield fixer.insertTextBefore(sourceCode.getTokenBefore(trailingToken)!, '')
-            yield fixer.insertTextAfter(sourceCode.getTokenAfter(trailingToken)!, '')
-          },
-        })
-      }
-    }
-
-    /**
-     * Reports the last element of a given node if it does not have a trailing
-     * comma.
-     *
-     * If a given node is `ArrayPattern` which has `RestElement`, the trailing
-     * comma is disallowed, so report if it exists.
-     * @param info The information to verify.
-     */
-    function forceTrailingComma(info: VerifyInfo): void {
-      const lastItem = info.lastItem
-
-      if (!lastItem)
-        return
-
-      if (!isTrailingCommaAllowed(lastItem)) {
-        forbidTrailingComma(info)
-        return
+    function getTrailingTokenIndex(node: TargetASTNode, lastItem: ItemASTNode): number {
+      const t = node.type
+      if (
+        t === 'ObjectExpression'
+        || t === 'ArrayExpression'
+        || t === 'CallExpression'
+        || t === 'NewExpression'
+        || t === 'ImportExpression'
+      ) {
+        let idx = lowerBoundToken(allTokens, node.range[1]) - 1
+        while (idx >= 0 && allTokens[idx].range[1] > node.range[1])
+          idx--
+        idx -= 1
+        return idx >= 0 && allTokens[idx].range[0] >= node.range[0]
+          ? idx
+          : -1
       }
 
-      const trailingToken = getTrailingToken(info)
+      const nextIdx = lowerBoundToken(allTokens, lastItem.range[1])
+      if (nextIdx < allTokens.length && isCommaToken(allTokens[nextIdx]))
+        return nextIdx
 
-      if (!trailingToken || trailingToken.value === ',')
-        return
+      let lastIdx = nextIdx - 1
+      while (lastIdx >= 0 && allTokens[lastIdx].range[1] > lastItem.range[1])
+        lastIdx--
+      return lastIdx >= 0 && allTokens[lastIdx].range[0] >= lastItem.range[0]
+        ? lastIdx
+        : -1
+    }
 
-      const nextToken = sourceCode.getTokenAfter(trailingToken)
-      if (!nextToken || !closeBraces.includes(nextToken.value))
-        return
+    function reportUnexpected(lastItem: ItemASTNode, trailingToken: Token, trailingIdx: number): void {
+      context.report({
+        node: lastItem,
+        loc: trailingToken.loc,
+        messageId: 'unexpected',
+        * fix(fixer) {
+          yield fixer.remove(trailingToken)
+          yield fixer.insertTextBefore(allTokens[trailingIdx - 1], '')
+          yield fixer.insertTextAfter(allTokens[trailingIdx + 1], '')
+        },
+      })
+    }
 
+    function reportMissing(lastItem: ItemASTNode, trailingToken: Token, nextToken: Token): void {
       context.report({
         node: lastItem,
         loc: {
@@ -317,170 +220,168 @@ export default createRule<RuleOptions, MessageIds>({
         messageId: 'missing',
         * fix(fixer) {
           yield fixer.insertTextAfter(trailingToken, ',')
-
-          /**
-           * Extend the range of the fix to include surrounding tokens to ensure
-           * that the element after which the comma is inserted stays _last_.
-           * This intentionally makes conflicts in fix ranges with rules that may be
-           * adding or removing elements in the same autofix pass.
-           * https://github.com/eslint/eslint/issues/15660
-           */
           yield fixer.insertTextBefore(trailingToken, '')
-          yield fixer.insertTextAfter(sourceCode.getTokenAfter(trailingToken)!, '')
+          yield fixer.insertTextAfter(nextToken, '')
         },
       })
     }
 
-    /**
-     * Only if a given node is not multiline, reports the last element of a given node
-     * when it does not have a trailing comma.
-     * Otherwise, reports a trailing comma if it exists.
-     * @param info The information to verify.
-     */
-    function allowTrailingCommaIfMultiline(info: VerifyInfo) {
-      if (!isMultiline(info))
-        forbidTrailingComma(info)
+    function forbidTrailingComma(node: TargetASTNode, lastItem: ItemASTNode | null): void {
+      if (!lastItem)
+        return
+
+      if (isTSX && node.type === AST_NODE_TYPES.TSTypeParameterDeclaration && node.params.length === 1)
+        return
+
+      // Fast path: if no `,` exists between `lastItem.range[1]` and `node.range[1]`,
+      // there cannot be a trailing comma.
+      const commaPos = sourceText.indexOf(',', lastItem.range[1])
+      if (commaPos === -1 || commaPos >= node.range[1])
+        return
+
+      const trailingIdx = getTrailingTokenIndex(node, lastItem)
+      if (trailingIdx >= 0 && isCommaToken(allTokens[trailingIdx]))
+        reportUnexpected(lastItem, allTokens[trailingIdx], trailingIdx)
     }
 
-    /**
-     * If a given node is multiline, reports the last element of a given node
-     * when it does not have a trailing comma.
-     * Otherwise, reports a trailing comma if it exists.
-     * @param info The information to verify.
-     */
-    function forceTrailingCommaIfMultiline(info: VerifyInfo) {
-      if (isMultiline(info))
-        forceTrailingComma(info)
-      else
-        forbidTrailingComma(info)
+    function forceTrailingComma(node: TargetASTNode, lastItem: ItemASTNode | null): void {
+      if (!lastItem)
+        return
+
+      if (lastItem.type === 'RestElement') {
+        forbidTrailingComma(node, lastItem)
+        return
+      }
+
+      const trailingIdx = getTrailingTokenIndex(node, lastItem)
+      if (trailingIdx < 0)
+        return
+
+      const trailingToken = allTokens[trailingIdx]
+      if (trailingToken.value === ',')
+        return
+
+      const nextToken = allTokens[trailingIdx + 1]
+      if (!nextToken || !CLOSE_BRACES.has(nextToken.value))
+        return
+
+      reportMissing(lastItem, trailingToken, nextToken)
     }
+
+    function allowTrailingCommaIfMultiline(node: TargetASTNode, lastItem: ItemASTNode | null): void {
+      if (!lastItem)
+        return
+
+      // Single-line node is never multiline -> forbid trailing comma
+      if (node.loc.start.line === node.loc.end.line) {
+        forbidTrailingComma(node, lastItem)
+        return
+      }
+
+      const trailingIdx = getTrailingTokenIndex(node, lastItem)
+      if (trailingIdx < 0)
+        return
+
+      const trailingToken = allTokens[trailingIdx]
+      const nextToken = allTokens[trailingIdx + 1]
+      if (nextToken && nextToken.loc.end.line !== trailingToken.loc.end.line)
+        return
+
+      if (isTSX && node.type === AST_NODE_TYPES.TSTypeParameterDeclaration && node.params.length === 1)
+        return
+
+      if (isCommaToken(trailingToken))
+        reportUnexpected(lastItem, trailingToken, trailingIdx)
+    }
+
+    function forceTrailingCommaIfMultiline(node: TargetASTNode, lastItem: ItemASTNode | null): void {
+      if (!lastItem)
+        return
+
+      // Fast path: single-line node is never multiline -> forbid trailing comma
+      if (node.loc.start.line === node.loc.end.line) {
+        forbidTrailingComma(node, lastItem)
+        return
+      }
+
+      const trailingIdx = getTrailingTokenIndex(node, lastItem)
+      if (trailingIdx < 0)
+        return
+
+      const trailingToken = allTokens[trailingIdx]
+      const nextToken = allTokens[trailingIdx + 1]
+      const multiline = !!nextToken && nextToken.loc.end.line !== trailingToken.loc.end.line
+
+      if (multiline) {
+        if (lastItem.type === 'RestElement') {
+          if (isCommaToken(trailingToken))
+            reportUnexpected(lastItem, trailingToken, trailingIdx)
+          return
+        }
+        if (trailingToken.value !== ',' && nextToken && CLOSE_BRACES.has(nextToken.value))
+          reportMissing(lastItem, trailingToken, nextToken)
+      }
+      else {
+        if (isTSX && node.type === AST_NODE_TYPES.TSTypeParameterDeclaration && node.params.length === 1)
+          return
+        if (isCommaToken(trailingToken))
+          reportUnexpected(lastItem, trailingToken, trailingIdx)
+      }
+    }
+
+    const predicate: Record<ValueWithIgnore, (node: TargetASTNode, lastItem: ItemASTNode | null) => void> = {
+      'always': forceTrailingComma,
+      'always-multiline': forceTrailingCommaIfMultiline,
+      'only-multiline': allowTrailingCommaIfMultiline,
+      'never': forbidTrailingComma,
+      'ignore': () => {},
+    }
+
+    const checkObjects = predicate[normalizedOptions.objects]
+    const checkArrays = predicate[normalizedOptions.arrays]
+    const checkImports = predicate[normalizedOptions.imports]
+    const checkExports = predicate[normalizedOptions.exports]
+    const checkFunctions = predicate[normalizedOptions.functions]
+    const checkImportAttributes = predicate[normalizedOptions.importAttributes]
+    const checkDynamicImports = predicate[normalizedOptions.dynamicImports]
+    const checkEnums = predicate[normalizedOptions.enums]
+    const checkGenerics = predicate[normalizedOptions.generics]
+    const checkTuples = predicate[normalizedOptions.tuples]
 
     return {
-      ObjectExpression: (node) => {
-        predicate[normalizedOptions.objects]({
-          node,
-          lastItem: last(node.properties),
-        })
-      },
-      ObjectPattern: (node) => {
-        predicate[normalizedOptions.objects]({
-          node,
-          lastItem: last(node.properties),
-        })
-      },
-      ArrayExpression: (node) => {
-        predicate[normalizedOptions.arrays]({
-          node,
-          lastItem: last(node.elements),
-        })
-      },
-      ArrayPattern: (node) => {
-        predicate[normalizedOptions.arrays]({
-          node,
-          lastItem: last(node.elements),
-        })
-      },
+      ObjectExpression: node => checkObjects(node, last(node.properties)),
+      ObjectPattern: node => checkObjects(node, last(node.properties)),
+      ArrayExpression: node => checkArrays(node, last(node.elements)),
+      ArrayPattern: node => checkArrays(node, last(node.elements)),
       ImportDeclaration: (node) => {
         const lastSpecifier = last(node.specifiers)
-        if (lastSpecifier?.type === 'ImportSpecifier') {
-          predicate[normalizedOptions.imports]({
-            node,
-            lastItem: lastSpecifier,
-          })
-        }
-        predicate[normalizedOptions.importAttributes]({
-          node,
-          lastItem: last(node.attributes),
-        })
+        if (lastSpecifier?.type === 'ImportSpecifier')
+          checkImports(node, lastSpecifier)
+        if (node.attributes?.length)
+          checkImportAttributes(node, last(node.attributes))
       },
       ExportNamedDeclaration: (node) => {
-        predicate[normalizedOptions.exports]({
-          node,
-          lastItem: last(node.specifiers),
-        })
-        predicate[normalizedOptions.importAttributes]({
-          node,
-          lastItem: last(node.attributes),
-        })
+        if (node.specifiers.length)
+          checkExports(node, last(node.specifiers))
+        if (node.attributes?.length)
+          checkImportAttributes(node, last(node.attributes))
       },
       ExportAllDeclaration: (node) => {
-        predicate[normalizedOptions.importAttributes]({
-          node,
-          lastItem: last(node.attributes),
-        })
+        if (node.attributes?.length)
+          checkImportAttributes(node, last(node.attributes))
       },
-      FunctionDeclaration: (node) => {
-        predicate[normalizedOptions.functions]({
-          node,
-          lastItem: last(node.params),
-        })
-      },
-      FunctionExpression: (node) => {
-        predicate[normalizedOptions.functions]({
-          node,
-          lastItem: last(node.params),
-        })
-      },
-      ArrowFunctionExpression: (node) => {
-        predicate[normalizedOptions.functions]({
-          node,
-          lastItem: last(node.params),
-        })
-      },
-      CallExpression: (node) => {
-        predicate[normalizedOptions.functions]({
-          node,
-          lastItem: last(node.arguments),
-        })
-      },
-      NewExpression: (node) => {
-        predicate[normalizedOptions.functions]({
-          node,
-          lastItem: last(node.arguments),
-        })
-      },
-      ImportExpression: (node) => {
-        predicate[normalizedOptions.dynamicImports]({
-          node,
-          lastItem: node.options ?? node.source,
-        })
-      },
-      TSEnumDeclaration(node) {
-        predicate[normalizedOptions.enums]({
-          node,
-          lastItem: last(node.body?.members ?? node.members),
-        })
-      },
-      TSTypeParameterDeclaration(node) {
-        predicate[normalizedOptions.generics]({
-          node,
-          lastItem: last(node.params),
-        })
-      },
-      TSTypeParameterInstantiation(node) {
-        predicate.never({
-          node,
-          lastItem: last(node.params),
-        })
-      },
-      TSTupleType(node) {
-        predicate[normalizedOptions.tuples]({
-          node,
-          lastItem: last(node.elementTypes),
-        })
-      },
-      TSDeclareFunction(node) {
-        predicate[normalizedOptions.functions]({
-          node,
-          lastItem: last(node.params),
-        })
-      },
-      TSFunctionType(node) {
-        predicate[normalizedOptions.functions]({
-          node,
-          lastItem: last(node.params),
-        })
-      },
+      FunctionDeclaration: node => checkFunctions(node, last(node.params)),
+      FunctionExpression: node => checkFunctions(node, last(node.params)),
+      ArrowFunctionExpression: node => checkFunctions(node, last(node.params)),
+      CallExpression: node => checkFunctions(node, last(node.arguments)),
+      NewExpression: node => checkFunctions(node, last(node.arguments)),
+      ImportExpression: node => checkDynamicImports(node, node.options ?? node.source),
+      TSEnumDeclaration: node => checkEnums(node, last(node.body?.members ?? node.members)),
+      TSTypeParameterDeclaration: node => checkGenerics(node, last(node.params)),
+      TSTypeParameterInstantiation: node => forbidTrailingComma(node, last(node.params)),
+      TSTupleType: node => checkTuples(node, last(node.elementTypes)),
+      TSDeclareFunction: node => checkFunctions(node, last(node.params)),
+      TSFunctionType: node => checkFunctions(node, last(node.params)),
     }
   },
 })

@@ -2,6 +2,7 @@ import type { Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { isDecimalIntegerNumericToken, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex } from '#utils/token-index'
 
 type SupportedNode = Tree.MemberExpression | Tree.MetaProperty | Tree.TSQualifiedName | Tree.TSImportType | Tree.JSXMemberExpression
 
@@ -29,6 +30,7 @@ export default createRule<RuleOptions, MessageIds>({
     const onObject = config === 'object'
 
     const sourceCode = context.sourceCode
+    const tokenIndex = getTokenIndex(sourceCode)
 
     function getProperty(node: SupportedNode) {
       if (node.type === 'TSImportType')
@@ -42,18 +44,21 @@ export default createRule<RuleOptions, MessageIds>({
 
     /** Reports if the dot between object and property is on the correct location. */
     function checkDotLocation(node: SupportedNode) {
+      if (node.loc.start.line === node.loc.end.line)
+        return
+
       const property = getProperty(node)
       if (!property)
         return
 
-      const dotToken = sourceCode.getTokenBefore(property)
+      const dotToken = tokenIndex.getTokenBefore(property)
 
       if (!dotToken)
         return
 
       if (onObject) {
         // `obj` expression can be parenthesized, but those paren tokens are not a part of the `obj` node.
-        const tokenBeforeDot = sourceCode.getTokenBefore(dotToken)
+        const tokenBeforeDot = tokenIndex.getTokenBefore(dotToken)
 
         if (tokenBeforeDot && !isTokenOnSameLine(tokenBeforeDot, dotToken)) {
           context.report({

@@ -2,8 +2,7 @@ import type { ASTNode, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { AST_NODE_TYPES, AST_TOKEN_TYPES, isNotOpeningParenToken } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
-
-const UNIONS = ['|', '&']
+import { getTokenIndex, lowerBoundToken } from '#utils/token-index'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'space-infix-ops',
@@ -50,6 +49,8 @@ export default createRule<RuleOptions, MessageIds>({
     const ignoredOperators = new Set(ignoreOperators)
 
     const sourceCode = context.sourceCode
+    const tokenIndex = getTokenIndex(sourceCode)
+    const allTokens = tokenIndex.tokens
 
     function report(node: ASTNode, operator: Token): void {
       context.report({
@@ -60,8 +61,8 @@ export default createRule<RuleOptions, MessageIds>({
           operator: operator.value,
         },
         fix(fixer) {
-          const previousToken = sourceCode.getTokenBefore(operator)
-          const afterToken = sourceCode.getTokenAfter(operator)
+          const previousToken = tokenIndex.getTokenBefore(operator)
+          const afterToken = tokenIndex.getTokenAfter(operator)
           let fixString = ''
 
           if (operator.range[0] - previousToken!.range[1] === 0)
@@ -86,11 +87,16 @@ export default createRule<RuleOptions, MessageIds>({
      * @private
      */
     function getFirstNonSpacedToken(left: ASTNode, right: ASTNode, op: string) {
-      const operator = sourceCode.getFirstTokenBetween(left, right, token => token.value === op)!
-      const prev = sourceCode.getTokenBefore(operator)!
-      const next = sourceCode.getTokenAfter(operator)!
+      const end = right.range[0]
+      let idx = lowerBoundToken(allTokens, left.range[1])
+      while (idx < allTokens.length && allTokens[idx].range[1] <= end && allTokens[idx].value !== op)
+        idx++
 
-      if (!sourceCode.isSpaceBetween(prev, operator) || !sourceCode.isSpaceBetween(operator, next))
+      const operator = allTokens[idx]
+      const prev = allTokens[idx - 1]
+      const next = allTokens[idx + 1]
+
+      if (!tokenIndex.isSpaceBetween(prev, operator) || !tokenIndex.isSpaceBetween(operator, next))
         return operator
       return null
     }
@@ -132,7 +138,8 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     function isSpaceChar(token: Token): boolean {
-      return token.type === AST_TOKEN_TYPES.Punctuator && /^[=?:]$/.test(token.value)
+      const val = token.value
+      return token.type === AST_TOKEN_TYPES.Punctuator && (val === '=' || val === '?' || val === ':')
     }
 
     function checkAndReportAssignmentSpace(
@@ -143,21 +150,21 @@ export default createRule<RuleOptions, MessageIds>({
       if (!rightNode || !leftNode)
         return
 
-      const operator = sourceCode.getFirstTokenBetween(
-        leftNode,
-        rightNode,
-        isSpaceChar,
-      )!
+      const end = rightNode.range[0]
+      let idx = tokenIndex.lowerBound(leftNode.range[1])
+      while (idx < allTokens.length && allTokens[idx].range[1] <= end && !isSpaceChar(allTokens[idx]))
+        idx++
 
-      if (ignoredOperators.has(operator.value))
+      const operator = allTokens[idx]
+      if (!operator || ignoredOperators.has(operator.value))
         return
 
-      const prev = sourceCode.getTokenBefore(operator)!
-      const next = sourceCode.getTokenAfter(operator)!
+      const prev = allTokens[idx - 1]
+      const next = allTokens[idx + 1]
 
       if (
-        !sourceCode.isSpaceBetween(prev, operator)
-        || !sourceCode.isSpaceBetween(operator, next)
+        !tokenIndex.isSpaceBetween(prev, operator)
+        || !tokenIndex.isSpaceBetween(operator, next)
       ) {
         report(node, operator)
       }
@@ -172,7 +179,7 @@ export default createRule<RuleOptions, MessageIds>({
     ): void {
       const leftNode
         = node.optional && !node.typeAnnotation
-          ? sourceCode.getTokenAfter(node.key)
+          ? tokenIndex.getTokenAfter(node.key)
           : node.typeAnnotation ?? node.key
 
       checkAndReportAssignmentSpace(node, leftNode, node.value)
@@ -185,35 +192,37 @@ export default createRule<RuleOptions, MessageIds>({
     function checkTSBinary(
       typeAnnotation: Tree.TSIntersectionType | Tree.TSUnionType,
     ): void {
+      if (ignoreTypes)
+        return
+
       const types = typeAnnotation.types
+      for (let i = 0; i < types.length; i++) {
+        const type = types[i]
+        let opIdx = tokenIndex.lowerBound(type.range[0]) - 1
+        if (type.type === AST_NODE_TYPES.TSFunctionType) {
+          while (opIdx >= 0 && !isNotOpeningParenToken(allTokens[opIdx]))
+            opIdx--
+        }
 
-      types.forEach((type) => {
-        const skipFunctionParenthesis
-          = type.type === AST_NODE_TYPES.TSFunctionType
-            ? isNotOpeningParenToken
-            : 0
-        const operator = sourceCode.getTokenBefore(
-          type,
-          skipFunctionParenthesis,
-        )
-
-        if (
-          !ignoreTypes
-          && operator != null
-          && UNIONS.includes(operator.value)
-          && !ignoredOperators.has(operator.value)
-        ) {
-          const prev = sourceCode.getTokenBefore(operator)
-          const next = sourceCode.getTokenAfter(operator)
-
+        if (opIdx >= 0) {
+          const operator = allTokens[opIdx]
+          const val = operator.value
           if (
-            !sourceCode.isSpaceBetween!(prev!, operator)
-            || !sourceCode.isSpaceBetween!(operator, next!)
+            (val === '|' || val === '&')
+            && !ignoredOperators.has(val)
           ) {
-            report(typeAnnotation, operator)
+            const prev = allTokens[opIdx - 1]
+            const next = allTokens[opIdx + 1]
+
+            if (
+              !tokenIndex.isSpaceBetween(prev, operator)
+              || !tokenIndex.isSpaceBetween(operator, next)
+            ) {
+              report(typeAnnotation, operator)
+            }
           }
         }
-      })
+      }
     }
 
     return {

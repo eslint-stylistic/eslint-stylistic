@@ -131,6 +131,8 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create(context, [nodes, options]) {
     const sourceCode = context.sourceCode
+    if (!sourceCode.text.includes('('))
+      return {}
 
     const tokensToIgnore = new WeakSet()
     const ALL_NODES = nodes !== 'functions'
@@ -313,7 +315,16 @@ export default createRule<RuleOptions, MessageIds>({
      * @private
      */
     function ruleApplies(node: ASTNode) {
-      if (node.type === 'JSXElement' || node.type === 'JSXFragment') {
+      if (!ALL_NODES) {
+        const t = node.type
+        return t === 'FunctionExpression'
+          || t === 'ArrowFunctionExpression'
+          || t === 'TSAsExpression'
+          || t === 'TSSatisfiesExpression'
+          || t === 'TSTypeAssertion'
+      }
+
+      if (IGNORE_JSX && (node.type === 'JSXElement' || node.type === 'JSXFragment')) {
         switch (IGNORE_JSX) {
           // Exclude this JSX element from linting
           case 'all':
@@ -335,19 +346,13 @@ export default createRule<RuleOptions, MessageIds>({
         }
       }
 
-      if (node.type === 'SequenceExpression' && IGNORE_SEQUENCE_EXPRESSIONS)
+      if (IGNORE_SEQUENCE_EXPRESSIONS && node.type === 'SequenceExpression')
         return false
 
-      if (isImmediateFunctionPrototypeMethodCall(node) && IGNORE_FUNCTION_PROTOTYPE_METHODS)
+      if (IGNORE_FUNCTION_PROTOTYPE_METHODS && isImmediateFunctionPrototypeMethodCall(node))
         return false
 
-      if (node.type === 'FunctionExpression' || node.type === 'ArrowFunctionExpression')
-        return true
-
-      if (isTypeAssertion(node))
-        return true
-
-      return ALL_NODES
+      return true
     }
 
     /**
@@ -1456,21 +1461,31 @@ export default createRule<RuleOptions, MessageIds>({
       },
     }
 
+    if (!sourceCode.text.includes('for')) {
+      delete baseListeners.ForStatement
+      delete baseListeners['ForStatement > *.init:exit']
+    }
+
+    if (!options?.ignoredNodes?.length)
+      return baseListeners
+
     const listeners: Record<string, (node: ASTNode) => void> = {}
     const ignoreNodes = new Set<ASTNode>()
-    const listenerCallQueue: {
-      node: ASTNode
-      listener: RuleFunction<ASTNode>
-    }[] = []
+    const queuedListeners: RuleFunction<ASTNode>[] = []
+    const queuedNodes: ASTNode[] = []
 
     for (const key in baseListeners) {
-      listeners[key] = node => listenerCallQueue.push({ node, listener: baseListeners[key]! as RuleFunction<ASTNode> })
+      const fn = baseListeners[key]! as RuleFunction<ASTNode>
+      listeners[key] = (node) => {
+        queuedNodes.push(node)
+        queuedListeners.push(fn)
+      }
     }
 
     return {
       ...listeners,
 
-      ...options?.ignoredNodes?.reduce(
+      ...options.ignoredNodes.reduce(
         (listener, selector) =>
           Object.assign(listener, {
             [selector]: (node: ASTNode) => ignoreNodes.add(node),
@@ -1479,14 +1494,11 @@ export default createRule<RuleOptions, MessageIds>({
       ),
 
       'Program:exit': function () {
-        for (let i = 0; i < listenerCallQueue.length; i++) {
-          const {
-            node,
-            listener,
-          } = listenerCallQueue[i]
-
-          if (!ignoreNodes.has(node))
-            listener(node)
+        const hasIgnored = ignoreNodes.size > 0
+        for (let i = 0, len = queuedNodes.length; i < len; i++) {
+          const node = queuedNodes[i]
+          if (!hasIgnored || !ignoreNodes.has(node))
+            queuedListeners[i](node)
         }
       },
     }

@@ -8,13 +8,13 @@ import type { MessageIds, RuleOptions } from './types'
 import {
   isCommaToken,
   isNotClosingParenToken,
-  isNotCommaToken,
   isNotOpeningParenToken,
   isOpeningBracketToken,
   isTokenOnSameLine,
   LINEBREAK_MATCHER,
 } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex, lowerBoundToken } from '#utils/token-index'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'comma-style',
@@ -51,6 +51,8 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create(context, [style, options]) {
     const sourceCode = context.sourceCode
+    const tokenIndex = getTokenIndex(sourceCode)
+    const allTokens = tokenIndex.tokens
     const exceptions = (options?.exceptions ?? {}) as Record<NodeTypes, boolean>
 
     /**
@@ -142,108 +144,142 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
-     * Extracts the comma tokens from the node and its items.
-     * @param node The node to extract the comma tokens from.
-     * @param items The child nodes.
-     * @private
-     */
-    function extractCommaTokens(node: NodeType, items: (ASTNode | null)[]): Token[] {
-      if (items.length === 0) {
-        // If there are no items, return an empty array.
-        return []
-      }
-      const definedItems = items.filter((item): item is ASTNode => Boolean(item))
-      if (definedItems.length === 0) {
-        // If no items are defined, it returns all the commas in the node.
-        // e.g. [,,,]
-        return sourceCode.getTokens(node).filter(isCommaToken)
-      }
-
-      const commaTokens: Token[] = []
-
-      const firstItem = definedItems[0]
-
-      // Extracts all commas before the first item
-      let prevToken = sourceCode.getTokenBefore(firstItem)
-      while (prevToken && node.range[0] <= prevToken.range[0]) {
-        if (isCommaToken(prevToken)) {
-          commaTokens.unshift(prevToken)
-        }
-        else if (isNotOpeningParenToken(prevToken)) {
-          break
-        }
-        prevToken = sourceCode.getTokenBefore(prevToken)
-      }
-
-      // Extracts all commas between the items
-      let prevItem: ASTNode | null = null
-      for (const item of definedItems) {
-        if (prevItem) {
-          commaTokens.push(
-            ...sourceCode.getTokensBetween(prevItem, item)
-              .filter(isCommaToken),
-          )
-        }
-        const tokenLastItem = sourceCode.getLastToken(item)
-        if (tokenLastItem && isCommaToken(tokenLastItem)) {
-          // TypeElement such as TSPropertySignature may have a comma at the end of the node.
-          commaTokens.push(tokenLastItem)
-        }
-        prevItem = item
-      }
-
-      // Extracts all commas after the last item
-      let nextToken = sourceCode.getTokenAfter(prevItem!)
-      while (nextToken && nextToken.range[1] <= node.range[1]) {
-        if (isCommaToken(nextToken)) {
-          commaTokens.push(nextToken)
-        }
-        else if (isNotClosingParenToken(nextToken)) {
-          break
-        }
-
-        nextToken = sourceCode.getTokenAfter(nextToken)
-      }
-
-      return commaTokens
-    }
-
-    /**
      * Checks the comma placement with regards to a declaration/property/element
-     * @param node The binary expression node to check
+     * @param node The node to check
      * @param items The child nodes.
      * @private
      */
     function validateComma(node: NodeType, items: (ASTNode | null)[]): void {
-      const commaTokens = extractCommaTokens(node, items)
-      commaTokens.forEach((commaToken) => {
-        const tokenBeforeComma = sourceCode.getTokenBefore(commaToken)!
-        const tokenAfterComma = sourceCode.getTokenAfter(commaToken)!
+      const itemsLen = items.length
+      if (itemsLen === 0)
+        return
+
+      // Fast path: all tokens strictly inside a single-line node are on the same line,
+      // so `isTokenOnSameLine(tokenBeforeComma, commaToken) && isTokenOnSameLine(commaToken, tokenAfterComma)` is always true.
+      if (node.loc.start.line === node.loc.end.line)
+        return
+
+      let firstItem: ASTNode | null = null
+      for (let i = 0; i < itemsLen; i++) {
+        if (items[i]) {
+          firstItem = items[i]
+          break
+        }
+      }
+
+      const commaIndices: number[] = []
+
+      if (!firstItem) {
+        // No items are defined (e.g. [,,,]): collect all commas in the node.
+        const end = node.range[1]
+        for (let i = lowerBoundToken(allTokens, node.range[0]); i < allTokens.length; i++) {
+          const t = allTokens[i]
+          if (t.range[1] > end)
+            break
+          if (isCommaToken(t))
+            commaIndices.push(i)
+        }
+      }
+      else {
+        // Extracts all commas before the first item
+        const nodeStart = node.range[0]
+        const nodeEnd = node.range[1]
+        let prevIdx = lowerBoundToken(allTokens, firstItem.range[0]) - 1
+        let leadingCount = 0
+        while (prevIdx >= 0 && nodeStart <= allTokens[prevIdx].range[0]) {
+          const t = allTokens[prevIdx]
+          if (isCommaToken(t)) {
+            commaIndices.push(prevIdx)
+            leadingCount++
+          }
+          else if (isNotOpeningParenToken(t)) {
+            break
+          }
+          prevIdx--
+        }
+        if (leadingCount > 1) {
+          // Restore source order for leading commas
+          for (let l = 0, r = leadingCount - 1; l < r; l++, r--) {
+            const tmp = commaIndices[l]
+            commaIndices[l] = commaIndices[r]
+            commaIndices[r] = tmp
+          }
+        }
+
+        // Extracts all commas between the items
+        let prevItem: ASTNode | null = null
+        for (let i = 0; i < itemsLen; i++) {
+          const item = items[i]
+          if (!item)
+            continue
+
+          if (prevItem) {
+            const itemStart = item.range[0]
+            for (let k = lowerBoundToken(allTokens, prevItem.range[1]); k < allTokens.length; k++) {
+              const t = allTokens[k]
+              if (t.range[1] > itemStart)
+                break
+              if (isCommaToken(t))
+                commaIndices.push(k)
+            }
+          }
+
+          let lastIdx = lowerBoundToken(allTokens, item.range[1]) - 1
+          while (lastIdx >= 0 && allTokens[lastIdx].range[1] > item.range[1])
+            lastIdx--
+          if (lastIdx >= 0 && allTokens[lastIdx].range[0] >= item.range[0] && isCommaToken(allTokens[lastIdx])) {
+            // TypeElement such as TSPropertySignature may have a comma at the end of the node.
+            commaIndices.push(lastIdx)
+          }
+          prevItem = item
+        }
+
+        // Extracts all commas after the last item
+        let nextIdx = lowerBoundToken(allTokens, prevItem!.range[1])
+        while (nextIdx < allTokens.length && allTokens[nextIdx].range[1] <= nodeEnd) {
+          const t = allTokens[nextIdx]
+          if (isCommaToken(t))
+            commaIndices.push(nextIdx)
+          else if (isNotClosingParenToken(t))
+            break
+          nextIdx++
+        }
+      }
+
+      for (let i = 0; i < commaIndices.length; i++) {
+        const idx = commaIndices[i]
+        const commaToken = allTokens[idx]
+        const tokenBeforeComma = allTokens[idx - 1]
+        const tokenAfterComma = allTokens[idx + 1]
+
+        // Fast path: single-line comma check first
+        if (
+          tokenBeforeComma.loc.end.line === commaToken.loc.start.line
+          && commaToken.loc.end.line === tokenAfterComma.loc.start.line
+        ) {
+          continue
+        }
 
         if (isOpeningBracketToken(tokenBeforeComma)) {
           // Ignore the first comma in an array.
-          return
+          continue
         }
-        if (
-          isCommaToken(tokenBeforeComma)
-          && isOpeningBracketToken(sourceCode.getTokenBefore(tokenBeforeComma, isNotCommaToken)!)
-        ) {
-          // Ignore commas at the beginning of an array.
-          return
+        if (isCommaToken(tokenBeforeComma)) {
+          let k = idx - 2
+          while (k >= 0 && isCommaToken(allTokens[k]))
+            k--
+          if (k >= 0 && isOpeningBracketToken(allTokens[k])) {
+            // Ignore commas at the beginning of an array.
+            continue
+          }
         }
         if (isCommaToken(tokenAfterComma) && !isTokenOnSameLine(commaToken, tokenAfterComma)) {
           // Ignore consecutive commas.
-          return
+          continue
         }
 
-        /**
-         * This works by comparing three token locations:
-         * - tokenBeforeComma is the token before the comma token.
-         * - commaToken is the comma token.
-         * - tokenAfterComma is the token after the comma token.
-         */
         validateCommaItemSpacing(tokenBeforeComma, commaToken, tokenAfterComma)
-      })
+      }
     }
 
     type NodeType =

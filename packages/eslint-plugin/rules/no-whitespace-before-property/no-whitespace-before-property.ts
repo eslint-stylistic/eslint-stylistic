@@ -3,6 +3,7 @@ import type { MessageIds, RuleOptions } from './types'
 import { isDecimalInteger, isOpeningBracketToken, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 import { safeReplaceTextBetween } from '#utils/fix'
+import { getTokenIndex } from '#utils/token-index'
 
 type SupportedNode = Tree.MemberExpression | Tree.TSIndexedAccessType | Tree.TSQualifiedName | Tree.TSImportType
 
@@ -21,6 +22,7 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create(context) {
     const sourceCode = context.sourceCode
+    const tokenIndex = getTokenIndex(sourceCode)
 
     function reportError(descriptor: {
       node: SupportedNode
@@ -56,19 +58,29 @@ export default createRule<RuleOptions, MessageIds>({
         if (!isTokenOnSameLine(node.object, node.property))
           return
 
+        // Fast path: 99% of member expressions have no whitespace between object and property
+        const gap = node.property.range[0] - node.object.range[1]
+        if (!node.optional) {
+          if (gap === 1)
+            return
+        }
+        else if (!node.computed && gap === 2) {
+          return
+        }
+
         let rightToken: Token
         let leftToken: Token
 
         if (node.computed) {
-          rightToken = sourceCode.getTokenBefore(node.property, isOpeningBracketToken)!
-          leftToken = sourceCode.getTokenBefore(rightToken, node.optional ? 1 : 0)!
+          rightToken = tokenIndex.getTokenBeforeMatching(node.property, isOpeningBracketToken)!
+          leftToken = tokenIndex.getTokenBefore(rightToken, node.optional ? 1 : 0)!
         }
         else {
-          rightToken = sourceCode.getFirstToken(node.property)!
-          leftToken = sourceCode.getTokenBefore(rightToken, 1)!
+          rightToken = tokenIndex.getFirstToken(node.property)!
+          leftToken = tokenIndex.getTokenBefore(rightToken, 1)!
         }
 
-        if (!sourceCode.isSpaceBetween(leftToken, rightToken))
+        if (!tokenIndex.isSpaceBetween(leftToken, rightToken))
           return
 
         let replacementText = ''
@@ -89,10 +101,13 @@ export default createRule<RuleOptions, MessageIds>({
         })
       },
       TSIndexedAccessType(node) {
-        const rightToken = sourceCode.getTokenBefore(node.indexType, isOpeningBracketToken)!
-        const leftToken = sourceCode.getTokenBefore(rightToken)!
+        if (node.indexType.range[0] - node.objectType.range[1] === 1)
+          return
 
-        if (!sourceCode.isSpaceBetween(leftToken, rightToken))
+        const rightToken = tokenIndex.getTokenBeforeMatching(node.indexType, isOpeningBracketToken)!
+        const leftToken = tokenIndex.getTokenBefore(rightToken)!
+
+        if (!tokenIndex.isSpaceBetween(leftToken, rightToken))
           return
 
         reportError({
@@ -103,10 +118,13 @@ export default createRule<RuleOptions, MessageIds>({
         })
       },
       TSQualifiedName(node) {
+        if (node.right.range[0] - node.left.range[1] === 1)
+          return
+
         const leftToken = node.left
         const rightToken = node.right
 
-        if (!sourceCode.isSpaceBetween(leftToken, rightToken))
+        if (!tokenIndex.isSpaceBetween(leftToken, rightToken))
           return
 
         reportError({
@@ -122,9 +140,9 @@ export default createRule<RuleOptions, MessageIds>({
           return
 
         const rightToken = node.qualifier
-        const leftToken = sourceCode.getTokenBefore(rightToken, 1)!
+        const leftToken = tokenIndex.getTokenBefore(rightToken, 1)!
 
-        if (!sourceCode.isSpaceBetween(leftToken, rightToken))
+        if (!tokenIndex.isSpaceBetween(leftToken, rightToken))
           return
 
         reportError({

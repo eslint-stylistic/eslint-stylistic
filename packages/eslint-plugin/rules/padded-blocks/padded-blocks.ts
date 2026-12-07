@@ -7,6 +7,7 @@ import type { ASTNode, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex } from '#utils/token-index'
 
 const OPTION_ENUMS = ['always', 'never', 'start', 'end']
 
@@ -75,82 +76,27 @@ export default createRule<RuleOptions, MessageIds>({
       : typeOptions!
 
     const sourceCode = context.sourceCode
+    const tokenIndex = getTokenIndex(sourceCode)
 
-    /**
-     * Gets the open brace token from a given node.
-     * @param node A BlockStatement or SwitchStatement node from which to get the open brace.
-     * @returns The token of the open brace.
-     */
     function getOpenBrace(node: Tree.BlockStatement | Tree.StaticBlock | Tree.SwitchStatement | Tree.ClassBody): Token {
       if (node.type === 'SwitchStatement')
-        return sourceCode.getTokenBefore(node.cases[0])!
+        return tokenIndex.getTokenBefore(node.cases[0])!
 
       if (node.type === 'StaticBlock')
-        return sourceCode.getFirstToken(node, { skip: 1 })! // skip the `static` token
+        return tokenIndex.getFirstToken(node, 1)!
 
       // `BlockStatement` or `ClassBody`
-      return sourceCode.getFirstToken(node)!
+      return tokenIndex.getFirstToken(node)!
     }
 
-    /**
-     * Checks if the given parameter is a comment node
-     * @param node An AST node or token
-     * @returns True if node is a comment
-     */
     function isComment(node: ASTNode | Token) {
       return node.type === 'Line' || node.type === 'Block'
     }
 
-    /**
-     * Checks if there is padding between two tokens
-     * @param first The first token
-     * @param second The second token
-     * @returns True if there is at least a line between the tokens
-     */
     function isPaddingBetweenTokens(first: Token, second: Token) {
       return second.loc.start.line - first.loc.end.line >= 2
     }
 
-    /**
-     * Checks if the given token has a blank line after it.
-     * @param token The token to check.
-     * @returns Whether or not the token is followed by a blank line.
-     */
-    function getFirstBlockToken(token: Token) {
-      let prev
-      let first = token
-
-      do {
-        prev = first
-        first = sourceCode.getTokenAfter(first, { includeComments: true })!
-      } while (isComment(first) && isTokenOnSameLine(prev, first))
-
-      return first
-    }
-
-    /**
-     * Checks if the given token is preceded by a blank line.
-     * @param token The token to check
-     * @returns Whether or not the token is preceded by a blank line
-     */
-    function getLastBlockToken(token: Token) {
-      let last = token
-      let next
-
-      do {
-        next = last
-        last = sourceCode.getTokenBefore(last, { includeComments: true })!
-      } while (isComment(last) && isTokenOnSameLine(last, next))
-
-      return last
-    }
-
-    /**
-     * Checks if a node should be padded, according to the rule config.
-     * @param node The AST node to check.
-     * @throws {Error} (Unreachable)
-     * @returns True if the node should be padded, false otherwise.
-     */
     function requirePaddingFor(node: ASTNode) {
       switch (node.type) {
         case 'BlockStatement':
@@ -165,17 +111,29 @@ export default createRule<RuleOptions, MessageIds>({
       }
     }
 
-    /**
-     * Checks the given BlockStatement node to be padded if the block is not empty.
-     * @param node The AST node of a BlockStatement.
-     */
     function checkPadding(node: Tree.BlockStatement | Tree.SwitchStatement | Tree.ClassBody) {
       const openBrace = getOpenBrace(node)
-      const firstBlockToken = getFirstBlockToken(openBrace)
-      const tokenBeforeFirst = sourceCode.getTokenBefore(firstBlockToken, { includeComments: true })!
-      const closeBrace = sourceCode.getLastToken(node)!
-      const lastBlockToken = getLastBlockToken(closeBrace)
-      const tokenAfterLast = sourceCode.getTokenAfter(lastBlockToken, { includeComments: true })!
+      const all = tokenIndex.tokensAndComments
+
+      let firstIdx = tokenIndex.lowerBoundAll(openBrace.range[0])
+      let prevIdx: number
+      do {
+        prevIdx = firstIdx
+        firstIdx++
+      } while (isComment(all[firstIdx]) && all[prevIdx].loc.end.line === all[firstIdx].loc.start.line)
+      const firstBlockToken = all[firstIdx]
+      const tokenBeforeFirst = all[firstIdx - 1]
+
+      const closeBrace = tokenIndex.getLastToken(node)!
+      let lastIdx = tokenIndex.lowerBoundAll(closeBrace.range[0])
+      let nextIdx: number
+      do {
+        nextIdx = lastIdx
+        lastIdx--
+      } while (isComment(all[lastIdx]) && all[lastIdx].loc.end.line === all[nextIdx].loc.start.line)
+      const lastBlockToken = all[lastIdx]
+      const tokenAfterLast = all[lastIdx + 1]
+
       const blockHasTopPadding = isPaddingBetweenTokens(tokenBeforeFirst, firstBlockToken)
       const blockHasBottomPadding = isPaddingBetweenTokens(lastBlockToken, tokenAfterLast)
 

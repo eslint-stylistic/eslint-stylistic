@@ -136,6 +136,10 @@ function createNeverStylePattern(markers: string[]) {
 
 type Style = 'block' | 'line'
 
+let lastSpacedCommentStyle: unknown
+let lastSpacedCommentConfig: unknown
+let lastSpacedCommentRules: { [key in Style]: StyleRuleRegExp } | undefined
+
 interface StyleRuleRegExp {
   beginRegex: RegExp
   endRegex: RegExp
@@ -227,6 +231,9 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create(context, [style, config = {}]) {
     const sourceCode = context.sourceCode
+    const comments = sourceCode.getAllComments()
+    if (comments.length === 0)
+      return {}
 
     const requireSpace = style !== 'never'
 
@@ -237,27 +244,36 @@ export default createRule<RuleOptions, MessageIds>({
      */
     const balanced = config.block && config.block.balanced
 
-    const styleRules = ['block', 'line'].reduce((rule, type: string) => {
-      const nodeType = type as Style
-      const markers = parseMarkersOption(config[nodeType] && config[nodeType]?.markers || config.markers || [])
-      const exceptions = config[nodeType] && config[nodeType]?.exceptions || config.exceptions || []
-      const endNeverPattern = '[ \t]+$'
+    let styleRules: { [key in Style]: StyleRuleRegExp }
+    if (lastSpacedCommentStyle === style && lastSpacedCommentConfig === config && lastSpacedCommentRules) {
+      styleRules = lastSpacedCommentRules
+    }
+    else {
+      styleRules = ['block', 'line'].reduce((rule, type: string) => {
+        const nodeType = type as Style
+        const markers = parseMarkersOption(config[nodeType] && config[nodeType]?.markers || config.markers || [])
+        const exceptions = config[nodeType] && config[nodeType]?.exceptions || config.exceptions || []
+        const endNeverPattern = '[ \t]+$'
 
-      // Create RegExp object for valid patterns.
-      rule[nodeType] = {
-        beginRegex: requireSpace
-          ? createAlwaysStylePattern(markers, exceptions)
-          : createNeverStylePattern(markers),
-        endRegex: balanced && requireSpace
-          ? new RegExp(`${createExceptionsPattern(exceptions)}$`, 'u')
-          : new RegExp(endNeverPattern, 'u'),
-        hasExceptions: exceptions.length > 0,
-        captureMarker: new RegExp(`^(${markers.map(escape).join('|')})`, 'u'),
-        markers: new Set(markers),
-      }
+        // Create RegExp object for valid patterns.
+        rule[nodeType] = {
+          beginRegex: requireSpace
+            ? createAlwaysStylePattern(markers, exceptions)
+            : createNeverStylePattern(markers),
+          endRegex: balanced && requireSpace
+            ? new RegExp(`${createExceptionsPattern(exceptions)}$`, 'u')
+            : new RegExp(endNeverPattern, 'u'),
+          hasExceptions: exceptions.length > 0,
+          captureMarker: new RegExp(`^(${markers.map(escape).join('|')})`, 'u'),
+          markers: new Set(markers),
+        }
 
-      return rule
-    }, {} as { [key in Style]: StyleRuleRegExp; })
+        return rule
+      }, {} as { [key in Style]: StyleRuleRegExp })
+      lastSpacedCommentStyle = style
+      lastSpacedCommentConfig = config
+      lastSpacedCommentRules = styleRules
+    }
 
     /**
      * Reports a beginning spacing error with an appropriate message.
@@ -338,7 +354,6 @@ export default createRule<RuleOptions, MessageIds>({
         return
 
       const beginMatch = rule.beginRegex.exec(node.value)
-      const endMatch = rule.endRegex.exec(node.value)
 
       // Checks.
       if (requireSpace) {
@@ -354,7 +369,7 @@ export default createRule<RuleOptions, MessageIds>({
             reportBegin(node, 'expectedSpaceAfter', hasMarker, marker)
         }
 
-        if (balanced && type === 'block' && !endMatch)
+        if (balanced && type === 'block' && !rule.endRegex.exec(node.value))
           reportEnd(node, 'expectedSpaceBefore', null)
       }
       else {
@@ -365,19 +380,21 @@ export default createRule<RuleOptions, MessageIds>({
             reportBegin(node, 'unexpectedSpaceAfterMarker', beginMatch, beginMatch[1])
         }
 
-        if (balanced && type === 'block' && endMatch)
-          reportEnd(node, 'unexpectedSpaceBefore', endMatch)
+        if (balanced && type === 'block') {
+          const endMatch = rule.endRegex.exec(node.value)
+          if (endMatch)
+            reportEnd(node, 'unexpectedSpaceBefore', endMatch)
+        }
       }
     }
 
     return {
       Program() {
-        const comments = sourceCode.getAllComments()
-
-        comments.forEach((comment) => {
+        for (let i = 0; i < comments.length; i++) {
+          const comment = comments[i]
           if (!isHashbangComment(comment))
             checkCommentForSpace(comment)
-        })
+        }
       },
     }
   },

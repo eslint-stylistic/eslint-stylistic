@@ -2,6 +2,7 @@ import type { ASTNode, RuleListener, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { isClosingBracketToken, isOpeningBracketToken, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex, lowerBoundToken } from '#utils/token-index'
 
 type SupportedNode =
   | Tree.Property
@@ -48,6 +49,10 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create(context, [style, options]) {
     const sourceCode = context.sourceCode
+    if (!sourceCode.text.includes('['))
+      return {}
+
+    const tokenIndex = getTokenIndex(sourceCode)
     const propertyNameMustBeSpaced = style === 'always'
     const {
       enforceForClassMembers,
@@ -147,31 +152,34 @@ export default createRule<RuleOptions, MessageIds>({
           return
 
         const property = node[propertyName as ExtractNodeKeys<typeof node>]
+        const all = tokenIndex.tokensAndComments
 
-        const before = sourceCode.getTokenBefore(property, isOpeningBracketToken)!
-        const first = sourceCode.getTokenAfter(before, { includeComments: true })!
-        const after = sourceCode.getTokenAfter(property, isClosingBracketToken)!
-        const last = sourceCode.getTokenBefore(after, { includeComments: true })!
+        const before = tokenIndex.getTokenBeforeMatching(property, isOpeningBracketToken)!
+        const beforeIdx = lowerBoundToken(all, before.range[0])
+        const first = all[beforeIdx + 1]
+        const after = tokenIndex.getTokenAfterMatching(property, isClosingBracketToken)!
+        const afterIdx = lowerBoundToken(all, after.range[0])
+        const last = all[afterIdx - 1]
 
         if (isTokenOnSameLine(before, first)) {
+          const spaced = before.range[1] !== first.range[0]
           if (propertyNameMustBeSpaced) {
-            if (!sourceCode.isSpaceBetween(before, first) && isTokenOnSameLine(before, first))
+            if (!spaced)
               reportRequiredBeginningSpace(node, before)
           }
-          else {
-            if (sourceCode.isSpaceBetween(before, first))
-              reportNoBeginningSpace(node, before, first)
+          else if (spaced) {
+            reportNoBeginningSpace(node, before, first)
           }
         }
 
         if (isTokenOnSameLine(last, after)) {
+          const spaced = last.range[1] !== after.range[0]
           if (propertyNameMustBeSpaced) {
-            if (!sourceCode.isSpaceBetween(last, after) && isTokenOnSameLine(last, after))
+            if (!spaced)
               reportRequiredEndingSpace(node, after)
           }
-          else {
-            if (sourceCode.isSpaceBetween(last, after))
-              reportNoEndingSpace(node, after, last)
+          else if (spaced) {
+            reportNoEndingSpace(node, after, last)
           }
         }
       }

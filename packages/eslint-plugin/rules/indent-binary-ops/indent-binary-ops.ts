@@ -2,6 +2,26 @@ import type { ASTNode, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { ASSIGNMENT_OPERATOR, isKeywordToken } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex, lowerBoundToken } from '#utils/token-index'
+
+const EXCLUDED_KEYWORDS = new Set(['typeof', 'instanceof', 'this'])
+const LINE_END_ADD_INDENT = new Set([
+  ':',
+  '[',
+  '(',
+  '<',
+  ...ASSIGNMENT_OPERATOR,
+])
+const BEFORE_ALL_ADD_INDENT = new Set([
+  '[',
+  '(',
+  '{',
+  '=>',
+  ':',
+  ...ASSIGNMENT_OPERATOR,
+])
+const CLOSING_BRACKETS = new Set([']', ')', '}'])
+const LEADING_WS_RE = /^\s*/
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'indent-binary-ops',
@@ -32,71 +52,65 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create: (context, options) => {
     const { sourceCode } = context
-
-    const indentStr = options[0] === 'tab'
+    const tokenIndex = getTokenIndex(sourceCode)
+    const indentOpt = options[0]
+    const indentStr = indentOpt === 'tab'
       ? '\t'
-      : ' '.repeat(options[0] ?? 2)
+      : ' '.repeat(indentOpt ?? 2)
 
     const indentCache = new Map<number, string>()
     function getIndentOfLine(line: number) {
       if (indentCache.has(line))
         return indentCache.get(line)!
-      return sourceCode.lines[line - 1].match(/^\s*/)?.[0] ?? ''
+      return sourceCode.lines[line - 1].match(LEADING_WS_RE)?.[0] ?? ''
     }
 
     function subtractionIndent(indent: string) {
-      if (options[0] === 'tab') {
+      if (indentOpt === 'tab')
         return indent.slice(1)
-      }
-      return indent.slice(options[0] ?? 2)
+      return indent.slice(indentOpt ?? 2)
     }
 
     function getTargetIndent(indent: string, needAdditionIndent: boolean, needSubtractionIndent: boolean) {
-      if (needAdditionIndent && !needSubtractionIndent) {
+      if (needAdditionIndent && !needSubtractionIndent)
         return indent + indentStr
-      }
-      if (!needAdditionIndent && needSubtractionIndent) {
+      if (!needAdditionIndent && needSubtractionIndent)
         return subtractionIndent(indent)
-      }
       return indent
     }
 
-    function firstTokenOfLine(line: number) {
-      return sourceCode.tokensAndComments.find(token => token.loc.start.line === line)
-    }
-
-    function lastTokenOfLine(line: number) {
-      return [...sourceCode.tokensAndComments].reverse().find(token => token.loc.end.line === line)
-    }
-
     function isGreaterThanCloseBracketOfLine(line: number) {
-      const tokensAndCommentsOfLine = sourceCode.tokensAndComments.filter(token => token.loc.start.line === line)
+      const tokensAndComments = tokenIndex.tokensAndComments
+      const firstOnLine = tokenIndex.getFirstTokensByLine()[line]
+      if (!firstOnLine)
+        return false
 
+      // Start at the first token on or before `line` and scan only tokens starting on `line`
+      let idx = lowerBoundToken(tokensAndComments, firstOnLine.range[0])
       let openBracketCount = 0
       let closeBracketCount = 0
-      for (const token of tokensAndCommentsOfLine) {
-        if (token.value === '(') {
-          openBracketCount++
-        }
-        if (token.value === ')') {
-          closeBracketCount++
+      const len = tokensAndComments.length
+      for (; idx < len; idx++) {
+        const token = tokensAndComments[idx]
+        const startLine = token.loc.start.line
+        if (startLine > line)
+          break
+        if (startLine === line) {
+          if (token.value === '(')
+            openBracketCount++
+          else if (token.value === ')')
+            closeBracketCount++
         }
       }
       return openBracketCount < closeBracketCount
     }
 
-    /**
-     * Determines if a given type token is the keyword for a node's type alias declaration.
-     * @param typeToken The identifier token representing the type keyword.
-     * @param node The AST node to check, typically a descendant of the type alias declaration.
-     * @returns `true` if the type token is the keyword for the node's type alias declaration; otherwise, `false`.
-     */
     function isTypeKeywordOfNode(typeToken: Tree.IdentifierToken, node: ASTNode): boolean {
       while (node.parent) {
         node = node.parent
         if (
           node.type === 'TSTypeAliasDeclaration'
-          && context.sourceCode.getTokenBefore(node.id) === typeToken
+          && tokenIndex.getTokenBefore(node.id) === typeToken
         ) {
           return true
         }
@@ -108,49 +122,42 @@ export default createRule<RuleOptions, MessageIds>({
       if (node.loc.start.line === node.loc.end.line)
         return
 
-      let tokenRight = sourceCode.getFirstToken(right)!
-      let tokenOperator = sourceCode.getTokenBefore(tokenRight)!
+      const allTokens = tokenIndex.tokens
+      const rightIdx = lowerBoundToken(allTokens, right.range[0])
+      let tokenRight = allTokens[rightIdx]
+      let opIdx = rightIdx - 1
+      let tokenOperator = allTokens[opIdx]
       while (tokenOperator.value === '(') {
         tokenRight = tokenOperator
-        tokenOperator = sourceCode.getTokenBefore(tokenRight)!
+        opIdx--
+        tokenOperator = allTokens[opIdx]
         if (tokenOperator.range[0] <= right.parent!.range[0])
           return
       }
-      const tokenBeforeAll = sourceCode.getTokenBefore(node)
-      const tokenLeft = sourceCode.getTokenBefore(tokenOperator)!
+      const tokenLeft = allTokens[opIdx - 1]
 
-      const isMultiline = tokenRight.loc.start.line !== tokenLeft.loc.start.line
-      if (!isMultiline)
+      if (tokenRight.loc.start.line === tokenLeft.loc.start.line)
         return
 
-      // If the first token of the line is a keyword (`if`, `return`, etc),
-      //   or the last token of the line is a opening bracket (`[`, `(`, `<`),
-      //   we bump the indentation level by one.
-      const firstTokenOfLineLeft = firstTokenOfLine(tokenLeft.loc.start.line)
-      const lastTokenOfLineLeft = lastTokenOfLine(tokenLeft.loc.start.line)
-      const hasMoreCloseParensOnLeftLine = lastTokenOfLineLeft?.value === ')' && isGreaterThanCloseBracketOfLine(tokenLeft.loc.start.line)
-      const isMemberChainCloseLine = hasMoreCloseParensOnLeftLine && ['.', '?.'].includes(firstTokenOfLineLeft?.value || '')
+      const tokenBeforeAll = tokenIndex.getTokenBefore(node)
+      const leftLine = tokenLeft.loc.start.line
+      const firstTokenOfLineLeft = tokenIndex.getFirstTokensByLine()[leftLine]
+      const lastTokenOfLineLeft = tokenIndex.getLastTokensByLine()[leftLine]
+      const hasMoreCloseParensOnLeftLine = lastTokenOfLineLeft?.value === ')' && isGreaterThanCloseBracketOfLine(leftLine)
+      const firstLeftVal = firstTokenOfLineLeft?.value || ''
+      const isMemberChainCloseLine = hasMoreCloseParensOnLeftLine && (firstLeftVal === '.' || firstLeftVal === '?.')
+
       const needAdditionIndent = false
-        // First line is a keyword (but exclude `typeof`, `instanceof`, `this`)
-        || (isKeywordToken(firstTokenOfLineLeft) && !['typeof', 'instanceof', 'this'].includes(firstTokenOfLineLeft.value))
-        // First line is a `type` keyword in a type alias declaration
+        || (isKeywordToken(firstTokenOfLineLeft) && !EXCLUDED_KEYWORDS.has(firstTokenOfLineLeft.value))
         || (firstTokenOfLineLeft?.type === 'Identifier' && firstTokenOfLineLeft.value === 'type' && isTypeKeywordOfNode(firstTokenOfLineLeft, node))
-        // End of line is a opening bracket (`[`, `(`),
-        //  or the expression is an assignment
-        || [':', '[', '(', '<'].concat(ASSIGNMENT_OPERATOR).includes(lastTokenOfLineLeft?.value || '')
-        // Before the left token is a opening bracket (`[`, `(`, `{`),
-        //  or the expression is an assignment
-        || (['[', '(', '{', '=>', ':'].concat(ASSIGNMENT_OPERATOR).includes(tokenBeforeAll?.value || '') && firstTokenOfLineLeft?.loc.start.line === tokenBeforeAll?.loc.start.line)
+        || (lastTokenOfLineLeft != null && LINE_END_ADD_INDENT.has(lastTokenOfLineLeft.value))
+        || (tokenBeforeAll != null && BEFORE_ALL_ADD_INDENT.has(tokenBeforeAll.value) && firstTokenOfLineLeft?.loc.start.line === tokenBeforeAll.loc.start.line)
 
-      const needSubtractionIndent = false
-        // End of line is a closing bracket
-        || (
-          hasMoreCloseParensOnLeftLine
-          && ![']', ')', '}'].includes(firstTokenOfLineLeft?.value || '')
-          && !isMemberChainCloseLine
-        )
+      const needSubtractionIndent = hasMoreCloseParensOnLeftLine
+        && !CLOSING_BRACKETS.has(firstLeftVal)
+        && !isMemberChainCloseLine
 
-      const indentLeft = getIndentOfLine(isMemberChainCloseLine ? node.loc.start.line : tokenLeft.loc.start.line)
+      const indentLeft = getIndentOfLine(isMemberChainCloseLine ? node.loc.start.line : leftLine)
       const indentRight = getIndentOfLine(tokenRight.loc.start.line)
       const indentTarget = getTargetIndent(indentLeft, needAdditionIndent, needSubtractionIndent)
 
@@ -170,7 +177,7 @@ export default createRule<RuleOptions, MessageIds>({
           },
           messageId: 'wrongIndentation',
           data: {
-            expected: `${indentTarget.length} ${options[0] === 'tab'
+            expected: `${indentTarget.length} ${indentOpt === 'tab'
               ? 'tab'
               : 'space'}${indentTarget.length === 1
               ? ''
@@ -190,27 +197,22 @@ export default createRule<RuleOptions, MessageIds>({
       }
     }
 
+    function handlerBinary(node: Tree.BinaryExpression | Tree.LogicalExpression) {
+      handler(node, node.right)
+    }
+
+    function handlerType(node: Tree.TSIntersectionType | Tree.TSUnionType) {
+      if (node.loc.start.line === node.loc.end.line || node.types.length <= 1)
+        return
+      for (let i = 0; i < node.types.length; i++)
+        handler(node, node.types[i])
+    }
+
     return {
-      BinaryExpression(node) {
-        handler(node, node.right)
-      },
-      LogicalExpression(node) {
-        handler(node, node.right)
-      },
-      TSUnionType(node) {
-        if (node.types.length > 1) {
-          node.types.forEach((type) => {
-            handler(node, type)
-          })
-        }
-      },
-      TSIntersectionType(node) {
-        if (node.types.length > 1) {
-          node.types.forEach((type) => {
-            handler(node, type)
-          })
-        }
-      },
+      BinaryExpression: handlerBinary,
+      LogicalExpression: handlerBinary,
+      TSIntersectionType: handlerType,
+      TSUnionType: handlerType,
     }
   },
 })

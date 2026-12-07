@@ -5,7 +5,7 @@
 
 import type { Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { isClosingParenToken, isOpeningParenToken, isTokenOnSameLine } from '#utils/ast'
+import { AST_TOKEN_TYPES, isClosingParenToken, isOpeningParenToken } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 export default createRule<RuleOptions, MessageIds>({
@@ -45,220 +45,194 @@ export default createRule<RuleOptions, MessageIds>({
     },
   },
   create(context, [style, { exceptions: exceptionsArrayOptions = [] } = {}]) {
+    const sourceCode = context.sourceCode
+    if (!sourceCode.text.includes('(') && !sourceCode.text.includes(')'))
+      return {}
+
     const ALWAYS = style === 'always'
-    const options = {
-      braceException: false,
-      bracketException: false,
-      parenException: false,
-      empty: false,
-    }
+    const hasExceptions = exceptionsArrayOptions.length > 0
+    const emptyException = hasExceptions && exceptionsArrayOptions.includes('empty')
 
-    let exceptions: { openers: string[], closers: string[] } = {
-      openers: [],
-      closers: [],
-    }
+    const openers: string[] = []
+    const closers: string[] = []
 
-    if (exceptionsArrayOptions.length) {
-      options.braceException = exceptionsArrayOptions.includes('{}')
-      options.bracketException = exceptionsArrayOptions.includes('[]')
-      options.parenException = exceptionsArrayOptions.includes('()')
-      options.empty = exceptionsArrayOptions.includes('empty')
-    }
-
-    /**
-     * Produces an object with the opener and closer exception values
-     * @returns `openers` and `closers` exception values
-     * @private
-     */
-    function getExceptions() {
-      const openers: string[] = []
-      const closers: string[] = []
-
-      if (options.braceException) {
+    if (hasExceptions) {
+      if (exceptionsArrayOptions.includes('{}')) {
         openers.push('{')
         closers.push('}')
       }
-
-      if (options.bracketException) {
+      if (exceptionsArrayOptions.includes('[]')) {
         openers.push('[')
         closers.push(']')
       }
-
-      if (options.parenException) {
+      if (exceptionsArrayOptions.includes('()')) {
         openers.push('(')
         closers.push(')')
       }
-
-      if (options.empty) {
+      if (emptyException) {
         openers.push(')')
         closers.push('(')
       }
-
-      return {
-        openers,
-        closers,
-      }
-    }
-    const sourceCode = context.sourceCode
-
-    /**
-     * Determines if a token is one of the exceptions for the opener paren
-     * @param token The token to check
-     * @returns True if the token is one of the exceptions for the opener paren
-     */
-    function isOpenerException(token: Token) {
-      return exceptions.openers.includes(token.value)
     }
 
-    /**
-     * Determines if a token is one of the exceptions for the closer paren
-     * @param token The token to check
-     * @returns True if the token is one of the exceptions for the closer paren
-     */
-    function isCloserException(token: Token) {
-      return exceptions.closers.includes(token.value)
-    }
-
-    /**
-     * Determines if an opening paren is immediately followed by a required space
-     * @param openingParenToken The paren token
-     * @param tokenAfterOpeningParen The token after it
-     * @returns True if the opening paren is missing a required space
-     */
-    function openerMissingSpace(openingParenToken: Token, tokenAfterOpeningParen: Token) {
-      if (sourceCode.isSpaceBetween(openingParenToken, tokenAfterOpeningParen))
+    function openerMissingSpace(openingParenToken: Token, tokenAfterOpeningParen: Token, hasSpace: boolean) {
+      if (hasSpace)
         return false
 
-      if (!options.empty && isClosingParenToken(tokenAfterOpeningParen))
+      if (!emptyException && isClosingParenToken(tokenAfterOpeningParen))
         return false
 
       if (ALWAYS)
-        return !isOpenerException(tokenAfterOpeningParen)
+        return !openers.includes(tokenAfterOpeningParen.value)
 
-      return isOpenerException(tokenAfterOpeningParen)
+      return openers.includes(tokenAfterOpeningParen.value)
     }
 
-    /**
-     * Determines if an opening paren is immediately followed by a disallowed space
-     * @param openingParenToken The paren token
-     * @param tokenAfterOpeningParen The token after it
-     * @returns True if the opening paren has a disallowed space
-     */
-    function openerRejectsSpace(openingParenToken: Token, tokenAfterOpeningParen: Token) {
-      if (!isTokenOnSameLine(openingParenToken, tokenAfterOpeningParen))
+    function openerRejectsSpace(openingParenToken: Token, tokenAfterOpeningParen: Token, hasSpace: boolean) {
+      if (!hasSpace || openingParenToken.loc.end.line !== tokenAfterOpeningParen.loc.start.line)
         return false
 
       if (tokenAfterOpeningParen.type === 'Line')
         return false
 
-      if (!sourceCode.isSpaceBetween(openingParenToken, tokenAfterOpeningParen))
-        return false
-
       if (ALWAYS)
-        return isOpenerException(tokenAfterOpeningParen)
+        return openers.includes(tokenAfterOpeningParen.value)
 
-      return !isOpenerException(tokenAfterOpeningParen)
+      return !openers.includes(tokenAfterOpeningParen.value)
     }
 
-    /**
-     * Determines if a closing paren is immediately preceded by a required space
-     * @param tokenBeforeClosingParen The token before the paren
-     * @param closingParenToken The paren token
-     * @returns True if the closing paren is missing a required space
-     */
-    function closerMissingSpace(tokenBeforeClosingParen: Token, closingParenToken: Token) {
-      if (sourceCode.isSpaceBetween(tokenBeforeClosingParen, closingParenToken))
+    function closerMissingSpace(tokenBeforeClosingParen: Token, closingParenToken: Token, hasSpace: boolean) {
+      if (hasSpace)
         return false
 
-      if (!options.empty && isOpeningParenToken(tokenBeforeClosingParen))
+      if (!emptyException && isOpeningParenToken(tokenBeforeClosingParen))
         return false
 
       if (ALWAYS)
-        return !isCloserException(tokenBeforeClosingParen)
+        return !closers.includes(tokenBeforeClosingParen.value)
 
-      return isCloserException(tokenBeforeClosingParen)
+      return closers.includes(tokenBeforeClosingParen.value)
     }
 
-    /**
-     * Determines if a closer paren is immediately preceded by a disallowed space
-     * @param tokenBeforeClosingParen The token before the paren
-     * @param closingParenToken The paren token
-     * @returns True if the closing paren has a disallowed space
-     */
-    function closerRejectsSpace(tokenBeforeClosingParen: Token, closingParenToken: Token) {
-      if (!isTokenOnSameLine(tokenBeforeClosingParen, closingParenToken))
-        return false
-
-      if (!sourceCode.isSpaceBetween(tokenBeforeClosingParen, closingParenToken))
+    function closerRejectsSpace(tokenBeforeClosingParen: Token, closingParenToken: Token, hasSpace: boolean) {
+      if (!hasSpace || tokenBeforeClosingParen.loc.end.line !== closingParenToken.loc.start.line)
         return false
 
       if (ALWAYS)
-        return isCloserException(tokenBeforeClosingParen)
+        return closers.includes(tokenBeforeClosingParen.value)
 
-      return !isCloserException(tokenBeforeClosingParen)
+      return !closers.includes(tokenBeforeClosingParen.value)
     }
 
     return {
       Program: function checkParenSpaces(node: Tree.Program) {
-        exceptions = getExceptions()
         const tokens = sourceCode.tokensAndComments
+        const len = tokens.length
 
-        tokens.forEach((token, i) => {
-          const prevToken = tokens[i - 1]
-          const nextToken = tokens[i + 1]
+        // Ultra-fast path for the most common config: ['never'] with no exceptions
+        if (!ALWAYS && !hasExceptions) {
+          for (let i = 0; i < len; i++) {
+            const token = tokens[i]
+            if (token.type !== AST_TOKEN_TYPES.Punctuator)
+              continue
 
-          // if token is not an opening or closing paren token, do nothing
-          if (!isOpeningParenToken(token) && !isClosingParenToken(token))
-            return
-
-          // if token is an opening paren and is not followed by a required space
-          if (token.value === '(' && openerMissingSpace(token, nextToken)) {
-            context.report({
-              node,
-              loc: token.loc,
-              messageId: 'missingOpeningSpace',
-              fix(fixer) {
-                return fixer.insertTextAfter(token, ' ')
-              },
-            })
+            const val = token.value
+            if (val === '(') {
+              const nextToken = tokens[i + 1]
+              if (
+                nextToken
+                && token.range[1] !== nextToken.range[0]
+                && token.loc.end.line === nextToken.loc.start.line
+                && nextToken.type !== AST_TOKEN_TYPES.Line
+              ) {
+                context.report({
+                  node,
+                  loc: { start: token.loc.end, end: nextToken.loc.start },
+                  messageId: 'rejectedOpeningSpace',
+                  fix(fixer) {
+                    return fixer.removeRange([token.range[1], nextToken.range[0]])
+                  },
+                })
+              }
+            }
+            else if (val === ')') {
+              const prevToken = tokens[i - 1]
+              if (
+                prevToken
+                && prevToken.range[1] !== token.range[0]
+                && prevToken.loc.end.line === token.loc.start.line
+              ) {
+                context.report({
+                  node,
+                  loc: { start: prevToken.loc.end, end: token.loc.start },
+                  messageId: 'rejectedClosingSpace',
+                  fix(fixer) {
+                    return fixer.removeRange([prevToken.range[1], token.range[0]])
+                  },
+                })
+              }
+            }
           }
+          return
+        }
 
-          // if token is an opening paren and is followed by a disallowed space
-          if (token.value === '(' && openerRejectsSpace(token, nextToken)) {
-            context.report({
-              node,
-              loc: { start: token.loc.end, end: nextToken.loc.start },
-              messageId: 'rejectedOpeningSpace',
-              fix(fixer) {
-                return fixer.removeRange([token.range[1], nextToken.range[0]])
-              },
-            })
-          }
+        for (let i = 0; i < len; i++) {
+          const token = tokens[i]
+          if (token.type !== AST_TOKEN_TYPES.Punctuator)
+            continue
 
-          // if token is a closing paren and is not preceded by a required space
-          if (token.value === ')' && closerMissingSpace(prevToken, token)) {
-            context.report({
-              node,
-              loc: token.loc,
-              messageId: 'missingClosingSpace',
-              fix(fixer) {
-                return fixer.insertTextBefore(token, ' ')
-              },
-            })
-          }
+          const val = token.value
+          if (val === '(') {
+            const nextToken = tokens[i + 1]
+            const hasSpace = token.range[1] !== nextToken.range[0]
 
-          // if token is a closing paren and is preceded by a disallowed space
-          if (token.value === ')' && closerRejectsSpace(prevToken, token)) {
-            context.report({
-              node,
-              loc: { start: prevToken.loc.end, end: token.loc.start },
-              messageId: 'rejectedClosingSpace',
-              fix(fixer) {
-                return fixer.removeRange([prevToken.range[1], token.range[0]])
-              },
-            })
+            if (openerMissingSpace(token, nextToken, hasSpace)) {
+              context.report({
+                node,
+                loc: token.loc,
+                messageId: 'missingOpeningSpace',
+                fix(fixer) {
+                  return fixer.insertTextAfter(token, ' ')
+                },
+              })
+            }
+            else if (openerRejectsSpace(token, nextToken, hasSpace)) {
+              context.report({
+                node,
+                loc: { start: token.loc.end, end: nextToken.loc.start },
+                messageId: 'rejectedOpeningSpace',
+                fix(fixer) {
+                  return fixer.removeRange([token.range[1], nextToken.range[0]])
+                },
+              })
+            }
           }
-        })
+          else if (val === ')') {
+            const prevToken = tokens[i - 1]
+            const hasSpace = prevToken.range[1] !== token.range[0]
+
+            if (closerMissingSpace(prevToken, token, hasSpace)) {
+              context.report({
+                node,
+                loc: token.loc,
+                messageId: 'missingClosingSpace',
+                fix(fixer) {
+                  return fixer.insertTextBefore(token, ' ')
+                },
+              })
+            }
+            else if (closerRejectsSpace(prevToken, token, hasSpace)) {
+              context.report({
+                node,
+                loc: { start: prevToken.loc.end, end: token.loc.start },
+                messageId: 'rejectedClosingSpace',
+                fix(fixer) {
+                  return fixer.removeRange([prevToken.range[1], token.range[0]])
+                },
+              })
+            }
+          }
+        }
       },
     }
   },

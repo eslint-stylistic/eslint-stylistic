@@ -1,15 +1,21 @@
 import type { ASTNode, JSONSchema, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { AST_NODE_TYPES, AST_TOKEN_TYPES, isKeywordToken, isNotOpeningParenToken, isTokenOnSameLine, isTypeKeyword, KEYWORDS } from '#utils/ast'
+import { AST_NODE_TYPES, AST_TOKEN_TYPES, isKeywordToken, isNotOpeningParenToken, isTypeKeyword, KEYWORDS } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex } from '#utils/token-index'
 
 const PREV_TOKEN = /^[)\]}>]$/u
 const NEXT_TOKEN = /^(?:[([{<~!]|\+\+?|--?)$/u
 const PREV_TOKEN_M = /^[)\]}>*]$/u
 const NEXT_TOKEN_M = /^[{*]$/u
-const TEMPLATE_OPEN_PAREN = /\$\{$/u
-const TEMPLATE_CLOSE_PAREN = /^\}/u
-const CHECK_TYPE = /^(?:JSXElement|RegularExpression|String|Template|PrivateIdentifier)$/u
+
+function isCheckType(type: string): boolean {
+  return type === 'String'
+    || type === 'Template'
+    || type === 'RegularExpression'
+    || type === 'JSXElement'
+    || type === 'PrivateIdentifier'
+}
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'keyword-spacing',
@@ -60,41 +66,26 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create(context, [options]) {
     const sourceCode = context.sourceCode
+    const tokenIndex = getTokenIndex(sourceCode)
+    const tokensToIgnore = new Set<Token>()
 
-    const tokensToIgnore = new WeakSet()
-
-    /**
-     * Checks whether or not a given token is a "Template" token ends with "${".
-     * @param token A token to check.
-     * @returns `true` if the token is a "Template" token ends with "${".
-     */
     function isOpenParenOfTemplate(token: Token) {
-      return token.type === 'Template' && TEMPLATE_OPEN_PAREN.test(token.value)
+      return token.type === 'Template' && token.value.endsWith('${')
     }
 
-    /**
-     * Checks whether or not a given token is a "Template" token starts with "}".
-     * @param token A token to check.
-     * @returns `true` if the token is a "Template" token starts with "}".
-     */
     function isCloseParenOfTemplate(token: Token) {
-      return token.type === 'Template' && TEMPLATE_CLOSE_PAREN.test(token.value)
+      return token.type === 'Template' && token.value.charCodeAt(0) === 125 // '}'
     }
 
-    /**
-     * Reports a given token if there are not space(s) before the token.
-     * @param token A token to report.
-     * @param pattern A pattern of the previous token to check.
-     */
     function expectSpaceBefore(token: Token, pattern: RegExp) {
-      const prevToken = sourceCode.getTokenBefore(token)
+      const prevToken = tokenIndex.getTokenBefore(token)
 
       if (prevToken
-        && (CHECK_TYPE.test(prevToken.type) || pattern.test(prevToken.value))
+        && prevToken.loc.end.line === token.loc.start.line
+        && !tokenIndex.isSpaceBetween(prevToken, token)
+        && (isCheckType(prevToken.type) || pattern.test(prevToken.value))
         && !isOpenParenOfTemplate(prevToken)
-        && !tokensToIgnore.has(prevToken)
-        && isTokenOnSameLine(prevToken, token)
-        && !sourceCode.isSpaceBetween(prevToken, token)) {
+        && (tokensToIgnore.size === 0 || !tokensToIgnore.has(prevToken))) {
         context.report({
           loc: token.loc,
           messageId: 'expectedBefore',
@@ -108,20 +99,15 @@ export default createRule<RuleOptions, MessageIds>({
       }
     }
 
-    /**
-     * Reports a given token if there are space(s) before the token.
-     * @param token A token to report.
-     * @param pattern A pattern of the previous token to check.
-     */
     function unexpectSpaceBefore(token: Token, pattern: RegExp) {
-      const prevToken = sourceCode.getTokenBefore(token, { includeComments: true })
+      const prevToken = tokenIndex.getTokenBeforeWithComments(token)
 
       if (prevToken
-        && (CHECK_TYPE.test(prevToken.type) || pattern.test(prevToken.value))
+        && prevToken.loc.end.line === token.loc.start.line
+        && prevToken.range[1] !== token.range[0]
+        && (isCheckType(prevToken.type) || pattern.test(prevToken.value))
         && !isOpenParenOfTemplate(prevToken)
-        && !tokensToIgnore.has(prevToken)
-        && isTokenOnSameLine(prevToken, token)
-        && sourceCode.isSpaceBetween(prevToken, token)) {
+        && (tokensToIgnore.size === 0 || !tokensToIgnore.has(prevToken))) {
         context.report({
           loc: { start: prevToken.loc.end, end: token.loc.start },
           messageId: 'unexpectedBefore',
@@ -135,20 +121,15 @@ export default createRule<RuleOptions, MessageIds>({
       }
     }
 
-    /**
-     * Reports a given token if there are not space(s) after the token.
-     * @param token A token to report.
-     * @param pattern A pattern of the next token to check.
-     */
     function expectSpaceAfter(token: Token, pattern: RegExp) {
-      const nextToken = sourceCode.getTokenAfter(token)
+      const nextToken = tokenIndex.getTokenAfter(token)
 
       if (nextToken
-        && (CHECK_TYPE.test(nextToken.type) || pattern.test(nextToken.value))
+        && token.loc.end.line === nextToken.loc.start.line
+        && !tokenIndex.isSpaceBetween(token, nextToken)
+        && (isCheckType(nextToken.type) || pattern.test(nextToken.value))
         && !isCloseParenOfTemplate(nextToken)
-        && !tokensToIgnore.has(nextToken)
-        && isTokenOnSameLine(token, nextToken)
-        && !sourceCode.isSpaceBetween(token, nextToken)) {
+        && (tokensToIgnore.size === 0 || !tokensToIgnore.has(nextToken))) {
         context.report({
           loc: token.loc,
           messageId: 'expectedAfter',
@@ -162,20 +143,15 @@ export default createRule<RuleOptions, MessageIds>({
       }
     }
 
-    /**
-     * Reports a given token if there are space(s) after the token.
-     * @param token A token to report.
-     * @param pattern A pattern of the next token to check.
-     */
     function unexpectSpaceAfter(token: Token, pattern: RegExp) {
-      const nextToken = sourceCode.getTokenAfter(token, { includeComments: true })
+      const nextToken = tokenIndex.getTokenAfterWithComments(token)
 
       if (nextToken
-        && (CHECK_TYPE.test(nextToken.type) || pattern.test(nextToken.value))
+        && token.loc.end.line === nextToken.loc.start.line
+        && token.range[1] !== nextToken.range[0]
+        && (isCheckType(nextToken.type) || pattern.test(nextToken.value))
         && !isCloseParenOfTemplate(nextToken)
-        && !tokensToIgnore.has(nextToken)
-        && isTokenOnSameLine(token, nextToken)
-        && sourceCode.isSpaceBetween(token, nextToken)) {
+        && (tokensToIgnore.size === 0 || !tokensToIgnore.has(nextToken))) {
         context.report({
           loc: { start: token.loc.end, end: nextToken.loc.start },
           messageId: 'unexpectedAfter',

@@ -1,8 +1,68 @@
-import type { Tree } from '#types'
+import type { RuleListener, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { tokenize } from 'espree'
-import { ES3_KEYWORDS, isNumericLiteral, isStringLiteral } from '#utils/ast'
+import { ES3_KEYWORDS_SET, getEspree, isNumericLiteral, isStringLiteral } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+
+const SIMPLE_ASCII_IDENT_RE = /^[a-z_$][\w$]*$/i
+const SIMPLE_UINT_RE = /^(?:0|[1-9]\d*)$/
+// None of these characters can appear in a redundant Identifier, Keyword, Null, Boolean, or canonical Numeric key
+// (even `1e+5`/`1e-5` fails `String(+val) === val`).
+const NON_REDUNDANT_CHAR_RE = /[\s\-/:@!?,;*()[\]{}#%^&+=<>|~`'"]/
+
+// Result codes:
+// 0 = not redundant, not keyword
+// 1 = redundant identifier/keyword/null/boolean, not ES3 keyword
+// 2 = redundant identifier/keyword, IS ES3 keyword
+// 3 = redundant canonical numeric literal (redundant only if !skipNumberLiterals)
+const keyClassificationCache = new Map<string, number>()
+
+function classifyKey(rawKey: string): number {
+  if (rawKey.length === 0)
+    return 0
+
+  if (SIMPLE_ASCII_IDENT_RE.test(rawKey)) {
+    return ES3_KEYWORDS_SET.has(rawKey)
+      ? 2
+      : 1
+  }
+
+  if (SIMPLE_UINT_RE.test(rawKey)) {
+    return String(+rawKey) === rawKey
+      ? 3
+      : 0
+  }
+
+  if (NON_REDUNDANT_CHAR_RE.test(rawKey))
+    return 0
+
+  const cached = keyClassificationCache.get(rawKey)
+  if (cached !== undefined)
+    return cached
+
+  let code = 0
+  try {
+    const tokens = getEspree().tokenize(rawKey)
+    if (tokens.length === 1 && tokens[0].start === 0 && tokens[0].end === rawKey.length) {
+      const t = tokens[0]
+      if (t.type === 'Identifier' || t.type === 'Keyword' || t.type === 'Null' || t.type === 'Boolean') {
+        code = ES3_KEYWORDS_SET.has(t.value)
+          ? 2
+          : 1
+      }
+      else if (t.type === 'Numeric' && String(+t.value) === t.value) {
+        code = 3
+      }
+    }
+  }
+  catch {
+    code = 0
+  }
+
+  if (keyClassificationCache.size > 4096)
+    keyClassificationCache.clear()
+  keyClassificationCache.set(rawKey, code)
+  return code
+}
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'quote-props',
@@ -83,66 +143,21 @@ export default createRule<RuleOptions, MessageIds>({
 
     const sourceCode = context.sourceCode
 
-    /**
-     * Checks whether a certain string constitutes an ES3 token
-     * @param tokenStr The string to be checked.
-     * @returns `true` if it is an ES3 token.
-     */
-    function isKeyword(tokenStr: string): boolean {
-      return ES3_KEYWORDS.includes(tokenStr)
-    }
-
-    /**
-     * Checks if an espree-tokenized key has redundant quotes (i.e. whether quotes are unnecessary)
-     * @param rawKey The raw key value from the source
-     * @param tokens The espree-tokenized node key
-     * @param [skipNumberLiterals] Indicates whether number literals should be checked
-     * @returns Whether or not a key has redundant quotes.
-     * @private
-     */
-    function areQuotesRedundant(rawKey: string, tokens: any, skipNumberLiterals: boolean = false): boolean {
-      return tokens.length === 1 && tokens[0].start === 0 && tokens[0].end === rawKey.length
-        && ([
-          'Identifier',
-          'Keyword',
-          'Null',
-          'Boolean',
-        ].includes(tokens[0].type)
-        || (tokens[0].type === 'Numeric' && !skipNumberLiterals && String(+tokens[0].value) === tokens[0].value))
-    }
-
-    /**
-     * Returns a string representation of a property node with quotes removed
-     * @param key Key AST Node, which may or may not be quoted
-     * @returns A replacement string for this property
-     */
     function getUnquotedKey(key: Tree.StringLiteral | Tree.Identifier): string {
       return key.type === 'Identifier'
         ? key.name
         : key.value
     }
 
-    /**
-     * Returns a string representation of a property node with quotes added
-     * @param key Key AST Node, which may or may not be quoted
-     * @returns A replacement string for this property
-     */
     function getQuotedKey(key: Tree.Literal | Tree.Identifier): string {
-      if (isStringLiteral(key)) {
-        // If the key is already a string literal, don't replace the quotes with double quotes.
+      if (isStringLiteral(key))
         return sourceCode.getText(key)
-      }
 
-      // Otherwise, the key is either an identifier or a number literal.
       return `"${key.type === 'Identifier'
         ? key.name
         : key.value}"`
     }
 
-    /**
-     * Ensures that a property's key is quoted only when necessary
-     * @param node Property AST node
-     */
     function checkUnnecessaryQuotes(node: Tree.Property | Tree.ImportAttribute | Tree.TSPropertySignature | Tree.TSEnumMember): void {
       if (node.type === 'Property' && (node.method || node.computed || node.shorthand))
         return
@@ -153,33 +168,25 @@ export default createRule<RuleOptions, MessageIds>({
         ? node.id
         : node.key
       if (key.type === 'Literal' && typeof key.value === 'string') {
-        let tokens
-
-        try {
-          tokens = tokenize(key.value)
-        }
-        catch {
-          return
-        }
-
-        if (tokens.length !== 1)
+        if (!CHECK_UNNECESSARY)
           return
 
-        const isKeywordToken = isKeyword(tokens[0].value)
-
-        if (isKeywordToken && KEYWORDS)
+        const code = classifyKey(key.value)
+        if (code === 0)
+          return
+        if (code === 2 && KEYWORDS)
+          return
+        if (code === 3 && NUMBERS)
           return
 
-        if (CHECK_UNNECESSARY && areQuotesRedundant(key.value, tokens, NUMBERS)) {
-          context.report({
-            node,
-            messageId: 'unnecessarilyQuotedProperty',
-            data: { property: key.value },
-            fix: fixer => fixer.replaceText(key, getUnquotedKey(key as Tree.StringLiteral)),
-          })
-        }
+        context.report({
+          node,
+          messageId: 'unnecessarilyQuotedProperty',
+          data: { property: key.value },
+          fix: fixer => fixer.replaceText(key, getUnquotedKey(key as Tree.StringLiteral)),
+        })
       }
-      else if (KEYWORDS && key.type === 'Identifier' && isKeyword(key.name)) {
+      else if (KEYWORDS && key.type === 'Identifier' && ES3_KEYWORDS_SET.has(key.name)) {
         context.report({
           node,
           messageId: 'unquotedReservedProperty',
@@ -197,10 +204,6 @@ export default createRule<RuleOptions, MessageIds>({
       }
     }
 
-    /**
-     * Ensures that a property's key is quoted
-     * @param node Property AST node
-     */
     function checkOmittedQuotes(node: Tree.Property | Tree.ImportAttribute | Tree.TSPropertySignature | Tree.TSEnumMember): void {
       if (node.type === 'Property' && (node.method || node.computed || node.shorthand))
         return
@@ -221,74 +224,40 @@ export default createRule<RuleOptions, MessageIds>({
       })
     }
 
-    /**
-     * Ensures that an object's keys are consistently quoted, optionally checks for redundancy of quotes
-     * @param properties ObjectLiteralElement AST node
-     * @param checkQuotesRedundancy Whether to check quotes' redundancy
-     */
-    function checkConsistencyForObject(properties: Tree.ObjectLiteralElement[], checkQuotesRedundancy: boolean): void {
-      checkConsistency(
-        properties.filter(
-          (property): property is Tree.ObjectExpressionPropertyNonComputedName | Tree.ObjectExpressionAccessorNonComputedName =>
-            property.type !== 'SpreadElement'
-            // When called from `quote-props._ts_.ts`, it may be a `TypeElement`.
-            // Therefore, we need to check whether the `key` exists.
-            && property.key
-            && !property.method && !property.computed && !property.shorthand,
-        ),
-        checkQuotesRedundancy,
-      )
-    }
-
-    /**
-     * Ensures that an import/export's attribute keys are consistently quoted.
-     * @param attributes Import attribute AST node array
-     */
-    function checkImportAttributes(attributes: Tree.ImportAttribute[] | undefined): void {
-      if (!attributes)
-        return
-      if (MODE === 'consistent')
-        checkConsistency(attributes, false)
-
-      if (MODE === 'consistent-as-needed')
-        checkConsistency(attributes, true)
-    }
-
-    /**
-     * Ensures these property keys are consistently quoted, optionally checks for redundancy of quotes
-     * @param properties Property AST node array
-     * @param checkQuotesRedundancy Whether to check quotes' redundancy
-     */
     function checkConsistency<P extends Tree.PropertyNonComputedName | Tree.ImportAttribute>(
       properties: P[],
       checkQuotesRedundancy: boolean,
+      filterObjectElements: boolean,
     ): void {
+      const len = properties.length
+      if (len === 0)
+        return
+
       const quotedProps: P[] = []
       const unquotedProps: P[] = []
       let keywordKeyName: string | null = null
       let necessaryQuotes = false
 
-      properties.forEach((property) => {
-        const key = property.key
+      for (let i = 0; i < len; i++) {
+        const property = properties[i] as any
+        if (
+          filterObjectElements
+          && (property.type === 'SpreadElement' || !property.key || property.method || property.computed || property.shorthand)
+        ) {
+          continue
+        }
 
+        const key = property.key
         if (key.type === 'Literal' && typeof key.value === 'string') {
           quotedProps.push(property)
 
-          if (checkQuotesRedundancy) {
-            let tokens
-
-            try {
-              tokens = tokenize(key.value)
-            }
-            catch {
+          if (checkQuotesRedundancy && !necessaryQuotes) {
+            const code = classifyKey(key.value)
+            if (code === 0 || (KEYWORDS && code === 2))
               necessaryQuotes = true
-              return
-            }
-
-            necessaryQuotes = necessaryQuotes || !areQuotesRedundant(key.value, tokens) || KEYWORDS && isKeyword(tokens[0].value)
           }
         }
-        else if (KEYWORDS && checkQuotesRedundancy && key.type === 'Identifier' && isKeyword(key.name)) {
+        else if (KEYWORDS && checkQuotesRedundancy && key.type === 'Identifier' && ES3_KEYWORDS_SET.has(key.name)) {
           unquotedProps.push(property)
           necessaryQuotes = true
           keywordKeyName = key.name
@@ -296,108 +265,81 @@ export default createRule<RuleOptions, MessageIds>({
         else {
           unquotedProps.push(property)
         }
-      })
+      }
 
       if (checkQuotesRedundancy && quotedProps.length && !necessaryQuotes) {
-        quotedProps.forEach((property) => {
+        for (let i = 0; i < quotedProps.length; i++) {
+          const property = quotedProps[i]
           const key = property.key as Tree.StringLiteral | Tree.Identifier
           context.report({
             node: property,
             messageId: 'redundantQuoting',
             fix: fixer => fixer.replaceText(key, getUnquotedKey(key)),
           })
-        })
+        }
       }
       else if (unquotedProps.length && keywordKeyName) {
-        unquotedProps.forEach((property) => {
+        for (let i = 0; i < unquotedProps.length; i++) {
+          const property = unquotedProps[i]
           context.report({
             node: property,
             messageId: 'requireQuotesDueToReservedWord',
             data: { property: keywordKeyName },
             fix: fixer => fixer.replaceText(property.key, getQuotedKey(property.key)),
           })
-        })
+        }
       }
       else if (quotedProps.length && unquotedProps.length) {
-        unquotedProps.forEach((property) => {
+        for (let i = 0; i < unquotedProps.length; i++) {
+          const property = unquotedProps[i]
           context.report({
             node: property,
             messageId: 'inconsistentlyQuotedProperty',
             data: { key: (property.key as Tree.Identifier).name || (property.key as Tree.Literal).value },
             fix: fixer => fixer.replaceText(property.key, getQuotedKey(property.key)),
           })
-        })
+        }
       }
     }
 
-    return {
-      Property(node) {
-        if (MODE === 'always' || !MODE)
-          checkOmittedQuotes(node)
+    if (MODE === 'consistent' || MODE === 'consistent-as-needed') {
+      const checkQuotesRedundancy = MODE === 'consistent-as-needed'
+      const checkImportAttributes = (node: Tree.ImportDeclaration | Tree.ExportAllDeclaration | Tree.ExportNamedDeclaration) => {
+        if (node.attributes)
+          checkConsistency(node.attributes, checkQuotesRedundancy, false)
+      }
 
-        if (MODE === 'as-needed')
-          checkUnnecessaryQuotes(node)
-      },
-      ObjectExpression(node) {
-        if (MODE === 'consistent')
-          checkConsistencyForObject(node.properties, false)
-
-        if (MODE === 'consistent-as-needed')
-          checkConsistencyForObject(node.properties, true)
-      },
-      ImportAttribute(node) {
-        if (MODE === 'always' || !MODE)
-          checkOmittedQuotes(node)
-
-        if (MODE === 'as-needed')
-          checkUnnecessaryQuotes(node)
-      },
-      ImportDeclaration(node) {
-        checkImportAttributes(node.attributes)
-      },
-      ExportAllDeclaration(node) {
-        checkImportAttributes(node.attributes)
-      },
-      ExportNamedDeclaration(node) {
-        checkImportAttributes(node.attributes)
-      },
-      TSPropertySignature(node) {
-        if (MODE === 'always' || !MODE)
-          checkOmittedQuotes(node)
-
-        if (MODE === 'as-needed')
-          checkUnnecessaryQuotes(node)
-      },
-      TSEnumMember(node) {
-        if (MODE === 'always' || !MODE)
-          checkOmittedQuotes(node)
-
-        if (MODE === 'as-needed')
-          checkUnnecessaryQuotes(node)
-      },
-      TSTypeLiteral(node) {
-        if (MODE === 'consistent')
-          checkConsistencyForObject(node.members as any, false)
-
-        if (MODE === 'consistent-as-needed')
-          checkConsistencyForObject(node.members as any, true)
-      },
-      TSInterfaceBody(node) {
-        if (MODE === 'consistent')
-          checkConsistencyForObject(node.body as any, false)
-
-        if (MODE === 'consistent-as-needed')
-          checkConsistencyForObject(node.body as any, true)
-      },
-      TSEnumDeclaration(node) {
-        const members = (node.body?.members || node.members).map(member => ({ ...member, key: member.id })) as any
-
-        if (MODE === 'consistent')
-          checkConsistencyForObject(members, false)
-
-        if (MODE === 'consistent-as-needed')
-          checkConsistencyForObject(members, true)
-      },
+      return {
+        ObjectExpression(node) {
+          checkConsistency(node.properties as any, checkQuotesRedundancy, true)
+        },
+        ImportDeclaration: checkImportAttributes,
+        ExportAllDeclaration: checkImportAttributes,
+        ExportNamedDeclaration: checkImportAttributes,
+        TSTypeLiteral(node) {
+          checkConsistency(node.members as any, checkQuotesRedundancy, true)
+        },
+        TSInterfaceBody(node) {
+          checkConsistency(node.body as any, checkQuotesRedundancy, true)
+        },
+        TSEnumDeclaration(node) {
+          const rawMembers = node.body?.members || node.members
+          if (!rawMembers.length)
+            return
+          const members = rawMembers.map(member => ({ ...member, key: member.id })) as any
+          checkConsistency(members, checkQuotesRedundancy, true)
+        },
+      } satisfies RuleListener
     }
+
+    const checkNode = MODE === 'as-needed'
+      ? checkUnnecessaryQuotes
+      : checkOmittedQuotes
+    return {
+      Property: checkNode,
+      ImportAttribute: checkNode,
+      TSPropertySignature: checkNode,
+      TSEnumMember: checkNode,
+    } satisfies RuleListener
   },
 })
