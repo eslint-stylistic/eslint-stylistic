@@ -540,21 +540,6 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
-     * Determines if a node following a [no LineTerminator here] restriction is
-     * surrounded by (potentially) invalid extra parentheses.
-     * @param token The token preceding the [no LineTerminator here] restriction.
-     * @param node The node to be checked.
-     * @returns True if the node is incorrectly parenthesised.
-     * @private
-     */
-    function hasExcessParensNoLineTerminator(token: Token, node: ASTNode) {
-      if (isTokenOnSameLine(token, node))
-        return hasExcessParens(node)
-
-      return hasDoubleExcessParens(node)
-    }
-
-    /**
      * Determines whether a node should be preceded by an additional space when removing parens
      * @param node node to evaluate; must be surrounded by parentheses
      * @returns `true` if a space should be inserted before the node
@@ -713,6 +698,18 @@ export default createRule<RuleOptions, MessageIds>({
         parenLayers++
       }
 
+      const tokenBeforeLeftParen = sourceCode.getTokenBefore(leftParenToken)
+
+      // Without the parentheses, a line break after `return`, `throw` or `yield` would end the statement
+      if (
+        isKeywordToken(tokenBeforeLeftParen)
+        && ['return', 'throw', 'yield'].includes(tokenBeforeLeftParen.value)
+        && !isTokenOnSameLine(tokenBeforeLeftParen, node)
+        && sourceCode.getNodeByRangeIndex(tokenBeforeLeftParen.range[0])!.range[1] >= node.range[1]
+      ) {
+        return
+      }
+
       /**
        * Finishes reporting
        * @private
@@ -780,8 +777,6 @@ export default createRule<RuleOptions, MessageIds>({
 
         if (
           !(['AwaitExpression', 'UnaryExpression'].includes(node.left.type) && isExponentiation)
-          // The parent is a ReturnStatement spanning multiple lines without parentheses
-          && !(node.parent.type === 'ReturnStatement' && node.parent.loc.start.line !== node.left.loc.start.line && !isParenthesised(node))
           && !isMixedLogicalAndCoalesceExpressions(node.left, node)
           && (leftPrecedence > nodePrecedence || (leftPrecedence === nodePrecedence && !isExponentiation))
           || isParenthesisedTwice(node.left)
@@ -1310,15 +1305,12 @@ export default createRule<RuleOptions, MessageIds>({
           report(argument)
       },
       ReturnStatement(node) {
-        const returnToken = sourceCode.getFirstToken(node)
-
         if (isReturnAssignException(node))
           return
 
         if (
           node.argument
-          && returnToken
-          && hasExcessParensNoLineTerminator(returnToken, node.argument)
+          && hasExcessParens(node.argument)
           // RegExp literal is allowed to have parens (https://github.com/eslint/eslint/issues/1589)
           && !isRegExpLiteral(node.argument)
         ) {
@@ -1352,11 +1344,7 @@ export default createRule<RuleOptions, MessageIds>({
         if (!node.argument || isTypeAssertion(node.argument))
           return
 
-        const throwToken = sourceCode.getFirstToken(node)
-        if (!throwToken)
-          return
-
-        if (hasExcessParensNoLineTerminator(throwToken, node.argument))
+        if (hasExcessParens(node.argument))
           report(node.argument)
       },
       'UnaryExpression': checkArgumentWithPrecedence,
@@ -1399,11 +1387,8 @@ export default createRule<RuleOptions, MessageIds>({
         if (!node.argument || isTypeAssertion(node.argument))
           return
 
-        const yieldToken = sourceCode.getFirstToken(node)
-
         if ((precedence(node.argument) >= precedence(node)
-          && yieldToken
-          && hasExcessParensNoLineTerminator(yieldToken, node.argument))
+          && hasExcessParens(node.argument))
         || hasDoubleExcessParens(node.argument)) {
           report(node.argument)
         }
