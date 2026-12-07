@@ -58,12 +58,14 @@ export default createRule<RuleOptions, MessageIds>({
       anonymous = 'always',
       named = 'always',
       catch: catchOption = 'always',
-    } = typeof options === 'string' ? {
-      asyncArrow: options,
-      anonymous: options,
-      named: options,
-      catch: options,
-    } : options!
+    } = typeof options === 'string'
+      ? {
+          asyncArrow: options,
+          anonymous: options,
+          named: options,
+          catch: options,
+        }
+      : options!
 
     /**
      * Determines whether a function has a name.

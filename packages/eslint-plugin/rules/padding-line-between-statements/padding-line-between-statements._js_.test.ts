@@ -904,7 +904,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '(1, 2, 3, function(){\n})()\n\nvar a = 2;',
-      options: [{ blankLine: 'always', prev: 'iife', next: '*' }],
+      options: [
+        { blankLine: 'always', prev: 'iife', next: '*' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -1395,15 +1397,31 @@ run<RuleOptions, MessageIds>({
     {
       code: 'console.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'console.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1411,15 +1429,31 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\';',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\';',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1427,8 +1461,16 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\';console.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1436,8 +1478,16 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\';\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1445,8 +1495,16 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\';\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1454,15 +1512,31 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\';\n\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\';\n\n\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1470,15 +1544,31 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\';    \n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\';    \nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1486,15 +1576,31 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\'; // inline comment\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\'; // inline comment\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1502,15 +1608,31 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\';\n// next-line comment\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\';\n/* block comment\nblock comment */\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1518,22 +1640,46 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\';\n// next-line comment\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\';\n/* block comment\nblock comment */\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\';\n// next-line comment\n// second-line comment\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1541,15 +1687,31 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\';\n// next-line comment\n// second-line comment\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\';\n// next-line comment\n/* block comment\nblock comment */\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1557,22 +1719,46 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\';var name = \'world\';console.log(greet, name);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\';\nvar name = \'world\';\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\';\nvar name = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1580,29 +1766,61 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\';\n// inline comment\nvar name = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\';\n/* block comment\nblock comment */\nvar name = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\';\n// inline comment\nvar name = \'world\';\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\';\n/* block comment\nblock comment */\nvar name = \'world\';\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1610,22 +1828,46 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\', name = \'world\';console.log(greet, name);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\', name = \'world\';\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\', name = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1633,43 +1875,91 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var greet = \'hello\',\nname = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\',\nname = \'world\';\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\', // inline comment\nname = \'world\'; // inline comment\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\', // inline comment\nname = \'world\'; // inline comment\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\',\nname = \'world\';\n// next-line comment\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var greet = \'hello\',\nname = \'world\';\n/* block comment\nblock comment */\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1677,15 +1967,31 @@ run<RuleOptions, MessageIds>({
     {
       code: 'let greet = \'hello\';\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'let greet = \'hello\';\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1693,15 +1999,31 @@ run<RuleOptions, MessageIds>({
     {
       code: 'const greet = \'hello\';\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'const greet = \'hello\';\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1709,22 +2031,46 @@ run<RuleOptions, MessageIds>({
     {
       code: 'let greet = \'hello\';\nvar name = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'const greet = \'hello\';\nvar name = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'let greet = \'hello\';\nconst name = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1732,57 +2078,121 @@ run<RuleOptions, MessageIds>({
     {
       code: 'for(let a = 1; a < 1; a++){\n break;\n}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'for(var a = 1; a < 1; a++){\n break;\n}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'for(let a = 1; a < 1; a++){\n break;\n}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'for(var a = 1; a < 1; a++){\n break;\n}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'for(let a in obj){\n break;\n}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'for(var a in obj){\n break;\n}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'for(let a in obj){\n break;\n}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'for(var a in obj){\n break;\n}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1790,48 +2200,96 @@ run<RuleOptions, MessageIds>({
     {
       code: 'export let a = 1;\nexport let b = 2;',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
       code: 'export let a = 1;\nexport let b = 2;',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
       code: 'export var a = 1;\nexport var b = 2;',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
       code: 'export var a = 1;\nexport var b = 2;',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
       code: 'export const a = 1;\nexport const b = 2;',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
       code: 'export const a = 1;\nexport const b = 2;',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
@@ -1840,106 +2298,226 @@ run<RuleOptions, MessageIds>({
     {
       code: 'function example() {\nvar greet = \'hello\'\n}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'function example() {\nvar greet = \'hello\'\n}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'function example() {\nvar greet = \'hello\';\nconsole.log(greet);\n}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var f = function() {\nvar greet = \'hello\'\n};',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var f = function() {\nvar greet = \'hello\'\n};',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'var f = function() {\nvar greet = \'hello\';\nconsole.log(greet);\n};',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: '() => {\nvar greet = \'hello\';\n}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: '() => {\nvar greet = \'hello\';\n}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: '() => {\nvar greet = \'hello\';\nconsole.log(greet);\n}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: '{\nvar foo;\n}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: '{\nvar foo;\n}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'if(true) {\nvar foo;\n}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'if(true) {\nvar foo;\n}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'switch(a) {\ncase 0:\nvar foo;\n}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'switch(a) {\ncase 0:\nvar foo;\n}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1947,15 +2525,31 @@ run<RuleOptions, MessageIds>({
     {
       code: 'switch(a) {\ncase 0:\nvar foo;\n\ncase 1:}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'switch(a) {\ncase 0:\nvar foo;\ncase 1:}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -1967,8 +2561,16 @@ run<RuleOptions, MessageIds>({
         ;(b || c).doSomething()
       `,
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
@@ -1977,8 +2579,16 @@ run<RuleOptions, MessageIds>({
         ;(b || c).doSomething()
       `,
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
@@ -1988,23 +2598,47 @@ run<RuleOptions, MessageIds>({
         (b || c).doSomething();
       `,
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
     {
       code: 'switch(a) {\ncase 0:\nvar foo;\n\ncase 1:}',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
       code: 'switch(a) {\ncase 0:\nvar foo;\ncase 1:}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
     {
@@ -2015,8 +2649,16 @@ run<RuleOptions, MessageIds>({
         (b || c).doSomething();
       `,
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
     },
 
@@ -2365,35 +3007,50 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      parserOptions: { ecmaFeatures: { globalReturn: true }, sourceType: 'script' },
+      parserOptions: {
+        ecmaFeatures: { globalReturn: true },
+        sourceType: 'script',
+      },
     },
     {
       code: 'var a;\n\nreturn;',
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      parserOptions: { ecmaFeatures: { globalReturn: true }, sourceType: 'script' },
+      parserOptions: {
+        ecmaFeatures: { globalReturn: true },
+        sourceType: 'script',
+      },
     },
     {
       code: '// comment\nreturn;',
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      parserOptions: { ecmaFeatures: { globalReturn: true }, sourceType: 'script' },
+      parserOptions: {
+        ecmaFeatures: { globalReturn: true },
+        sourceType: 'script',
+      },
     },
     {
       code: '/* comment */\nreturn;',
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      parserOptions: { ecmaFeatures: { globalReturn: true }, sourceType: 'script' },
+      parserOptions: {
+        ecmaFeatures: { globalReturn: true },
+        sourceType: 'script',
+      },
     },
     {
       code: '/* multi-line\ncomment */\nreturn;',
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      parserOptions: { ecmaFeatures: { globalReturn: true }, sourceType: 'script' },
+      parserOptions: {
+        ecmaFeatures: { globalReturn: true },
+        sourceType: 'script',
+      },
     },
 
     // ----------------------------------------------------------------------
@@ -2662,7 +3319,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
     {
       code: 'var i = 0;\nwhile (i < 100) {\nif(i % 2 === 0) {continue;}\n++i;\n}',
@@ -2721,25 +3380,81 @@ run<RuleOptions, MessageIds>({
     {
       code: 'function x() { return; }',
       options: [
-        { blankLine: 'always', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw', 'while', 'default'] },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+            'while',
+            'default',
+          ],
+        },
       ],
     },
     {
       code: 'if (true) {} else if (false) {}',
       options: [
-        { blankLine: 'always', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw', 'while', 'default'] },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+            'while',
+            'default',
+          ],
+        },
       ],
     },
     {
       code: 'function x() { var a = true; do { a = !a; } while (a); }',
       options: [
-        { blankLine: 'always', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw', 'while', 'default'] },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+            'while',
+            'default',
+          ],
+        },
       ],
     },
     {
       code: 'function x() { if (true) return; }',
       options: [
-        { blankLine: 'always', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw', 'while', 'default'] },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+            'while',
+            'default',
+          ],
+        },
       ],
     },
     {
@@ -2795,8 +3510,16 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class C {\n static {\n let a = 0;\n let b =0;\n\n bar();\n }\n }',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
       parserOptions: { ecmaVersion: 2022 },
     },
@@ -2938,7 +3661,9 @@ run<RuleOptions, MessageIds>({
           next: { selector: 'FunctionDeclaration[id.name="bar"]' },
         },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'foo()\n\nbar()',
@@ -2950,7 +3675,9 @@ run<RuleOptions, MessageIds>({
           next: { selector: 'ExpressionStatement[expression.callee.name="bar"]' },
         },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'foo()\n\nbar()',
@@ -2962,7 +3689,9 @@ run<RuleOptions, MessageIds>({
           next: '*',
         },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: $`
@@ -2985,7 +3714,9 @@ run<RuleOptions, MessageIds>({
           next: { selector: 'IfStatement', lineMode: 'multiline' },
         },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -2998,7 +3729,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: '*', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'foo();\n\n//comment\nfoo();',
@@ -3006,7 +3739,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: '*', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: '    foo();\n    \n    //comment\n    foo();',
@@ -3014,7 +3749,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: '*', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'if (a) {}\n\nfor (;;) {}',
@@ -3022,7 +3759,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: '*', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'foo();\nfoo();',
@@ -3030,7 +3769,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: '    function a() {}\n    do {} while (a)',
@@ -3038,7 +3779,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'foo();//trailing-comment\n//comment\n//comment\nfoo();',
@@ -3046,7 +3789,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3059,7 +3804,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: '{}\nfoo()',
@@ -3067,7 +3814,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'if(a){}\nfoo()',
@@ -3075,7 +3824,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'if(a){}else{}\nfoo()',
@@ -3083,7 +3834,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'if(a){}else if(b){}\nfoo()',
@@ -3091,7 +3844,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'if(a){}else if(b){}else{}\nfoo()',
@@ -3099,7 +3854,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'switch(a){}\nfoo()',
@@ -3107,7 +3864,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'switch(a){case 0:}\nfoo()',
@@ -3115,7 +3874,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'try{}catch(e){}\nfoo()',
@@ -3123,7 +3884,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'try{}finally{}\nfoo()',
@@ -3131,7 +3894,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'try{}catch(e){}finally{}\nfoo()',
@@ -3139,7 +3904,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'while(a){}\nfoo()',
@@ -3147,7 +3914,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'do{}while(a)\nfoo()',
@@ -3155,7 +3924,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'for(;;){}\nfoo()',
@@ -3163,7 +3934,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'for(a in b){}\nfoo()',
@@ -3171,7 +3944,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'for(a of b){}\nfoo()',
@@ -3179,7 +3954,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'a=function(){}\nfoo()',
@@ -3187,7 +3964,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'a=()=>{}\nfoo()',
@@ -3195,7 +3974,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a(){}\nfoo()',
@@ -3203,7 +3984,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'let a=function(){}\nfoo()',
@@ -3211,7 +3994,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3224,7 +4009,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'cjs-export', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'module.exports=1\nfoo()',
@@ -3232,7 +4019,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'cjs-export', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'module.exports.foo=1\nfoo()',
@@ -3240,7 +4029,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'cjs-export', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'module.exports[foo]=1\nfoo()',
@@ -3248,7 +4039,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'cjs-export', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'exports.foo=1\nfoo()',
@@ -3256,7 +4049,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'cjs-export', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'exports[foo]=1\nfoo()',
@@ -3264,7 +4059,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'cjs-export', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3277,7 +4074,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'cjs-import', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'const foo=require("foo")\nfoo()',
@@ -3285,7 +4084,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'cjs-import', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'const foo=require("foo").Foo\nfoo()',
@@ -3293,7 +4094,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'cjs-import', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'const foo=require("foo")[a]\nfoo()',
@@ -3301,7 +4104,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'cjs-import', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/53
     {
@@ -3314,8 +4119,12 @@ run<RuleOptions, MessageIds>({
         
         module.exports = {};
       `,
-      options: [{ blankLine: 'always', prev: 'cjs-import', next: 'cjs-export' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'cjs-import', next: 'cjs-export' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3328,7 +4137,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'directive', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: '"use strict"\nfoo()',
@@ -3336,7 +4147,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'directive', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: '\'use strict\'\nfoo()',
@@ -3344,7 +4157,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'directive', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: '\'use asm\'\nfoo()',
@@ -3352,7 +4167,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'directive', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3365,7 +4182,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: '{\n}\nfoo()',
@@ -3373,7 +4192,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'if(a){\n}\nfoo()',
@@ -3381,7 +4202,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'if(a){\n}else{\n}\nfoo()',
@@ -3389,7 +4212,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'if(a){\n}else if(b){\n}\nfoo()',
@@ -3397,7 +4222,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'if(a){\n}else if(b){\n}else{\n}\nfoo()',
@@ -3405,7 +4232,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'switch(a){\n}\nfoo()',
@@ -3413,7 +4242,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'try{\n}catch(e){\n}\nfoo()',
@@ -3421,7 +4252,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'try{\n}finally{\n}\nfoo()',
@@ -3429,7 +4262,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'try{\n}catch(e){\n}finally{\n}\nfoo()',
@@ -3437,7 +4272,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'while(a){\n}\nfoo()',
@@ -3445,7 +4282,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'do{\n}while(a)\nfoo()',
@@ -3453,7 +4292,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'for(;;){\n}\nfoo()',
@@ -3461,7 +4302,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'for(a in b){\n}\nfoo()',
@@ -3469,7 +4312,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'for(a of b){\n}\nfoo()',
@@ -3477,7 +4322,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'a=function(){\n}\nfoo()',
@@ -3485,7 +4332,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'a=()=>{\n}\nfoo()',
@@ -3493,7 +4342,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a(){\n}\nfoo()',
@@ -3501,7 +4352,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'let a=function(){\n}\nfoo()',
@@ -3509,7 +4362,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3522,7 +4377,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'block', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: '{}\nfoo()',
@@ -3530,7 +4387,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3543,7 +4402,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'empty', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: ';\nfoo()',
@@ -3551,7 +4412,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'empty', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3564,7 +4427,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'expression', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'foo()\nfoo()',
@@ -3572,7 +4437,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'expression', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3585,7 +4452,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: '*', next: 'multiline-expression' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'foo()\nfoo(\n\tx,\n\ty\n)',
@@ -3593,7 +4462,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'multiline-expression' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: '() => {\n\tsomeArray.forEach(\n\t\tx => doSomething(x)\n\t);\n\treturn theThing;\n}',
@@ -3601,7 +4472,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'multiline-expression', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3614,7 +4487,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'break', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'switch(a){case 0:break\n\nfoo()}',
@@ -3622,7 +4497,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'break', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'while(a){break\nfoo()}',
@@ -3630,7 +4507,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'break', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'switch(a){case 0:break\nfoo()}',
@@ -3638,7 +4517,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'break', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3651,7 +4532,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'case', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'switch(a){case 0:\nfoo()\ndefault:}',
@@ -3659,7 +4542,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'case', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3672,7 +4557,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'class', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'class A{}\nfoo()',
@@ -3680,7 +4567,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'class', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3693,7 +4582,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'const', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'const a=1\nfoo()',
@@ -3701,7 +4592,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'const', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3714,7 +4607,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'continue', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'while(a){continue\nfoo()}',
@@ -3722,7 +4617,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'continue', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3735,7 +4632,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'debugger', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'debugger\nfoo()',
@@ -3743,7 +4642,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'debugger', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3756,7 +4657,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'default', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'switch(a){default:\nfoo()\ncase 0:}',
@@ -3764,7 +4667,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'default', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3777,7 +4682,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'do', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'do;while(a)\nfoo()',
@@ -3785,7 +4692,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'do', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3799,7 +4708,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'never', prev: 'export', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'export let a=1\n\nfoo()',
@@ -3808,7 +4719,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'never', prev: 'export', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var a = 0;export {a}\n\nfoo()',
@@ -3817,7 +4730,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'never', prev: 'export', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'export default 1\nfoo()',
@@ -3826,7 +4741,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'export', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'export let a=1\nfoo()',
@@ -3835,7 +4752,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'export', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var a = 0;export {a}\nfoo()',
@@ -3844,7 +4763,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'export', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/pull/257
     {
@@ -3854,7 +4775,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'export', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3867,7 +4790,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'for', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'for(a in b);\n\nfoo()',
@@ -3875,7 +4800,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'for', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'for(a of b);\n\nfoo()',
@@ -3883,7 +4810,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'for', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'for(;;);\nfoo()',
@@ -3891,7 +4820,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'for', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'for(a in b);\nfoo()',
@@ -3899,7 +4830,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'for', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'for(a of b);\nfoo()',
@@ -3907,7 +4840,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'for', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3920,7 +4855,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'function', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'function foo(){}\nfoo()',
@@ -3928,7 +4865,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'function', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'async function foo(){}\nfoo()',
@@ -3937,7 +4876,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'never', prev: '*', next: '*' },
         { blankLine: 'always', prev: 'function', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3950,7 +4891,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'if', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'if(a);else;\n\nfoo()',
@@ -3958,7 +4901,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'if', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'if(a);\nfoo()',
@@ -3966,7 +4911,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'if', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'if(a);else;\nfoo()',
@@ -3974,7 +4921,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'if', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -3987,7 +4936,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'iife', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: '+(function(){\n})()\n\nvar a = 2;',
@@ -3995,7 +4946,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'iife', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: '(function(){\n})()\nvar a = 2;',
@@ -4003,7 +4956,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'iife', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: '+(function(){\n})()\nvar a = 2;',
@@ -4011,31 +4966,45 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'iife', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // Optional chaining
     {
       code: '(function(){\n})?.()\nvar a = 2;',
       output: '(function(){\n})?.()\n\nvar a = 2;',
-      options: [{ blankLine: 'always', prev: 'iife', next: '*' }],
+      options: [
+        { blankLine: 'always', prev: 'iife', next: '*' },
+      ],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'void (function(){\n})?.()\nvar a = 2;',
       output: 'void (function(){\n})?.()\n\nvar a = 2;',
-      options: [{ blankLine: 'always', prev: 'iife', next: '*' }],
+      options: [
+        { blankLine: 'always', prev: 'iife', next: '*' },
+      ],
       parserOptions: { ecmaVersion: 2020 },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // Sequenced function
     {
       code: '(1,2,3,function(){\n})()\nvar a = 2;',
       output: '(1,2,3,function(){\n})()\n\nvar a = 2;',
-      options: [{ blankLine: 'always', prev: 'iife', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'iife', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4049,7 +5018,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'never', prev: 'import', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'import * as a from \'a\'\n\nfoo()',
@@ -4058,7 +5029,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'never', prev: 'import', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'import {a} from \'a\'\n\nfoo()',
@@ -4067,7 +5040,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'never', prev: 'import', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'import a from \'a\'\nfoo()',
@@ -4076,7 +5051,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'import', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'import * as a from \'a\'\nfoo()',
@@ -4085,7 +5062,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'import', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'import {a} from \'a\'\nfoo()',
@@ -4094,7 +5073,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'import', next: '*' },
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4107,7 +5088,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'let', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'let a\nfoo()',
@@ -4115,7 +5098,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'let', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4128,7 +5113,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'return', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'function foo(){return\nfoo()}',
@@ -4136,7 +5123,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'return', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4149,7 +5138,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'switch', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'switch(a){}\nfoo()',
@@ -4157,7 +5148,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'switch', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4170,7 +5163,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'throw', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'throw a\nfoo()',
@@ -4178,7 +5173,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'throw', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4191,7 +5188,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'try', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'try{}finally{}\n\nfoo()',
@@ -4199,7 +5198,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'try', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'try{}catch(e){}finally{}\n\nfoo()',
@@ -4207,7 +5208,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'try', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'try{}catch(e){}\nfoo()',
@@ -4215,7 +5218,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'try', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'try{}finally{}\nfoo()',
@@ -4223,7 +5228,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'try', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'try{}catch(e){}finally{}\nfoo()',
@@ -4231,7 +5238,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'try', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4242,14 +5251,22 @@ run<RuleOptions, MessageIds>({
       {
         code: `${usingType} a = x\n\nfoo()`,
         output: `${usingType} a = x\nfoo()`,
-        options: [{ blankLine: 'never', prev: 'using', next: '*' }],
-        errors: [{ messageId: 'unexpectedBlankLine' }],
+        options: [
+          { blankLine: 'never', prev: 'using', next: '*' },
+        ],
+        errors: [
+          { messageId: 'unexpectedBlankLine' },
+        ],
       },
       {
         code: `${usingType} a = x\nfoo()`,
         output: `${usingType} a = x\n\nfoo()`,
-        options: [{ blankLine: 'always', prev: 'using', next: '*' }],
-        errors: [{ messageId: 'expectedBlankLine' }],
+        options: [
+          { blankLine: 'always', prev: 'using', next: '*' },
+        ],
+        errors: [
+          { messageId: 'expectedBlankLine' },
+        ],
       },
     ]),
 
@@ -4263,7 +5280,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'var', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var a\nfoo()',
@@ -4271,7 +5290,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'var', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4284,7 +5305,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'while', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'while(a);\nfoo()',
@@ -4292,7 +5315,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'while', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4305,7 +5330,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'with', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
       parserOptions: { sourceType: 'script' },
     },
     {
@@ -4314,7 +5341,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'with', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
       parserOptions: { sourceType: 'script' },
     },
 
@@ -4328,7 +5357,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'multiline-const', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'const a={\nb:1,\nc:2\n}\nconst d=3',
@@ -4336,7 +5367,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'multiline-const', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'const a=1\n\nconst b={\nc:2,\nd:3\n}',
@@ -4344,7 +5377,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: '*', next: 'multiline-const' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'const a=1\nconst b={\nc:2,\nd:3\n}',
@@ -4352,7 +5387,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'multiline-const' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4365,7 +5402,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'multiline-let', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'let a={\nb:1,\nc:2\n}\nlet d=3',
@@ -4373,7 +5412,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'multiline-let', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'let a=1\n\nlet b={\nc:2,\nd:3\n}',
@@ -4381,7 +5422,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: '*', next: 'multiline-let' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'let a=1\nlet b={\nc:2,\nd:3\n}',
@@ -4389,7 +5432,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'multiline-let' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4403,7 +5448,9 @@ run<RuleOptions, MessageIds>({
         options: [
           { blankLine: 'never', prev: 'multiline-using', next: '*' },
         ],
-        errors: [{ messageId: 'unexpectedBlankLine' }],
+        errors: [
+          { messageId: 'unexpectedBlankLine' },
+        ],
       },
       {
         code: `${usingType} a={\nb:1,\nc:2\n}\n${usingType} d=3`,
@@ -4411,7 +5458,9 @@ run<RuleOptions, MessageIds>({
         options: [
           { blankLine: 'always', prev: 'multiline-using', next: '*' },
         ],
-        errors: [{ messageId: 'expectedBlankLine' }],
+        errors: [
+          { messageId: 'expectedBlankLine' },
+        ],
       },
       {
         code: `${usingType} a=1\n\n${usingType} b={\nc:2,\nd:3\n}`,
@@ -4419,7 +5468,9 @@ run<RuleOptions, MessageIds>({
         options: [
           { blankLine: 'never', prev: '*', next: 'multiline-using' },
         ],
-        errors: [{ messageId: 'unexpectedBlankLine' }],
+        errors: [
+          { messageId: 'unexpectedBlankLine' },
+        ],
       },
       {
         code: `${usingType} a=1\n${usingType} b={\nc:2,\nd:3\n}`,
@@ -4427,7 +5478,9 @@ run<RuleOptions, MessageIds>({
         options: [
           { blankLine: 'always', prev: '*', next: 'multiline-using' },
         ],
-        errors: [{ messageId: 'expectedBlankLine' }],
+        errors: [
+          { messageId: 'expectedBlankLine' },
+        ],
       },
     ]),
 
@@ -4441,7 +5494,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'multiline-var', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var a={\nb:1,\nc:2\n}\nvar d=3',
@@ -4449,7 +5504,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'multiline-var', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var a=1\n\nvar b={\nc:2,\nd:3\n}',
@@ -4457,7 +5514,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: '*', next: 'multiline-var' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var a=1\nvar b={\nc:2,\nd:3\n}',
@@ -4465,7 +5524,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'multiline-var' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4478,7 +5539,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'singleline-const', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'const a=1\nconst b=2',
@@ -4486,7 +5549,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'singleline-const', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'const a=1\n\nconst b=2',
@@ -4494,7 +5559,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: '*', next: 'singleline-const' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'const a=1\nconst b=2',
@@ -4502,7 +5569,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'singleline-const' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4515,7 +5584,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'singleline-let', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'let a=1\nlet b=2',
@@ -4523,7 +5594,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'singleline-let', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'let a=1\n\nlet b=2',
@@ -4531,7 +5604,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: '*', next: 'singleline-let' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'let a=1\nlet b=2',
@@ -4539,7 +5614,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'singleline-let' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4550,26 +5627,42 @@ run<RuleOptions, MessageIds>({
       {
         code: `${usingType} a=1\n\n${usingType} b=2`,
         output: `${usingType} a=1\n${usingType} b=2`,
-        options: [{ blankLine: 'never', prev: 'singleline-using', next: '*' }],
-        errors: [{ messageId: 'unexpectedBlankLine' }],
+        options: [
+          { blankLine: 'never', prev: 'singleline-using', next: '*' },
+        ],
+        errors: [
+          { messageId: 'unexpectedBlankLine' },
+        ],
       },
       {
         code: `${usingType} a=1\n${usingType} b=2`,
         output: `${usingType} a=1\n\n${usingType} b=2`,
-        options: [{ blankLine: 'always', prev: 'singleline-using', next: '*' }],
-        errors: [{ messageId: 'expectedBlankLine' }],
+        options: [
+          { blankLine: 'always', prev: 'singleline-using', next: '*' },
+        ],
+        errors: [
+          { messageId: 'expectedBlankLine' },
+        ],
       },
       {
         code: `${usingType} a=1\n\n${usingType} b=2`,
         output: `${usingType} a=1\n${usingType} b=2`,
-        options: [{ blankLine: 'never', prev: '*', next: 'singleline-using' }],
-        errors: [{ messageId: 'unexpectedBlankLine' }],
+        options: [
+          { blankLine: 'never', prev: '*', next: 'singleline-using' },
+        ],
+        errors: [
+          { messageId: 'unexpectedBlankLine' },
+        ],
       },
       {
         code: `${usingType} a=1\n${usingType} b=2`,
         output: `${usingType} a=1\n\n${usingType} b=2`,
-        options: [{ blankLine: 'always', prev: '*', next: 'singleline-using' }],
-        errors: [{ messageId: 'expectedBlankLine' }],
+        options: [
+          { blankLine: 'always', prev: '*', next: 'singleline-using' },
+        ],
+        errors: [
+          { messageId: 'expectedBlankLine' },
+        ],
       },
     ]),
 
@@ -4583,7 +5676,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'singleline-var', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var a=1\nvar b=2',
@@ -4591,7 +5686,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'singleline-var', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var a=1\n\nvar b=2',
@@ -4599,7 +5696,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: '*', next: 'singleline-var' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var a=1\nvar b=2',
@@ -4607,7 +5706,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'singleline-var' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4619,28 +5720,58 @@ run<RuleOptions, MessageIds>({
       code: 'var greet = \'hello\';console.log(greet);',
       output: 'var greet = \'hello\';\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\';var name = \'world\';console.log(greet, name);',
       output: 'var greet = \'hello\';var name = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\', name = \'world\';console.log(greet, name);',
       output: 'var greet = \'hello\', name = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // should disallow no blank line in "always" mode
@@ -4648,100 +5779,210 @@ run<RuleOptions, MessageIds>({
       code: 'var greet = \'hello\';\nconsole.log(greet);',
       output: 'var greet = \'hello\';\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\';    \nconsole.log(greet);',
       output: 'var greet = \'hello\';\n    \nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\'; // inline comment\nconsole.log(greet);',
       output: 'var greet = \'hello\'; // inline comment\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\';\nvar name = \'world\';\nconsole.log(greet, name);',
       output: 'var greet = \'hello\';\nvar name = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\', name = \'world\';\nconsole.log(greet, name);',
       output: 'var greet = \'hello\', name = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\',\nname = \'world\';\nconsole.log(greet, name);',
       output: 'var greet = \'hello\',\nname = \'world\';\n\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'let greet = \'hello\';\nconsole.log(greet);',
       output: 'let greet = \'hello\';\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'const greet = \'hello\';\nconsole.log(greet);',
       output: 'const greet = \'hello\';\n\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function example() {\nvar greet = \'hello\';\nconsole.log(greet);\n}',
       output: 'function example() {\nvar greet = \'hello\';\n\nconsole.log(greet);\n}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var f = function() {\nvar greet = \'hello\';\nconsole.log(greet);\n};',
       output: 'var f = function() {\nvar greet = \'hello\';\n\nconsole.log(greet);\n};',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: '() => {\nvar greet = \'hello\';\nconsole.log(greet);\n}',
       output: '() => {\nvar greet = \'hello\';\n\nconsole.log(greet);\n}',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // should disallow blank lines in "never" mode
@@ -4749,100 +5990,210 @@ run<RuleOptions, MessageIds>({
       code: 'var greet = \'hello\';\n\nconsole.log(greet);',
       output: 'var greet = \'hello\';\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\';\n\n\nconsole.log(greet);',
       output: 'var greet = \'hello\';\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\';\n\n\n\nconsole.log(greet);',
       output: 'var greet = \'hello\';\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\';    \n\nconsole.log(greet);',
       output: 'var greet = \'hello\';    \nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\'; // inline comment\n\nconsole.log(greet);',
       output: 'var greet = \'hello\'; // inline comment\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\';\nvar name = \'world\';\n\nconsole.log(greet, name);',
       output: 'var greet = \'hello\';\nvar name = \'world\';\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\', name = \'world\';\n\nconsole.log(greet, name);',
       output: 'var greet = \'hello\', name = \'world\';\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\',\nname = \'world\';\n\nconsole.log(greet, name);',
       output: 'var greet = \'hello\',\nname = \'world\';\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\', // inline comment\nname = \'world\'; // inline comment\n\nconsole.log(greet, name);',
       output: 'var greet = \'hello\', // inline comment\nname = \'world\'; // inline comment\nconsole.log(greet, name);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'let greet = \'hello\';\n\nconsole.log(greet);',
       output: 'let greet = \'hello\';\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'const greet = \'hello\';\n\nconsole.log(greet);',
       output: 'const greet = \'hello\';\nconsole.log(greet);',
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
 
     // should disallow a comment on the next line that's not in turn followed by a blank in "always" mode
@@ -4850,55 +6201,115 @@ run<RuleOptions, MessageIds>({
       code: 'var greet = \'hello\';\n// next-line comment\nconsole.log(greet);',
       output: 'var greet = \'hello\';\n\n// next-line comment\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\';\n/* block comment\nblock comment */\nconsole.log(greet);',
       output: 'var greet = \'hello\';\n\n/* block comment\nblock comment */\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\',\nname = \'world\';\n// next-line comment\nconsole.log(greet);',
       output: 'var greet = \'hello\',\nname = \'world\';\n\n// next-line comment\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\',\nname = \'world\';\n/* block comment\nblock comment */\nconsole.log(greet);',
       output: 'var greet = \'hello\',\nname = \'world\';\n\n/* block comment\nblock comment */\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\';\n// next-line comment\n// second-line comment\nconsole.log(greet);',
       output: 'var greet = \'hello\';\n\n// next-line comment\n// second-line comment\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var greet = \'hello\';\n// next-line comment\n/* block comment\nblock comment */\nconsole.log(greet);',
       output: 'var greet = \'hello\';\n\n// next-line comment\n/* block comment\nblock comment */\nconsole.log(greet);',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/6834
@@ -4913,10 +6324,20 @@ run<RuleOptions, MessageIds>({
         ;(b || c).doSomething()
       `,
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: $`
@@ -4929,10 +6350,20 @@ run<RuleOptions, MessageIds>({
         ;(b || c).doSomething()
       `,
       options: [
-        { blankLine: 'never', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'never',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4945,7 +6376,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar b;\nreturn;\n}',
@@ -4953,7 +6386,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nif (b) return b;\nelse if (c) return c;\nelse {\ne();\nreturn d;\n}\n}',
@@ -4961,7 +6396,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nif (b) return b;\nelse if (c) return c;\nelse {\ne(); return d;\n}\n}',
@@ -4969,7 +6406,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\n while (b) {\nc();\nreturn;\n}\n}',
@@ -4977,7 +6416,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\ndo {\nc();\nreturn;\n} while (b);\n}',
@@ -4985,7 +6426,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nfor (var b; b < c; b++) {\nc();\nreturn;\n}\n}',
@@ -4993,7 +6436,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nfor (b in c) {\nd();\nreturn;\n}\n}',
@@ -5001,7 +6446,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nfor (b of c) {\nd();\nreturn;\n}\n}',
@@ -5009,7 +6456,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nif (b) {\nc();\n}\n//comment\nreturn b;\n}',
@@ -5017,7 +6466,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\n/*comment\ncomment*/\nif (b) {\nc();\nreturn b;\n} else {\n//comment\n\nreturn d;\n}\n/*multi-line\ncomment*/\nreturn e;\n}',
@@ -5025,7 +6476,10 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }, { messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nif (b) { return; } //comment\nreturn c;\n}',
@@ -5033,7 +6487,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nif (b) { return; } /*multi-line\ncomment*/\nreturn c;\n}',
@@ -5041,7 +6497,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nif (b) { return; }\n/*multi-line\ncomment*/ return c;\n}',
@@ -5049,7 +6507,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nif (b) { return; } /*multi-line\ncomment*/ return c;\n}',
@@ -5057,7 +6517,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var a;\nreturn;',
@@ -5065,8 +6527,13 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      parserOptions: { ecmaFeatures: { globalReturn: true }, sourceType: 'script' },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      parserOptions: {
+        ecmaFeatures: { globalReturn: true },
+        sourceType: 'script',
+      },
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var a; return;',
@@ -5074,8 +6541,13 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      parserOptions: { ecmaFeatures: { globalReturn: true }, sourceType: 'script' },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      parserOptions: {
+        ecmaFeatures: { globalReturn: true },
+        sourceType: 'script',
+      },
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\n{\n//comment\n}\nreturn\n}',
@@ -5083,7 +6555,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\n{\n//comment\n} return\n}',
@@ -5091,7 +6565,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar c;\nwhile (b) {\n c = d; //comment\n}\nreturn c;\n}',
@@ -5099,7 +6575,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nfor (var b; b < c; b++) {\nif (d) {\nbreak; //comment\n}\nreturn;\n}\n}',
@@ -5107,7 +6585,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar b; /*multi-line\ncomment*/\nreturn c;\n}',
@@ -5115,7 +6595,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar b;\n/*multi-line\ncomment*/ return c;\n}',
@@ -5123,7 +6605,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar b; /*multi-line\ncomment*/ return c;\n}',
@@ -5131,7 +6615,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar b;\n//comment\nreturn;\n}',
@@ -5139,7 +6625,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar b; //comment\nreturn;\n}',
@@ -5147,7 +6635,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar b;\n/* comment */ return;\n}',
@@ -5155,7 +6645,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar b;\n//comment\n/* comment */ return;\n}',
@@ -5163,7 +6655,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar b; /* comment */ return;\n}',
@@ -5171,7 +6665,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar b; /* comment */\nreturn;\n}',
@@ -5179,7 +6675,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar b;\nreturn; //comment\n}',
@@ -5187,7 +6685,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function a() {\nvar b; return; //comment\n}',
@@ -5195,7 +6695,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -5209,7 +6711,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'if(true){\nif(true) {}\n\nvar a = 2;}',
@@ -5217,7 +6721,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: '(function(){\n})()\n\nvar a = 2;',
@@ -5225,7 +6731,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: '+(function(){\n})()\n\nvar a = 2;',
@@ -5233,7 +6741,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'var a = function() {};\n\nvar b = 2;',
@@ -5241,7 +6751,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -5255,7 +6767,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'never', prev: '*', next: 'cjs-export' },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -5267,31 +6781,85 @@ run<RuleOptions, MessageIds>({
       code: 'function x() { var a;\n\nreturn; }',
       output: 'function x() { var a;\nreturn; }',
       options: [
-        { blankLine: 'never', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw'] },
+        {
+          blankLine: 'never',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+          ],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'function x() { var a = true;\n\nif (a) { a = !a; }; }',
       output: 'function x() { var a = true;\nif (a) { a = !a; }; }',
       options: [
-        { blankLine: 'never', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw'] },
+        {
+          blankLine: 'never',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+          ],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'function x() { var a = true;\n\nfor (var i = 0; i < 10; i++) { a = !a; }; }',
       output: 'function x() { var a = true;\nfor (var i = 0; i < 10; i++) { a = !a; }; }',
       options: [
-        { blankLine: 'never', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw'] },
+        {
+          blankLine: 'never',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+          ],
+        },
       ],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'function x() { var y = true;\n\nswitch ("Oranges") { case "Oranges": y = !y;\n\nbreak;\n\ncase "Apples": y = !y;\n\nbreak; default: y = !y; } }',
       output: 'function x() { var y = true;\nswitch ("Oranges") { case "Oranges": y = !y;\nbreak;\ncase "Apples": y = !y;\nbreak; default: y = !y; } }',
       options: [
-        { blankLine: 'never', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw'] },
+        {
+          blankLine: 'never',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+          ],
+        },
       ],
       errors: [
         { messageId: 'unexpectedBlankLine' },
@@ -5304,7 +6872,19 @@ run<RuleOptions, MessageIds>({
       code: 'function x() {try { var a;\n\nthrow 0; } catch (e) { var b = 0;\n\nthrow e; } }',
       output: 'function x() {try { var a;\nthrow 0; } catch (e) { var b = 0;\nthrow e; } }',
       options: [
-        { blankLine: 'never', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw'] },
+        {
+          blankLine: 'never',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+          ],
+        },
       ],
       errors: [
         { messageId: 'unexpectedBlankLine' },
@@ -5315,7 +6895,19 @@ run<RuleOptions, MessageIds>({
       code: 'function x(a) { var b = 0;\n\nif (!a) { return false; };\n\nfor (var i = 0; i < b; i++) { if (!a[i]) return false; }\n\nreturn true; }',
       output: 'function x(a) { var b = 0;\nif (!a) { return false; };\nfor (var i = 0; i < b; i++) { if (!a[i]) return false; }\nreturn true; }',
       options: [
-        { blankLine: 'never', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw'] },
+        {
+          blankLine: 'never',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+          ],
+        },
       ],
       errors: [
         { messageId: 'unexpectedBlankLine' },
@@ -5335,7 +6927,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var a = function() {\n};\nvar b = 2;',
@@ -5343,7 +6937,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'if(true){\nif(true) {}\nvar a = 2;}',
@@ -5351,7 +6947,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: '(function(){\n})()\nvar a = 2;',
@@ -5359,7 +6957,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'var a = function() {\n};\nvar b = 2;',
@@ -5367,7 +6967,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'multiline-block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: '(function(){\n})()\nvar a = 2;',
@@ -5375,7 +6977,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: 'multiline-block-like', next: '*' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -5389,7 +6993,9 @@ run<RuleOptions, MessageIds>({
       options: [
         { blankLine: 'always', prev: '*', next: 'cjs-export' },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -5401,23 +7007,69 @@ run<RuleOptions, MessageIds>({
       code: 'function x() { var a; return; }',
       output: 'function x() { var a;\n\n return; }',
       options: [
-        { blankLine: 'always', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw', 'while', 'default'] },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+            'while',
+            'default',
+          ],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function x() { var a = true; for (var i = 0; i < 10; i++) { a = !a; }; }',
       output: 'function x() { var a = true;\n\n for (var i = 0; i < 10; i++) { a = !a; }; }',
       options: [
-        { blankLine: 'always', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw', 'while', 'default'] },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+            'while',
+            'default',
+          ],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function x() { var y = true; switch ("Oranges") { case "Oranges": y = !y; break; case "Apples": y = !y; break; default: y = !y; } }',
       output: 'function x() { var y = true;\n\n switch ("Oranges") { case "Oranges": y = !y;\n\n break;\n\n case "Apples": y = !y;\n\n break;\n\n default: y = !y; } }',
       options: [
-        { blankLine: 'always', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw', 'while', 'default'] },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+            'while',
+            'default',
+          ],
+        },
       ],
       errors: [
         { messageId: 'expectedBlankLine' },
@@ -5431,15 +7083,45 @@ run<RuleOptions, MessageIds>({
       code: 'function x() { var a = true; while (!a) { a = !a; }; }',
       output: 'function x() { var a = true;\n\n while (!a) { a = !a; }; }',
       options: [
-        { blankLine: 'always', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw', 'while', 'default'] },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+            'while',
+            'default',
+          ],
+        },
       ],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function x() {try { var a; throw 0; } catch (e) { var b = 0; throw e; } }',
       output: 'function x() {try { var a;\n\n throw 0; } catch (e) { var b = 0;\n\n throw e; } }',
       options: [
-        { blankLine: 'always', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw', 'while', 'default'] },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+            'while',
+            'default',
+          ],
+        },
       ],
       errors: [
         { messageId: 'expectedBlankLine' },
@@ -5450,7 +7132,21 @@ run<RuleOptions, MessageIds>({
       code: 'function x(a) { var b = 0; if (!a) { return false; }; for (var i = 0; i < b; i++) { if (!a[i]) return false; } return true; }',
       output: 'function x(a) { var b = 0;\n\n if (!a) { return false; };\n\n for (var i = 0; i < b; i++) { if (!a[i]) return false; }\n\n return true; }',
       options: [
-        { blankLine: 'always', prev: '*', next: ['if', 'for', 'return', 'switch', 'case', 'break', 'throw', 'while', 'default'] },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: [
+            'if',
+            'for',
+            'return',
+            'switch',
+            'case',
+            'break',
+            'throw',
+            'while',
+            'default',
+          ],
+        },
       ],
       errors: [
         { messageId: 'expectedBlankLine' },
@@ -5467,7 +7163,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'let', next: 'expression' },
       ],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'class C {\n static {\n let x;\n\n foo();\n }\n }',
@@ -5476,7 +7174,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'never', prev: 'let', next: 'expression' },
       ],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'class C {\n static {\n let x;\n foo();\n const y = 1;\n }\n }',
@@ -5485,7 +7185,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'expression', next: 'const' },
       ],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'class C {\n static {\n let x;\n foo();\n\n const y = 1;\n }\n }',
@@ -5494,7 +7196,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'never', prev: 'expression', next: 'const' },
       ],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'class C {\n static {\n let x;\n foo();\n const y = 1;\n const z = 1;\n }\n }',
@@ -5503,7 +7207,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'expression', next: 'const' },
       ],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'class C {\n static {\n let x;\n foo();\n\n const y = 1;\n const z = 1;\n }\n }',
@@ -5512,17 +7218,29 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'never', prev: 'expression', next: 'const' },
       ],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'class C {\n static {\n let a = 0;\n bar();\n }\n }',
       output: 'class C {\n static {\n let a = 0;\n\n bar();\n }\n }',
       options: [
-        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        {
+          blankLine: 'always',
+          prev: ['const', 'let', 'var'],
+          next: '*',
+        },
+        {
+          blankLine: 'any',
+          prev: ['const', 'let', 'var'],
+          next: ['const', 'let', 'var'],
+        },
       ],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'class C { static { let x; { let y; let z; } let q; } }',
@@ -5531,7 +7249,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'let', next: 'let' },
       ],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'class C { static { { let x; } let y; let z; } }',
@@ -5540,7 +7260,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'let', next: 'let' },
       ],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'class C { static { foo(); if (bar) {} } }',
@@ -5549,7 +7271,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'expression', next: 'block-like' },
       ],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'class C { static { let x; } } let y;',
@@ -5558,7 +7282,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'class', next: 'let' },
       ],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'class C { static { \'use strict\'; let x; } }', // 'use strict'; is "expression", because class static blocks don't have directives
@@ -5567,7 +7293,9 @@ run<RuleOptions, MessageIds>({
         { blankLine: 'always', prev: 'expression', next: 'let' },
       ],
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'expectedBlankLine' }],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -5577,26 +7305,42 @@ run<RuleOptions, MessageIds>({
     {
       code: 'export const a={\nb:1,\nc:2\n}\n\nexport const d=3',
       output: 'export const a={\nb:1,\nc:2\n}\nexport const d=3',
-      options: [{ blankLine: 'never', prev: 'multiline-export', next: '*' }],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      options: [
+        { blankLine: 'never', prev: 'multiline-export', next: '*' },
+      ],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'export const a={\nb:1,\nc:2\n}\nexport const d=3',
       output: 'export const a={\nb:1,\nc:2\n}\n\nexport const d=3',
-      options: [{ blankLine: 'always', prev: 'multiline-export', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'multiline-export', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'export const a=1\n\nexport const b={\nc:2,\nd:3\n}',
       output: 'export const a=1\nexport const b={\nc:2,\nd:3\n}',
-      options: [{ blankLine: 'never', prev: '*', next: 'multiline-export' }],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      options: [
+        { blankLine: 'never', prev: '*', next: 'multiline-export' },
+      ],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'export const a=1\nexport const b={\nc:2,\nd:3\n}',
       output: 'export const a=1\n\nexport const b={\nc:2,\nd:3\n}',
-      options: [{ blankLine: 'always', prev: '*', next: 'multiline-export' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: '*', next: 'multiline-export' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -5606,26 +7350,42 @@ run<RuleOptions, MessageIds>({
     {
       code: 'export const a=1\n\nexport const b=2',
       output: 'export const a=1\nexport const b=2',
-      options: [{ blankLine: 'never', prev: 'singleline-export', next: '*' }],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      options: [
+        { blankLine: 'never', prev: 'singleline-export', next: '*' },
+      ],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'export const a=1\nexport const b=2',
       output: 'export const a=1\n\nexport const b=2',
-      options: [{ blankLine: 'always', prev: 'singleline-export', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'singleline-export', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'export const a=1\n\nexport const b=2',
       output: 'export const a=1\nexport const b=2',
-      options: [{ blankLine: 'never', prev: '*', next: 'singleline-export' }],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      options: [
+        { blankLine: 'never', prev: '*', next: 'singleline-export' },
+      ],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'export const a=1\nexport const b=2',
       output: 'export const a=1\n\nexport const b=2',
-      options: [{ blankLine: 'always', prev: '*', next: 'singleline-export' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: '*', next: 'singleline-export' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: $`
@@ -5653,8 +7413,12 @@ run<RuleOptions, MessageIds>({
           }
         }
       `,
-      options: [{ blankLine: 'always', prev: '*', next: 'multiline-return' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: '*', next: 'multiline-return' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
   ],
 })

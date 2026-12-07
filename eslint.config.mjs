@@ -90,46 +90,52 @@ export default antfu(
     ignores: GLOB_TESTS,
     name: 'local/restrict-types',
     rules: {
-      'ts/no-restricted-imports': ['error', {
-        patterns: [
-          {
-            group: ['@typescript-eslint/utils', '@typescript-eslint/utils/*', '@typescript-eslint/types'],
-            importNames: [
-              'TSESTree',
-              'TSESLint',
-              'JSONSchema',
-              'RuleWithMetaAndName',
-              'EcmaVersion',
-              'ReportDescriptor',
-              'ReportFixFunction',
-              'RuleContext',
-              'RuleFixer',
-              'RuleFunction',
-              'RuleListener',
-              'RuleModule',
-              'Scope',
-              'SourceCode',
-            ],
-            message: 'Import from "#types" instead',
-          },
-          {
-            group: ['#test', '#test/*'],
-            message: 'Should not import test utilities',
-          },
-        ],
-      }],
-      'ts/no-restricted-types': ['error', {
-        types: {
-          'Tree.Node': {
-            fixWith: 'ASTNode',
-            message: 'Import ASTNode from "#types" instead.',
-          },
-          'Tree.Token': {
-            fixWith: 'Token',
-            message: 'Import Token from "#types" instead.',
+      'ts/no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@typescript-eslint/utils', '@typescript-eslint/utils/*', '@typescript-eslint/types'],
+              importNames: [
+                'TSESTree',
+                'TSESLint',
+                'JSONSchema',
+                'RuleWithMetaAndName',
+                'EcmaVersion',
+                'ReportDescriptor',
+                'ReportFixFunction',
+                'RuleContext',
+                'RuleFixer',
+                'RuleFunction',
+                'RuleListener',
+                'RuleModule',
+                'Scope',
+                'SourceCode',
+              ],
+              message: 'Import from "#types" instead',
+            },
+            {
+              group: ['#test', '#test/*'],
+              message: 'Should not import test utilities',
+            },
+          ],
+        },
+      ],
+      'ts/no-restricted-types': [
+        'error',
+        {
+          types: {
+            'Tree.Node': {
+              fixWith: 'ASTNode',
+              message: 'Import ASTNode from "#types" instead.',
+            },
+            'Tree.Token': {
+              fixWith: 'Token',
+              message: 'Import Token from "#types" instead.',
+            },
           },
         },
-      }],
+      ],
     },
   },
   {
@@ -139,19 +145,22 @@ export default antfu(
     ],
     name: 'local/restrict-utils',
     rules: {
-      'ts/no-restricted-imports': ['error', {
-        patterns: [
-          {
-            group: ['@typescript-eslint/utils', '@typescript-eslint/types'],
-            importNames: ['AST_NODE_TYPES', 'AST_TOKEN_TYPES', 'ASTUtils'],
-            message: 'Import from "#utils/ast" instead',
-          },
-          {
-            group: ['@typescript-eslint/utils/ast-utils'],
-            message: 'Import from "#utils/ast" instead',
-          },
-        ],
-      }],
+      'ts/no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@typescript-eslint/utils', '@typescript-eslint/types'],
+              importNames: ['AST_NODE_TYPES', 'AST_TOKEN_TYPES', 'ASTUtils'],
+              message: 'Import from "#utils/ast" instead',
+            },
+            {
+              group: ['@typescript-eslint/utils/ast-utils'],
+              message: 'Import from "#utils/ast" instead',
+            },
+          ],
+        },
+      ],
     },
   },
 )

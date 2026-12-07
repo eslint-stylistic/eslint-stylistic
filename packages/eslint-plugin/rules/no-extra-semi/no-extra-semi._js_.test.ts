@@ -18,93 +18,153 @@ run<RuleOptions, MessageIds>({
     'while(0);',
     'do;while(0);',
     'for(a in b);',
-    { code: 'for(a of b);', parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'for(a of b);',
+      parserOptions: { ecmaVersion: 6 },
+    },
     'if(true);',
     'if(true); else;',
     'foo: ;',
 
     // Class body.
-    { code: 'class A { }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var A = class { };', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { a() { this; } }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var A = class { a() { this; } };', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { } a;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'class A { field; }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { field = 0; }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class A { static { foo; } }', parserOptions: { ecmaVersion: 2022 } },
+    {
+      code: 'class A { }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var A = class { };',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { a() { this; } }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var A = class { a() { this; } };',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { } a;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'class A { field; }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { field = 0; }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class A { static { foo; } }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
 
     // modules
-    { code: 'export const x = 42;', parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export default 42;', parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
+    {
+      code: 'export const x = 42;',
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export default 42;',
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
   ],
   invalid: [
     {
       code: 'var x = 5;;',
       output: 'var x = 5;',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'function foo(){};',
       output: 'function foo(){}',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'for(;;);;',
       output: 'for(;;);',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'while(0);;',
       output: 'while(0);',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'do;while(0);;',
       output: 'do;while(0);',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'for(a in b);;',
       output: 'for(a in b);',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'for(a of b);;',
       output: 'for(a of b);',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'if(true);;',
       output: 'if(true);',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'if(true){} else;;',
       output: 'if(true){} else;',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'if(true){;} else {;}',
       output: 'if(true){} else {}',
-      errors: [{ messageId: 'unexpected' }, { messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'foo:;;',
       output: 'foo:;',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'class A { static { ; } }',
       output: 'class A { static {  } }',
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'unexpected', column: 20 }],
+      errors: [
+        { messageId: 'unexpected', column: 20 },
+      ],
     },
     {
       code: 'class A { static { a;; } }',
       output: 'class A { static { a; } }',
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'unexpected', column: 22 }],
+      errors: [
+        { messageId: 'unexpected', column: 22 },
+      ],
     },
 
     // Class body.
@@ -112,31 +172,41 @@ run<RuleOptions, MessageIds>({
       code: 'class A { ; }',
       output: 'class A {  }',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'unexpected', column: 11 }],
+      errors: [
+        { messageId: 'unexpected', column: 11 },
+      ],
     },
     {
       code: 'class A { /*a*/; }',
       output: 'class A { /*a*/ }',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'unexpected', column: 16 }],
+      errors: [
+        { messageId: 'unexpected', column: 16 },
+      ],
     },
     {
       code: 'class A { ; a() {} }',
       output: 'class A {  a() {} }',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'unexpected', column: 11 }],
+      errors: [
+        { messageId: 'unexpected', column: 11 },
+      ],
     },
     {
       code: 'class A { a() {}; }',
       output: 'class A { a() {} }',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'unexpected', column: 17 }],
+      errors: [
+        { messageId: 'unexpected', column: 17 },
+      ],
     },
     {
       code: 'class A { a() {}; b() {} }',
       output: 'class A { a() {} b() {} }',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'unexpected', column: 17 }],
+      errors: [
+        { messageId: 'unexpected', column: 17 },
+      ],
     },
     {
       code: 'class A {; a() {}; b() {}; }',
@@ -152,62 +222,85 @@ run<RuleOptions, MessageIds>({
       code: 'class A { a() {}; get b() {} }',
       output: 'class A { a() {} get b() {} }',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'unexpected', column: 17 }],
+      errors: [
+        { messageId: 'unexpected', column: 17 },
+      ],
     },
     {
       code: 'class A { field;; }',
       output: 'class A { field; }',
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'unexpected', column: 17 }],
+      errors: [
+        { messageId: 'unexpected', column: 17 },
+      ],
     },
     {
       code: 'class A { static {}; }',
       output: 'class A { static {} }',
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'unexpected', column: 20 }],
+      errors: [
+        { messageId: 'unexpected', column: 20 },
+      ],
     },
     {
       code: 'class A { static { a; }; foo(){} }',
       output: 'class A { static { a; } foo(){} }',
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{ messageId: 'unexpected', column: 24 }],
+      errors: [
+        { messageId: 'unexpected', column: 24 },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/16988
     {
       code: '; \'use strict\'',
       output: null,
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '; ; \'use strict\'',
       output: ' ; \'use strict\'',
-      errors: [{ messageId: 'unexpected' }, { messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'debugger;\n;\n\'use strict\'',
       output: null,
-      errors: [{ messageId: 'unexpected', line: 2 }],
+      errors: [
+        { messageId: 'unexpected', line: 2 },
+      ],
     },
     {
       code: 'function foo() { ; \'bar\'; }',
       output: null,
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '{ ; \'foo\'; }',
       output: '{  \'foo\'; }',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '; (\'use strict\');',
       output: ' (\'use strict\');',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: '; 1;',
       output: ' 1;',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
   ],
 })

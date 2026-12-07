@@ -21,38 +21,163 @@ run<RuleOptions, MessageIds>({
     'var obj = { k1: \'val1\' };',
     'var obj = {\nk1: \'val1\'\n};',
     'var obj = {};',
-    { code: 'var obj = {\n[bar]: \'baz\',\nbaz\n};', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var obj = {\nk1: \'val1\',\nk2: \'val2\',\n...{}\n};', parserOptions: { ecmaVersion: 2018 } },
-    { code: 'var obj = { k1: \'val1\',\nk2: \'val2\',\n...{} };', parserOptions: { ecmaVersion: 2018 } },
-    { code: 'var obj = { ...{} };', parserOptions: { ecmaVersion: 2018 } },
+    {
+      code: 'var obj = {\n[bar]: \'baz\',\nbaz\n};',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var obj = {\nk1: \'val1\',\nk2: \'val2\',\n...{}\n};',
+      parserOptions: { ecmaVersion: 2018 },
+    },
+    {
+      code: 'var obj = { k1: \'val1\',\nk2: \'val2\',\n...{} };',
+      parserOptions: { ecmaVersion: 2018 },
+    },
+    {
+      code: 'var obj = { ...{} };',
+      parserOptions: { ecmaVersion: 2018 },
+    },
     'foo({ k1: \'val1\',\nk2: \'val2\' });',
     'foo({\nk1: \'val1\',\nk2: \'val2\'\n});',
-    { code: 'foo({\na,\nb\n});', parserOptions: { ecmaVersion: 6 } },
-    { code: 'foo({\na,\nb,\n});', parserOptions: { ecmaVersion: 6 } },
-    { code: 'foo({\nbar() {},\nbaz\n});', parserOptions: { ecmaVersion: 6 } },
-    { code: 'foo({\n[bar]: \'baz\',\nbaz \n})', parserOptions: { ecmaVersion: 6 } },
-    { code: 'foo({\nk1: \'val1\',\nk2: \'val2\',\n...{}\n});', parserOptions: { ecmaVersion: 2018 } },
-    { code: 'foo({ k1: \'val1\',\nk2: \'val2\',\n...{} });', parserOptions: { ecmaVersion: 2018 } },
-    { code: 'foo({ ...{} });', parserOptions: { ecmaVersion: 2018 } },
+    {
+      code: 'foo({\na,\nb\n});',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'foo({\na,\nb,\n});',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'foo({\nbar() {},\nbaz\n});',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'foo({\n[bar]: \'baz\',\nbaz \n})',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'foo({\nk1: \'val1\',\nk2: \'val2\',\n...{}\n});',
+      parserOptions: { ecmaVersion: 2018 },
+    },
+    {
+      code: 'foo({ k1: \'val1\',\nk2: \'val2\',\n...{} });',
+      parserOptions: { ecmaVersion: 2018 },
+    },
+    {
+      code: 'foo({ ...{} });',
+      parserOptions: { ecmaVersion: 2018 },
+    },
 
     // allowAllPropertiesOnSameLine: true
-    { code: 'var obj = { k1: \'val1\', k2: \'val2\', k3: \'val3\' };', options: [{ allowAllPropertiesOnSameLine: true }] },
-    { code: 'var obj = {\nk1: \'val1\', k2: \'val2\', k3: \'val3\'\n};', options: [{ allowAllPropertiesOnSameLine: true }] },
-    { code: 'var obj = { k1: \'val1\' };', options: [{ allowAllPropertiesOnSameLine: true }] },
-    { code: 'var obj = {\nk1: \'val1\'\n};', options: [{ allowAllPropertiesOnSameLine: true }] },
-    { code: 'var obj = {};', options: [{ allowAllPropertiesOnSameLine: true }] },
-    { code: 'var obj = { \'k1\': \'val1\', k2: \'val2\', ...{} };', options: [{ allowAllPropertiesOnSameLine: true }], parserOptions: { ecmaVersion: 2018 } },
-    { code: 'var obj = {\n\'k1\': \'val1\', k2: \'val2\', ...{}\n};', options: [{ allowAllPropertiesOnSameLine: true }], parserOptions: { ecmaVersion: 2018 } },
-    { code: 'foo({ k1: \'val1\', k2: \'val2\' });', options: [{ allowAllPropertiesOnSameLine: true }] },
-    { code: 'foo({\nk1: \'val1\', k2: \'val2\'\n});', options: [{ allowAllPropertiesOnSameLine: true }] },
-    { code: 'foo({ a, b });', options: [{ allowAllPropertiesOnSameLine: true }], parserOptions: { ecmaVersion: 6 } },
-    { code: 'foo({ bar() {}, baz });', options: [{ allowAllPropertiesOnSameLine: true }], parserOptions: { ecmaVersion: 6 } },
-    { code: 'foo({ [bar]: \'baz\', baz })', options: [{ allowAllPropertiesOnSameLine: true }], parserOptions: { ecmaVersion: 6 } },
-    { code: 'foo({ \'k1\': \'val1\', k2: \'val2\', ...{} });', options: [{ allowAllPropertiesOnSameLine: true }], parserOptions: { ecmaVersion: 2018 } },
-    { code: 'foo({\n\'k1\': \'val1\', k2: \'val2\', ...{}\n});', options: [{ allowAllPropertiesOnSameLine: true }], parserOptions: { ecmaVersion: 2018 } },
-    { code: 'var obj = {k1: [\'foo\', \'bar\'], k2: \'val1\', k3: \'val2\'};', options: [{ allowAllPropertiesOnSameLine: true }] },
-    { code: 'var obj = {\nk1: [\'foo\', \'bar\'], k2: \'val1\', k3: \'val2\'\n};', options: [{ allowAllPropertiesOnSameLine: true }] },
-    { code: 'var obj = {\nk1: \'val1\', k2: {e1: \'foo\', e2: \'bar\'}, k3: \'val2\'\n};', options: [{ allowAllPropertiesOnSameLine: true }] },
+    {
+      code: 'var obj = { k1: \'val1\', k2: \'val2\', k3: \'val3\' };',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+    },
+    {
+      code: 'var obj = {\nk1: \'val1\', k2: \'val2\', k3: \'val3\'\n};',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+    },
+    {
+      code: 'var obj = { k1: \'val1\' };',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+    },
+    {
+      code: 'var obj = {\nk1: \'val1\'\n};',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+    },
+    {
+      code: 'var obj = {};',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+    },
+    {
+      code: 'var obj = { \'k1\': \'val1\', k2: \'val2\', ...{} };',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+      parserOptions: { ecmaVersion: 2018 },
+    },
+    {
+      code: 'var obj = {\n\'k1\': \'val1\', k2: \'val2\', ...{}\n};',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+      parserOptions: { ecmaVersion: 2018 },
+    },
+    {
+      code: 'foo({ k1: \'val1\', k2: \'val2\' });',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+    },
+    {
+      code: 'foo({\nk1: \'val1\', k2: \'val2\'\n});',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+    },
+    {
+      code: 'foo({ a, b });',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'foo({ bar() {}, baz });',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'foo({ [bar]: \'baz\', baz })',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'foo({ \'k1\': \'val1\', k2: \'val2\', ...{} });',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+      parserOptions: { ecmaVersion: 2018 },
+    },
+    {
+      code: 'foo({\n\'k1\': \'val1\', k2: \'val2\', ...{}\n});',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+      parserOptions: { ecmaVersion: 2018 },
+    },
+    {
+      code: 'var obj = {k1: [\'foo\', \'bar\'], k2: \'val1\', k3: \'val2\'};',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+    },
+    {
+      code: 'var obj = {\nk1: [\'foo\', \'bar\'], k2: \'val1\', k3: \'val2\'\n};',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+    },
+    {
+      code: 'var obj = {\nk1: \'val1\', k2: {e1: \'foo\', e2: \'bar\'}, k3: \'val2\'\n};',
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
+    },
   ],
 
   invalid: [
@@ -413,7 +538,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = {\nk1: \'val1\',\nk2: \'val2\', k3: \'val3\'\n};',
       output: 'var obj = {\nk1: \'val1\',\nk2: \'val2\',\nk3: \'val3\'\n};',
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
       errors: [
         {
           messageId: 'propertiesOnNewlineAll',
@@ -427,7 +554,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = {\nk1:\n\'val1\', k2: \'val2\', k3:\n\'val3\'\n};',
       output: 'var obj = {\nk1:\n\'val1\',\nk2: \'val2\',\nk3:\n\'val3\'\n};',
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
       errors: [
         {
           messageId: 'propertiesOnNewlineAll',
@@ -448,7 +577,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = {k1: [\n\'foo\',\n\'bar\'\n], k2: \'val1\'};',
       output: 'var obj = {k1: [\n\'foo\',\n\'bar\'\n],\nk2: \'val1\'};',
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
       errors: [
         {
           messageId: 'propertiesOnNewlineAll',
@@ -462,7 +593,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = {k1: [\n\'foo\', \'bar\'\n], k2: \'val1\'};',
       output: 'var obj = {k1: [\n\'foo\', \'bar\'\n],\nk2: \'val1\'};',
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
       errors: [
         {
           messageId: 'propertiesOnNewlineAll',
@@ -476,7 +609,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = {\nk1: \'val1\', k2: {\ne1: \'foo\', e2: \'bar\'\n}, k3: \'val2\'\n};',
       output: 'var obj = {\nk1: \'val1\',\nk2: {\ne1: \'foo\', e2: \'bar\'\n},\nk3: \'val2\'\n};',
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
       errors: [
         {
           messageId: 'propertiesOnNewlineAll',
@@ -497,7 +632,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = { k1: \'val1\',\nk2: [\n\'val2a\', \'val2b\', \'val2c\'\n], k3: \'val3\' };',
       output: 'var obj = { k1: \'val1\',\nk2: [\n\'val2a\', \'val2b\', \'val2c\'\n],\nk3: \'val3\' };',
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
       errors: [
         {
           messageId: 'propertiesOnNewlineAll',
@@ -511,7 +648,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = { [\nk1]: \'val1\', k2: \'val2\' };',
       output: 'var obj = { [\nk1]: \'val1\',\nk2: \'val2\' };',
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -526,7 +665,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = {\nk1: \'val1\',\nk2: \'val2\', ...{}\n};',
       output: 'var obj = {\nk1: \'val1\',\nk2: \'val2\',\n...{}\n};',
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
       parserOptions: { ecmaVersion: 2018 },
       errors: [
         {
@@ -541,7 +682,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = {\n...{},\nk1: \'val1\', k2: \'val2\'\n};',
       output: 'var obj = {\n...{},\nk1: \'val1\',\nk2: \'val2\'\n};',
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
       parserOptions: { ecmaVersion: 2018 },
       errors: [
         {
@@ -556,7 +699,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'foo({ [\nk1]: \'val1\', k2: \'val2\' })',
       output: 'foo({ [\nk1]: \'val1\',\nk2: \'val2\' })',
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -571,7 +716,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'foo({\nk1: \'val1\',\nk2: \'val2\', ...{}\n})',
       output: 'foo({\nk1: \'val1\',\nk2: \'val2\',\n...{}\n})',
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
       parserOptions: { ecmaVersion: 2018 },
       errors: [
         {
@@ -586,7 +733,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'foo({\n...{},\nk1: \'val1\', k2: \'val2\'\n})',
       output: 'foo({\n...{},\nk1: \'val1\',\nk2: \'val2\'\n})',
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [
+        { allowAllPropertiesOnSameLine: true },
+      ],
       parserOptions: { ecmaVersion: 2018 },
       errors: [
         {

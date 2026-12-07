@@ -48,7 +48,9 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{ before: true, after: true, overrides: {} }],
+    defaultOptions: [
+      { before: true, after: true, overrides: {} },
+    ],
     messages: {
       expectedBefore: 'Expected space(s) before "{{value}}".',
       expectedAfter: 'Expected space(s) after "{{value}}".',
@@ -214,8 +216,12 @@ export default createRule<RuleOptions, MessageIds>({
         const override = overrides[key]
 
         if (override) {
-          const thisBefore = ('before' in override) ? override.before : before
-          const thisAfter = ('after' in override) ? override.after : after
+          const thisBefore = ('before' in override)
+            ? override.before
+            : before
+          const thisAfter = ('after' in override)
+            ? override.after
+            : after
 
           retv[key] = {
             before: thisBefore ? expectSpaceBefore : unexpectSpaceBefore,

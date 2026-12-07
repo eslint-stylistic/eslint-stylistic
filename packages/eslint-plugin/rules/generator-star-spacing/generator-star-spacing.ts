@@ -123,7 +123,9 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function getStarToken(node: Tree.FunctionDeclaration | Tree.FunctionExpression) {
       return sourceCode.getFirstToken(
-        (('method' in node.parent && node.parent.method) || node.parent.type === 'MethodDefinition') ? node.parent : node,
+        (('method' in node.parent && node.parent.method) || node.parent.type === 'MethodDefinition')
+          ? node.parent
+          : node,
         isStarToken,
       )
     }

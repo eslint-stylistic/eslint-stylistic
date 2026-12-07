@@ -44,7 +44,9 @@ run<RuleOptions, MessageIds>({
           KEY1 = 2,
         }
       `,
-      options: [{ classes: 'never' }],
+      options: [
+        { classes: 'never' },
+      ],
     },
     {
       code: $`
@@ -52,7 +54,9 @@ run<RuleOptions, MessageIds>({
           prop1: number;
         }
       `,
-      options: [{ classes: 'never' }],
+      options: [
+        { classes: 'never' },
+      ],
     },
     {
       code: $`
@@ -60,7 +64,9 @@ run<RuleOptions, MessageIds>({
           KEY1 = 2,
         }
       `,
-      options: [{ classes: 'always' }],
+      options: [
+        { classes: 'always' },
+      ],
     },
     {
       code: $`
@@ -68,7 +74,9 @@ run<RuleOptions, MessageIds>({
           prop1: number;
         }
       `,
-      options: [{ classes: 'always' }],
+      options: [
+        { classes: 'always' },
+      ],
     },
     {
       code: $`
@@ -76,7 +84,9 @@ run<RuleOptions, MessageIds>({
           prop1: number;
         }
       `,
-      options: [{ classes: 'off' }],
+      options: [
+        { classes: 'off' },
+      ],
     },
     {
       code: $`
@@ -109,7 +119,9 @@ run<RuleOptions, MessageIds>({
           type foo = number;
         }
       `,
-      options: [{ modules: 'never' }],
+      options: [
+        { modules: 'never' },
+      ],
     },
     {
       code: $`
@@ -120,7 +132,9 @@ run<RuleOptions, MessageIds>({
           type foo = number;
         }
       `,
-      options: [{ modules: 'always' }],
+      options: [
+        { modules: 'always' },
+      ],
     },
     {
       code: $`
@@ -131,7 +145,9 @@ run<RuleOptions, MessageIds>({
           type foo = number;
         }
       `,
-      options: [{ modules: 'off' }],
+      options: [
+        { modules: 'off' },
+      ],
     },
   ],
   invalid: [
@@ -191,7 +207,9 @@ run<RuleOptions, MessageIds>({
           messageId: 'missingSpace',
         },
       ],
-      options: [{ classes: 'always' }],
+      options: [
+        { classes: 'always' },
+      ],
     },
     {
       code: $`
@@ -209,7 +227,9 @@ run<RuleOptions, MessageIds>({
           messageId: 'missingSpace',
         },
       ],
-      options: [{ classes: 'always' }],
+      options: [
+        { classes: 'always' },
+      ],
     },
     {
       code: $`
@@ -267,7 +287,9 @@ run<RuleOptions, MessageIds>({
           messageId: 'unexpectedSpace',
         },
       ],
-      options: [{ classes: 'never' }],
+      options: [
+        { classes: 'never' },
+      ],
     },
     {
       code: $`
@@ -285,7 +307,9 @@ run<RuleOptions, MessageIds>({
           messageId: 'unexpectedSpace',
         },
       ],
-      options: [{ classes: 'never' }],
+      options: [
+        { classes: 'never' },
+      ],
     },
     {
       code: $`
@@ -366,7 +390,9 @@ run<RuleOptions, MessageIds>({
           messageId: 'unexpectedSpace',
         },
       ],
-      options: [{ modules: 'never' }],
+      options: [
+        { modules: 'never' },
+      ],
     },
     {
       code: $`
@@ -393,7 +419,9 @@ run<RuleOptions, MessageIds>({
           messageId: 'missingSpace',
         },
       ],
-      options: [{ modules: 'always' }],
+      options: [
+        { modules: 'always' },
+      ],
     },
   ],
 })

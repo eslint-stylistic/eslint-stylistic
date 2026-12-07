@@ -14,8 +14,12 @@ type OverrideOptions = Required<Required<TypeAnnotationSpacingSchema0>['override
 
 function createRules(options: TypeAnnotationSpacingSchema0 | undefined): OverrideOptions {
   const globals = {
-    ...(options?.before !== undefined ? { before: options.before } : {}),
-    ...(options?.after !== undefined ? { after: options.after } : {}),
+    ...(options?.before !== undefined
+      ? { before: options.before }
+      : {}),
+    ...(options?.after !== undefined
+      ? { after: options.after }
+      : {}),
   }
   const override = options?.overrides ?? {}
   const colon = {
@@ -25,18 +29,40 @@ function createRules(options: TypeAnnotationSpacingSchema0 | undefined): Overrid
   }
   // questionMark governs spacing around the `?` in optional type annotations:
   // `before` is space before `?`, `after` is space between `?` and `:`. Defaults preserve current behavior.
-  const questionMark = override?.questionMark === 'ignore' ? 'ignore' : {
-    before: colon.before,
-    after: false,
-    ...override.questionMark,
-  }
+  const questionMark = override?.questionMark === 'ignore'
+    ? 'ignore'
+    : {
+        before: colon.before,
+        after: false,
+        ...override.questionMark,
+      }
 
   return {
     colon,
-    variable: override?.variable === 'ignore' ? 'ignore' : { ...colon, ...override.variable },
-    property: override?.property === 'ignore' ? 'ignore' : { ...colon, ...override.property },
-    parameter: override?.parameter === 'ignore' ? 'ignore' : { ...colon, ...override.parameter },
-    returnType: override?.returnType === 'ignore' ? 'ignore' : { ...colon, ...override.returnType },
+    variable: override?.variable === 'ignore'
+      ? 'ignore'
+      : {
+          ...colon,
+          ...override.variable,
+        },
+    property: override?.property === 'ignore'
+      ? 'ignore'
+      : {
+          ...colon,
+          ...override.property,
+        },
+    parameter: override?.parameter === 'ignore'
+      ? 'ignore'
+      : {
+          ...colon,
+          ...override.parameter,
+        },
+    returnType: override?.returnType === 'ignore'
+      ? 'ignore'
+      : {
+          ...colon,
+          ...override.returnType,
+        },
     questionMark,
   }
 }

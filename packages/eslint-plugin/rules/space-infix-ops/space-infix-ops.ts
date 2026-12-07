@@ -108,11 +108,14 @@ export default createRule<RuleOptions, MessageIds>({
         | Tree.LogicalExpression,
     ) {
       const leftNode = ('typeAnnotation' in node.left && node.left.typeAnnotation)
-        ? node.left.typeAnnotation : node.left
+        ? node.left.typeAnnotation
+        : node.left
       const rightNode = node.right
 
       // search for = in AssignmentPattern nodes
-      const operator = ('operator' in node && node.operator) ? node.operator : '='
+      const operator = ('operator' in node && node.operator)
+        ? node.operator
+        : '='
 
       const nonSpacedNode = getFirstNonSpacedToken(leftNode, rightNode, operator)
 

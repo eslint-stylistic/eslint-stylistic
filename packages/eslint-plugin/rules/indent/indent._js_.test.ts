@@ -22,11 +22,15 @@ export function expectedErrors(providedIndentType: any, providedErrors?: any): T
   let errors: Array<[number, number, number]>
 
   if (Array.isArray(providedIndentType)) {
-    errors = Array.isArray(providedIndentType[0]) ? providedIndentType : [providedIndentType]
+    errors = Array.isArray(providedIndentType[0])
+      ? providedIndentType
+      : [providedIndentType]
     indentType = 'space'
   }
   else {
-    errors = Array.isArray(providedErrors[0]) ? providedErrors : [providedErrors]
+    errors = Array.isArray(providedErrors[0])
+      ? providedErrors
+      : [providedErrors]
     indentType = providedIndentType
   }
 
@@ -35,7 +39,9 @@ export function expectedErrors(providedIndentType: any, providedErrors?: any): T
     data: {
       expected: typeof expected === 'string' && typeof actual === 'string'
         ? expected
-        : `${expected} ${indentType}${expected === 1 ? '' : 's'}`,
+        : `${expected} ${indentType}${expected === 1
+          ? ''
+          : 's'}`,
       actual,
     },
     line,
@@ -273,12 +279,18 @@ run<RuleOptions, MessageIds>({
             });
         }
       `,
-      options: [4, { MemberExpression: 0 }],
+      options: [
+        4,
+        { MemberExpression: 0 },
+      ],
     },
 
     {
       code: '// hi',
-      options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -289,11 +301,19 @@ run<RuleOptions, MessageIds>({
           files.concat(fileList)
         };
       `,
-      options: [2, { VariableDeclarator: { var: 2, let: 2, const: 3 } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { var: 2, let: 2, const: 3 },
+        },
+      ],
     },
     {
       code: '  ',
-      options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -301,7 +321,10 @@ run<RuleOptions, MessageIds>({
           console.log('hi');
           b = true;};
       `,
-      options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -309,7 +332,10 @@ run<RuleOptions, MessageIds>({
           console.log('hi');
           return true;};
       `,
-      options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -317,7 +343,10 @@ run<RuleOptions, MessageIds>({
           console.log('hi');
           return true;};
       `,
-      options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -325,7 +354,10 @@ run<RuleOptions, MessageIds>({
           console.log('hi');
         };
       `,
-      options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -334,7 +366,10 @@ run<RuleOptions, MessageIds>({
             console.log('hi');
           }) });
       `,
-      options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -342,7 +377,10 @@ run<RuleOptions, MessageIds>({
             ,3
         ]
       `,
-      options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        4,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -355,7 +393,10 @@ run<RuleOptions, MessageIds>({
           console.log(method);
         });
       `,
-      options: [2, { SwitchCase: 1, VariableDeclarator: 2 }],
+      options: [
+        2,
+        { SwitchCase: 1, VariableDeclarator: 2 },
+      ],
     },
     {
       code: $`
@@ -369,7 +410,10 @@ run<RuleOptions, MessageIds>({
             }
         });
       `,
-      options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        4,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -380,7 +424,10 @@ run<RuleOptions, MessageIds>({
                 }
             ];
       `,
-      options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        4,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -393,7 +440,10 @@ run<RuleOptions, MessageIds>({
             x: 2
         }];
       `,
-      options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        4,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     $`
       [{
@@ -425,7 +475,10 @@ run<RuleOptions, MessageIds>({
             ]
         });
       `,
-      options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        4,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -439,7 +492,10 @@ run<RuleOptions, MessageIds>({
           ]
         };
       `,
-      options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -450,7 +506,10 @@ run<RuleOptions, MessageIds>({
           }
         );
       `,
-      options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -459,7 +518,10 @@ run<RuleOptions, MessageIds>({
             b: 2
         });
       `,
-      options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        4,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -473,7 +535,10 @@ run<RuleOptions, MessageIds>({
             }
           ];
       `,
-      options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -486,7 +551,10 @@ run<RuleOptions, MessageIds>({
           }
         ];
       `,
-      options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -498,7 +566,10 @@ run<RuleOptions, MessageIds>({
               b: 2
             };
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1, assignmentOperator: 0 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1, assignmentOperator: 0 },
+      ],
     },
     $`
       var
@@ -552,7 +623,10 @@ run<RuleOptions, MessageIds>({
           bar =
             2
       `,
-      options: [2, { VariableDeclarator: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1 },
+      ],
     },
     {
       code: $`
@@ -560,7 +634,10 @@ run<RuleOptions, MessageIds>({
           bar
             = 2
       `,
-      options: [2, { VariableDeclarator: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1 },
+      ],
     },
     {
       code: $`
@@ -569,7 +646,10 @@ run<RuleOptions, MessageIds>({
           bar
             = 2
       `,
-      options: [2, { VariableDeclarator: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1 },
+      ],
     },
     {
       code: $`
@@ -580,7 +660,10 @@ run<RuleOptions, MessageIds>({
             =
               2
       `,
-      options: [2, { VariableDeclarator: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1 },
+      ],
     },
     {
       code: $`
@@ -589,7 +672,10 @@ run<RuleOptions, MessageIds>({
           bar
             = (2)
       `,
-      options: [2, { VariableDeclarator: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1 },
+      ],
     },
     {
       code: $`
@@ -598,7 +684,10 @@ run<RuleOptions, MessageIds>({
         const a = 'a',
               b = 'b';
       `,
-      options: [2, { VariableDeclarator: 'first' }],
+      options: [
+        2,
+        { VariableDeclarator: 'first' },
+      ],
     },
     {
       code: $`
@@ -607,7 +696,10 @@ run<RuleOptions, MessageIds>({
         const a = 'a',
               b = 'b'  // <-- no semicolon here
       `,
-      options: [2, { VariableDeclarator: 'first' }],
+      options: [
+        2,
+        { VariableDeclarator: 'first' },
+      ],
     },
     {
       code: $`
@@ -616,7 +708,12 @@ run<RuleOptions, MessageIds>({
             baz = 3
         ;
       `,
-      options: [2, { VariableDeclarator: { var: 2 } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { var: 2 },
+        },
+      ],
     },
     {
       code: $`
@@ -625,21 +722,36 @@ run<RuleOptions, MessageIds>({
             baz = 3
             ;
       `,
-      options: [2, { VariableDeclarator: { var: 2 } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { var: 2 },
+        },
+      ],
     },
     {
       code: $`
         var foo = 'foo',
             bar = bar;
       `,
-      options: [2, { VariableDeclarator: { var: 'first' } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { var: 'first' },
+        },
+      ],
     },
     {
       code: $`
         var foo = 'foo',
             bar = 'bar'  // <-- no semicolon here
       `,
-      options: [2, { VariableDeclarator: { var: 'first' } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { var: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -647,14 +759,20 @@ run<RuleOptions, MessageIds>({
             bar = 2,
             baz
       `,
-      options: [2, { VariableDeclarator: 'first' }],
+      options: [
+        2,
+        { VariableDeclarator: 'first' },
+      ],
     },
     {
       code: $`
         let
             foo
       `,
-      options: [4, { VariableDeclarator: 'first' }],
+      options: [
+        4,
+        { VariableDeclarator: 'first' },
+      ],
     },
     {
       code: $`
@@ -664,7 +782,10 @@ run<RuleOptions, MessageIds>({
             CONST_3    = 3,
             CONST_LAST = null;
       `,
-      options: [4, { VariableDeclarator: 'first' }],
+      options: [
+        4,
+        { VariableDeclarator: 'first' },
+      ],
     },
     {
       code: $`
@@ -672,7 +793,10 @@ run<RuleOptions, MessageIds>({
             bar =
             2
       `,
-      options: [2, { VariableDeclarator: 'first', assignmentOperator: 0 }],
+      options: [
+        2,
+        { VariableDeclarator: 'first', assignmentOperator: 0 },
+      ],
     },
     {
       code: $`
@@ -681,7 +805,10 @@ run<RuleOptions, MessageIds>({
           b: 2
         };
       `,
-      options: [2, { VariableDeclarator: 'first' }],
+      options: [
+        2,
+        { VariableDeclarator: 'first' },
+      ],
     },
     {
       code: $`
@@ -692,7 +819,10 @@ run<RuleOptions, MessageIds>({
             },
             b = 2;
       `,
-      options: [2, { VariableDeclarator: 'first' }],
+      options: [
+        2,
+        { VariableDeclarator: 'first' },
+      ],
     },
     {
       code: $`
@@ -706,7 +836,10 @@ run<RuleOptions, MessageIds>({
             },
             z = 5;
       `,
-      options: [2, { VariableDeclarator: 'first' }],
+      options: [
+        2,
+        { VariableDeclarator: 'first' },
+      ],
     },
     {
       code: $`
@@ -716,7 +849,10 @@ run<RuleOptions, MessageIds>({
               b: 2
             };
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1, assignmentOperator: 2 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1, assignmentOperator: 2 },
+      ],
     },
     {
       code: $`
@@ -726,7 +862,10 @@ run<RuleOptions, MessageIds>({
             }),
             b = 2;
       `,
-      options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        4,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -737,7 +876,10 @@ run<RuleOptions, MessageIds>({
           },
           b = 2;
       `,
-      options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -748,7 +890,10 @@ run<RuleOptions, MessageIds>({
             },
             b = 2;
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -758,7 +903,10 @@ run<RuleOptions, MessageIds>({
             },
             b = 2;
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -767,7 +915,10 @@ run<RuleOptions, MessageIds>({
           b: 2
         };
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -778,7 +929,10 @@ run<RuleOptions, MessageIds>({
           }
         }
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
     },
     $`
       var foo = bar ||
@@ -804,7 +958,10 @@ run<RuleOptions, MessageIds>({
           if (true)
             console.log(val);
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -830,7 +987,10 @@ run<RuleOptions, MessageIds>({
             if (true)
               console.log(val);
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -838,7 +998,10 @@ run<RuleOptions, MessageIds>({
           y++;                   x++;
         }
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -846,7 +1009,10 @@ run<RuleOptions, MessageIds>({
           x++;
         }
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -858,67 +1024,97 @@ run<RuleOptions, MessageIds>({
           }
         }
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
         var geometry = 2,
         rotate = 2;
       `,
-      options: [2, { VariableDeclarator: 0 }],
+      options: [
+        2,
+        { VariableDeclarator: 0 },
+      ],
     },
     {
       code: $`
         var geometry,
             rotate;
       `,
-      options: [4, { VariableDeclarator: 1 }],
+      options: [
+        4,
+        { VariableDeclarator: 1 },
+      ],
     },
     {
       code: $`
         var geometry,
         \trotate;
       `,
-      options: ['tab', { VariableDeclarator: 1 }],
+      options: [
+        'tab',
+        { VariableDeclarator: 1 },
+      ],
     },
     {
       code: $`
         var geometry,
           rotate;
       `,
-      options: [2, { VariableDeclarator: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1 },
+      ],
     },
     {
       code: $`
         var geometry,
             rotate;
       `,
-      options: [2, { VariableDeclarator: 2 }],
+      options: [
+        2,
+        { VariableDeclarator: 2 },
+      ],
     },
     {
       code: $`
         let geometry,
             rotate;
       `,
-      options: [2, { VariableDeclarator: 2 }],
+      options: [
+        2,
+        { VariableDeclarator: 2 },
+      ],
     },
     {
       code: $`
         const geometry = 2,
             rotate = 3;
       `,
-      options: [2, { VariableDeclarator: 2 }],
+      options: [
+        2,
+        { VariableDeclarator: 2 },
+      ],
     },
     {
       code: $`
         var geometry, box, face1, face2, colorT, colorB, sprite, padding, maxWidth,
           height, rotate;
       `,
-      options: [2, { SwitchCase: 1 }],
+      options: [
+        2,
+        { SwitchCase: 1 },
+      ],
     },
     {
       code: 'var geometry, box, face1, face2, colorT, colorB, sprite, padding, maxWidth;',
-      options: [2, { SwitchCase: 1 }],
+      options: [
+        2,
+        { SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -982,7 +1178,10 @@ run<RuleOptions, MessageIds>({
                 baz
             ]);
       `,
-      options: [4, { MemberExpression: 1 }],
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
     },
     {
       code: $`
@@ -1002,7 +1201,10 @@ run<RuleOptions, MessageIds>({
                 break;
         }
       `,
-      options: [4, { SwitchCase: 1 }],
+      options: [
+        4,
+        { SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -1022,7 +1224,10 @@ run<RuleOptions, MessageIds>({
                     break;
         }
       `,
-      options: [4, { SwitchCase: 2 }],
+      options: [
+        4,
+        { SwitchCase: 2 },
+      ],
     },
     {
       code: $`
@@ -1040,7 +1245,10 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [4, { SwitchCase: 0 }],
+      options: [
+        4,
+        { SwitchCase: 0 },
+      ],
     },
     {
       code: $`
@@ -1057,7 +1265,10 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [4, { SwitchCase: 0 }],
+      options: [
+        4,
+        { SwitchCase: 0 },
+      ],
     },
     {
       code: $`
@@ -1073,7 +1284,10 @@ run<RuleOptions, MessageIds>({
                 a = 6;
         }
       `,
-      options: [4, { SwitchCase: 0 }],
+      options: [
+        4,
+        { SwitchCase: 0 },
+      ],
     },
     {
       code: $`
@@ -1087,7 +1301,10 @@ run<RuleOptions, MessageIds>({
             a(); break;
         }
       `,
-      options: [4, { SwitchCase: 0 }],
+      options: [
+        4,
+        { SwitchCase: 0 },
+      ],
     },
     $`
       switch (0) {
@@ -1106,7 +1323,10 @@ run<RuleOptions, MessageIds>({
         }
         foo();
       `,
-      options: [4, { SwitchCase: 0 }],
+      options: [
+        4,
+        { SwitchCase: 0 },
+      ],
     },
     {
       code: $`
@@ -1129,7 +1349,10 @@ run<RuleOptions, MessageIds>({
                 break;
         }
       `,
-      options: [4, { SwitchCase: 1 }],
+      options: [
+        4,
+        { SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -1207,7 +1430,10 @@ run<RuleOptions, MessageIds>({
           }
         }
       `,
-      options: [2, { SwitchCase: 1 }],
+      options: [
+        2,
+        { SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -1217,7 +1443,10 @@ run<RuleOptions, MessageIds>({
           }
         ];
       `,
-      options: [2, { VariableDeclarator: 2 }],
+      options: [
+        2,
+        { VariableDeclarator: 2 },
+      ],
     },
     {
       code: $`
@@ -1234,7 +1463,10 @@ run<RuleOptions, MessageIds>({
           }
         );
       `,
-      options: [2, { VariableDeclarator: 3 }],
+      options: [
+        2,
+        { VariableDeclarator: 3 },
+      ],
 
     },
     {
@@ -1246,7 +1478,12 @@ run<RuleOptions, MessageIds>({
         let light = true,
             shadow = false;
       `,
-      options: [2, { VariableDeclarator: { const: 3, let: 2 } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { const: 3, let: 2 },
+        },
+      ],
     },
     {
       code: $`
@@ -1272,7 +1509,14 @@ run<RuleOptions, MessageIds>({
               b: 2
             };
       `,
-      options: [2, { VariableDeclarator: { var: 2, const: 3 }, SwitchCase: 1, assignmentOperator: 0 }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { var: 2, const: 3 },
+          SwitchCase: 1,
+          assignmentOperator: 0,
+        },
+      ],
     },
     {
       code: $`
@@ -1333,7 +1577,12 @@ run<RuleOptions, MessageIds>({
           });
         };
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first' } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first' },
+        },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
@@ -1345,7 +1594,12 @@ run<RuleOptions, MessageIds>({
           // ... function body, indented two spaces
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first' } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first' },
+        },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
@@ -1381,7 +1635,12 @@ run<RuleOptions, MessageIds>({
             a = 5,
             b = 4
       `,
-      options: [2, { VariableDeclarator: { var: 2, let: 2, const: 3 } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { var: 2, let: 2, const: 3 },
+        },
+      ],
     },
     {
       code: $`
@@ -1394,7 +1653,12 @@ run<RuleOptions, MessageIds>({
         
         if (YO) console.log(TE)
       `,
-      options: [2, { VariableDeclarator: { var: 2, let: 2, const: 3 } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { var: 2, let: 2, const: 3 },
+        },
+      ],
     },
     {
       code: $`
@@ -1442,7 +1706,10 @@ run<RuleOptions, MessageIds>({
           }
         };
       `,
-      options: [2, { MemberExpression: 0 }],
+      options: [
+        2,
+        { MemberExpression: 0 },
+      ],
     },
     $`
       const someOtherFunction = argument => {
@@ -1471,7 +1738,10 @@ run<RuleOptions, MessageIds>({
               get b(){}
             };
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -1484,7 +1754,10 @@ run<RuleOptions, MessageIds>({
             },
             c = 3;
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1, assignmentOperator: 0 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1, assignmentOperator: 0 },
+      ],
     },
     {
       code: $`
@@ -1494,7 +1767,10 @@ run<RuleOptions, MessageIds>({
             get b(){}
         }
       `,
-      options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        4,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -1504,7 +1780,10 @@ run<RuleOptions, MessageIds>({
             get b(){}
         }
       `,
-      options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+      options: [
+        4,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -1541,7 +1820,10 @@ run<RuleOptions, MessageIds>({
                 ]
         };
       `,
-      options: [4, { VariableDeclarator: 0, SwitchCase: 1, assignmentOperator: 0 }],
+      options: [
+        4,
+        { VariableDeclarator: 0, SwitchCase: 1, assignmentOperator: 0 },
+      ],
     },
     {
       code: $`
@@ -1552,7 +1834,10 @@ run<RuleOptions, MessageIds>({
             }
         ];
       `,
-      options: [4, { VariableDeclarator: 0, SwitchCase: 1, assignmentOperator: 0 }],
+      options: [
+        4,
+        { VariableDeclarator: 0, SwitchCase: 1, assignmentOperator: 0 },
+      ],
     },
     $`
       [[
@@ -1582,7 +1867,10 @@ run<RuleOptions, MessageIds>({
             });
         };
       `,
-      options: [4, { MemberExpression: 0 }],
+      options: [
+        4,
+        { MemberExpression: 0 },
+      ],
     },
     {
       code: $`
@@ -1719,7 +2007,10 @@ run<RuleOptions, MessageIds>({
           files[name] = foo;
         });
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1729,7 +2020,10 @@ run<RuleOptions, MessageIds>({
         }
         })();
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1739,7 +2033,10 @@ run<RuleOptions, MessageIds>({
                 }
         })();
       `,
-      options: [4, { outerIIFEBody: 2 }],
+      options: [
+        4,
+        { outerIIFEBody: 2 },
+      ],
     },
     {
       code: $`
@@ -1749,7 +2046,10 @@ run<RuleOptions, MessageIds>({
         }
         })(1, 2);
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1759,7 +2059,10 @@ run<RuleOptions, MessageIds>({
         }
         }());
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1769,7 +2072,10 @@ run<RuleOptions, MessageIds>({
         }
         }();
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1779,7 +2085,10 @@ run<RuleOptions, MessageIds>({
         \t\t\t}
         }();
       `,
-      options: ['tab', { outerIIFEBody: 3 }],
+      options: [
+        'tab',
+        { outerIIFEBody: 3 },
+      ],
     },
     {
       code: $`
@@ -1789,7 +2098,10 @@ run<RuleOptions, MessageIds>({
           }
         };
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1799,7 +2111,10 @@ run<RuleOptions, MessageIds>({
         }
         }();
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1809,7 +2124,10 @@ run<RuleOptions, MessageIds>({
         }
         }();
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1819,7 +2137,10 @@ run<RuleOptions, MessageIds>({
         }
         }(x));
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1829,7 +2150,10 @@ run<RuleOptions, MessageIds>({
                 }
         }(x));
       `,
-      options: [4, { outerIIFEBody: 2 }],
+      options: [
+        4,
+        { outerIIFEBody: 2 },
+      ],
     },
     {
       code: $`
@@ -1839,7 +2163,10 @@ run<RuleOptions, MessageIds>({
           }
         };
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1851,7 +2178,10 @@ run<RuleOptions, MessageIds>({
           x = x + 1;
         };
       `,
-      options: [2, { outerIIFEBody: 20 }],
+      options: [
+        2,
+        { outerIIFEBody: 20 },
+      ],
     },
     {
       code: $`
@@ -1861,14 +2191,20 @@ run<RuleOptions, MessageIds>({
         }
         })();
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
         function foo() {
         }
       `,
-      options: ['tab', { outerIIFEBody: 0 }],
+      options: [
+        'tab',
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1878,7 +2214,10 @@ run<RuleOptions, MessageIds>({
         }
         })();
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1886,7 +2225,10 @@ run<RuleOptions, MessageIds>({
           console.log('hi');
         }
       `,
-      options: [2, { outerIIFEBody: 0 }],
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
     },
     {
       code: $`
@@ -1894,7 +2236,10 @@ run<RuleOptions, MessageIds>({
             return x + 1;
         })();
       `,
-      options: [4, { outerIIFEBody: 'off' }],
+      options: [
+        4,
+        { outerIIFEBody: 'off' },
+      ],
     },
     {
       code: $`
@@ -1902,7 +2247,10 @@ run<RuleOptions, MessageIds>({
         return x + 1;
         })();
       `,
-      options: [4, { outerIIFEBody: 'off' }],
+      options: [
+        4,
+        { outerIIFEBody: 'off' },
+      ],
     },
     {
       code: $`
@@ -1912,7 +2260,10 @@ run<RuleOptions, MessageIds>({
             }
         })();
       `,
-      options: [4, { outerIIFEBody: 'off' }],
+      options: [
+        4,
+        { outerIIFEBody: 'off' },
+      ],
     },
     {
       code: $`
@@ -1922,18 +2273,27 @@ run<RuleOptions, MessageIds>({
         }
         })();
       `,
-      options: [4, { outerIIFEBody: 'off' }],
+      options: [
+        4,
+        { outerIIFEBody: 'off' },
+      ],
     },
     {
       code: $`
         function foo() {
         }
       `,
-      options: [4, { outerIIFEBody: 'off' }],
+      options: [
+        4,
+        { outerIIFEBody: 'off' },
+      ],
     },
     {
       code: 'Buffer.length',
-      options: [4, { MemberExpression: 1 }],
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
     },
     {
       code: $`
@@ -1941,14 +2301,20 @@ run<RuleOptions, MessageIds>({
             .indexOf('a')
             .toString()
       `,
-      options: [4, { MemberExpression: 1 }],
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
     },
     {
       code: $`
         Buffer.
             length
       `,
-      options: [4, { MemberExpression: 1 }],
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
     },
     {
       code: $`
@@ -1956,7 +2322,10 @@ run<RuleOptions, MessageIds>({
             .foo
             .bar
       `,
-      options: [4, { MemberExpression: 1 }],
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
     },
     {
       code: $`
@@ -1964,7 +2333,10 @@ run<RuleOptions, MessageIds>({
         \t.foo
         \t.bar
       `,
-      options: ['tab', { MemberExpression: 1 }],
+      options: [
+        'tab',
+        { MemberExpression: 1 },
+      ],
     },
     {
       code: $`
@@ -1972,7 +2344,10 @@ run<RuleOptions, MessageIds>({
             .foo
             .bar
       `,
-      options: [2, { MemberExpression: 2 }],
+      options: [
+        2,
+        { MemberExpression: 2 },
+      ],
     },
     $`
       (
@@ -2034,14 +2409,20 @@ run<RuleOptions, MessageIds>({
             .turned
          .off();
       `,
-      options: [4, { MemberExpression: 'off' }],
+      options: [
+        4,
+        { MemberExpression: 'off' },
+      ],
     },
     {
       code: $`
         foo = bar.baz()
             .bip();
       `,
-      options: [4, { MemberExpression: 1 }],
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
     },
     $`
       function foo() {
@@ -2074,7 +2455,12 @@ run<RuleOptions, MessageIds>({
             bar();
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 1, body: 2 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 1, body: 2 },
+        },
+      ],
     },
     {
       code: $`
@@ -2083,7 +2469,12 @@ run<RuleOptions, MessageIds>({
           bar();
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 3, body: 1 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 3, body: 1 },
+        },
+      ],
     },
     {
       code: $`
@@ -2093,7 +2484,12 @@ run<RuleOptions, MessageIds>({
                     bar();
         }
       `,
-      options: [4, { FunctionDeclaration: { parameters: 1, body: 3 } }],
+      options: [
+        4,
+        {
+          FunctionDeclaration: { parameters: 1, body: 3 },
+        },
+      ],
     },
     {
       code: $`
@@ -2103,7 +2499,12 @@ run<RuleOptions, MessageIds>({
           bar();
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first', body: 1 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first', body: 1 },
+        },
+      ],
     },
     {
       code: $`
@@ -2112,7 +2513,12 @@ run<RuleOptions, MessageIds>({
               bar();
         }
       `,
-      options: [2, { FunctionDeclaration: { body: 3 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { body: 3 },
+        },
+      ],
     },
     {
       code: $`
@@ -2122,7 +2528,12 @@ run<RuleOptions, MessageIds>({
             bar();
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first', body: 2 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first', body: 2 },
+        },
+      ],
     },
     {
       code: $`
@@ -2133,7 +2544,12 @@ run<RuleOptions, MessageIds>({
         bar();
         }
       `,
-      options: [2, { FunctionExpression: { parameters: 2, body: 0 } }],
+      options: [
+        2,
+        {
+          FunctionExpression: { parameters: 2, body: 0 },
+        },
+      ],
     },
     {
       code: $`
@@ -2143,7 +2559,12 @@ run<RuleOptions, MessageIds>({
                             bar();
         }
       `,
-      options: [2, { FunctionExpression: { parameters: 1, body: 10 } }],
+      options: [
+        2,
+        {
+          FunctionExpression: { parameters: 1, body: 10 },
+        },
+      ],
     },
     {
       code: $`
@@ -2153,7 +2574,12 @@ run<RuleOptions, MessageIds>({
             bar();
         }
       `,
-      options: [4, { FunctionExpression: { parameters: 'first', body: 1 } }],
+      options: [
+        4,
+        {
+          FunctionExpression: { parameters: 'first', body: 1 },
+        },
+      ],
     },
     {
       code: $`
@@ -2163,7 +2589,12 @@ run<RuleOptions, MessageIds>({
               bar();
         }
       `,
-      options: [2, { FunctionExpression: { parameters: 'first', body: 3 } }],
+      options: [
+        2,
+        {
+          FunctionExpression: { parameters: 'first', body: 3 },
+        },
+      ],
     },
     {
       code: $`
@@ -2173,7 +2604,13 @@ run<RuleOptions, MessageIds>({
               }
         );
       `,
-      options: [2, { FunctionExpression: { body: 3 }, CallExpression: { arguments: 3 } }],
+      options: [
+        2,
+        {
+          FunctionExpression: { body: 3 },
+          CallExpression: { arguments: 3 },
+        },
+      ],
     },
     {
       code: $`
@@ -2183,7 +2620,12 @@ run<RuleOptions, MessageIds>({
           }
         }
       `,
-      options: [2, { FunctionDeclaration: { body: 1 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { body: 1 },
+        },
+      ],
     },
     {
       code: $`
@@ -2194,7 +2636,12 @@ run<RuleOptions, MessageIds>({
           }
         }
       `,
-      options: [2, { FunctionDeclaration: { body: 1, parameters: 2 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { body: 1, parameters: 2 },
+        },
+      ],
     },
     {
       code: $`
@@ -2253,7 +2700,10 @@ run<RuleOptions, MessageIds>({
               return false
             }
       `,
-      options: [2, { offsetTernaryExpressions: false }],
+      options: [
+        2,
+        { offsetTernaryExpressions: false },
+      ],
     },
     {
       code: $`
@@ -2266,7 +2716,10 @@ run<RuleOptions, MessageIds>({
             : new Baz({
               })
       `,
-      options: [2, { offsetTernaryExpressions: true }],
+      options: [
+        2,
+        { offsetTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -2279,7 +2732,12 @@ run<RuleOptions, MessageIds>({
             : new Baz({
             })
       `,
-      options: [2, { offsetTernaryExpressions: { NewExpression: false } }],
+      options: [
+        2,
+        {
+          offsetTernaryExpressions: { NewExpression: false },
+        },
+      ],
     },
     {
       code: $`
@@ -2295,7 +2753,10 @@ run<RuleOptions, MessageIds>({
                 return false
               }
       `,
-      options: [2, { offsetTernaryExpressions: true }],
+      options: [
+        2,
+        { offsetTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -2311,7 +2772,10 @@ run<RuleOptions, MessageIds>({
                         return false
                     }
       `,
-      options: [4, { offsetTernaryExpressions: true }],
+      options: [
+        4,
+        { offsetTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -2321,7 +2785,10 @@ run<RuleOptions, MessageIds>({
             : Promise.resolve(2)
           : Promise.resolve(3)
       `,
-      options: [2, { offsetTernaryExpressions: true }],
+      options: [
+        2,
+        { offsetTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -2331,7 +2798,10 @@ run<RuleOptions, MessageIds>({
             ? Promise.resolve(2)
             : Promise.resolve(3)
       `,
-      options: [2, { offsetTernaryExpressions: true }],
+      options: [
+        2,
+        { offsetTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -2347,7 +2817,10 @@ run<RuleOptions, MessageIds>({
         \t\t\t\treturn false
         \t\t\t}
       `,
-      options: ['tab', { offsetTernaryExpressions: true }],
+      options: [
+        'tab',
+        { offsetTernaryExpressions: true },
+      ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/621
     {
@@ -2361,7 +2834,10 @@ run<RuleOptions, MessageIds>({
               : '',
         };
       `,
-      options: [2, { offsetTernaryExpressions: true }],
+      options: [
+        2,
+        { offsetTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -2374,7 +2850,10 @@ run<RuleOptions, MessageIds>({
               : '',
         };
       `,
-      options: [2, { offsetTernaryExpressions: false }],
+      options: [
+        2,
+        { offsetTernaryExpressions: false },
+      ],
     },
     {
       code: $`
@@ -2388,7 +2867,10 @@ run<RuleOptions, MessageIds>({
               t()
             }
       `,
-      options: [2, { offsetTernaryExpressions: true }],
+      options: [
+        2,
+        { offsetTernaryExpressions: true },
+      ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/633
     {
@@ -2402,7 +2884,12 @@ run<RuleOptions, MessageIds>({
               : '',
         };
       `,
-      options: [2, { offsetTernaryExpressions: { CallExpression: false } }],
+      options: [
+        2,
+        {
+          offsetTernaryExpressions: { CallExpression: false },
+        },
+      ],
     },
     {
       code: $`
@@ -2416,7 +2903,12 @@ run<RuleOptions, MessageIds>({
               t()
             }
       `,
-      options: [2, { offsetTernaryExpressions: { CallExpression: false } }],
+      options: [
+        2,
+        {
+          offsetTernaryExpressions: { CallExpression: false },
+        },
+      ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/750
     {
@@ -2431,7 +2923,12 @@ run<RuleOptions, MessageIds>({
             virtualRow.size,
           )
       `,
-      options: [2, { offsetTernaryExpressions: { CallExpression: false } }],
+      options: [
+        2,
+        {
+          offsetTernaryExpressions: { CallExpression: false },
+        },
+      ],
     },
     {
       code: $`
@@ -2445,7 +2942,12 @@ run<RuleOptions, MessageIds>({
               virtualRow.size,
             )
       `,
-      options: [2, { offsetTernaryExpressions: { CallExpression: true } }],
+      options: [
+        2,
+        {
+          offsetTernaryExpressions: { CallExpression: true },
+        },
+      ],
     },
 
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/756
@@ -2460,7 +2962,12 @@ run<RuleOptions, MessageIds>({
           )
           : []
       `,
-      options: [2, { offsetTernaryExpressions: { AwaitExpression: false } }],
+      options: [
+        2,
+        {
+          offsetTernaryExpressions: { AwaitExpression: false },
+        },
+      ],
     },
     {
       code: $`
@@ -2473,7 +2980,12 @@ run<RuleOptions, MessageIds>({
             )
           : []
       `,
-      options: [2, { offsetTernaryExpressions: { AwaitExpression: true } }],
+      options: [
+        2,
+        {
+          offsetTernaryExpressions: { AwaitExpression: true },
+        },
+      ],
     },
 
     $`
@@ -2508,7 +3020,10 @@ run<RuleOptions, MessageIds>({
             // call the baz function
         }
       `,
-      options: [2, { SwitchCase: 1 }],
+      options: [
+        2,
+        { SwitchCase: 1 },
+      ],
     },
     {
       code: $`
@@ -2518,7 +3033,10 @@ run<RuleOptions, MessageIds>({
           // no default
         }
       `,
-      options: [2, { SwitchCase: 1 }],
+      options: [
+        2,
+        { SwitchCase: 1 },
+      ],
     },
     $`
       [
@@ -2562,7 +3080,10 @@ run<RuleOptions, MessageIds>({
           a: 1
         }
       `,
-      options: [2, { assignmentOperator: 0 }],
+      options: [
+        2,
+        { assignmentOperator: 0 },
+      ],
     },
     {
       code: $`
@@ -2612,7 +3133,10 @@ run<RuleOptions, MessageIds>({
             .foo()
             .bar;
       `,
-      options: [2, { MemberExpression: 2 }],
+      options: [
+        2,
+        { MemberExpression: 2 },
+      ],
     },
     {
       code: $`
@@ -2684,7 +3208,10 @@ run<RuleOptions, MessageIds>({
             */
         }
       `,
-      options: [2, { SwitchCase: 1 }],
+      options: [
+        2,
+        { SwitchCase: 1 },
+      ],
     },
     {
 
@@ -2697,7 +3224,10 @@ run<RuleOptions, MessageIds>({
           case closed:
         }
       `,
-      options: [2, { SwitchCase: 1 }],
+      options: [
+        2,
+        { SwitchCase: 1 },
+      ],
     },
     {
 
@@ -2755,7 +3285,12 @@ run<RuleOptions, MessageIds>({
           };
         }
       `,
-      options: [2, { FunctionExpression: { parameters: 3 } }],
+      options: [
+        2,
+        {
+          FunctionExpression: { parameters: 3 },
+        },
+      ],
     },
     $`
       function foo() {
@@ -2841,7 +3376,12 @@ run<RuleOptions, MessageIds>({
           qux
         );
       `,
-      options: [2, { CallExpression: { arguments: 1 } }],
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 1 },
+        },
+      ],
     },
     {
       code: $`
@@ -2851,7 +3391,12 @@ run<RuleOptions, MessageIds>({
         \tqux
         );
       `,
-      options: ['tab', { CallExpression: { arguments: 1 } }],
+      options: [
+        'tab',
+        {
+          CallExpression: { arguments: 1 },
+        },
+      ],
     },
     {
       code: $`
@@ -2859,7 +3404,12 @@ run<RuleOptions, MessageIds>({
                 baz,
                 qux);
       `,
-      options: [4, { CallExpression: { arguments: 2 } }],
+      options: [
+        4,
+        {
+          CallExpression: { arguments: 2 },
+        },
+      ],
     },
     {
       code: $`
@@ -2869,7 +3419,12 @@ run<RuleOptions, MessageIds>({
         qux
         );
       `,
-      options: [2, { CallExpression: { arguments: 0 } }],
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 0 },
+        },
+      ],
     },
     {
       code: $`
@@ -2878,7 +3433,12 @@ run<RuleOptions, MessageIds>({
             qux
         );
       `,
-      options: [2, { CallExpression: { arguments: 'first' } }],
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -2886,7 +3446,12 @@ run<RuleOptions, MessageIds>({
             qux, barbaz,
             barqux, bazqux);
       `,
-      options: [2, { CallExpression: { arguments: 'first' } }],
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -2896,7 +3461,12 @@ run<RuleOptions, MessageIds>({
                 new Car('!')
         );
       `,
-      options: [2, { CallExpression: { arguments: 4 } }],
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 4 },
+        },
+      ],
     },
     $`
       foo(
@@ -2909,7 +3479,12 @@ run<RuleOptions, MessageIds>({
             (bar)
         );
       `,
-      options: [4, { CallExpression: { arguments: 1 } }],
+      options: [
+        4,
+        {
+          CallExpression: { arguments: 1 },
+        },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/7484
@@ -2932,7 +3507,10 @@ run<RuleOptions, MessageIds>({
             foo
         );
       `,
-      parserOptions: { ecmaFeatures: { globalReturn: true }, sourceType: 'script' },
+      parserOptions: {
+        ecmaFeatures: { globalReturn: true },
+        sourceType: 'script',
+      },
     },
     {
       code: $`
@@ -2940,7 +3518,10 @@ run<RuleOptions, MessageIds>({
             foo
         )
       `,
-      parserOptions: { ecmaFeatures: { globalReturn: true }, sourceType: 'script' },
+      parserOptions: {
+        ecmaFeatures: { globalReturn: true },
+        sourceType: 'script',
+      },
     },
     $`
       var foo = [
@@ -2961,7 +3542,10 @@ run<RuleOptions, MessageIds>({
         qux
         ]
       `,
-      options: [2, { ArrayExpression: 0 }],
+      options: [
+        2,
+        { ArrayExpression: 0 },
+      ],
     },
     {
       code: $`
@@ -2970,7 +3554,10 @@ run<RuleOptions, MessageIds>({
                         qux
         ]
       `,
-      options: [2, { ArrayExpression: 8 }],
+      options: [
+        2,
+        { ArrayExpression: 8 },
+      ],
     },
     {
       code: $`
@@ -2979,7 +3566,10 @@ run<RuleOptions, MessageIds>({
                    qux
         ]
       `,
-      options: [2, { ArrayExpression: 'first' }],
+      options: [
+        2,
+        { ArrayExpression: 'first' },
+      ],
     },
     {
       code: $`
@@ -2987,7 +3577,10 @@ run<RuleOptions, MessageIds>({
                    baz, qux
         ]
       `,
-      options: [2, { ArrayExpression: 'first' }],
+      options: [
+        2,
+        { ArrayExpression: 'first' },
+      ],
     },
     {
       code: $`
@@ -2998,7 +3591,10 @@ run<RuleOptions, MessageIds>({
                   baz: 4 }
         ]
       `,
-      options: [4, { ArrayExpression: 2, ObjectExpression: 'first' }],
+      options: [
+        4,
+        { ArrayExpression: 2, ObjectExpression: 'first' },
+      ],
     },
     {
       code: $`
@@ -3007,14 +3603,20 @@ run<RuleOptions, MessageIds>({
         baz: 2
         };
       `,
-      options: [2, { ObjectExpression: 0 }],
+      options: [
+        2,
+        { ObjectExpression: 0 },
+      ],
     },
     {
       code: $`
         var foo = { foo: 1, bar: 2,
                     baz: 3 }
       `,
-      options: [2, { ObjectExpression: 'first' }],
+      options: [
+        2,
+        { ObjectExpression: 'first' },
+      ],
     },
     {
       code: $`
@@ -3024,7 +3626,10 @@ run<RuleOptions, MessageIds>({
                 }
         ]
       `,
-      options: [4, { ArrayExpression: 2 }],
+      options: [
+        4,
+        { ArrayExpression: 2 },
+      ],
     },
     {
       code: $`
@@ -3034,23 +3639,38 @@ run<RuleOptions, MessageIds>({
           ]
         }
       `,
-      options: [2, { ArrayExpression: 4 }],
+      options: [
+        2,
+        { ArrayExpression: 4 },
+      ],
     },
     {
       code: '[\n]',
-      options: [2, { ArrayExpression: 'first' }],
+      options: [
+        2,
+        { ArrayExpression: 'first' },
+      ],
     },
     {
       code: '[\n]',
-      options: [2, { ArrayExpression: 1 }],
+      options: [
+        2,
+        { ArrayExpression: 1 },
+      ],
     },
     {
       code: '{\n}',
-      options: [2, { ObjectExpression: 'first' }],
+      options: [
+        2,
+        { ObjectExpression: 'first' },
+      ],
     },
     {
       code: '{\n}',
-      options: [2, { ObjectExpression: 1 }],
+      options: [
+        2,
+        { ObjectExpression: 1 },
+      ],
     },
     {
       code: $`
@@ -3060,7 +3680,10 @@ run<RuleOptions, MessageIds>({
           ]
         ]
       `,
-      options: [2, { ArrayExpression: 'first' }],
+      options: [
+        2,
+        { ArrayExpression: 'first' },
+      ],
     },
     {
       code: $`
@@ -3070,7 +3693,10 @@ run<RuleOptions, MessageIds>({
                     ]
         ];
       `,
-      options: [2, { ArrayExpression: 'first' }],
+      options: [
+        2,
+        { ArrayExpression: 'first' },
+      ],
     },
     {
       code: $`
@@ -3080,7 +3706,13 @@ run<RuleOptions, MessageIds>({
                       ]
         );
       `,
-      options: [4, { ArrayExpression: 'first', CallExpression: { arguments: 'first' } }],
+      options: [
+        4,
+        {
+          ArrayExpression: 'first',
+          CallExpression: { arguments: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -3088,7 +3720,13 @@ run<RuleOptions, MessageIds>({
             [
             ]()
       `,
-      options: [4, { CallExpression: { arguments: 'first' }, ArrayExpression: 'first' }],
+      options: [
+        4,
+        {
+          CallExpression: { arguments: 'first' },
+          ArrayExpression: 'first',
+        },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/7732
@@ -3103,7 +3741,10 @@ run<RuleOptions, MessageIds>({
           );
         }
       `,
-      options: [2, { ObjectExpression: 1 }],
+      options: [
+        2,
+        { ObjectExpression: 1 },
+      ],
     },
     {
       code: $`
@@ -3116,7 +3757,10 @@ run<RuleOptions, MessageIds>({
           );
         }
       `,
-      options: [2, { ObjectExpression: 'first' }],
+      options: [
+        2,
+        { ObjectExpression: 'first' },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/7733
@@ -3141,7 +3785,13 @@ run<RuleOptions, MessageIds>({
                      ['foo', 'bar',
                       'baz']);
       `,
-      options: [2, { ArrayExpression: 'first', CallExpression: { arguments: 'first' } }],
+      options: [
+        2,
+        {
+          ArrayExpression: 'first',
+          CallExpression: { arguments: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -3209,7 +3859,10 @@ run<RuleOptions, MessageIds>({
         var foo =
                 1;
       `,
-      options: [4, { VariableDeclarator: 2, assignmentOperator: 'off' }],
+      options: [
+        4,
+        { VariableDeclarator: 2, assignmentOperator: 'off' },
+      ],
     },
     {
       code: $`
@@ -3217,7 +3870,10 @@ run<RuleOptions, MessageIds>({
             bar =
             2;
       `,
-      options: [4, { assignmentOperator: 0 }],
+      options: [
+        4,
+        { assignmentOperator: 0 },
+      ],
     },
     {
       code: $`
@@ -3228,7 +3884,10 @@ run<RuleOptions, MessageIds>({
           }
         }
       `,
-      options: [2, { SwitchCase: 1 }],
+      options: [
+        2,
+        { SwitchCase: 1 },
+      ],
     },
 
     // Template curlies
@@ -3298,7 +3957,10 @@ run<RuleOptions, MessageIds>({
             bar =
             baz;
       `,
-      options: [2, { assignmentOperator: 'off' }],
+      options: [
+        2,
+        { assignmentOperator: 'off' },
+      ],
     },
 
     {
@@ -3307,7 +3969,10 @@ run<RuleOptions, MessageIds>({
         bar =
             baz;
       `,
-      options: [4, { assignmentOperator: 'off' }],
+      options: [
+        4,
+        { assignmentOperator: 'off' },
+      ],
     },
     $`
       function foo() {
@@ -3333,7 +3998,12 @@ run<RuleOptions, MessageIds>({
                 }
             );
       `,
-      options: [4, { CallExpression: { arguments: 1 } }],
+      options: [
+        4,
+        {
+          CallExpression: { arguments: 1 },
+        },
+      ],
     },
     $`
       [
@@ -3425,7 +4095,10 @@ run<RuleOptions, MessageIds>({
                 );
         }
       `,
-      options: [4, { MemberExpression: 1 }],
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/7242
@@ -3456,7 +4129,12 @@ run<RuleOptions, MessageIds>({
             }
         )
       `,
-      options: [4, { CallExpression: { arguments: 'first' } }],
+      options: [
+        4,
+        {
+          CallExpression: { arguments: 'first' },
+        },
+      ],
     },
     'new Foo',
     'new (Foo)',
@@ -3482,7 +4160,10 @@ run<RuleOptions, MessageIds>({
             ? bar
             : baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3490,7 +4171,10 @@ run<RuleOptions, MessageIds>({
             bar :
             baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3498,7 +4182,10 @@ run<RuleOptions, MessageIds>({
             bar
             : baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3506,7 +4193,10 @@ run<RuleOptions, MessageIds>({
             ? bar :
             baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3518,7 +4208,10 @@ run<RuleOptions, MessageIds>({
                     ? boop
                     : beep
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3530,7 +4223,10 @@ run<RuleOptions, MessageIds>({
                     boop :
                     beep
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3540,7 +4236,10 @@ run<RuleOptions, MessageIds>({
             foobar ? boop :
             /*else*/ beep
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3548,7 +4247,10 @@ run<RuleOptions, MessageIds>({
             ? bar
             : baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3557,7 +4259,10 @@ run<RuleOptions, MessageIds>({
                 ? bar
                 : baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3567,7 +4272,10 @@ run<RuleOptions, MessageIds>({
             foobar ? boop :
             /*else*/ beep
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3575,7 +4283,10 @@ run<RuleOptions, MessageIds>({
             ? bar
             : baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3584,7 +4295,10 @@ run<RuleOptions, MessageIds>({
                 ? bar
                 : baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3595,7 +4309,10 @@ run<RuleOptions, MessageIds>({
             /*else*/ beep
         )
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3608,7 +4325,10 @@ run<RuleOptions, MessageIds>({
             )
         }
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3618,7 +4338,10 @@ run<RuleOptions, MessageIds>({
                 : baz
         }
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3630,7 +4353,10 @@ run<RuleOptions, MessageIds>({
             )
         }
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3640,7 +4366,10 @@ run<RuleOptions, MessageIds>({
                 : baz
         )
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3649,7 +4378,10 @@ run<RuleOptions, MessageIds>({
             : baz
         )
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -3661,7 +4393,10 @@ run<RuleOptions, MessageIds>({
                     ? boop
                     : beep
       `,
-      options: [4, { flatTernaryExpressions: false }],
+      options: [
+        4,
+        { flatTernaryExpressions: false },
+      ],
     },
     {
       code: $`
@@ -3673,15 +4408,24 @@ run<RuleOptions, MessageIds>({
                     boop :
                     beep
       `,
-      options: [4, { flatTernaryExpressions: false }],
+      options: [
+        4,
+        { flatTernaryExpressions: false },
+      ],
     },
     {
       code: '[,]',
-      options: [2, { ArrayExpression: 'first' }],
+      options: [
+        2,
+        { ArrayExpression: 'first' },
+      ],
     },
     {
       code: '[,]',
-      options: [2, { ArrayExpression: 'off' }],
+      options: [
+        2,
+        { ArrayExpression: 'off' },
+      ],
     },
     {
       code: $`
@@ -3690,11 +4434,17 @@ run<RuleOptions, MessageIds>({
             foo
         ]
       `,
-      options: [4, { ArrayExpression: 'first' }],
+      options: [
+        4,
+        { ArrayExpression: 'first' },
+      ],
     },
     {
       code: '[sparse, , array];',
-      options: [2, { ArrayExpression: 'first' }],
+      options: [
+        2,
+        { ArrayExpression: 'first' },
+      ],
     },
     {
       code: $`
@@ -3702,7 +4452,12 @@ run<RuleOptions, MessageIds>({
           qux;
         });
       `,
-      options: [2, { CallExpression: { arguments: 'first' } }],
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -3712,7 +4467,10 @@ run<RuleOptions, MessageIds>({
           cookies;
         });
       `,
-      options: [2, { MemberExpression: 1 }],
+      options: [
+        2,
+        { MemberExpression: 1 },
+      ],
     },
     {
       code: $`
@@ -3722,7 +4480,10 @@ run<RuleOptions, MessageIds>({
           cookies;
         });
       `,
-      options: [2, { MemberExpression: 1 }],
+      options: [
+        2,
+        { MemberExpression: 1 },
+      ],
     },
     {
       code: $`
@@ -3733,7 +4494,10 @@ run<RuleOptions, MessageIds>({
           }
         );
       `,
-      options: [2, { ObjectExpression: 'first' }],
+      options: [
+        2,
+        { ObjectExpression: 'first' },
+      ],
     },
     {
       code: $`
@@ -3743,7 +4507,12 @@ run<RuleOptions, MessageIds>({
             baz;
         })
       `,
-      options: [4, { CallExpression: { arguments: 'first' } }],
+      options: [
+        4,
+        {
+          CallExpression: { arguments: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -3752,7 +4521,10 @@ run<RuleOptions, MessageIds>({
           baz;
         })
       `,
-      options: [2, { ArrayExpression: 'first', MemberExpression: 1 }],
+      options: [
+        2,
+        { ArrayExpression: 'first', MemberExpression: 1 },
+      ],
     },
     $`
       foo = bar[
@@ -3765,7 +4537,10 @@ run<RuleOptions, MessageIds>({
             bar
         ];
       `,
-      options: [4, { MemberExpression: 1 }],
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
     },
     {
       code: $`
@@ -3775,7 +4550,10 @@ run<RuleOptions, MessageIds>({
             )
         ];
       `,
-      options: [4, { MemberExpression: 1 }],
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
     },
     $`
       if (foo)
@@ -3811,7 +4589,10 @@ run<RuleOptions, MessageIds>({
             baz,
         } from 'qux';
       `,
-      options: [4, { ImportDeclaration: 1 }],
+      options: [
+        4,
+        { ImportDeclaration: 1 },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
@@ -3822,7 +4603,10 @@ run<RuleOptions, MessageIds>({
             baz,
         } from 'qux';
       `,
-      options: [4, { ImportDeclaration: 1 }],
+      options: [
+        4,
+        { ImportDeclaration: 1 },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
@@ -3831,7 +4615,10 @@ run<RuleOptions, MessageIds>({
                  banana as b } from 'fruits';
         import { cat } from 'animals';
       `,
-      options: [4, { ImportDeclaration: 'first' }],
+      options: [
+        4,
+        { ImportDeclaration: 'first' },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
@@ -3841,7 +4628,10 @@ run<RuleOptions, MessageIds>({
                           be,
                       turned } from 'off';
       `,
-      options: [4, { ImportDeclaration: 'off' }],
+      options: [
+        4,
+        { ImportDeclaration: 'off' },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
 
@@ -3968,7 +4758,10 @@ run<RuleOptions, MessageIds>({
                 bar();
         }
       `,
-      options: [4, { SwitchCase: 1 }],
+      options: [
+        4,
+        { SwitchCase: 1 },
+      ],
     },
     $`
       foo
@@ -3983,7 +4776,10 @@ run<RuleOptions, MessageIds>({
                     baz
                 })
       `,
-      options: [4, { MemberExpression: 2 }],
+      options: [
+        4,
+        { MemberExpression: 2 },
+      ],
     },
     $`
       foo
@@ -3996,6 +4792,34 @@ run<RuleOptions, MessageIds>({
           bar.
           baz
     `,
+
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1339
+    $`
+      foo()
+          .bar().baz(
+              1,
+              2
+          )
+    `,
+    $`
+      foo
+          .bar().baz().qux(
+              1,
+              2
+          )
+    `,
+    $`
+      foo()
+          ?.bar(1, 2)?.baz(
+              qux
+          )
+          .quux()
+    `,
+    $`
+      foo()
+          .bar().baz(() =>
+              qux())
+    `,
     {
       code: $`
         foo
@@ -4003,7 +4827,10 @@ run<RuleOptions, MessageIds>({
                 baz
             })
       `,
-      options: [4, { MemberExpression: 'off' }],
+      options: [
+        4,
+        { MemberExpression: 'off' },
+      ],
     },
     {
       code: $`
@@ -4012,7 +4839,10 @@ run<RuleOptions, MessageIds>({
                             baz
                         })
       `,
-      options: [4, { MemberExpression: 'off' }],
+      options: [
+        4,
+        { MemberExpression: 'off' },
+      ],
     },
     {
       code: $`
@@ -4021,7 +4851,10 @@ run<RuleOptions, MessageIds>({
                             baz
                         })
       `,
-      options: [4, { MemberExpression: 'off' }],
+      options: [
+        4,
+        { MemberExpression: 'off' },
+      ],
     },
     {
       code: $`
@@ -4029,7 +4862,10 @@ run<RuleOptions, MessageIds>({
                 bar.
                             baz
       `,
-      options: [4, { MemberExpression: 'off' }],
+      options: [
+        4,
+        { MemberExpression: 'off' },
+      ],
     },
     {
       code: $`
@@ -4037,7 +4873,10 @@ run<RuleOptions, MessageIds>({
         ).baz(
         )
       `,
-      options: [4, { MemberExpression: 'off' }],
+      options: [
+        4,
+        { MemberExpression: 'off' },
+      ],
     },
     {
       code: $`
@@ -4046,7 +4885,10 @@ run<RuleOptions, MessageIds>({
             qux
         ]
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -4055,14 +4897,20 @@ run<RuleOptions, MessageIds>({
                 baz
         }
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
         throw foo ? bar :
             baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     {
       code: $`
@@ -4071,7 +4919,10 @@ run<RuleOptions, MessageIds>({
         ) ? baz :
             qux
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
     },
     $`
       foo
@@ -4128,7 +4979,10 @@ run<RuleOptions, MessageIds>({
                 'bar'
             ));
       `,
-      options: [4, { assignmentOperator: 0 }],
+      options: [
+        4,
+        { assignmentOperator: 0 },
+      ],
     },
     $`
       const foo = a.b(),
@@ -4147,7 +5001,10 @@ run<RuleOptions, MessageIds>({
                 'bar'
             );
       `,
-      options: [4, { assignmentOperator: 0 }],
+      options: [
+        4,
+        { assignmentOperator: 0 },
+      ],
     },
     $`
       const foo = a.b(),
@@ -4166,7 +5023,10 @@ run<RuleOptions, MessageIds>({
                 'bar'
             );
       `,
-      options: [4, { assignmentOperator: 0 }],
+      options: [
+        4,
+        { assignmentOperator: 0 },
+      ],
     },
     $`
       const foo = a.b(),
@@ -4179,7 +5039,10 @@ run<RuleOptions, MessageIds>({
             longName =
             ('fff');
       `,
-      options: [4, { assignmentOperator: 0 }],
+      options: [
+        4,
+        { assignmentOperator: 0 },
+      ],
     },
     $`
       const foo = a.b(),
@@ -4192,7 +5055,10 @@ run<RuleOptions, MessageIds>({
             longName
             = ('fff');
       `,
-      options: [4, { assignmentOperator: 0 }],
+      options: [
+        4,
+        { assignmentOperator: 0 },
+      ],
     },
     $`
       const foo = a.b(),
@@ -4209,7 +5075,10 @@ run<RuleOptions, MessageIds>({
                 'fff'
             );
       `,
-      options: [4, { assignmentOperator: 0 }],
+      options: [
+        4,
+        { assignmentOperator: 0 },
+      ],
     },
     $`
       const foo = a.b(),
@@ -4226,7 +5095,10 @@ run<RuleOptions, MessageIds>({
                 'fff'
             );
       `,
-      options: [4, { assignmentOperator: 0 }],
+      options: [
+        4,
+        { assignmentOperator: 0 },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -4239,7 +5111,10 @@ run<RuleOptions, MessageIds>({
           | 'POST'
           | 'PUT';
       `,
-      options: [2, { VariableDeclarator: 0 }],
+      options: [
+        2,
+        { VariableDeclarator: 0 },
+      ],
       parser: tsParser,
     },
     {
@@ -4248,7 +5123,10 @@ run<RuleOptions, MessageIds>({
         | 'POST'
         | 'PUT';
       `,
-      options: [2, { VariableDeclarator: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1 },
+      ],
       parser: tsParser,
     },
     $`
@@ -4981,7 +5859,12 @@ run<RuleOptions, MessageIds>({
           , c
         )
       `,
-      options: [2, { CallExpression: { arguments: 'off' } }],
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 'off' },
+        },
+      ],
     },
     {
       code: $`
@@ -4991,7 +5874,12 @@ run<RuleOptions, MessageIds>({
           })
         );
       `,
-      options: [2, { CallExpression: { arguments: 'off' } }],
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 'off' },
+        },
+      ],
     },
     {
       code: $`
@@ -4999,7 +5887,12 @@ run<RuleOptions, MessageIds>({
         ? bar
                     : baz
       `,
-      options: [4, { ignoredNodes: ['ConditionalExpression'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['ConditionalExpression'],
+        },
+      ],
     },
     {
       code: $`
@@ -5009,7 +5902,12 @@ run<RuleOptions, MessageIds>({
         }
         }
       `,
-      options: [4, { ignoredNodes: ['ClassBody'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['ClassBody'],
+        },
+      ],
     },
     {
       code: $`
@@ -5019,7 +5917,12 @@ run<RuleOptions, MessageIds>({
         }
         }
       `,
-      options: [4, { ignoredNodes: ['ClassBody', 'BlockStatement'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['ClassBody', 'BlockStatement'],
+        },
+      ],
     },
     {
       code: $`
@@ -5033,14 +5936,24 @@ run<RuleOptions, MessageIds>({
                 qux: 3
         })
       `,
-      options: [4, { ignoredNodes: ['CallExpression > ObjectExpression'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['CallExpression > ObjectExpression'],
+        },
+      ],
     },
     {
       code: $`
         foo
                                     .bar
       `,
-      options: [4, { ignoredNodes: ['MemberExpression'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['MemberExpression'],
+        },
+      ],
     },
     {
       code: $`
@@ -5051,16 +5964,24 @@ run<RuleOptions, MessageIds>({
         
         });
       `,
-      options: [4, {
-        ignoredNodes: ['Program > ExpressionStatement > CallExpression[callee.name=\'$\'] > FunctionExpression > BlockStatement'],
-      }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['Program > ExpressionStatement > CallExpression[callee.name=\'$\'] > FunctionExpression > BlockStatement'],
+        },
+      ],
     },
     {
       code: $`
         <Foo
                     bar="1" />
       `,
-      options: [4, { ignoredNodes: ['JSXOpeningElement'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['JSXOpeningElement'],
+        },
+      ],
     },
     {
       code: $`
@@ -5069,7 +5990,12 @@ run<RuleOptions, MessageIds>({
         >
         </Bar>
       `,
-      options: [4, { ignoredNodes: ['JSXElement', 'JSXOpeningElement'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['JSXElement', 'JSXOpeningElement'],
+        },
+      ],
     },
     {
       code: $`
@@ -5079,7 +6005,12 @@ run<RuleOptions, MessageIds>({
         });
         }())
       `,
-      options: [4, { ignoredNodes: ['ExpressionStatement > CallExpression > FunctionExpression.callee > BlockStatement'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['ExpressionStatement > CallExpression > FunctionExpression.callee > BlockStatement'],
+        },
+      ],
     },
     {
       code: $`
@@ -5089,7 +6020,12 @@ run<RuleOptions, MessageIds>({
             valueIfFalse
         );
       `,
-      options: [4, { ignoredNodes: ['ConditionalExpression'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['ConditionalExpression'],
+        },
+      ],
     },
     {
       code: $`
@@ -5101,7 +6037,12 @@ run<RuleOptions, MessageIds>({
             }
         )
       `,
-      options: [4, { ignoredNodes: ['ExportDefaultDeclaration > CallExpression > ObjectExpression'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['ExportDefaultDeclaration > CallExpression > ObjectExpression'],
+        },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
@@ -5110,7 +6051,12 @@ run<RuleOptions, MessageIds>({
                ? qux
                : boop
       `,
-      options: [4, { ignoredNodes: ['ConditionalExpression'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['ConditionalExpression'],
+        },
+      ],
     },
     {
       code: $`
@@ -5121,7 +6067,12 @@ run<RuleOptions, MessageIds>({
                 } FROM THE_DATABASE
         \`
       `,
-      options: [4, { ignoredNodes: ['TemplateLiteral'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['TemplateLiteral'],
+        },
+      ],
     },
     {
       code: $`
@@ -5131,7 +6082,12 @@ run<RuleOptions, MessageIds>({
             Text
         </foo>
       `,
-      options: [4, { ignoredNodes: ['JSXOpeningElement'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['JSXOpeningElement'],
+        },
+      ],
     },
     {
       code: $`
@@ -5139,7 +6095,12 @@ run<RuleOptions, MessageIds>({
             y = 2;
         var z;
       `,
-      options: ['tab', { ignoredNodes: ['VariableDeclarator'] }],
+      options: [
+        'tab',
+        {
+          ignoredNodes: ['VariableDeclarator'],
+        },
+      ],
     },
     {
       code: $`
@@ -5148,7 +6109,13 @@ run<RuleOptions, MessageIds>({
             bar
         ]
       `,
-      options: ['tab', { ArrayExpression: 'first', ignoredNodes: ['CallExpression'] }],
+      options: [
+        'tab',
+        {
+          ArrayExpression: 'first',
+          ignoredNodes: ['CallExpression'],
+        },
+      ],
     },
     {
       code: $`
@@ -5159,7 +6126,10 @@ run<RuleOptions, MessageIds>({
             doSomethingElse();
         }
       `,
-      options: [4, { ignoreComments: true }],
+      options: [
+        4,
+        { ignoreComments: true },
+      ],
     },
     {
       code: $`
@@ -5170,7 +6140,10 @@ run<RuleOptions, MessageIds>({
             doSomethingElse();
         }
       `,
-      options: [4, { ignoreComments: true }],
+      options: [
+        4,
+        { ignoreComments: true },
+      ],
     },
     $`
       const obj = {
@@ -5652,7 +6625,10 @@ run<RuleOptions, MessageIds>({
             baz();
         })
       `,
-      options: [4, { MemberExpression: 0 }],
+      options: [
+        4,
+        { MemberExpression: 0 },
+      ],
       parserOptions: { ecmaVersion: 2015 },
     },
     {
@@ -5664,7 +6640,10 @@ run<RuleOptions, MessageIds>({
                     baz();
                 })
       `,
-      options: [4, { MemberExpression: 2 }],
+      options: [
+        4,
+        { MemberExpression: 2 },
+      ],
       parserOptions: { ecmaVersion: 2015 },
     },
     {
@@ -5675,7 +6654,13 @@ run<RuleOptions, MessageIds>({
           return arg1 + arg2;
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first' }, FunctionExpression: { parameters: 'first' } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first' },
+          FunctionExpression: { parameters: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -5685,7 +6670,13 @@ run<RuleOptions, MessageIds>({
           return arg1 + arg2;
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first' }, FunctionExpression: { parameters: 'first' } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first' },
+          FunctionExpression: { parameters: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -5703,7 +6694,13 @@ run<RuleOptions, MessageIds>({
           return arg1 + arg2;
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first' }, FunctionExpression: { parameters: 'first' } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first' },
+          FunctionExpression: { parameters: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -5733,7 +6730,13 @@ run<RuleOptions, MessageIds>({
           return arg1 + arg2;
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 4 }, FunctionExpression: { parameters: 4 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 4 },
+          FunctionExpression: { parameters: 4 },
+        },
+      ],
     },
     {
       code: $`
@@ -5743,28 +6746,52 @@ run<RuleOptions, MessageIds>({
           return arg1 + arg2;
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 4 }, FunctionExpression: { parameters: 4 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 4 },
+          FunctionExpression: { parameters: 4 },
+        },
+      ],
     },
     {
       code: $`
         async function fn(ar1,
                           ar2){}
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first' }, FunctionExpression: { parameters: 'first' } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first' },
+          FunctionExpression: { parameters: 'first' },
+        },
+      ],
     },
     {
       code: $`
         async function /* some comments */ fn(ar1,
                                               ar2){}
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first' }, FunctionExpression: { parameters: 'first' } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first' },
+          FunctionExpression: { parameters: 'first' },
+        },
+      ],
     },
     {
       code: $`
         async  /* some comments */  function fn(ar1,
                                                 ar2){}
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first' }, FunctionExpression: { parameters: 'first' } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first' },
+          FunctionExpression: { parameters: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -5799,7 +6826,12 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [4, { StaticBlock: { body: 2 } }],
+      options: [
+        4,
+        {
+          StaticBlock: { body: 2 },
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
@@ -5811,7 +6843,12 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [4, { StaticBlock: { body: 0 } }],
+      options: [
+        4,
+        {
+          StaticBlock: { body: 0 },
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
@@ -5835,7 +6872,12 @@ run<RuleOptions, MessageIds>({
         \t}
         }
       `,
-      options: ['tab', { StaticBlock: { body: 2 } }],
+      options: [
+        'tab',
+        {
+          StaticBlock: { body: 2 },
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
@@ -5998,7 +7040,13 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [4, { FunctionExpression: { body: 2 }, StaticBlock: { body: 2 } }],
+      options: [
+        4,
+        {
+          FunctionExpression: { body: 2 },
+          StaticBlock: { body: 2 },
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
 
@@ -6549,7 +7597,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [2],
-      errors: expectedErrors([[3, 2, 0]]),
+      errors: expectedErrors([
+        [3, 2, 0],
+      ]),
     },
     {
       // Require one extra indentation level for the first token after a :
@@ -6562,7 +7612,9 @@ run<RuleOptions, MessageIds>({
           "foo.bar();"})
       `,
       options: [2],
-      errors: expectedErrors([[2, 2, 0]]),
+      errors: expectedErrors([
+        [2, 2, 0],
+      ]),
     },
     {
       code: $`
@@ -6578,7 +7630,11 @@ run<RuleOptions, MessageIds>({
         });
       `,
       options: [2],
-      errors: expectedErrors([[2, 2, 18], [3, 2, 4], [4, 0, 2]]),
+      errors: expectedErrors([
+        [2, 2, 18],
+        [3, 2, 4],
+        [4, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -6600,7 +7656,10 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [2],
-      errors: expectedErrors([[4, 2, 0], [6, 2, 4]]),
+      errors: expectedErrors([
+        [4, 2, 0],
+        [6, 2, 4],
+      ]),
     },
     {
       code: $`
@@ -6618,7 +7677,10 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: ['tab'],
-      errors: expectedErrors('tab', [[3, 1, 2], [4, 1, 0]]),
+      errors: expectedErrors('tab', [
+        [3, 1, 2],
+        [4, 1, 0],
+      ]),
     },
     {
       code: $`
@@ -6636,12 +7698,22 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [4],
-      errors: expectedErrors([[3, 4, 6], [4, 4, 1]]),
+      errors: expectedErrors([
+        [3, 4, 6],
+        [4, 4, 1],
+      ]),
     },
     {
       code: fixture,
       output: fixedFixture,
-      options: [2, { SwitchCase: 1, MemberExpression: 1, CallExpression: { arguments: 'off' } }],
+      options: [
+        2,
+        {
+          SwitchCase: 1,
+          MemberExpression: 1,
+          CallExpression: { arguments: 'off' },
+        },
+      ],
       errors: expectedErrors([
         [5, 2, 4],
         [6, 2, 0],
@@ -6779,8 +7851,14 @@ run<RuleOptions, MessageIds>({
                 break;
         }
       `,
-      options: [4, { SwitchCase: 1 }],
-      errors: expectedErrors([[4, 8, 4], [7, 8, 4]]),
+      options: [
+        4,
+        { SwitchCase: 1 },
+      ],
+      errors: expectedErrors([
+        [4, 8, 4],
+        [7, 8, 4],
+      ]),
     },
     {
       code: $`
@@ -6798,7 +7876,10 @@ run<RuleOptions, MessageIds>({
             };
       `,
       options: [4],
-      errors: expectedErrors([[3, 8, 7], [4, 8, 10]]),
+      errors: expectedErrors([
+        [3, 8, 7],
+        [4, 8, 10],
+      ]),
     },
     {
       code: $`
@@ -6825,7 +7906,10 @@ run<RuleOptions, MessageIds>({
                 break;
         }
       `,
-      options: [4, { SwitchCase: 1 }],
+      options: [
+        4,
+        { SwitchCase: 1 },
+      ],
       errors: expectedErrors([9, 8, 4]),
     },
     {
@@ -6869,8 +7953,15 @@ run<RuleOptions, MessageIds>({
                 break;
         }
       `,
-      options: [4, { SwitchCase: 1 }],
-      errors: expectedErrors([[11, 8, 4], [14, 8, 4], [17, 8, 4]]),
+      options: [
+        4,
+        { SwitchCase: 1 },
+      ],
+      errors: expectedErrors([
+        [11, 8, 4],
+        [14, 8, 4],
+        [17, 8, 4],
+      ]),
     },
     {
       code: $`
@@ -6935,7 +8026,10 @@ run<RuleOptions, MessageIds>({
                 break;
         }
       `,
-      options: [4, { SwitchCase: 1 }],
+      options: [
+        4,
+        { SwitchCase: 1 },
+      ],
       errors: expectedErrors([
         [2, 4, 0],
         [3, 8, 0],
@@ -6958,7 +8052,10 @@ run<RuleOptions, MessageIds>({
                 .bar
         }
       `,
-      options: [4, { MemberExpression: 1 }],
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
       errors: expectedErrors(
         [3, 8, 10],
       ),
@@ -6991,7 +8088,10 @@ run<RuleOptions, MessageIds>({
                     .bar
         }
       `,
-      options: [4, { MemberExpression: 2 }],
+      options: [
+        4,
+        { MemberExpression: 2 },
+      ],
       errors: expectedErrors(
         [3, 12, 13],
       ),
@@ -7009,7 +8109,10 @@ run<RuleOptions, MessageIds>({
                     .bar
         }
       `,
-      options: [4, { MemberExpression: 2 }],
+      options: [
+        4,
+        { MemberExpression: 2 },
+      ],
       errors: expectedErrors(
         [3, 12, 13],
       ),
@@ -7031,7 +8134,10 @@ run<RuleOptions, MessageIds>({
             });
         };
       `,
-      options: [2, { MemberExpression: 1 }],
+      options: [
+        2,
+        { MemberExpression: 1 },
+      ],
       errors: expectedErrors([3, 4, 6]),
     },
     {
@@ -7092,7 +8198,10 @@ run<RuleOptions, MessageIds>({
             foo < 10;
             foo++) {}
       `,
-      errors: expectedErrors([[2, 4, 0], [3, 4, 0]]),
+      errors: expectedErrors([
+        [2, 4, 0],
+        [3, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -7109,7 +8218,12 @@ run<RuleOptions, MessageIds>({
             foo++
         ) {}
       `,
-      errors: expectedErrors([[2, 4, 0], [3, 4, 0], [4, 4, 0], [5, 0, 4]]),
+      errors: expectedErrors([
+        [2, 4, 0],
+        [3, 4, 0],
+        [4, 4, 0],
+        [5, 0, 4],
+      ]),
     },
     {
       code: $`
@@ -7312,8 +8426,14 @@ run<RuleOptions, MessageIds>({
                 baz
             ]);
       `,
-      options: [4, { MemberExpression: 1 }],
-      errors: expectedErrors([[3, 8, 4], [4, 4, 0]]),
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
+      errors: expectedErrors([
+        [3, 8, 4],
+        [4, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -7417,7 +8537,10 @@ run<RuleOptions, MessageIds>({
         ) {}
         ]
       `,
-      errors: expectedErrors([[3, 4, 8], [4, 0, 4]]),
+      errors: expectedErrors([
+        [3, 4, 8],
+        [4, 0, 4],
+      ]),
     },
     {
       code: $`
@@ -7440,7 +8563,10 @@ run<RuleOptions, MessageIds>({
         }
         )
       `,
-      errors: expectedErrors([[4, 4, 8], [5, 0, 4]]),
+      errors: expectedErrors([
+        [4, 4, 8],
+        [5, 0, 4],
+      ]),
     },
     {
       code: $`
@@ -7476,7 +8602,10 @@ run<RuleOptions, MessageIds>({
           }
         }
       `,
-      options: [2, { SwitchCase: 1 }],
+      options: [
+        2,
+        { SwitchCase: 1 },
+      ],
       errors: expectedErrors([
         [3, 4, 2],
       ]),
@@ -7490,7 +8619,10 @@ run<RuleOptions, MessageIds>({
         var geometry, box, face1, face2, colorT, colorB, sprite, padding, maxWidth,
           height, rotate;
       `,
-      options: [2, { SwitchCase: 1 }],
+      options: [
+        2,
+        { SwitchCase: 1 },
+      ],
       errors: expectedErrors([
         [2, 2, 0],
       ]),
@@ -7516,7 +8648,10 @@ run<RuleOptions, MessageIds>({
                     break;
         }
       `,
-      options: [4, { SwitchCase: 2 }],
+      options: [
+        4,
+        { SwitchCase: 2 },
+      ],
       errors: expectedErrors([
         [2, 8, 0],
         [3, 12, 0],
@@ -7535,7 +8670,10 @@ run<RuleOptions, MessageIds>({
         var geometry,
           rotate;
       `,
-      options: [2, { VariableDeclarator: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1 },
+      ],
       errors: expectedErrors([
         [2, 2, 0],
       ]),
@@ -7549,7 +8687,10 @@ run<RuleOptions, MessageIds>({
         var geometry,
             rotate;
       `,
-      options: [2, { VariableDeclarator: 2 }],
+      options: [
+        2,
+        { VariableDeclarator: 2 },
+      ],
       errors: expectedErrors([
         [2, 4, 2],
       ]),
@@ -7563,7 +8704,10 @@ run<RuleOptions, MessageIds>({
         var geometry,
         \t\trotate;
       `,
-      options: ['tab', { VariableDeclarator: 2 }],
+      options: [
+        'tab',
+        { VariableDeclarator: 2 },
+      ],
       errors: expectedErrors('tab', [
         [2, 2, 1],
       ]),
@@ -7577,7 +8721,10 @@ run<RuleOptions, MessageIds>({
         let geometry,
             rotate;
       `,
-      options: [2, { VariableDeclarator: 2 }],
+      options: [
+        2,
+        { VariableDeclarator: 2 },
+      ],
       errors: expectedErrors([
         [2, 4, 2],
       ]),
@@ -7595,7 +8742,10 @@ run<RuleOptions, MessageIds>({
         const a = 'a',
               b = 'b';
       `,
-      options: [2, { VariableDeclarator: 'first' }],
+      options: [
+        2,
+        { VariableDeclarator: 'first' },
+      ],
       errors: expectedErrors([
         [2, 4, 2],
         [4, 6, 2],
@@ -7616,7 +8766,10 @@ run<RuleOptions, MessageIds>({
             b: 2
           };
       `,
-      options: [2, { VariableDeclarator: 'first', SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 'first', SwitchCase: 1 },
+      ],
       errors: expectedErrors([4, 4, 5]),
     },
     {
@@ -7638,7 +8791,10 @@ run<RuleOptions, MessageIds>({
             },
             bar = 1;
       `,
-      options: [2, { VariableDeclarator: 'first' }],
+      options: [
+        2,
+        { VariableDeclarator: 'first' },
+      ],
       errors: expectedErrors([7, 4, 2]),
     },
     {
@@ -7658,8 +8814,13 @@ run<RuleOptions, MessageIds>({
               get b(){}
             };
       `,
-      options: [2, { VariableDeclarator: 'first', SwitchCase: 1 }],
-      errors: expectedErrors([[3, 6, 4]]),
+      options: [
+        2,
+        { VariableDeclarator: 'first', SwitchCase: 1 },
+      ],
+      errors: expectedErrors([
+        [3, 6, 4],
+      ]),
     },
     {
       code: $`
@@ -7670,7 +8831,12 @@ run<RuleOptions, MessageIds>({
         var foo = 'foo',
             bar = bar;
       `,
-      options: [2, { VariableDeclarator: { var: 'first' } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { var: 'first' },
+        },
+      ],
       errors: expectedErrors([
         [2, 4, 2],
       ]),
@@ -7688,7 +8854,10 @@ run<RuleOptions, MessageIds>({
             if (true)
               console.log(val);
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
       errors: expectedErrors([
         [4, 6, 4],
       ]),
@@ -7706,7 +8875,10 @@ run<RuleOptions, MessageIds>({
           b: 2
         }
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
       errors: expectedErrors([
         [2, 2, 4],
         [3, 2, 4],
@@ -7725,7 +8897,10 @@ run<RuleOptions, MessageIds>({
           b
         ]
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
       errors: expectedErrors([
         [2, 2, 4],
         [3, 2, 4],
@@ -7744,7 +8919,13 @@ run<RuleOptions, MessageIds>({
           b
         ]
       `,
-      options: [2, { VariableDeclarator: { let: 2 }, SwitchCase: 1 }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { let: 2 },
+          SwitchCase: 1,
+        },
+      ],
       errors: expectedErrors([
         [2, 2, 4],
         [3, 2, 4],
@@ -7790,7 +8971,12 @@ run<RuleOptions, MessageIds>({
           }),
           d = 4;
       `,
-      options: [2, { VariableDeclarator: { var: 2 } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { var: 2 },
+        },
+      ],
       errors: expectedErrors([
         [6, 4, 6],
         [7, 2, 4],
@@ -7816,7 +9002,10 @@ run<RuleOptions, MessageIds>({
               b: 2
             };
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1, assignmentOperator: 0 }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1, assignmentOperator: 0 },
+      ],
       errors: expectedErrors([6, 6, 7]),
     },
     {
@@ -7834,7 +9023,10 @@ run<RuleOptions, MessageIds>({
                b: 2
              };
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1, assignmentOperator: 'off' }],
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1, assignmentOperator: 'off' },
+      ],
       errors: expectedErrors([4, 7, 8]),
     },
     {
@@ -7857,7 +9049,10 @@ run<RuleOptions, MessageIds>({
           bar = 1;
       `,
       options: [2],
-      errors: expectedErrors([[4, 6, 8], [5, 4, 6]]),
+      errors: expectedErrors([
+        [4, 6, 8],
+        [5, 4, 6],
+      ]),
     },
     {
       code: $`
@@ -7905,8 +9100,13 @@ run<RuleOptions, MessageIds>({
             get b(){}
         }
       `,
-      options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
-      errors: expectedErrors([[2, 4, 2]]),
+      options: [
+        4,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
+      errors: expectedErrors([
+        [2, 4, 2],
+      ]),
     },
     {
       code: $`
@@ -7923,8 +9123,14 @@ run<RuleOptions, MessageIds>({
             get b(){}
         };
       `,
-      options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
-      errors: expectedErrors([[2, 4, 2], [4, 4, 2]]),
+      options: [
+        4,
+        { VariableDeclarator: 1, SwitchCase: 1 },
+      ],
+      errors: expectedErrors([
+        [2, 4, 2],
+        [4, 4, 2],
+      ]),
     },
     {
       code: $`
@@ -7938,7 +9144,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [4],
-      errors: expectedErrors([[2, 4, 0]]),
+      errors: expectedErrors([
+        [2, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -7952,7 +9160,9 @@ run<RuleOptions, MessageIds>({
         };
       `,
       options: [4],
-      errors: expectedErrors([[2, 4, 0]]),
+      errors: expectedErrors([
+        [2, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -7971,8 +9181,13 @@ run<RuleOptions, MessageIds>({
               get b(){}
             };
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1, assignmentOperator: 'off' }],
-      errors: expectedErrors([[3, 6, 4]]),
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1, assignmentOperator: 'off' },
+      ],
+      errors: expectedErrors([
+        [3, 6, 4],
+      ]),
     },
     {
       code: $`
@@ -7996,7 +9211,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [4],
-      errors: expectedErrors([[5, 4, 2]]),
+      errors: expectedErrors([
+        [5, 4, 2],
+      ]),
     },
     {
       code: $`
@@ -8020,7 +9237,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [4],
-      errors: expectedErrors([[5, 4, 2]]),
+      errors: expectedErrors([
+        [5, 4, 2],
+      ]),
     },
     {
       code: $`
@@ -8040,7 +9259,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [4],
-      errors: expectedErrors([[4, 4, 2]]),
+      errors: expectedErrors([
+        [4, 4, 2],
+      ]),
     },
     {
       code: $`
@@ -8057,8 +9278,15 @@ run<RuleOptions, MessageIds>({
         }
         })();
       `,
-      options: [2, { outerIIFEBody: 0 }],
-      errors: expectedErrors([[2, 0, 2], [3, 2, 4], [4, 0, 2]]),
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
+      errors: expectedErrors([
+        [2, 0, 2],
+        [3, 2, 4],
+        [4, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -8075,8 +9303,15 @@ run<RuleOptions, MessageIds>({
                 }
         })();
       `,
-      options: [4, { outerIIFEBody: 2 }],
-      errors: expectedErrors([[2, 8, 4], [3, 12, 8], [4, 8, 4]]),
+      options: [
+        4,
+        { outerIIFEBody: 2 },
+      ],
+      errors: expectedErrors([
+        [2, 8, 4],
+        [3, 12, 8],
+        [4, 8, 4],
+      ]),
     },
     {
       code: $`
@@ -8089,8 +9324,13 @@ run<RuleOptions, MessageIds>({
           console.log('hi');
         }
       `,
-      options: [2, { outerIIFEBody: 0 }],
-      errors: expectedErrors([[2, 2, 0]]),
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
+      errors: expectedErrors([
+        [2, 2, 0],
+      ]),
     },
     {
       code: $`
@@ -8107,8 +9347,15 @@ run<RuleOptions, MessageIds>({
                 }
         }(x);
       `,
-      options: [4, { outerIIFEBody: 2 }],
-      errors: expectedErrors([[2, 8, 4], [3, 12, 8], [4, 8, 4]]),
+      options: [
+        4,
+        { outerIIFEBody: 2 },
+      ],
+      errors: expectedErrors([
+        [2, 8, 4],
+        [3, 12, 8],
+        [4, 8, 4],
+      ]),
     },
     {
       code: $`
@@ -8125,8 +9372,13 @@ run<RuleOptions, MessageIds>({
           }()
         };
       `,
-      options: [2, { outerIIFEBody: 0 }],
-      errors: expectedErrors([[3, 4, 2]]),
+      options: [
+        2,
+        { outerIIFEBody: 0 },
+      ],
+      errors: expectedErrors([
+        [3, 4, 2],
+      ]),
     },
     {
       code: $`
@@ -8143,8 +9395,15 @@ run<RuleOptions, MessageIds>({
           }
         }();
       `,
-      options: [2, { outerIIFEBody: 2 }],
-      errors: expectedErrors([[2, 2, 4], [3, 4, 6], [4, 2, 4]]),
+      options: [
+        2,
+        { outerIIFEBody: 2 },
+      ],
+      errors: expectedErrors([
+        [2, 2, 4],
+        [3, 4, 6],
+        [4, 2, 4],
+      ]),
     },
     {
       code: $`
@@ -8161,8 +9420,13 @@ run<RuleOptions, MessageIds>({
         \t}()
         };
       `,
-      options: ['tab', { outerIIFEBody: 3 }],
-      errors: expectedErrors('tab', [[3, 2, 4]]),
+      options: [
+        'tab',
+        { outerIIFEBody: 3 },
+      ],
+      errors: expectedErrors('tab', [
+        [3, 2, 4],
+      ]),
     },
     {
       code: $`
@@ -8179,8 +9443,13 @@ run<RuleOptions, MessageIds>({
             }
         })();
       `,
-      options: [4, { outerIIFEBody: 'off' }],
-      errors: expectedErrors([[3, 8, 4]]),
+      options: [
+        4,
+        { outerIIFEBody: 'off' },
+      ],
+      errors: expectedErrors([
+        [3, 8, 4],
+      ]),
     },
     {
       code: $`
@@ -8197,8 +9466,13 @@ run<RuleOptions, MessageIds>({
         }
         })();
       `,
-      options: [4, { outerIIFEBody: 'off' }],
-      errors: expectedErrors([[3, 4, 0]]),
+      options: [
+        4,
+        { outerIIFEBody: 'off' },
+      ],
+      errors: expectedErrors([
+        [3, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -8215,8 +9489,13 @@ run<RuleOptions, MessageIds>({
             }
         })();
       `,
-      options: [4, { outerIIFEBody: 'off' }],
-      errors: expectedErrors([[3, 8, 4]]),
+      options: [
+        4,
+        { outerIIFEBody: 'off' },
+      ],
+      errors: expectedErrors([
+        [3, 8, 4],
+      ]),
     },
     {
       code: $`
@@ -8233,8 +9512,13 @@ run<RuleOptions, MessageIds>({
         }
         })();
       `,
-      options: [4, { outerIIFEBody: 'off' }],
-      errors: expectedErrors([[3, 4, 0]]),
+      options: [
+        4,
+        { outerIIFEBody: 'off' },
+      ],
+      errors: expectedErrors([
+        [3, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -8245,8 +9529,13 @@ run<RuleOptions, MessageIds>({
         Buffer
             .toString()
       `,
-      options: [4, { MemberExpression: 1 }],
-      errors: expectedErrors([[2, 4, 0]]),
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
+      errors: expectedErrors([
+        [2, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -8259,8 +9548,13 @@ run<RuleOptions, MessageIds>({
             .indexOf('a')
             .toString()
       `,
-      options: [4, { MemberExpression: 1 }],
-      errors: expectedErrors([[3, 4, 0]]),
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
+      errors: expectedErrors([
+        [3, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -8271,8 +9565,13 @@ run<RuleOptions, MessageIds>({
         Buffer.
             length
       `,
-      options: [4, { MemberExpression: 1 }],
-      errors: expectedErrors([[2, 4, 0]]),
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
+      errors: expectedErrors([
+        [2, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -8283,8 +9582,13 @@ run<RuleOptions, MessageIds>({
         Buffer.
         \tlength
       `,
-      options: ['tab', { MemberExpression: 1 }],
-      errors: expectedErrors('tab', [[2, 1, 2]]),
+      options: [
+        'tab',
+        { MemberExpression: 1 },
+      ],
+      errors: expectedErrors('tab', [
+        [2, 1, 2],
+      ]),
     },
     {
       code: $`
@@ -8297,8 +9601,14 @@ run<RuleOptions, MessageIds>({
             .foo
             .bar
       `,
-      options: [2, { MemberExpression: 2 }],
-      errors: expectedErrors([[2, 4, 2], [3, 4, 2]]),
+      options: [
+        2,
+        { MemberExpression: 2 },
+      ],
+      errors: expectedErrors([
+        [2, 4, 2],
+        [3, 4, 2],
+      ]),
     },
     {
       code: $`
@@ -8373,7 +9683,10 @@ run<RuleOptions, MessageIds>({
         else qux();
       `,
       options: [2],
-      errors: expectedErrors([[2, 0, 2], [3, 0, 2]]),
+      errors: expectedErrors([
+        [2, 0, 2],
+        [3, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -8391,7 +9704,11 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [2],
-      errors: expectedErrors([[3, 0, 5], [4, 2, 7], [5, 0, 5]]),
+      errors: expectedErrors([
+        [3, 0, 5],
+        [4, 2, 7],
+        [5, 0, 5],
+      ]),
     },
     {
       code: $`
@@ -8411,7 +9728,12 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [2],
-      errors: expectedErrors([[3, 2, 4], [4, 0, 5], [5, 2, 7], [6, 0, 5]]),
+      errors: expectedErrors([
+        [3, 2, 4],
+        [4, 0, 5],
+        [5, 2, 7],
+        [6, 0, 5],
+      ]),
     },
     {
       code: $`
@@ -8426,8 +9748,16 @@ run<RuleOptions, MessageIds>({
             bar();
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 1, body: 2 } }],
-      errors: expectedErrors([[2, 2, 4], [3, 4, 6]]),
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 1, body: 2 },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 2, 4],
+        [3, 4, 6],
+      ]),
     },
     {
       code: $`
@@ -8442,8 +9772,16 @@ run<RuleOptions, MessageIds>({
           bar();
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 3, body: 1 } }],
-      errors: expectedErrors([[2, 6, 2], [3, 2, 0]]),
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 3, body: 1 },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 6, 2],
+        [3, 2, 0],
+      ]),
     },
     {
       code: $`
@@ -8460,8 +9798,17 @@ run<RuleOptions, MessageIds>({
                     bar();
         }
       `,
-      options: [4, { FunctionDeclaration: { parameters: 1, body: 3 } }],
-      errors: expectedErrors([[2, 4, 8], [3, 4, 2], [4, 12, 6]]),
+      options: [
+        4,
+        {
+          FunctionDeclaration: { parameters: 1, body: 3 },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 4, 8],
+        [3, 4, 2],
+        [4, 12, 6],
+      ]),
     },
     {
       code: $`
@@ -8478,8 +9825,17 @@ run<RuleOptions, MessageIds>({
           bar();
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first', body: 1 } }],
-      errors: expectedErrors([[2, 13, 2], [3, 13, 19], [4, 2, 3]]),
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first', body: 1 },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 13, 2],
+        [3, 13, 19],
+        [4, 2, 3],
+      ]),
     },
     {
       code: $`
@@ -8494,7 +9850,12 @@ run<RuleOptions, MessageIds>({
               bar();
         }
       `,
-      options: [2, { FunctionDeclaration: { body: 3 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { body: 3 },
+        },
+      ],
       errors: expectedErrors([3, 6, 0]),
     },
     {
@@ -8512,8 +9873,17 @@ run<RuleOptions, MessageIds>({
             bar();
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first', body: 2 } }],
-      errors: expectedErrors([[2, 2, 0], [3, 2, 4], [4, 4, 0]]),
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first', body: 2 },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 2, 0],
+        [3, 2, 4],
+        [4, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -8532,8 +9902,17 @@ run<RuleOptions, MessageIds>({
         bar();
         }
       `,
-      options: [2, { FunctionExpression: { parameters: 2, body: 0 } }],
-      errors: expectedErrors([[2, 4, 2], [4, 4, 6], [5, 0, 2]]),
+      options: [
+        2,
+        {
+          FunctionExpression: { parameters: 2, body: 0 },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 4, 2],
+        [4, 4, 6],
+        [5, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -8550,8 +9929,17 @@ run<RuleOptions, MessageIds>({
                             bar();
         }
       `,
-      options: [2, { FunctionExpression: { parameters: 1, body: 10 } }],
-      errors: expectedErrors([[2, 2, 3], [3, 2, 1], [4, 20, 2]]),
+      options: [
+        2,
+        {
+          FunctionExpression: { parameters: 1, body: 10 },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 2, 3],
+        [3, 2, 1],
+        [4, 20, 2],
+      ]),
     },
     {
       code: $`
@@ -8568,8 +9956,17 @@ run<RuleOptions, MessageIds>({
             bar();
         }
       `,
-      options: [4, { FunctionExpression: { parameters: 'first', body: 1 } }],
-      errors: expectedErrors([[2, 19, 2], [3, 19, 24], [4, 4, 8]]),
+      options: [
+        4,
+        {
+          FunctionExpression: { parameters: 'first', body: 1 },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 19, 2],
+        [3, 19, 24],
+        [4, 4, 8],
+      ]),
     },
     {
       code: $`
@@ -8586,8 +9983,17 @@ run<RuleOptions, MessageIds>({
               bar();
         }
       `,
-      options: [2, { FunctionExpression: { parameters: 'first', body: 3 } }],
-      errors: expectedErrors([[2, 2, 0], [3, 2, 4], [4, 6, 2]]),
+      options: [
+        2,
+        {
+          FunctionExpression: { parameters: 'first', body: 3 },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 2, 0],
+        [3, 2, 4],
+        [4, 6, 2],
+      ]),
     },
     {
       code: $`
@@ -8617,7 +10023,10 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: ['tab'],
-      errors: expectedErrors('tab', [[3, '1 tab', '2 spaces'], [4, '1 tab', '14 spaces']]),
+      errors: expectedErrors('tab', [
+        [3, '1 tab', '2 spaces'],
+        [4, '1 tab', '14 spaces'],
+      ]),
     },
     {
       code: $`
@@ -8631,7 +10040,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [2],
-      errors: expectedErrors([[3, '0 spaces', '2 tabs']]),
+      errors: expectedErrors([
+        [3, '0 spaces', '2 tabs'],
+      ]),
     },
     {
       code: $`
@@ -8648,7 +10059,12 @@ run<RuleOptions, MessageIds>({
           }
         }
       `,
-      options: [2, { FunctionDeclaration: { body: 1 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { body: 1 },
+        },
+      ],
       errors: expectedErrors([3, 4, 8]),
     },
     {
@@ -8668,7 +10084,12 @@ run<RuleOptions, MessageIds>({
           }
         }
       `,
-      options: [2, { FunctionDeclaration: { body: 1, parameters: 2 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { body: 1, parameters: 2 },
+        },
+      ],
       errors: expectedErrors([3, 6, 4]),
     },
     {
@@ -8688,7 +10109,12 @@ run<RuleOptions, MessageIds>({
           };
         }
       `,
-      options: [2, { FunctionExpression: { parameters: 3 } }],
+      options: [
+        2,
+        {
+          FunctionExpression: { parameters: 3 },
+        },
+      ],
       errors: expectedErrors([3, 8, 10]),
     },
     {
@@ -8706,7 +10132,13 @@ run<RuleOptions, MessageIds>({
               }
         );
       `,
-      options: [2, { FunctionExpression: { body: 3 }, CallExpression: { arguments: 3 } }],
+      options: [
+        2,
+        {
+          FunctionExpression: { body: 3 },
+          CallExpression: { arguments: 3 },
+        },
+      ],
       errors: expectedErrors([3, 12, 8]),
     },
     {
@@ -8768,7 +10200,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [2],
-      errors: expectedErrors([[4, 2, 4]]),
+      errors: expectedErrors([
+        [4, 2, 4],
+      ]),
     },
     {
       code: $`
@@ -8786,7 +10220,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [2],
-      errors: expectedErrors([[4, 2, 4]]),
+      errors: expectedErrors([
+        [4, 2, 4],
+      ]),
     },
     {
       code: $`
@@ -8807,8 +10243,13 @@ run<RuleOptions, MessageIds>({
           }
         }
       `,
-      options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
-      errors: expectedErrors([[4, 6, 4]]),
+      options: [
+        2,
+        { VariableDeclarator: 2, SwitchCase: 1 },
+      ],
+      errors: expectedErrors([
+        [4, 6, 4],
+      ]),
     },
     {
       code: $`
@@ -8822,7 +10263,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [2],
-      errors: expectedErrors([[2, 2, 3]]),
+      errors: expectedErrors([
+        [2, 2, 3],
+      ]),
     },
     {
       code: $`
@@ -8837,8 +10280,16 @@ run<RuleOptions, MessageIds>({
           baz,
           qux);
       `,
-      options: [2, { CallExpression: { arguments: 1 } }],
-      errors: expectedErrors([[2, 2, 0], [4, 2, 4]]),
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 1 },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 2, 0],
+        [4, 2, 4],
+      ]),
     },
     {
       code: $`
@@ -8851,8 +10302,16 @@ run<RuleOptions, MessageIds>({
             bar,
             baz);
       `,
-      options: [2, { CallExpression: { arguments: 2 } }],
-      errors: expectedErrors([[2, '4 spaces', '1 tab'], [3, '4 spaces', '1 tab']]),
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 2 },
+        },
+      ],
+      errors: expectedErrors([
+        [2, '4 spaces', '1 tab'],
+        [3, '4 spaces', '1 tab'],
+      ]),
     },
     {
       code: $`
@@ -8865,8 +10324,16 @@ run<RuleOptions, MessageIds>({
         \tbaz,
         \tqux);
       `,
-      options: ['tab', { CallExpression: { arguments: 1 } }],
-      errors: expectedErrors('tab', [[2, 1, 2], [3, 1, 2]]),
+      options: [
+        'tab',
+        {
+          CallExpression: { arguments: 1 },
+        },
+      ],
+      errors: expectedErrors('tab', [
+        [2, 1, 2],
+        [3, 1, 2],
+      ]),
     },
     {
       code: $`
@@ -8877,7 +10344,12 @@ run<RuleOptions, MessageIds>({
         foo(bar, baz,
             qux);
       `,
-      options: [2, { CallExpression: { arguments: 'first' } }],
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 'first' },
+        },
+      ],
       errors: expectedErrors([2, 4, 9]),
     },
     {
@@ -8891,8 +10363,16 @@ run<RuleOptions, MessageIds>({
           bar,
           baz);
       `,
-      options: [2, { CallExpression: { arguments: 'first' } }],
-      errors: expectedErrors([[2, 2, 10], [3, 2, 4]]),
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 'first' },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 2, 10],
+        [3, 2, 4],
+      ]),
     },
     {
       code: $`
@@ -8909,8 +10389,17 @@ run<RuleOptions, MessageIds>({
               new Car('!')
         );
       `,
-      options: [2, { CallExpression: { arguments: 3 } }],
-      errors: expectedErrors([[2, 6, 2], [3, 6, 14], [4, 6, 8]]),
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 3 },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 6, 2],
+        [3, 6, 14],
+        [4, 6, 8],
+      ]),
     },
 
     // https://github.com/eslint/eslint/issues/7573
@@ -8925,7 +10414,10 @@ run<RuleOptions, MessageIds>({
             foo
         );
       `,
-      parserOptions: { ecmaFeatures: { globalReturn: true }, sourceType: 'script' },
+      parserOptions: {
+        ecmaFeatures: { globalReturn: true },
+        sourceType: 'script',
+      },
       errors: expectedErrors([3, 0, 4]),
     },
     {
@@ -8939,7 +10431,10 @@ run<RuleOptions, MessageIds>({
             foo
         )
       `,
-      parserOptions: { ecmaFeatures: { globalReturn: true }, sourceType: 'script' },
+      parserOptions: {
+        ecmaFeatures: { globalReturn: true },
+        sourceType: 'script',
+      },
       errors: expectedErrors([3, 0, 4]),
     },
 
@@ -8983,7 +10478,12 @@ run<RuleOptions, MessageIds>({
             (bar)
         );
       `,
-      options: [4, { CallExpression: { arguments: 1 } }],
+      options: [
+        4,
+        {
+          CallExpression: { arguments: 1 },
+        },
+      ],
       errors: expectedErrors([2, 4, 0]),
     },
     {
@@ -9014,7 +10514,10 @@ run<RuleOptions, MessageIds>({
           : baz
       `,
       options: [2],
-      errors: expectedErrors([[2, 2, 0], [3, 2, 4]]),
+      errors: expectedErrors([
+        [2, 2, 0],
+        [3, 2, 4],
+      ]),
     },
     {
       code: $`
@@ -9062,7 +10565,10 @@ run<RuleOptions, MessageIds>({
                 return false
               }
       `,
-      options: [2, { offsetTernaryExpressions: true }],
+      options: [
+        2,
+        { offsetTernaryExpressions: true },
+      ],
       errors: expectedErrors([
         [2, 2, 0],
         [3, 6, 0],
@@ -9103,7 +10609,10 @@ run<RuleOptions, MessageIds>({
               return false
             }
       `,
-      options: [2, { offsetTernaryExpressions: false }],
+      options: [
+        2,
+        { offsetTernaryExpressions: false },
+      ],
       errors: expectedErrors([
         [2, 2, 0],
         [3, 4, 0],
@@ -9140,7 +10649,11 @@ run<RuleOptions, MessageIds>({
         // trailing comment
       `,
       options: [2],
-      errors: expectedErrors([[2, 0, 2], [3, 0, 4], [6, 0, 1]]),
+      errors: expectedErrors([
+        [2, 0, 2],
+        [3, 0, 4],
+        [6, 0, 1],
+      ]),
     },
     {
       code: '  // comment',
@@ -9205,7 +10718,12 @@ run<RuleOptions, MessageIds>({
         } = qux;
       `,
       options: [2],
-      errors: expectedErrors([[2, 2, 0], [4, 2, 4], [5, 2, 6], [6, 0, 2]]),
+      errors: expectedErrors([
+        [2, 2, 0],
+        [4, 2, 4],
+        [5, 2, 6],
+        [6, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -9223,7 +10741,10 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [2],
-      errors: expectedErrors([[4, 2, 4], [5, 0, 2]]),
+      errors: expectedErrors([
+        [4, 2, 4],
+        [5, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -9238,7 +10759,11 @@ run<RuleOptions, MessageIds>({
             baz
         ]
       `,
-      errors: expectedErrors([[2, 4, 11], [3, 4, 2], [4, 0, 10]]),
+      errors: expectedErrors([
+        [2, 4, 11],
+        [3, 4, 2],
+        [4, 0, 10],
+      ]),
     },
     {
       code: $`
@@ -9268,8 +10793,14 @@ run<RuleOptions, MessageIds>({
         qux
         ]
       `,
-      options: [2, { ArrayExpression: 0 }],
-      errors: expectedErrors([[2, 0, 2], [3, 0, 2]]),
+      options: [
+        2,
+        { ArrayExpression: 0 },
+      ],
+      errors: expectedErrors([
+        [2, 0, 2],
+        [3, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -9284,8 +10815,14 @@ run<RuleOptions, MessageIds>({
                         qux
         ]
       `,
-      options: [2, { ArrayExpression: 8 }],
-      errors: expectedErrors([[2, 16, 2], [3, 16, 2]]),
+      options: [
+        2,
+        { ArrayExpression: 8 },
+      ],
+      errors: expectedErrors([
+        [2, 16, 2],
+        [3, 16, 2],
+      ]),
     },
     {
       code: $`
@@ -9300,8 +10837,14 @@ run<RuleOptions, MessageIds>({
                    qux
         ]
       `,
-      options: [2, { ArrayExpression: 'first' }],
-      errors: expectedErrors([[2, 11, 4], [3, 11, 4]]),
+      options: [
+        2,
+        { ArrayExpression: 'first' },
+      ],
+      errors: expectedErrors([
+        [2, 11, 4],
+        [3, 11, 4],
+      ]),
     },
     {
       code: $`
@@ -9314,7 +10857,10 @@ run<RuleOptions, MessageIds>({
                    baz, qux
         ]
       `,
-      options: [2, { ArrayExpression: 'first' }],
+      options: [
+        2,
+        { ArrayExpression: 'first' },
+      ],
       errors: expectedErrors([2, 11, 4]),
     },
     {
@@ -9334,8 +10880,14 @@ run<RuleOptions, MessageIds>({
                   qux: 4 }
         ]
       `,
-      options: [4, { ArrayExpression: 2, ObjectExpression: 'first' }],
-      errors: expectedErrors([[3, 10, 12], [5, 10, 12]]),
+      options: [
+        4,
+        { ArrayExpression: 2, ObjectExpression: 'first' },
+      ],
+      errors: expectedErrors([
+        [3, 10, 12],
+        [5, 10, 12],
+      ]),
     },
     {
       code: $`
@@ -9350,8 +10902,14 @@ run<RuleOptions, MessageIds>({
         baz: 2
         };
       `,
-      options: [2, { ObjectExpression: 0 }],
-      errors: expectedErrors([[2, 0, 2], [3, 0, 2]]),
+      options: [
+        2,
+        { ObjectExpression: 0 },
+      ],
+      errors: expectedErrors([
+        [2, 0, 2],
+        [3, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -9362,7 +10920,10 @@ run<RuleOptions, MessageIds>({
         var quux = { foo: 1, bar: 2,
                      baz: 3 }
       `,
-      options: [2, { ObjectExpression: 'first' }],
+      options: [
+        2,
+        { ObjectExpression: 'first' },
+      ],
       errors: expectedErrors([2, 13, 0]),
     },
     {
@@ -9380,8 +10941,15 @@ run<RuleOptions, MessageIds>({
           ]
         }
       `,
-      options: [2, { ArrayExpression: 4 }],
-      errors: expectedErrors([[2, 2, 4], [3, 10, 12], [4, 2, 4]]),
+      options: [
+        2,
+        { ArrayExpression: 4 },
+      ],
+      errors: expectedErrors([
+        [2, 2, 4],
+        [3, 10, 12],
+        [4, 2, 4],
+      ]),
     },
     {
       code: $`
@@ -9401,7 +10969,12 @@ run<RuleOptions, MessageIds>({
         ] = qux;
       `,
       options: [2],
-      errors: expectedErrors([[2, 2, 0], [4, 2, 4], [5, 2, 6], [6, 0, 2]]),
+      errors: expectedErrors([
+        [2, 2, 0],
+        [4, 2, 4],
+        [5, 2, 6],
+        [6, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -9419,7 +10992,10 @@ run<RuleOptions, MessageIds>({
         } from 'qux';
       `,
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: expectedErrors([[2, 4, 0], [3, 4, 2]]),
+      errors: expectedErrors([
+        [2, 4, 0],
+        [3, 4, 2],
+      ]),
     },
     {
       code: $`
@@ -9434,9 +11010,14 @@ run<RuleOptions, MessageIds>({
                  baz,
         } from 'qux';
       `,
-      options: [4, { ImportDeclaration: 'first' }],
+      options: [
+        4,
+        { ImportDeclaration: 'first' },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: expectedErrors([[3, 9, 10]]),
+      errors: expectedErrors([
+        [3, 9, 10],
+      ]),
     },
     {
       code: $`
@@ -9451,9 +11032,14 @@ run<RuleOptions, MessageIds>({
             baz,
         } from 'qux';
       `,
-      options: [2, { ImportDeclaration: 2 }],
+      options: [
+        2,
+        { ImportDeclaration: 2 },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: expectedErrors([[3, 4, 5]]),
+      errors: expectedErrors([
+        [3, 4, 5],
+      ]),
     },
     {
       code: $`
@@ -9473,7 +11059,10 @@ run<RuleOptions, MessageIds>({
         };
       `,
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: expectedErrors([[3, 4, 0], [4, 4, 2]]),
+      errors: expectedErrors([
+        [3, 4, 0],
+        [4, 4, 2],
+      ]),
     },
     {
       code: $`
@@ -9493,7 +11082,10 @@ run<RuleOptions, MessageIds>({
         } from 'qux';
       `,
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: expectedErrors([[3, 4, 0], [4, 4, 2]]),
+      errors: expectedErrors([
+        [3, 4, 0],
+        [4, 4, 2],
+      ]),
     },
     {
 
@@ -9508,8 +11100,14 @@ run<RuleOptions, MessageIds>({
             .foo()
             .bar;
       `,
-      options: [2, { MemberExpression: 2 }],
-      errors: expectedErrors([[2, 4, 2], [3, 4, 6]]),
+      options: [
+        2,
+        { MemberExpression: 2 },
+      ],
+      errors: expectedErrors([
+        [2, 4, 2],
+        [3, 4, 6],
+      ]),
     },
     {
       code: $`
@@ -9577,7 +11175,10 @@ run<RuleOptions, MessageIds>({
                 bar();
             })
       `,
-      errors: expectedErrors([[3, 8, 4], [4, 4, 0]]),
+      errors: expectedErrors([
+        [3, 8, 4],
+        [4, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -9605,7 +11206,10 @@ run<RuleOptions, MessageIds>({
                     bar
                 )
       `,
-      errors: expectedErrors([[3, 12, 16], [4, 8, 12]]),
+      errors: expectedErrors([
+        [3, 12, 16],
+        [4, 8, 12],
+      ]),
     },
     {
       code: $`
@@ -9620,7 +11224,10 @@ run<RuleOptions, MessageIds>({
             1
         )
       `,
-      errors: expectedErrors([[3, 4, 8], [4, 0, 4]]),
+      errors: expectedErrors([
+        [3, 4, 8],
+        [4, 0, 4],
+      ]),
     },
 
     // Template curlies
@@ -9648,7 +11255,10 @@ run<RuleOptions, MessageIds>({
             baz}\`}\`
       `,
       options: [2],
-      errors: expectedErrors([[2, 2, 4], [3, 4, 0]]),
+      errors: expectedErrors([
+        [2, 2, 4],
+        [3, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -9666,7 +11276,12 @@ run<RuleOptions, MessageIds>({
         }\`
       `,
       options: [2],
-      errors: expectedErrors([[2, 2, 4], [3, 4, 2], [4, 2, 4], [5, 0, 2]]),
+      errors: expectedErrors([
+        [2, 2, 4],
+        [3, 4, 2],
+        [4, 2, 4],
+        [5, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -9684,7 +11299,11 @@ run<RuleOptions, MessageIds>({
         }\`
       `,
       options: [2],
-      errors: expectedErrors([[2, 2, 0], [3, 4, 2], [4, 2, 0]]),
+      errors: expectedErrors([
+        [2, 2, 0],
+        [3, 4, 2],
+        [4, 2, 0],
+      ]),
     },
     {
       code: $`
@@ -9701,7 +11320,10 @@ run<RuleOptions, MessageIds>({
                 bar}baz\`
         }
       `,
-      errors: expectedErrors([[3, 8, 0], [4, 8, 2]]),
+      errors: expectedErrors([
+        [3, 8, 0],
+        [4, 8, 2],
+      ]),
     },
     {
       code: $`
@@ -9720,7 +11342,10 @@ run<RuleOptions, MessageIds>({
         } node is checked.\`;
         }
       `,
-      errors: expectedErrors([[4, 4, 8], [5, 0, 4]]),
+      errors: expectedErrors([
+        [4, 4, 8],
+        [5, 0, 4],
+      ]),
     },
     {
       code: $`
@@ -9783,7 +11408,10 @@ run<RuleOptions, MessageIds>({
         \`
       `,
       options: [2],
-      errors: expectedErrors([[3, 6, 18], [4, 4, 8]]),
+      errors: expectedErrors([
+        [3, 6, 18],
+        [4, 4, 8],
+      ]),
     },
     {
       code: $`
@@ -9801,7 +11429,10 @@ run<RuleOptions, MessageIds>({
           }
         \`
       `,
-      options: ['tab', { tabLength: 2 }],
+      options: [
+        'tab',
+        { tabLength: 2 },
+      ],
       output: $`
         \`
           some code here {
@@ -9840,7 +11471,10 @@ run<RuleOptions, MessageIds>({
           }
         \`
       `,
-      options: [2, { tabLength: 2 }],
+      options: [
+        2,
+        { tabLength: 2 },
+      ],
       output: $`
         \`
           some code here {
@@ -9878,7 +11512,10 @@ run<RuleOptions, MessageIds>({
           }
         \`
       `,
-      options: [2, { tabLength: 2 }],
+      options: [
+        2,
+        { tabLength: 2 },
+      ],
       output: $`
         \`
           some code here {
@@ -9916,7 +11553,10 @@ run<RuleOptions, MessageIds>({
           }
         \`
       `,
-      options: [2, { tabLength: 2 }],
+      options: [
+        2,
+        { tabLength: 2 },
+      ],
       output: $`
         \`
           some code here {
@@ -9956,7 +11596,10 @@ run<RuleOptions, MessageIds>({
           }
         \`
       `,
-      options: [2, { tabLength: 2 }],
+      options: [
+        2,
+        { tabLength: 2 },
+      ],
       output: $`
         \`
           start on same line, end with new line {
@@ -10002,7 +11645,10 @@ run<RuleOptions, MessageIds>({
           </div>
         \`
       `,
-      options: [2, { tabLength: 2 }],
+      options: [
+        2,
+        { tabLength: 2 },
+      ],
       output: $`
         \`
           <div>
@@ -10052,7 +11698,10 @@ run<RuleOptions, MessageIds>({
           </div>
         \`
       `,
-      options: [2, { tabLength: 2 }],
+      options: [
+        2,
+        { tabLength: 2 },
+      ],
       output: $`
         \`
           <div>
@@ -10125,7 +11774,10 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [2],
-      errors: expectedErrors([[2, 2, 4], [3, 4, 6]]),
+      errors: expectedErrors([
+        [2, 2, 4],
+        [3, 4, 6],
+      ]),
     },
     {
 
@@ -10156,7 +11808,13 @@ run<RuleOptions, MessageIds>({
                 );
         }
       `,
-      options: [4, { MemberExpression: 1, CallExpression: { arguments: 1 } }],
+      options: [
+        4,
+        {
+          MemberExpression: 1,
+          CallExpression: { arguments: 1 },
+        },
+      ],
       errors: expectedErrors([
         [3, 8, 4],
         [4, 12, 15],
@@ -10184,7 +11842,10 @@ run<RuleOptions, MessageIds>({
             [2]
         ]
       `,
-      errors: expectedErrors([[2, 4, 6], [3, 4, 2]]),
+      errors: expectedErrors([
+        [2, 4, 6],
+        [3, 4, 2],
+      ]),
     },
     {
       code: $`
@@ -10199,7 +11860,10 @@ run<RuleOptions, MessageIds>({
             {b: 2}
         ]
       `,
-      errors: expectedErrors([[2, 4, 6], [3, 4, 2]]),
+      errors: expectedErrors([
+        [2, 4, 6],
+        [3, 4, 2],
+      ]),
     },
     {
       code: $`
@@ -10212,8 +11876,17 @@ run<RuleOptions, MessageIds>({
                      ['foo', 'bar',
                       'baz']);
       `,
-      options: [2, { ArrayExpression: 'first', CallExpression: { arguments: 'first' } }],
-      errors: expectedErrors([[2, 13, 12], [3, 14, 13]]),
+      options: [
+        2,
+        {
+          ArrayExpression: 'first',
+          CallExpression: { arguments: 'first' },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 13, 12],
+        [3, 14, 13],
+      ]),
     },
     {
 
@@ -10247,8 +11920,15 @@ run<RuleOptions, MessageIds>({
             }
         )
       `,
-      options: [4, { CallExpression: { arguments: 'first' } }],
-      errors: expectedErrors([[2, 4, 8]]),
+      options: [
+        4,
+        {
+          CallExpression: { arguments: 'first' },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 4, 8],
+      ]),
     },
     {
       code: '  new Foo',
@@ -10273,7 +11953,11 @@ run<RuleOptions, MessageIds>({
         }
       `,
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
-      errors: expectedErrors([[3, 4, 0], [4, 4, 8], [5, 4, 2]]),
+      errors: expectedErrors([
+        [3, 4, 0],
+        [4, 4, 8],
+        [5, 4, 2],
+      ]),
     },
     {
       code: $`
@@ -10286,7 +11970,10 @@ run<RuleOptions, MessageIds>({
             ? bar
             : baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
       errors: expectedErrors([3, 4, 0]),
     },
     {
@@ -10300,7 +11987,10 @@ run<RuleOptions, MessageIds>({
             bar :
             baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
       errors: expectedErrors([3, 4, 0]),
     },
     {
@@ -10314,7 +12004,10 @@ run<RuleOptions, MessageIds>({
             bar
             : baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
       errors: expectedErrors([3, 4, 2]),
     },
     {
@@ -10328,7 +12021,10 @@ run<RuleOptions, MessageIds>({
             ? bar :
             baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
       errors: expectedErrors([3, 4, 0]),
     },
     {
@@ -10344,7 +12040,10 @@ run<RuleOptions, MessageIds>({
             : foobar ? boop
             : beep
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
       errors: expectedErrors([
         [3, 4, 8],
         [4, 4, 12],
@@ -10363,7 +12062,10 @@ run<RuleOptions, MessageIds>({
             foobar ? boop :
             beep
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
       errors: expectedErrors([
         [3, 4, 8],
         [4, 4, 12],
@@ -10384,7 +12086,10 @@ run<RuleOptions, MessageIds>({
             foobar ? boop :
             /*else*/ beep
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
       errors: expectedErrors([
         [3, 4, 6],
         [4, 4, 2],
@@ -10403,7 +12108,10 @@ run<RuleOptions, MessageIds>({
                 ? bar
                 : baz
       `,
-      options: [4, { flatTernaryExpressions: true }],
+      options: [
+        4,
+        { flatTernaryExpressions: true },
+      ],
       errors: expectedErrors([
         [3, 8, 4],
         [4, 8, 4],
@@ -10422,7 +12130,10 @@ run<RuleOptions, MessageIds>({
                 : foobar ? boop
                     : beep
       `,
-      options: [4, { flatTernaryExpressions: false }],
+      options: [
+        4,
+        { flatTernaryExpressions: false },
+      ],
       errors: expectedErrors([
         [3, 8, 4],
         [4, 12, 4],
@@ -10441,7 +12152,10 @@ run<RuleOptions, MessageIds>({
                 foobar ? boop :
                     beep
       `,
-      options: [4, { flatTernaryExpressions: false }],
+      options: [
+        4,
+        { flatTernaryExpressions: false },
+      ],
       errors: expectedErrors([
         [3, 8, 4],
         [4, 12, 4],
@@ -10466,7 +12180,10 @@ run<RuleOptions, MessageIds>({
                     ? boop
                     : beep
       `,
-      options: [4, { flatTernaryExpressions: false }],
+      options: [
+        4,
+        { flatTernaryExpressions: false },
+      ],
       errors: expectedErrors([
         [4, 8, 4],
         [5, 8, 4],
@@ -10493,7 +12210,10 @@ run<RuleOptions, MessageIds>({
                     boop :
                     beep
       `,
-      options: [4, { flatTernaryExpressions: false }],
+      options: [
+        4,
+        { flatTernaryExpressions: false },
+      ],
       errors: expectedErrors([
         [4, 8, 4],
         [5, 8, 4],
@@ -10512,7 +12232,12 @@ run<RuleOptions, MessageIds>({
           qux;
         });
       `,
-      options: [2, { CallExpression: { arguments: 'first' } }],
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 'first' },
+        },
+      ],
       errors: expectedErrors([2, 2, 10]),
     },
     {
@@ -10530,8 +12255,14 @@ run<RuleOptions, MessageIds>({
           cookies;
         });
       `,
-      options: [2, { MemberExpression: 1 }],
-      errors: expectedErrors([[4, 2, 4], [5, 0, 2]]),
+      options: [
+        2,
+        { MemberExpression: 1 },
+      ],
+      errors: expectedErrors([
+        [4, 2, 4],
+        [5, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -10548,8 +12279,14 @@ run<RuleOptions, MessageIds>({
           cookies;
         });
       `,
-      options: [2, { MemberExpression: 1 }],
-      errors: expectedErrors([[4, 2, 4], [5, 0, 2]]),
+      options: [
+        2,
+        { MemberExpression: 1 },
+      ],
+      errors: expectedErrors([
+        [4, 2, 4],
+        [5, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -10564,8 +12301,14 @@ run<RuleOptions, MessageIds>({
           baz;
         })
       `,
-      options: [2, { ArrayExpression: 'first', MemberExpression: 1 }],
-      errors: expectedErrors([[3, 2, 4], [4, 0, 2]]),
+      options: [
+        2,
+        { ArrayExpression: 'first', MemberExpression: 1 },
+      ],
+      errors: expectedErrors([
+        [3, 2, 4],
+        [4, 0, 2],
+      ]),
     },
     {
       code: $`
@@ -10578,7 +12321,10 @@ run<RuleOptions, MessageIds>({
             bar
         ];
       `,
-      options: [4, { MemberExpression: 1 }],
+      options: [
+        4,
+        { MemberExpression: 1 },
+      ],
       errors: expectedErrors([3, 0, 4]),
     },
     {
@@ -10594,8 +12340,14 @@ run<RuleOptions, MessageIds>({
             baz: 2
         })
       `,
-      options: [4, { ObjectExpression: 'first' }],
-      errors: expectedErrors([[2, 4, 0], [3, 4, 0]]),
+      options: [
+        4,
+        { ObjectExpression: 'first' },
+      ],
+      errors: expectedErrors([
+        [2, 4, 0],
+        [3, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -10608,8 +12360,16 @@ run<RuleOptions, MessageIds>({
           bar, baz,
           qux);
       `,
-      options: [2, { CallExpression: { arguments: 'first' } }],
-      errors: expectedErrors([[2, 2, 24], [3, 2, 24]]),
+      options: [
+        2,
+        {
+          CallExpression: { arguments: 'first' },
+        },
+      ],
+      errors: expectedErrors([
+        [2, 2, 24],
+        [3, 2, 24],
+      ]),
     },
     {
       code: $`
@@ -10674,7 +12434,10 @@ run<RuleOptions, MessageIds>({
             c
         }
       `,
-      errors: expectedErrors([[4, 4, 8], [5, 0, 4]]),
+      errors: expectedErrors([
+        [4, 4, 8],
+        [5, 0, 4],
+      ]),
     },
     {
       code: $`
@@ -10691,7 +12454,10 @@ run<RuleOptions, MessageIds>({
             e
         }
       `,
-      errors: expectedErrors([[4, 4, 8], [5, 0, 4]]),
+      errors: expectedErrors([
+        [4, 4, 8],
+        [5, 0, 4],
+      ]),
     },
     {
       code: $`
@@ -10708,7 +12474,10 @@ run<RuleOptions, MessageIds>({
             baz
         );
       `,
-      errors: expectedErrors([[4, 4, 8], [5, 0, 4]]),
+      errors: expectedErrors([
+        [4, 4, 8],
+        [5, 0, 4],
+      ]),
     },
     {
       code: $`
@@ -10725,7 +12494,10 @@ run<RuleOptions, MessageIds>({
             bar
         )
       `,
-      errors: expectedErrors([[4, 4, 8], [5, 0, 4]]),
+      errors: expectedErrors([
+        [4, 4, 8],
+        [5, 0, 4],
+      ]),
     },
     {
       code: $`
@@ -10742,7 +12514,10 @@ run<RuleOptions, MessageIds>({
             bar
         )
       `,
-      errors: expectedErrors([[4, 4, 8], [5, 0, 4]]),
+      errors: expectedErrors([
+        [4, 4, 8],
+        [5, 0, 4],
+      ]),
     },
     {
       code: $`
@@ -10759,7 +12534,10 @@ run<RuleOptions, MessageIds>({
             bar
         )
       `,
-      errors: expectedErrors([[4, 4, 8], [5, 0, 4]]),
+      errors: expectedErrors([
+        [4, 4, 8],
+        [5, 0, 4],
+      ]),
     },
     {
       code: $`
@@ -10772,7 +12550,33 @@ run<RuleOptions, MessageIds>({
             bar.
             baz
       `,
-      errors: expectedErrors([[2, 4, 2], [3, 4, 6]]),
+      errors: expectedErrors([
+        [2, 4, 2],
+        [3, 4, 6],
+      ]),
+    },
+
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1339
+    {
+      code: $`
+        foo()
+            .bar().baz(
+            1,
+            2
+        )
+      `,
+      output: $`
+        foo()
+            .bar().baz(
+                1,
+                2
+            )
+      `,
+      errors: expectedErrors([
+        [3, 8, 4],
+        [4, 8, 4],
+        [5, 4, 0],
+      ]),
     },
     {
       code: $`
@@ -10791,7 +12595,11 @@ run<RuleOptions, MessageIds>({
                     'bar'
                 ));
       `,
-      errors: expectedErrors([[4, 12, 16], [5, 12, 16], [6, 8, 12]]),
+      errors: expectedErrors([
+        [4, 12, 16],
+        [5, 12, 16],
+        [6, 8, 12],
+      ]),
     },
     {
       code: $`
@@ -10810,7 +12618,11 @@ run<RuleOptions, MessageIds>({
                     'bar'
                 ));
       `,
-      errors: expectedErrors([[4, 12, 16], [5, 12, 16], [6, 8, 12]]),
+      errors: expectedErrors([
+        [4, 12, 16],
+        [5, 12, 16],
+        [6, 8, 12],
+      ]),
     },
     {
       code: $`
@@ -10829,7 +12641,9 @@ run<RuleOptions, MessageIds>({
                     'bar'
                 );
       `,
-      errors: expectedErrors([[6, 8, 4]]),
+      errors: expectedErrors([
+        [6, 8, 4],
+      ]),
     },
     {
       code: $`
@@ -10846,7 +12660,9 @@ run<RuleOptions, MessageIds>({
                     'fff'
                 );
       `,
-      errors: expectedErrors([[4, 12, 8]]),
+      errors: expectedErrors([
+        [4, 12, 8],
+      ]),
     },
 
     // ----------------------------------------------------------------------
@@ -11103,7 +12919,10 @@ run<RuleOptions, MessageIds>({
             baz
         )
       `,
-      errors: expectedErrors([[4, 4, 8], [5, 0, 4]]),
+      errors: expectedErrors([
+        [4, 4, 8],
+        [5, 0, 4],
+      ]),
     },
     {
       code: $`
@@ -11124,7 +12943,11 @@ run<RuleOptions, MessageIds>({
             </span>
         )
       `,
-      errors: expectedErrors([[5, 4, 8], [6, 4, 8], [7, 0, 4]]),
+      errors: expectedErrors([
+        [5, 4, 8],
+        [6, 4, 8],
+        [7, 0, 4],
+      ]),
     },
     {
       code: $`
@@ -11145,7 +12968,11 @@ run<RuleOptions, MessageIds>({
             }
         </div>
       `,
-      errors: expectedErrors([[3, 8, 4], [4, 12, 8], [5, 8, 4]]),
+      errors: expectedErrors([
+        [3, 8, 4],
+        [4, 12, 8],
+        [5, 8, 4],
+      ]),
     },
     {
       code: $`
@@ -11429,7 +13256,12 @@ run<RuleOptions, MessageIds>({
         }
         }
       `,
-      options: [4, { ignoredNodes: ['ClassBody'] }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['ClassBody'],
+        },
+      ],
       errors: expectedErrors([3, 4, 0]),
     },
     {
@@ -11457,9 +13289,12 @@ run<RuleOptions, MessageIds>({
         
         });
       `,
-      options: [4, {
-        ignoredNodes: ['ExpressionStatement > CallExpression[callee.name=\'$\'] > FunctionExpression > BlockStatement'],
-      }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['ExpressionStatement > CallExpression[callee.name=\'$\'] > FunctionExpression > BlockStatement'],
+        },
+      ],
       errors: expectedErrors([7, 4, 0]),
     },
     {
@@ -11477,9 +13312,12 @@ run<RuleOptions, MessageIds>({
         });
         })()
       `,
-      options: [4, {
-        ignoredNodes: ['ExpressionStatement > CallExpression > FunctionExpression.callee > BlockStatement'],
-      }],
+      options: [
+        4,
+        {
+          ignoredNodes: ['ExpressionStatement > CallExpression > FunctionExpression.callee > BlockStatement'],
+        },
+      ],
       errors: expectedErrors([3, 4, 0]),
     },
     {
@@ -11499,7 +13337,10 @@ run<RuleOptions, MessageIds>({
             doSomethingElse();
         }
       `,
-      options: [4, { ignoreComments: false }],
+      options: [
+        4,
+        { ignoreComments: false },
+      ],
       errors: expectedErrors([4, 4, 0]),
     },
     {
@@ -11519,7 +13360,10 @@ run<RuleOptions, MessageIds>({
             doSomethingElse();
         }
       `,
-      options: [4, { ignoreComments: false }],
+      options: [
+        4,
+        { ignoreComments: false },
+      ],
       errors: expectedErrors([4, 4, 0]),
     },
     {
@@ -12228,7 +14072,10 @@ run<RuleOptions, MessageIds>({
             bar();
         })
       `,
-      options: [4, { MemberExpression: 0 }],
+      options: [
+        4,
+        { MemberExpression: 0 },
+      ],
       parserOptions: { ecmaVersion: 2015 },
       errors: expectedErrors([
         [2, 0, 4],
@@ -12350,7 +14197,13 @@ run<RuleOptions, MessageIds>({
           return arg1 + arg2;
         }
       `,
-      options: [2, { FunctionDeclaration: { parameters: 'first' }, FunctionExpression: { parameters: 'first' } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { parameters: 'first' },
+          FunctionExpression: { parameters: 'first' },
+        },
+      ],
       parserOptions: { ecmaVersion: 2020 },
       errors: expectedErrors([
         [2, 19, 20],
@@ -12648,7 +14501,12 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [4, { StaticBlock: { body: 2 } }],
+      options: [
+        4,
+        {
+          StaticBlock: { body: 2 },
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: expectedErrors([
         [2, 4, 0],
@@ -12674,7 +14532,12 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [4, { StaticBlock: { body: 0 } }],
+      options: [
+        4,
+        {
+          StaticBlock: { body: 0 },
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: expectedErrors([
         [2, 4, 0],
@@ -12726,7 +14589,12 @@ run<RuleOptions, MessageIds>({
         \t}
         }
       `,
-      options: ['tab', { StaticBlock: { body: 2 } }],
+      options: [
+        'tab',
+        {
+          StaticBlock: { body: 2 },
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: expectedErrors('tab', [
         [2, 1, 0],
@@ -13116,7 +14984,13 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [4, { FunctionExpression: { body: 2 }, StaticBlock: { body: 2 } }],
+      options: [
+        4,
+        {
+          FunctionExpression: { body: 2 },
+          StaticBlock: { body: 2 },
+        },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: expectedErrors([
         [2, 4, 0],
@@ -14213,7 +16087,10 @@ run<RuleOptions, MessageIds>({
               virtualRow.size,
             )
       `,
-      options: [2, { offsetTernaryExpressions: true }],
+      options: [
+        2,
+        { offsetTernaryExpressions: true },
+      ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/756
     {
@@ -14237,7 +16114,10 @@ run<RuleOptions, MessageIds>({
             )
           : []
       `,
-      options: [2, { offsetTernaryExpressions: true }],
+      options: [
+        2,
+        { offsetTernaryExpressions: true },
+      ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/993
     {
@@ -14257,7 +16137,10 @@ run<RuleOptions, MessageIds>({
             })
           : undefined
       `,
-      options: [2, { offsetTernaryExpressions: true }],
+      options: [
+        2,
+        { offsetTernaryExpressions: true },
+      ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/1188
     {

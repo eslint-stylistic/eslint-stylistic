@@ -45,7 +45,9 @@ export default createRule<RuleOptions, MessageIds>({
         data: {
           propName,
         },
-        fix: preventAutoFix?.() ? null : safeReplaceTextBetween(sourceCode, leftToken, rightToken, replacementText),
+        fix: preventAutoFix?.()
+          ? null
+          : safeReplaceTextBetween(sourceCode, leftToken, rightToken, replacementText),
       })
     }
 

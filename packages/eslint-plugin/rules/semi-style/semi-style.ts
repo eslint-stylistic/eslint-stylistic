@@ -80,7 +80,12 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce location of semicolons',
     },
     fixable: 'whitespace',
-    schema: [{ type: 'string', enum: ['last', 'first'] }],
+    schema: [
+      {
+        type: 'string',
+        enum: ['last', 'first'],
+      },
+    ],
     defaultOptions: ['last'],
     messages: {
       expectedSemiColon: 'Expected this semicolon to be at {{pos}}.',
@@ -115,7 +120,9 @@ export default createRule<RuleOptions, MessageIds>({
 
             const start = prevToken ? prevToken.range[1] : semiToken.range[0]
             const end = nextToken ? nextToken.range[0] : semiToken.range[1]
-            const text = (expected === 'last') ? ';\n' : '\n;'
+            const text = (expected === 'last')
+              ? ';\n'
+              : '\n;'
 
             return fixer.replaceTextRange([start, end], text)
           },

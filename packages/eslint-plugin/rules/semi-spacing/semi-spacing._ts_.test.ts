@@ -18,7 +18,9 @@ function foo(a: string | number): void {}`,
     'abstract class Example { abstract method(): void; }',
     {
       code: 'type A = Record<string, number>;type B = string;',
-      options: [{ before: false, after: false }],
+      options: [
+        { before: false, after: false },
+      ],
     },
   ],
   invalid: [

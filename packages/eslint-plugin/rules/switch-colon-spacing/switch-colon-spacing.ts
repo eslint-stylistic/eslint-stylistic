@@ -30,7 +30,9 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{ before: false, after: true }],
+    defaultOptions: [
+      { before: false, after: true },
+    ],
     messages: {
       expectedBefore: 'Expected space(s) before this colon.',
       expectedAfter: 'Expected space(s) after this colon.',
