@@ -94,13 +94,23 @@ export default [
   `)
       },
       lintRunner: async (target) => {
-        await x('npx', ['eslint', '.', '--fix'], {
-          nodeOptions: {
-            cwd: target,
-            stdio: 'pipe',
-          },
-          throwOnError: true,
-        })
+        try {
+          await x('npx', ['eslint', '.', '--fix'], {
+            nodeOptions: {
+              cwd: target,
+              stdio: 'pipe',
+            },
+            throwOnError: true,
+          })
+        }
+        catch (error) {
+          const output = error?.output ?? error
+          console.error('ESLINT_DEBUG_STDOUT')
+          console.error(output?.stdout ?? '')
+          console.error('ESLINT_DEBUG_STDERR')
+          console.error(output?.stderr ?? error)
+          throw error
+        }
       },
     })
   }, 30_000)
