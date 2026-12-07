@@ -144,6 +144,7 @@ run<RuleOptions, MessageIds>({
     'for(a in b, c);',
     'for(a of b);',
     'for (a of (b, c));',
+    'try{}catch(a){}',
     'var a = (b, c);',
     '[]',
     '[a, b]',
@@ -844,6 +845,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'const net = ipaddr.parseCIDR(/* any-string */ (cidr));',
       options: ['all', { allowParensAfterCommentPattern: 'any-string' }],
+    },
+    {
+      code: '/** @type */(/** @type */(undefined))',
+      options: ['all', { allowParensAfterCommentPattern: '@type' }],
     },
 
     '(a ? b : c) ? d : e',
@@ -3451,6 +3456,18 @@ run<RuleOptions, MessageIds>({
             options.server.options.requestCert = false;
         }
       `,
+      errors: [{ messageId: 'unexpected' }],
+    },
+    {
+      code: '(/** @type */(undefined))',
+      output: '/** @type */(undefined)',
+      options: ['all', { allowParensAfterCommentPattern: '@type' }],
+      errors: [{ messageId: 'unexpected' }],
+    },
+    {
+      code: '/** @type */((undefined))',
+      output: '/** @type */(undefined)',
+      options: ['all', { allowParensAfterCommentPattern: '@type' }],
       errors: [{ messageId: 'unexpected' }],
     },
 
