@@ -57,6 +57,8 @@ run<RuleOptions, MessageIds>({
     'const x = a && (b as B) ? c : d;',
     'const x = a < (b as B);',
     'const x = (a == b) as A;',
+    'for ((a in b) as boolean;;) {}',
+    'for ((a in b) satisfies boolean;;) {}',
     {
       code: $`
         const x = (
@@ -1003,6 +1005,13 @@ run<RuleOptions, MessageIds>({
     {
       code: 'async function f() { return (await a) satisfies A }',
       output: 'async function f() { return await a satisfies A }',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'for ((a + b) as number;;) {}',
+      output: 'for (a + b as number;;) {}',
       errors: [
         { messageId: 'unexpected' },
       ],

@@ -1123,7 +1123,7 @@ export default createRule<RuleOptions, MessageIds>({
         if (node.update && hasExcessParens(node.update) && !isTypeAssertion(node.update))
           report(node.update)
 
-        if (node.init && !isTypeAssertion(node.init)) {
+        if (node.init) {
           if (node.init.type !== 'VariableDeclaration') {
             const firstToken = sourceCode.getFirstToken(node.init, isNotOpeningParenToken)!
 
@@ -1140,14 +1140,11 @@ export default createRule<RuleOptions, MessageIds>({
 
           startNewReportsBuffering()
 
-          if (hasExcessParens(node.init))
+          if (!isTypeAssertion(node.init) && hasExcessParens(node.init))
             report(node.init)
         }
       },
       'ForStatement > *.init:exit': function (node: ASTNode) {
-        if (isTypeAssertion(node))
-          return
-
         /**
          * Removing parentheses around `in` expressions might change semantics and cause errors.
          *
