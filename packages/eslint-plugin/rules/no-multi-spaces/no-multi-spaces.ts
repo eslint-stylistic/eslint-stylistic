@@ -33,7 +33,13 @@ export default createRule<RuleOptions, MessageIds>({
             type: 'boolean',
           },
           includeTabs: {
-            type: 'boolean',
+            oneOf: [
+              { type: 'boolean' },
+              {
+                type: 'string',
+                enum: ['as-multiple-spaces'],
+              },
+            ],
           },
         },
         additionalProperties: false,
@@ -59,7 +65,11 @@ export default createRule<RuleOptions, MessageIds>({
     const sourceCode = context.sourceCode
     const hasExceptions = exceptions && Object.keys(exceptions).some(key => exceptions[key])
 
-    const spacesRe = includeTabs ? /[ \t]{2}/ : / {2}/
+    const spacesRe = includeTabs === false
+      ? / {2}/
+      : includeTabs === 'as-multiple-spaces'
+        ? /(?:\t| {2})/
+        : /[ \t]{2}/
 
     /**
      * Formats value of given comment token for error message by truncating its length.

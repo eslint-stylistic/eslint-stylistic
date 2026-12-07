@@ -85,7 +85,7 @@ This rule's configuration consists of an object with the following properties:
 
 - [`"ignoreEOLComments"`](#ignoreEOLComments) (defaults to `false`) ignores multiple spaces before comments that occur at the end of lines
 - [`"exceptions"`](#exceptions) specifies nodes to ignore
-- [`"includeTabs"`](#includeTabs) (defaults to `true`) consider multiple tabs or spaces mixed with tabs as multiple spaces
+- [`"includeTabs"`](#includeTabs) (defaults to `true`) consider tabs, or spaces mixed with tabs, as multiple spaces. `as-multiple-spaces` also treats one tab as multiple spaces.
 
 ### ignoreEOLComments
 
@@ -220,7 +220,7 @@ import someOtherMod from 'some-other-mod';
 
 ### includeTabs
 
-Consider multiple tabs (`\t`) or spaces mixed with tabs as multiple spaces for this rule. This option defaults to `true`.
+Consider multiple tab characters (if `true`), a single tab character (if `as-multiple-spaces`), or spaces mixed with tabs as multiple spaces for this rule. This option defaults to `true`.
 
 Example of **incorrect** code for this rule with the `{ "includeTabs": true }` option:
 

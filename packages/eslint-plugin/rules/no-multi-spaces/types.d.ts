@@ -1,13 +1,13 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: DwIn4hmcdJf3jZ6Xcu1g3msHJcNF-eYu7fAQ6Z2BsMY */
+/* @checksum: r9bu9H-pklgToPSf7uaovucU7GZYvWeVswluPmOySWE */
 
 export interface NoMultiSpacesSchema0 {
   exceptions?: {
     [k: string]: boolean
   }
   ignoreEOLComments?: boolean
-  includeTabs?: boolean
+  includeTabs?: boolean | 'as-multiple-spaces'
 }
 
 export type NoMultiSpacesRuleOptions = [
