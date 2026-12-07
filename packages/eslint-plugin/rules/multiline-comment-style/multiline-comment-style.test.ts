@@ -468,7 +468,7 @@ run<RuleOptions, MessageIds>({
     ].map(marker => ({
       code: `// why this comment is needed\n// ${marker}\nfoo();`,
       options: ['bare-block'] as RuleOptions,
-    })),    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1249
+    })), // https://github.com/eslint-stylistic/eslint-stylistic/issues/1249
     // Tool directives must stay as line comments so their consumers can recognize them.
     {
       code: $`
@@ -1796,7 +1796,7 @@ ${'                   '}
       `,
       options: ['starred-block'],
       errors: [{ messageId: 'expectedBlock', line: 1 }, { messageId: 'expectedBlock', line: 4 }],
-    },    // Prefix lookalikes are ordinary prose and must still be converted.
+    }, // Prefix lookalikes are ordinary prose and must still be converted.
     {
       code: $`
         // prettier-ignorement
