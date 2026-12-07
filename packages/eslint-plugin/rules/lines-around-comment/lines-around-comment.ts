@@ -1,6 +1,6 @@
 import type { ASTNode, Token, Tree } from '#types'
 import type { LinesAroundCommentSchema0, MessageIds, RuleOptions } from './types'
-import { AST_NODE_TYPES, AST_TOKEN_TYPES, COMMENTS_IGNORE_PATTERN, isClosingBraceToken, isClosingBracketToken, isClosingParenToken, isCommentToken, isHashbangComment, isOpeningBraceToken, isOpeningBracketToken, isOpeningParenToken, isTokenOnSameLine } from '#utils/ast'
+import { AST_NODE_TYPES, AST_TOKEN_TYPES, isClosingBraceToken, isClosingBracketToken, isClosingParenToken, isCommentToken, isDirectiveComment, isHashbangComment, isNodeOfTypes, isOpeningBraceToken, isOpeningBracketToken, isOpeningParenToken, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 type RuleOption = Required<LinesAroundCommentSchema0>
@@ -35,6 +35,74 @@ function getCommentLineNums(comments: Tree.Comment[]): number[] {
   return lines
 }
 
+type AllowBoundary = 'Start' | 'End'
+const ALLOW_TARGETS = [
+  'Block',
+  'Class',
+  'Object',
+  'Array',
+  'Interface',
+  'Type',
+  'Enum',
+  'Module',
+] as const
+type AllowTarget = (typeof ALLOW_TARGETS)[number]
+type AllowOptionName<T extends AllowTarget = AllowTarget> = `allow${T}${AllowBoundary}`
+
+const ALLOW_NODE_TYPES: Record<AllowTarget, AST_NODE_TYPES[]> = {
+  Block: [
+    AST_NODE_TYPES.ClassBody,
+    AST_NODE_TYPES.BlockStatement,
+    AST_NODE_TYPES.StaticBlock,
+    AST_NODE_TYPES.SwitchCase,
+    AST_NODE_TYPES.SwitchStatement,
+  ],
+  Class: [
+    AST_NODE_TYPES.ClassBody,
+  ],
+  Object: [
+    AST_NODE_TYPES.ObjectExpression,
+    AST_NODE_TYPES.ObjectPattern,
+  ],
+  Array: [
+    AST_NODE_TYPES.ArrayExpression,
+    AST_NODE_TYPES.ArrayPattern,
+  ],
+  Interface: [
+    AST_NODE_TYPES.TSInterfaceBody,
+  ],
+  Type: [
+    AST_NODE_TYPES.TSTypeLiteral,
+  ],
+  Enum: [
+    AST_NODE_TYPES.TSEnumBody,
+    AST_NODE_TYPES.TSEnumDeclaration,
+  ],
+  Module: [
+    AST_NODE_TYPES.TSModuleBlock,
+  ],
+}
+
+function getAllowOptionName<T extends AllowTarget>(
+  target: T,
+  boundary: AllowBoundary,
+): AllowOptionName<T> {
+  return `allow${target}${boundary}`
+}
+
+const ALLOW_SCHEMA_PROPERTIES = Object.fromEntries(
+  ALLOW_TARGETS.flatMap(target => [
+    [
+      getAllowOptionName(target, 'Start'),
+      { type: 'boolean' },
+    ],
+    [
+      getAllowOptionName(target, 'End'),
+      { type: 'boolean' },
+    ],
+  ]),
+)
+
 export default createRule<RuleOptions, MessageIds>({
   name: 'lines-around-comment',
   meta: {
@@ -42,76 +110,24 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require empty lines around comments',
     },
+    fixable: 'whitespace',
     schema: [
       {
         type: 'object',
         properties: {
           beforeBlockComment: {
             type: 'boolean',
-            default: true,
           },
           afterBlockComment: {
             type: 'boolean',
-            default: false,
           },
           beforeLineComment: {
             type: 'boolean',
-            default: false,
           },
           afterLineComment: {
             type: 'boolean',
-            default: false,
           },
-          allowBlockStart: {
-            type: 'boolean',
-            default: false,
-          },
-          allowBlockEnd: {
-            type: 'boolean',
-            default: false,
-          },
-          allowClassStart: {
-            type: 'boolean',
-          },
-          allowClassEnd: {
-            type: 'boolean',
-          },
-          allowObjectStart: {
-            type: 'boolean',
-          },
-          allowObjectEnd: {
-            type: 'boolean',
-          },
-          allowArrayStart: {
-            type: 'boolean',
-          },
-          allowArrayEnd: {
-            type: 'boolean',
-          },
-          allowInterfaceStart: {
-            type: 'boolean',
-          },
-          allowInterfaceEnd: {
-            type: 'boolean',
-          },
-          allowTypeStart: {
-            type: 'boolean',
-          },
-          allowTypeEnd: {
-            type: 'boolean',
-          },
-          allowEnumStart: {
-            type: 'boolean',
-          },
-          allowEnumEnd: {
-            type: 'boolean',
-          },
-          allowModuleStart: {
-            type: 'boolean',
-          },
-          allowModuleEnd: {
-            type: 'boolean',
-          },
+          ...ALLOW_SCHEMA_PROPERTIES,
           allowGroupStart: {
             type: 'array',
             items: {
@@ -141,21 +157,30 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    fixable: 'whitespace',
+    defaultOptions: [
+      {
+        beforeBlockComment: true,
+      },
+    ],
     messages: {
       after: 'Expected line after comment.',
       before: 'Expected line before comment.',
     },
   },
-  defaultOptions: [
-    {
-      beforeBlockComment: true,
-    },
-  ],
-  create(context, [_options]) {
-    const options = _options!
-    const defaultIgnoreRegExp = COMMENTS_IGNORE_PATTERN
-    const customIgnoreRegExp = new RegExp(options.ignorePattern ?? '', 'u')
+  create(context, [options]) {
+    const normalizedOptions = options!
+    const {
+      beforeBlockComment,
+      afterBlockComment,
+      beforeLineComment,
+      afterLineComment,
+      afterHashbangComment,
+      applyDefaultIgnorePatterns,
+      ignorePattern = '',
+    } = normalizedOptions
+    const customIgnoreRegExp = ignorePattern
+      ? new RegExp(ignorePattern, 'u')
+      : null
 
     const sourceCode = context.sourceCode
     const comments = sourceCode.getAllComments()
@@ -169,7 +194,7 @@ export default createRule<RuleOptions, MessageIds>({
     const {
       allowGroupStart = [],
       allowGroupEnd = [],
-    } = options
+    } = normalizedOptions
 
     /**
      * @returns whether comments are on lines starting with or ending with code.
@@ -197,16 +222,6 @@ export default createRule<RuleOptions, MessageIds>({
         return true
 
       return false
-    }
-
-    /**
-     * @returns whether comments are inside a node type.
-     */
-    function isParentNodeType<T extends Tree.AST_NODE_TYPES>(
-      parent: ASTNode,
-      nodeType: T,
-    ): parent is Extract<ASTNode, { type: T }> {
-      return parent.type === nodeType
     }
 
     /**
@@ -250,11 +265,11 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function isCommentAtParentStart(
       token: Token,
-      nodeType: AST_NODE_TYPES,
+      nodeTypes: AST_NODE_TYPES[],
     ): boolean {
       const parent = getParentNodeOfToken(token)
 
-      if (parent && isParentNodeType(parent, nodeType)) {
+      if (parent && isNodeOfTypes(nodeTypes)(parent)) {
         let parentStartNodeOrToken: Token | ASTNode | null = parent
 
         if (parent.type === 'StaticBlock') {
@@ -277,135 +292,51 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function isCommentAtParentEnd(
       token: Token,
-      nodeType: Tree.AST_NODE_TYPES,
+      nodeTypes: Tree.AST_NODE_TYPES[],
     ): boolean {
       const parent = getParentNodeOfToken(token)
 
       return (
         !!parent
-        && isParentNodeType(parent, nodeType)
+        && isNodeOfTypes(nodeTypes)(parent)
         && parent.loc.end.line - token.loc.end.line === 1
       )
     }
 
-    /**
-     * Returns whether or not comments are at the block start or not.
-     * @param token The Comment token.
-     * @returns True if the comment is at block start.
-     */
-    function isCommentAtBlockStart(token: Token) {
-      return (
-        isCommentAtParentStart(token, AST_NODE_TYPES.ClassBody)
-        || isCommentAtParentStart(token, AST_NODE_TYPES.BlockStatement)
-        || isCommentAtParentStart(token, AST_NODE_TYPES.StaticBlock)
-        || isCommentAtParentStart(token, AST_NODE_TYPES.SwitchCase)
-        || isCommentAtParentStart(token, AST_NODE_TYPES.SwitchStatement)
-      )
+    function isCommentAtBoundary(
+      token: Tree.Comment,
+      target: AllowTarget,
+      boundary: AllowBoundary,
+    ): boolean {
+      const boundaryChecker = boundary === 'Start'
+        ? isCommentAtParentStart
+        : isCommentAtParentEnd
+
+      return boundaryChecker(token, ALLOW_NODE_TYPES[target])
     }
 
-    /**
-     * Returns whether or not comments are at the block end or not.
-     * @param token The Comment token.
-     * @returns True if the comment is at block end.
-     */
-    function isCommentAtBlockEnd(token: Token) {
-      return (
-        isCommentAtParentEnd(token, AST_NODE_TYPES.ClassBody)
-        || isCommentAtParentEnd(token, AST_NODE_TYPES.BlockStatement)
-        || isCommentAtParentEnd(token, AST_NODE_TYPES.StaticBlock)
-        || isCommentAtParentEnd(token, AST_NODE_TYPES.SwitchCase)
-        || isCommentAtParentEnd(token, AST_NODE_TYPES.SwitchStatement)
-      )
-    }
+    function isExceptionAllowed(token: Tree.Comment, boundary: AllowBoundary): boolean {
+      const blockOptionName = getAllowOptionName('Block', boundary)
+      const classOptionName = getAllowOptionName('Class', boundary)
 
-    /**
-     * Returns whether or not comments are at the class start or not.
-     * @param token The Comment token.
-     * @returns True if the comment is at class start.
-     */
-    function isCommentAtClassStart(token: Token) {
-      return isCommentAtParentStart(token, AST_NODE_TYPES.ClassBody)
-    }
+      if (
+        normalizedOptions[blockOptionName]
+        && isCommentAtBoundary(token, 'Block', boundary)
+        && !(
+          normalizedOptions[classOptionName] === false
+          && isCommentAtBoundary(token, 'Class', boundary)
+        )
+      ) {
+        return true
+      }
 
-    /**
-     * Returns whether or not comments are at the class end or not.
-     * @param token The Comment token.
-     * @returns True if the comment is at class end.
-     */
-    function isCommentAtClassEnd(token: Token) {
-      return isCommentAtParentEnd(token, AST_NODE_TYPES.ClassBody)
-    }
+      return ALLOW_TARGETS.some((target) => {
+        if (target === 'Block')
+          return false
 
-    /**
-     * Returns whether or not comments are at the object start or not.
-     * @param token The Comment token.
-     * @returns True if the comment is at object start.
-     */
-    function isCommentAtObjectStart(token: Token) {
-      return isCommentAtParentStart(token, AST_NODE_TYPES.ObjectExpression)
-        || isCommentAtParentStart(token, AST_NODE_TYPES.ObjectPattern)
-    }
-
-    /**
-     * Returns whether or not comments are at the object end or not.
-     * @param token The Comment token.
-     * @returns True if the comment is at object end.
-     */
-    function isCommentAtObjectEnd(token: Token) {
-      return isCommentAtParentEnd(token, AST_NODE_TYPES.ObjectExpression)
-        || isCommentAtParentEnd(token, AST_NODE_TYPES.ObjectPattern)
-    }
-
-    /**
-     * Returns whether or not comments are at the array start or not.
-     * @param token The Comment token.
-     * @returns True if the comment is at array start.
-     */
-    function isCommentAtArrayStart(token: Token) {
-      return isCommentAtParentStart(token, AST_NODE_TYPES.ArrayExpression)
-        || isCommentAtParentStart(token, AST_NODE_TYPES.ArrayPattern)
-    }
-
-    /**
-     * Returns whether or not comments are at the array end or not.
-     * @param token The Comment token.
-     * @returns True if the comment is at array end.
-     */
-    function isCommentAtArrayEnd(token: Token) {
-      return isCommentAtParentEnd(token, AST_NODE_TYPES.ArrayExpression)
-        || isCommentAtParentEnd(token, AST_NODE_TYPES.ArrayPattern)
-    }
-
-    function isCommentAtInterfaceStart(token: Tree.Comment): boolean {
-      return isCommentAtParentStart(token, AST_NODE_TYPES.TSInterfaceBody)
-    }
-
-    function isCommentAtInterfaceEnd(token: Tree.Comment): boolean {
-      return isCommentAtParentEnd(token, AST_NODE_TYPES.TSInterfaceBody)
-    }
-
-    function isCommentAtTypeStart(token: Tree.Comment): boolean {
-      return isCommentAtParentStart(token, AST_NODE_TYPES.TSTypeLiteral)
-    }
-
-    function isCommentAtTypeEnd(token: Tree.Comment): boolean {
-      return isCommentAtParentEnd(token, AST_NODE_TYPES.TSTypeLiteral)
-    }
-
-    function isCommentAtEnumStart(token: Tree.Comment): boolean {
-      return isCommentAtParentStart(token, AST_NODE_TYPES.TSEnumBody) || isCommentAtParentStart(token, AST_NODE_TYPES.TSEnumDeclaration)
-    }
-
-    function isCommentAtEnumEnd(token: Tree.Comment): boolean {
-      return isCommentAtParentEnd(token, AST_NODE_TYPES.TSEnumBody) || isCommentAtParentEnd(token, AST_NODE_TYPES.TSEnumDeclaration)
-    }
-
-    function isCommentAtModuleStart(token: Tree.Comment): boolean {
-      return isCommentAtParentStart(token, AST_NODE_TYPES.TSModuleBlock)
-    }
-
-    function isCommentAtModuleEnd(token: Tree.Comment): boolean {
-      return isCommentAtParentEnd(token, AST_NODE_TYPES.TSModuleBlock)
+        const optionName = getAllowOptionName(target, boundary)
+        return Boolean(normalizedOptions[optionName]) && isCommentAtBoundary(token, target, boundary)
+      })
     }
 
     const groupChecker: Record<GroupTokenValue, (token: Token) => boolean> = {
@@ -431,13 +362,13 @@ export default createRule<RuleOptions, MessageIds>({
       { before, after }: { before?: boolean, after?: boolean },
     ): void {
       if (
-        options.applyDefaultIgnorePatterns !== false
-        && defaultIgnoreRegExp.test(token.value)
+        applyDefaultIgnorePatterns !== false
+        && isDirectiveComment(token)
       ) {
         return
       }
 
-      if (options.ignorePattern && customIgnoreRegExp.test(token.value))
+      if (customIgnoreRegExp?.test(token.value))
         return
 
       const prevLineNum = token.loc.start.line - 1
@@ -454,89 +385,10 @@ export default createRule<RuleOptions, MessageIds>({
       if (codeAroundComment(token))
         return
 
-      const blockStartAllowed
-        = Boolean(options.allowBlockStart)
-          && isCommentAtBlockStart(token)
-          && !(options.allowClassStart === false && isCommentAtClassStart(token))
-      const blockEndAllowed
-        = Boolean(options.allowBlockEnd)
-          && isCommentAtBlockEnd(token)
-          && !(
-            options.allowClassEnd === false
-            && isCommentAtClassEnd(token)
-          )
-      const classStartAllowed
-        = Boolean(options.allowClassStart)
-          && isCommentAtClassStart(token)
-      const classEndAllowed
-        = Boolean(options.allowClassEnd)
-          && isCommentAtClassEnd(token)
-      const objectStartAllowed
-        = Boolean(options.allowObjectStart)
-          && isCommentAtObjectStart(token)
-      const objectEndAllowed
-        = Boolean(options.allowObjectEnd)
-          && isCommentAtObjectEnd(token)
-      const arrayStartAllowed
-        = Boolean(options.allowArrayStart)
-          && isCommentAtArrayStart(token)
-      const arrayEndAllowed
-        = Boolean(options.allowArrayEnd)
-          && isCommentAtArrayEnd(token)
-      const interfaceStartAllowed
-        = Boolean(options.allowInterfaceStart)
-          && isCommentAtInterfaceStart(token)
-      const interfaceEndAllowed
-        = Boolean(options.allowInterfaceEnd) && isCommentAtInterfaceEnd(token)
-      const typeStartAllowed
-        = Boolean(options.allowTypeStart) && isCommentAtTypeStart(token)
-      const typeEndAllowed
-        = Boolean(options.allowTypeEnd) && isCommentAtTypeEnd(token)
-      const enumStartAllowed
-        = Boolean(options.allowEnumStart) && isCommentAtEnumStart(token)
-      const enumEndAllowed
-        = Boolean(options.allowEnumEnd) && isCommentAtEnumEnd(token)
-      const moduleStartAllowed
-        = Boolean(options.allowModuleStart) && isCommentAtModuleStart(token)
-      const moduleEndAllowed
-        = Boolean(options.allowModuleEnd) && isCommentAtModuleEnd(token)
-      const parenStartAllowed
-        = allowGroupStart.includes('(') && isCommentAtGroupStart(token, '(')
-      const parenEndAllowed
-        = allowGroupEnd.includes(')') && isCommentAtGroupEnd(token, ')')
-      const bracketStartAllowed
-        = allowGroupStart.includes('[') && isCommentAtGroupStart(token, '[')
-      const bracketEndAllowed
-        = allowGroupEnd.includes(']') && isCommentAtGroupEnd(token, ']')
-      const braceStartAllowed
-        = allowGroupStart.includes('{') && isCommentAtGroupStart(token, '{')
-      const braceEndAllowed
-        = allowGroupEnd.includes('}') && isCommentAtGroupEnd(token, '}')
-
-      const exceptionStartAllowed
-        = blockStartAllowed
-          || classStartAllowed
-          || objectStartAllowed
-          || arrayStartAllowed
-          || interfaceStartAllowed
-          || typeStartAllowed
-          || enumStartAllowed
-          || moduleStartAllowed
-          || parenStartAllowed
-          || bracketStartAllowed
-          || braceStartAllowed
-      const exceptionEndAllowed
-        = blockEndAllowed
-          || classEndAllowed
-          || objectEndAllowed
-          || arrayEndAllowed
-          || interfaceEndAllowed
-          || typeEndAllowed
-          || enumEndAllowed
-          || moduleEndAllowed
-          || parenEndAllowed
-          || bracketEndAllowed
-          || braceEndAllowed
+      const exceptionStartAllowed = isExceptionAllowed(token, 'Start')
+        || allowGroupStart.some(tokenVal => isCommentAtGroupStart(token, tokenVal))
+      const exceptionEndAllowed = isExceptionAllowed(token, 'End')
+        || allowGroupEnd.some(tokenVal => isCommentAtGroupEnd(token, tokenVal))
 
       const previousTokenOrComment = sourceCode.getTokenBefore(token, {
         includeComments: true,
@@ -591,25 +443,25 @@ export default createRule<RuleOptions, MessageIds>({
       Program() {
         comments.forEach((token) => {
           if (token.type === AST_TOKEN_TYPES.Line) {
-            if (options.beforeLineComment || options.afterLineComment) {
+            if (beforeLineComment || afterLineComment) {
               checkForEmptyLine(token, {
-                after: options.afterLineComment,
-                before: options.beforeLineComment,
+                after: afterLineComment,
+                before: beforeLineComment,
               })
             }
           }
           else if (token.type === AST_TOKEN_TYPES.Block) {
-            if (options.beforeBlockComment || options.afterBlockComment) {
+            if (beforeBlockComment || afterBlockComment) {
               checkForEmptyLine(token, {
-                after: options.afterBlockComment,
-                before: options.beforeBlockComment,
+                after: afterBlockComment,
+                before: beforeBlockComment,
               })
             }
           }
           else if (isHashbangComment(token)) {
-            if (options.afterHashbangComment) {
+            if (afterHashbangComment) {
               checkForEmptyLine(token, {
-                after: options.afterHashbangComment,
+                after: afterHashbangComment,
                 before: false,
               })
             }

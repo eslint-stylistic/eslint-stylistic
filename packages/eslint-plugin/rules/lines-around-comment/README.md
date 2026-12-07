@@ -1,6 +1,4 @@
 ---
-title: lines-around-comment
-rule_type: layout
 related_rules:
   - space-before-blocks
   - spaced-comment
@@ -31,8 +29,8 @@ This rule has an object option:
 - `"allowArrayEnd": true` allows comments to appear at the end of array literals
 - `"allowClassStart": true` allows comments to appear at the start of classes
 - `"allowClassEnd": true` allows comments to appear at the end of classes
-- `"allowGroupStart": ['{', '[', '(']` allows comments to appear after specifying parentheses, this option can be used to replace other `allow*Start` options
-- `"allowGroupEnd": ['}', ']', ')']` allows comments to appear before specifying parentheses, this option can be used to replace other `allow*End` options
+- `"allowGroupStart": ['{', '[', '(']` allows comments to appear after the given grouping tokens. Existing `allow*Start` options still apply
+- `"allowGroupEnd": ['}', ']', ')']` allows comments to appear before the given grouping tokens. Existing `allow*End` options still apply
 - `"allowEnumEnd": true` doesn't require a blank line after an enum body block end
 - `"allowEnumStart": true` doesn't require a blank line before an enum body block start
 - `"allowInterfaceEnd": true` doesn't require a blank line before an interface body block end

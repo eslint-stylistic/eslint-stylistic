@@ -117,33 +117,69 @@ run<RuleOptions, MessageIds>({
     // 'overrides' option
     {
       code: 'if (foo) bar();',
-      options: ['beside', { overrides: { while: 'below' } }],
+      options: [
+        'beside',
+        {
+          overrides: { while: 'below' },
+        },
+      ],
     },
     {
       code: $`
         while (foo)
             bar();
       `,
-      options: ['beside', { overrides: { while: 'below' } }],
+      options: [
+        'beside',
+        {
+          overrides: { while: 'below' },
+        },
+      ],
     },
     {
       code: $`
         while (foo)
             bar();
       `,
-      options: ['beside', { overrides: { while: 'any' } }],
+      options: [
+        'beside',
+        {
+          overrides: { while: 'any' },
+        },
+      ],
     },
     {
       code: 'while (foo) bar();',
-      options: ['beside', { overrides: { while: 'any' } }],
+      options: [
+        'beside',
+        {
+          overrides: { while: 'any' },
+        },
+      ],
     },
     {
       code: 'while (foo) bar();',
-      options: ['any', { overrides: { while: 'beside' } }],
+      options: [
+        'any',
+        {
+          overrides: { while: 'beside' },
+        },
+      ],
     },
     {
       code: ' ',
-      options: ['any', { overrides: { if: 'any', else: 'any', for: 'any', while: 'any', do: 'any' } }],
+      options: [
+        'any',
+        {
+          overrides: {
+            if: 'any',
+            else: 'any',
+            for: 'any',
+            while: 'any',
+            do: 'any',
+          },
+        },
+      ],
     },
 
     // ignore 'else if'
@@ -312,7 +348,12 @@ run<RuleOptions, MessageIds>({
     {
       code: 'if (foo) bar();',
       output: 'if (foo) \nbar();',
-      options: ['below', { overrides: { while: 'beside' } }],
+      options: [
+        'below',
+        {
+          overrides: { while: 'beside' },
+        },
+      ],
       errors: [EXPECTED_LINEBREAK],
     },
     {
@@ -323,13 +364,23 @@ run<RuleOptions, MessageIds>({
       output: $`
         while (foo) bar();
       `,
-      options: ['below', { overrides: { while: 'beside' } }],
+      options: [
+        'below',
+        {
+          overrides: { while: 'beside' },
+        },
+      ],
       errors: [UNEXPECTED_LINEBREAK],
     },
     {
       code: 'do bar(); while (foo)',
       output: 'do \nbar(); while (foo)',
-      options: ['any', { overrides: { do: 'below' } }],
+      options: [
+        'any',
+        {
+          overrides: { do: 'below' },
+        },
+      ],
       errors: [EXPECTED_LINEBREAK],
     },
   ],

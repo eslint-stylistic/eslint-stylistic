@@ -15,11 +15,15 @@ run<RuleOptions, MessageIds>({
     '({\na: b\n})',
     {
       code: '({\n})',
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: '({\na: b\n})',
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: 'var obj = { key: value };',
@@ -32,45 +36,57 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var foo = { a:bar };',
-      options: [{
-        beforeColon: false,
-        afterColon: false,
-      }],
+      options: [
+        {
+          beforeColon: false,
+          afterColon: false,
+        },
+      ],
     },
     {
       code: 'var foo = { a: bar };',
-      options: [{
-        beforeColon: false,
-        afterColon: true,
-      }],
+      options: [
+        {
+          beforeColon: false,
+          afterColon: true,
+        },
+      ],
     },
     {
       code: 'foo({ \'default\': function(){}});',
-      options: [{
-        beforeColon: false,
-        afterColon: true,
-      }],
+      options: [
+        {
+          beforeColon: false,
+          afterColon: true,
+        },
+      ],
     },
     {
       code: 'function foo() { return {\n    key: (foo === 4)\n}; }',
-      options: [{
-        beforeColon: false,
-        afterColon: true,
-      }],
+      options: [
+        {
+          beforeColon: false,
+          afterColon: true,
+        },
+      ],
     },
     {
       code: 'var obj = {\'key\' :42 };',
-      options: [{
-        beforeColon: true,
-        afterColon: false,
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: false,
+        },
+      ],
     },
     {
       code: '({a : foo, b : bar})[\'a\'];',
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+        },
+      ],
     },
     {
       code: [
@@ -80,9 +96,11 @@ run<RuleOptions, MessageIds>({
         '    [(expr)]: val',
         '};',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-      }],
+      options: [
+        {
+          align: 'colon',
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -93,11 +111,13 @@ run<RuleOptions, MessageIds>({
         '    [compute] :\'value\'',
         '});',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-        beforeColon: true,
-        afterColon: false,
-      }],
+      options: [
+        {
+          align: 'colon',
+          beforeColon: true,
+          afterColon: false,
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -111,9 +131,11 @@ run<RuleOptions, MessageIds>({
         '    baz: 42',
         '};',
       ].join('\n'),
-      options: [{
-        align: 'value',
-      }],
+      options: [
+        {
+          align: 'value',
+        },
+      ],
     },
     {
       code: [
@@ -123,11 +145,13 @@ run<RuleOptions, MessageIds>({
         '    key :   value',
         '});',
       ].join('\n'),
-      options: [{
-        align: 'value',
-        beforeColon: true,
-        afterColon: false,
-      }],
+      options: [
+        {
+          align: 'value',
+          beforeColon: true,
+          afterColon: false,
+        },
+      ],
     },
     {
       code: [
@@ -143,9 +167,11 @@ run<RuleOptions, MessageIds>({
         '    f: 0',
         '})',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-      }],
+      options: [
+        {
+          align: 'colon',
+        },
+      ],
     },
     {
       code: [
@@ -153,29 +179,35 @@ run<RuleOptions, MessageIds>({
         ' : ',
         ' longName };',
       ].join('\n'),
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+        },
+      ],
     },
     {
       code: [
         'obj = { key ',
         '    :longName };',
       ].join('\n'),
-      options: [{
-        beforeColon: true,
-        afterColon: false,
-        mode: 'minimum',
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: false,
+          mode: 'minimum',
+        },
+      ],
     },
     {
       code: 'obj = { key     :longName };',
-      options: [{
-        beforeColon: true,
-        afterColon: false,
-        mode: 'minimum',
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: false,
+          mode: 'minimum',
+        },
+      ],
     },
     {
       code: 'var obj = { get fn() { return 42; } };',
@@ -183,15 +215,21 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '({ get fn() {} })',
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: 'var obj = {foo: \'fee\', bar: \'bam\'};',
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: 'var obj = {a: \'foo\', bar: \'bam\'};',
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: [
@@ -200,7 +238,9 @@ run<RuleOptions, MessageIds>({
         '  , b  : 20',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: [
@@ -209,7 +249,9 @@ run<RuleOptions, MessageIds>({
         '  , b   : 20',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon', beforeColon: true }],
+      options: [
+        { align: 'colon', beforeColon: true },
+      ],
     },
     {
       code: [
@@ -218,7 +260,9 @@ run<RuleOptions, MessageIds>({
         ' /*lol*/b  : 20',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: [
@@ -230,7 +274,9 @@ run<RuleOptions, MessageIds>({
         '    b',
         '};',
       ].join('\n'),
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
@@ -251,7 +297,9 @@ run<RuleOptions, MessageIds>({
         '    d',
         '};',
       ].join('\n'),
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -262,7 +310,9 @@ run<RuleOptions, MessageIds>({
         '    baz:    456',
         '};',
       ].join('\n'),
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -282,7 +332,9 @@ run<RuleOptions, MessageIds>({
         '    b() { }',
         '};',
       ].join('\n'),
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -293,7 +345,9 @@ run<RuleOptions, MessageIds>({
         '    baz:    456',
         '};',
       ].join('\n'),
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -308,7 +362,9 @@ run<RuleOptions, MessageIds>({
         '    10',
         '};',
       ].join('\n'),
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -319,7 +375,9 @@ run<RuleOptions, MessageIds>({
         '  , cats: cats',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: [
@@ -328,7 +386,9 @@ run<RuleOptions, MessageIds>({
         '          , cats: cats',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: [
@@ -338,19 +398,23 @@ run<RuleOptions, MessageIds>({
         '  , cats : cats',
         '};',
       ].join('\n'),
-      options: [{
-        align: 'value',
-        beforeColon: true,
-      }],
+      options: [
+        {
+          align: 'value',
+          beforeColon: true,
+        },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/4763
     {
       code: '({a : foo, ...x, b : bar})[\'a\'];',
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+        },
+      ],
       parserOptions: { ecmaVersion: 2018 },
     },
     {
@@ -362,9 +426,11 @@ run<RuleOptions, MessageIds>({
         '    [(expr)]: val',
         '};',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-      }],
+      options: [
+        {
+          align: 'colon',
+        },
+      ],
       parserOptions: { ecmaVersion: 2018 },
     },
     {
@@ -377,11 +443,13 @@ run<RuleOptions, MessageIds>({
         '    [compute] :\'value\'',
         '});',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-        beforeColon: true,
-        afterColon: false,
-      }],
+      options: [
+        {
+          align: 'colon',
+          beforeColon: true,
+          afterColon: false,
+        },
+      ],
       parserOptions: { ecmaVersion: 2018 },
     },
     {
@@ -400,9 +468,11 @@ run<RuleOptions, MessageIds>({
         '    baz: 42',
         '};',
       ].join('\n'),
-      options: [{
-        align: 'value',
-      }],
+      options: [
+        {
+          align: 'value',
+        },
+      ],
       parserOptions: { ecmaVersion: 2018 },
     },
     {
@@ -421,9 +491,11 @@ run<RuleOptions, MessageIds>({
         '    f: 0',
         '})',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-      }],
+      options: [
+        {
+          align: 'colon',
+        },
+      ],
       parserOptions: { ecmaVersion: 2018 },
     },
 
@@ -435,9 +507,11 @@ run<RuleOptions, MessageIds>({
         '    get b() { return 42; }',
         '})',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-      }],
+      options: [
+        {
+          align: 'colon',
+        },
+      ],
     },
     {
       code: [
@@ -446,9 +520,11 @@ run<RuleOptions, MessageIds>({
         '    c: 42',
         '})',
       ].join('\n'),
-      options: [{
-        align: 'value',
-      }],
+      options: [
+        {
+          align: 'value',
+        },
+      ],
     },
     {
       code: [
@@ -459,25 +535,29 @@ run<RuleOptions, MessageIds>({
         '    def: 42',
         '})',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-      }],
-    },
-    {
-      code: [
-        '({',
-        '    a  : 42,',
-        '    get b() { return 42; },',
-        '    set c(v) { v; },',
-        '    def: 42',
-        '})',
-      ].join('\n'),
-      options: [{
-        multiLine: {
-          afterColon: true,
+      options: [
+        {
           align: 'colon',
         },
-      }],
+      ],
+    },
+    {
+      code: [
+        '({',
+        '    a  : 42,',
+        '    get b() { return 42; },',
+        '    set c(v) { v; },',
+        '    def: 42',
+        '})',
+      ].join('\n'),
+      options: [
+        {
+          multiLine: {
+            afterColon: true,
+            align: 'colon',
+          },
+        },
+      ],
     },
     {
       code: [
@@ -489,17 +569,19 @@ run<RuleOptions, MessageIds>({
         '    obj : {a: 1, b: 2, c: 3}',
         '})',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          afterColon: true,
-          beforeColon: false,
+      options: [
+        {
+          singleLine: {
+            afterColon: true,
+            beforeColon: false,
+          },
+          multiLine: {
+            afterColon: true,
+            beforeColon: true,
+            align: 'colon',
+          },
         },
-        multiLine: {
-          afterColon: true,
-          beforeColon: true,
-          align: 'colon',
-        },
-      }],
+      ],
     },
     {
       code: [
@@ -511,17 +593,19 @@ run<RuleOptions, MessageIds>({
         '    def : {a: 1, b: 2, c: 3}',
         '})',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          afterColon: true,
-          beforeColon: true,
-          align: 'colon',
+      options: [
+        {
+          multiLine: {
+            afterColon: true,
+            beforeColon: true,
+            align: 'colon',
+          },
+          singleLine: {
+            afterColon: true,
+            beforeColon: false,
+          },
         },
-        singleLine: {
-          afterColon: true,
-          beforeColon: false,
-        },
-      }],
+      ],
     },
     {
       code: [
@@ -530,26 +614,30 @@ run<RuleOptions, MessageIds>({
         '    bat:    2',
         '};',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: true,
-          mode: 'strict',
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: true,
+            mode: 'strict',
+          },
+          multiLine: {
+            beforeColon: false,
+            afterColon: true,
+            mode: 'minimum',
+          },
         },
-        multiLine: {
-          beforeColon: false,
-          afterColon: true,
-          mode: 'minimum',
-        },
-      }],
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/5724
     {
       code: '({...object})',
-      options: [{
-        align: 'colon',
-      }],
+      options: [
+        {
+          align: 'colon',
+        },
+      ],
       parserOptions: { ecmaVersion: 2018 },
     },
 
@@ -565,13 +653,15 @@ run<RuleOptions, MessageIds>({
         '    xs :3',
         '})',
       ].join('\n'),
-      options: [{
-        align: {
-          afterColon: true,
+      options: [
+        {
+          align: {
+            afterColon: true,
+          },
+          beforeColon: true,
+          afterColon: false,
         },
-        beforeColon: true,
-        afterColon: false,
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -584,14 +674,16 @@ run<RuleOptions, MessageIds>({
         '    xs :3',
         '})',
       ].join('\n'),
-      options: [{
-        align: {
-          on: 'value',
-          afterColon: true,
+      options: [
+        {
+          align: {
+            on: 'value',
+            afterColon: true,
+          },
+          beforeColon: true,
+          afterColon: false,
         },
-        beforeColon: true,
-        afterColon: false,
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -602,15 +694,17 @@ run<RuleOptions, MessageIds>({
         '    xs :       3',
         '})',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          align: {
-            on: 'value',
-            beforeColon: true,
-            afterColon: true,
+      options: [
+        {
+          multiLine: {
+            align: {
+              on: 'value',
+              beforeColon: true,
+              afterColon: true,
+            },
           },
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -621,13 +715,15 @@ run<RuleOptions, MessageIds>({
         '    xs       :3',
         '})',
       ].join('\n'),
-      options: [{
-        align: {
-          on: 'colon',
-          beforeColon: true,
-          afterColon: false,
+      options: [
+        {
+          align: {
+            on: 'colon',
+            beforeColon: true,
+            afterColon: false,
+          },
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -638,14 +734,16 @@ run<RuleOptions, MessageIds>({
         '    xs      :        3',
         '})',
       ].join('\n'),
-      options: [{
-        align: {
-          on: 'colon',
-          beforeColon: false,
-          afterColon: true,
-          mode: 'minimum',
+      options: [
+        {
+          align: {
+            on: 'colon',
+            beforeColon: false,
+            afterColon: true,
+            mode: 'minimum',
+          },
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -656,15 +754,17 @@ run<RuleOptions, MessageIds>({
         '    xs      : 3',
         '})',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          align: {
-            on: 'colon',
-            beforeColon: false,
-            afterColon: true,
+      options: [
+        {
+          multiLine: {
+            align: {
+              on: 'colon',
+              beforeColon: false,
+              afterColon: true,
+            },
           },
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -689,21 +789,23 @@ run<RuleOptions, MessageIds>({
         '    }',
         '})',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: true,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: true,
+          },
+          multiLine: {
+            beforeColon: false,
+            afterColon: true,
+          },
+          align: {
+            on: 'colon',
+            beforeColon: true,
+            afterColon: true,
+          },
         },
-        multiLine: {
-          beforeColon: false,
-          afterColon: true,
-        },
-        align: {
-          on: 'colon',
-          beforeColon: true,
-          afterColon: true,
-        },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -721,21 +823,23 @@ run<RuleOptions, MessageIds>({
         '    final: 10',
         '})',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: true,
-        },
-        multiLine: {
-          align: {
-            on: 'value',
+      options: [
+        {
+          singleLine: {
             beforeColon: false,
             afterColon: true,
           },
-          beforeColon: false,
-          afterColon: true,
+          multiLine: {
+            align: {
+              on: 'value',
+              beforeColon: false,
+              afterColon: true,
+            },
+            beforeColon: false,
+            afterColon: true,
+          },
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -753,18 +857,20 @@ run<RuleOptions, MessageIds>({
         '    final:10',
         '})',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          align: {
-            on: 'colon',
-            beforeColon: true,
-            afterColon: true,
-            mode: 'strict',
+      options: [
+        {
+          multiLine: {
+            align: {
+              on: 'colon',
+              beforeColon: true,
+              afterColon: true,
+              mode: 'strict',
+            },
+            beforeColon: false,
+            afterColon: false,
           },
-          beforeColon: false,
-          afterColon: false,
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -778,11 +884,41 @@ run<RuleOptions, MessageIds>({
         '    key4: 4',
         '}',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          beforeColon: false,
-          afterColon: true,
-          mode: 'strict',
+      options: [
+        {
+          multiLine: {
+            beforeColon: false,
+            afterColon: true,
+            mode: 'strict',
+            align: {
+              beforeColon: false,
+              afterColon: true,
+              on: 'colon',
+              mode: 'minimum',
+            },
+          },
+        },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: [
+        'var obj = {',
+        '    key1: 1,',
+        '',
+        '    key2:    2,',
+        '    key3:    3,',
+        '',
+        '    key4: 4',
+        '}',
+      ].join('\n'),
+      options: [
+        {
+          multiLine: {
+            beforeColon: false,
+            afterColon: true,
+            mode: 'strict',
+          },
           align: {
             beforeColon: false,
             afterColon: true,
@@ -790,33 +926,7 @@ run<RuleOptions, MessageIds>({
             mode: 'minimum',
           },
         },
-      }],
-      parserOptions: { ecmaVersion: 6 },
-    },
-    {
-      code: [
-        'var obj = {',
-        '    key1: 1,',
-        '',
-        '    key2:    2,',
-        '    key3:    3,',
-        '',
-        '    key4: 4',
-        '}',
-      ].join('\n'),
-      options: [{
-        multiLine: {
-          beforeColon: false,
-          afterColon: true,
-          mode: 'strict',
-        },
-        align: {
-          beforeColon: false,
-          afterColon: true,
-          on: 'colon',
-          mode: 'minimum',
-        },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -825,17 +935,19 @@ run<RuleOptions, MessageIds>({
         '    foo : 1, \'bar\' : 2, baz : 3, longlonglong : 4',
         '}',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          multiLine: {
+            beforeColon: true,
+            afterColon: true,
+            align: 'colon',
+          },
         },
-        multiLine: {
-          beforeColon: true,
-          afterColon: true,
-          align: 'colon',
-        },
-      }],
+      ],
     },
     {
       code: [
@@ -843,11 +955,13 @@ run<RuleOptions, MessageIds>({
         '    foo: 1, \'bar\': 2, baz: 3',
         '}',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          align: 'value',
+      options: [
+        {
+          multiLine: {
+            align: 'value',
+          },
         },
-      }],
+      ],
     },
     {
       code: [
@@ -855,15 +969,17 @@ run<RuleOptions, MessageIds>({
         '    foo: 1',
         '}',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          multiLine: {
+            align: 'value',
+          },
         },
-        multiLine: {
-          align: 'value',
-        },
-      }],
+      ],
     },
     {
       code: [
@@ -871,27 +987,31 @@ run<RuleOptions, MessageIds>({
         '    bar: 1',
         '})',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          align: {
+            on: 'colon',
+          },
         },
-        align: {
-          on: 'colon',
-        },
-      }],
+      ],
     },
     {
       code: 'var obj = { foo:1, \'bar\':2, baz:3, longlonglong:4 }',
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          align: {
+            on: 'colon',
+          },
         },
-        align: {
-          on: 'colon',
-        },
-      }],
+      ],
     },
     {
       code: [
@@ -900,15 +1020,17 @@ run<RuleOptions, MessageIds>({
         '    \'bar\'       : 2, baz         : 3, longlonglong: 4',
         '}',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          align: {
+            on: 'colon',
+          },
         },
-        align: {
-          on: 'colon',
-        },
-      }],
+      ],
     },
     {
       code: [
@@ -917,15 +1039,17 @@ run<RuleOptions, MessageIds>({
         '    \'bar\':        2, baz:          3, longlonglong: 4',
         '}',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          align: {
+            on: 'value',
+          },
         },
-        align: {
-          on: 'value',
-        },
-      }],
+      ],
     },
     {
       code: [
@@ -935,15 +1059,17 @@ run<RuleOptions, MessageIds>({
         '    longlonglong: 4',
         '}',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          align: {
+            on: 'colon',
+          },
         },
-        align: {
-          on: 'colon',
-        },
-      }],
+      ],
     },
     {
       code: [
@@ -953,15 +1079,17 @@ run<RuleOptions, MessageIds>({
         '    longlonglong: 4',
         '}',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          align: {
+            on: 'value',
+          },
         },
-        align: {
-          on: 'value',
-        },
-      }],
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/15914
@@ -972,11 +1100,13 @@ run<RuleOptions, MessageIds>({
             "𐌘": "baz"
         };
       `,
-      options: [{
-        align: {
-          on: 'value',
+      options: [
+        {
+          align: {
+            on: 'value',
+          },
         },
-      }],
+      ],
     },
     {
       code: $`
@@ -989,11 +1119,13 @@ run<RuleOptions, MessageIds>({
         
         };
       `,
-      options: [{
-        align: {
-          on: 'value',
+      options: [
+        {
+          align: {
+            on: 'value',
+          },
         },
-      }],
+      ],
     },
     {
       code: $`
@@ -1004,11 +1136,13 @@ run<RuleOptions, MessageIds>({
             "🏳️‍🌈": "xyz", // 1 grapheme, 4 code points, 6 code units
         };
       `,
-      options: [{
-        align: {
-          on: 'value',
+      options: [
+        {
+          align: {
+            on: 'value',
+          },
         },
-      }],
+      ],
     },
     {
       code: $`
@@ -1017,11 +1151,13 @@ run<RuleOptions, MessageIds>({
             [𐌘]: "baz"
         };
       `,
-      options: [{
-        align: {
-          on: 'value',
+      options: [
+        {
+          align: {
+            on: 'value',
+          },
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -1031,11 +1167,13 @@ run<RuleOptions, MessageIds>({
             [ 𐌘 ]: "baz"
         };
       `,
-      options: [{
-        align: {
-          on: 'value',
+      options: [
+        {
+          align: {
+            on: 'value',
+          },
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
 
@@ -1051,9 +1189,11 @@ run<RuleOptions, MessageIds>({
             "some value on the next line",
         };
       `,
-      options: [{
-        align: 'value',
-      }],
+      options: [
+        {
+          align: 'value',
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -1066,10 +1206,12 @@ run<RuleOptions, MessageIds>({
             "some value on the next line",
         };
       `,
-      options: [{
-        align: 'colon',
-        beforeColon: true,
-      }],
+      options: [
+        {
+          align: 'colon',
+          beforeColon: true,
+        },
+      ],
     },
     {
       code: $`
@@ -1080,9 +1222,11 @@ run<RuleOptions, MessageIds>({
             2
         })
       `,
-      options: [{
-        align: 'value',
-      }],
+      options: [
+        {
+          align: 'value',
+        },
+      ],
     },
     {
       code: $`
@@ -1093,11 +1237,13 @@ run<RuleOptions, MessageIds>({
             3
         })
       `,
-      options: [{
-        align: 'value',
-        beforeColon: true,
-        mode: 'minimum',
-      }],
+      options: [
+        {
+          align: 'value',
+          beforeColon: true,
+          mode: 'minimum',
+        },
+      ],
     },
     {
       code: $`
@@ -1107,9 +1253,11 @@ run<RuleOptions, MessageIds>({
             "spanning multiple lines"]: 2
         })
       `,
-      options: [{
-        align: 'value',
-      }],
+      options: [
+        {
+          align: 'value',
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
 
@@ -1123,13 +1271,15 @@ run<RuleOptions, MessageIds>({
             ),
         };
       `,
-      options: [{
-        align: {
-          beforeColon: true,
-          afterColon: true,
-          on: 'colon',
+      options: [
+        {
+          align: {
+            beforeColon: true,
+            afterColon: true,
+            on: 'colon',
+          },
         },
-      }],
+      ],
     },
     {
       code: $`
@@ -1139,7 +1289,9 @@ run<RuleOptions, MessageIds>({
             (1 + 1),
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     $`
       import foo from "./foo" with { type: "json" }
@@ -1158,16 +1310,18 @@ run<RuleOptions, MessageIds>({
         import foo from "./foo" with
             { type:"json", foo:"bar" }
       `,
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          multiLine: {
+            beforeColon: true,
+            afterColon: true,
+          },
         },
-        multiLine: {
-          beforeColon: true,
-          afterColon: true,
-        },
-      }],
+      ],
     },
     {
       code: $`
@@ -1175,16 +1329,18 @@ run<RuleOptions, MessageIds>({
             { type : "json",
               foo : "bar" }
       `,
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          multiLine: {
+            beforeColon: true,
+            afterColon: true,
+          },
         },
-        multiLine: {
-          beforeColon: true,
-          afterColon: true,
-        },
-      }],
+      ],
     },
     {
       code: $`
@@ -1194,11 +1350,13 @@ run<RuleOptions, MessageIds>({
               foo  : "bar"
             }
       `,
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-        align: 'colon',
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+          align: 'colon',
+        },
+      ],
     },
     {
       code: $`
@@ -1208,11 +1366,13 @@ run<RuleOptions, MessageIds>({
               foo  : "bar"
             }
       `,
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-        align: 'colon',
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+          align: 'colon',
+        },
+      ],
     },
     {
       code: $`
@@ -1222,35 +1382,45 @@ run<RuleOptions, MessageIds>({
               foo  : "bar"
             }
       `,
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-        align: 'colon',
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+          align: 'colon',
+        },
+      ],
     },
     {
       code: $`
         import foo from "./foo"
       `,
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: $`
         import "./foo"
       `,
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: $`
         export {foo} from "./foo"
       `,
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: $`
         export * from "./foo"
       `,
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: $`
@@ -1260,7 +1430,11 @@ run<RuleOptions, MessageIds>({
           [(expr)] :val
         }
       `,
-      options: [{ ignoredNodes: ['ObjectExpression'] }],
+      options: [
+        {
+          ignoredNodes: ['ObjectExpression'],
+        },
+      ],
     },
     {
       code: $`
@@ -1270,7 +1444,11 @@ run<RuleOptions, MessageIds>({
           e :f,
         } = obj
       `,
-      options: [{ ignoredNodes: ['ObjectPattern'] }],
+      options: [
+        {
+          ignoredNodes: ['ObjectPattern'],
+        },
+      ],
     },
     {
       code: $`
@@ -1280,7 +1458,11 @@ run<RuleOptions, MessageIds>({
               foo : "bar"
             }
       `,
-      options: [{ ignoredNodes: ['ImportDeclaration'] }],
+      options: [
+        {
+          ignoredNodes: ['ImportDeclaration'],
+        },
+      ],
     },
     {
       code: $`
@@ -1290,7 +1472,11 @@ run<RuleOptions, MessageIds>({
               foo : "bar"
             }
       `,
-      options: [{ ignoredNodes: ['ExportNamedDeclaration'] }],
+      options: [
+        {
+          ignoredNodes: ['ExportNamedDeclaration'],
+        },
+      ],
     },
     {
       code: $`
@@ -1300,7 +1486,11 @@ run<RuleOptions, MessageIds>({
               foo : "bar"
             }
       `,
-      options: [{ ignoredNodes: ['ExportAllDeclaration'] }],
+      options: [
+        {
+          ignoredNodes: ['ExportAllDeclaration'],
+        },
+      ],
     },
     {
       code: $`
@@ -1310,10 +1500,12 @@ run<RuleOptions, MessageIds>({
           [(expr)]: val
         }
       `,
-      options: [{
-        align: 'colon',
-        ignoredNodes: ['ObjectExpression'],
-      }],
+      options: [
+        {
+          align: 'colon',
+          ignoredNodes: ['ObjectExpression'],
+        },
+      ],
     },
     {
       code: $`
@@ -1323,10 +1515,12 @@ run<RuleOptions, MessageIds>({
               foo : "bar"
             }
       `,
-      options: [{
-        align: 'colon',
-        ignoredNodes: ['ImportDeclaration'],
-      }],
+      options: [
+        {
+          align: 'colon',
+          ignoredNodes: ['ImportDeclaration'],
+        },
+      ],
     },
     {
       code: $`
@@ -1336,10 +1530,12 @@ run<RuleOptions, MessageIds>({
               foo : "bar"
             }
       `,
-      options: [{
-        align: 'colon',
-        ignoredNodes: ['ExportNamedDeclaration'],
-      }],
+      options: [
+        {
+          align: 'colon',
+          ignoredNodes: ['ExportNamedDeclaration'],
+        },
+      ],
     },
     {
       code: $`
@@ -1349,24 +1545,27 @@ run<RuleOptions, MessageIds>({
               foo : "bar"
             }
       `,
-      options: [{
-        align: 'colon',
-        ignoredNodes: ['ExportAllDeclaration'],
-      }],
+      options: [
+        {
+          align: 'colon',
+          ignoredNodes: ['ExportAllDeclaration'],
+        },
+      ],
     },
   ],
   invalid: [
     {
       code: 'var a ={\'key\' : value };',
       output: 'var a ={\'key\':value };',
-      options: [{
-        beforeColon: false,
-        afterColon: false,
-      }],
+      options: [
+        {
+          beforeColon: false,
+          afterColon: false,
+        },
+      ],
       errors: [
         {
 
-          type: 'Literal',
           messageId: 'extraKey',
           data: { computed: '', key: 'key' },
           line: 1,
@@ -1375,7 +1574,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 15,
         },
         {
-          type: 'Identifier',
           messageId: 'extraValue',
           data: { computed: '', key: 'key' },
           line: 1,
@@ -1388,14 +1586,15 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a ={\'key\' :value };',
       output: 'var a ={\'key\': value };',
-      options: [{
-        beforeColon: false,
-        afterColon: true,
-      }],
+      options: [
+        {
+          beforeColon: false,
+          afterColon: true,
+        },
+      ],
       errors: [
         {
 
-          type: 'Literal',
           messageId: 'extraKey',
           data: { computed: '', key: 'key' },
           line: 1,
@@ -1404,7 +1603,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 15,
         },
         {
-          type: 'Identifier',
           messageId: 'missingValue',
           data: { computed: '', key: 'key' },
           line: 1,
@@ -1417,14 +1615,15 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a ={\'key\'\n : \nvalue };',
       output: 'var a ={\'key\':value };',
-      options: [{
-        beforeColon: false,
-        afterColon: false,
-      }],
+      options: [
+        {
+          beforeColon: false,
+          afterColon: false,
+        },
+      ],
       errors: [
         {
 
-          type: 'Literal',
           messageId: 'extraKey',
           data: { computed: '', key: 'key' },
           line: 1,
@@ -1433,7 +1632,6 @@ run<RuleOptions, MessageIds>({
           endColumn: 2,
         },
         {
-          type: 'Identifier',
           messageId: 'extraValue',
           data: { computed: '', key: 'key' },
           line: 2,
@@ -1446,15 +1644,16 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var bat = function() { return { foo:bar, \'key\': value }; };',
       output: 'var bat = function() { return { foo:bar, \'key\':value }; };',
-      options: [{
-        beforeColon: false,
-        afterColon: false,
-      }],
+      options: [
+        {
+          beforeColon: false,
+          afterColon: false,
+        },
+      ],
       errors: [
         {
           messageId: 'extraValue',
           data: { computed: '', key: 'key' },
-          type: 'Identifier',
           line: 1,
           column: 47,
           endLine: 1,
@@ -1467,57 +1666,132 @@ run<RuleOptions, MessageIds>({
       output: 'var obj = { [ (a + b) ]: value };',
       options: [{}],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'missingValue', data: { computed: 'computed ', key: 'a + b' }, type: 'Identifier', line: 1, column: 25 }],
+      errors: [
+        {
+          messageId: 'missingValue',
+          data: { computed: 'computed ', key: 'a + b' },
+          line: 1,
+          column: 25,
+        },
+      ],
     },
     {
       code: 'fn({ foo:bar, \'key\' :value });',
       output: 'fn({ foo:bar, \'key\':value });',
-      options: [{
-        beforeColon: false,
-        afterColon: false,
-      }],
-      errors: [{ messageId: 'extraKey', data: { computed: '', key: 'key' }, type: 'Literal', line: 1, column: 20, endLine: 1, endColumn: 21 }],
+      options: [
+        {
+          beforeColon: false,
+          afterColon: false,
+        },
+      ],
+      errors: [
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'key' },
+          line: 1,
+          column: 20,
+          endLine: 1,
+          endColumn: 21,
+        },
+      ],
     },
     {
       code: 'var obj = {prop :(42)};',
       output: 'var obj = {prop : (42)};',
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-      }],
-      errors: [{ messageId: 'missingValue', data: { computed: '', key: 'prop' }, type: 'Literal', line: 1, column: 18 }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+        },
+      ],
+      errors: [
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'prop' },
+          line: 1,
+          column: 18,
+        },
+      ],
     },
     {
       code: '({\'a\' : foo, b: bar() }).b();',
       output: '({\'a\' : foo, b : bar() }).b();',
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-      }],
-      errors: [{ messageId: 'missingKey', data: { computed: '', key: 'b' }, type: 'Identifier', line: 1, column: 14 }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+        },
+      ],
+      errors: [
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'b' },
+          line: 1,
+          column: 14,
+        },
+      ],
     },
     {
       code: '({\'a\'  :foo(), b:  bar() }).b();',
       output: '({\'a\' : foo(), b : bar() }).b();',
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+        },
+      ],
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'a' }, type: 'Literal', line: 1, column: 6, endLine: 1, endColumn: 8 },
-        { messageId: 'missingValue', data: { computed: '', key: 'a' }, type: 'CallExpression', line: 1, column: 9, endLine: 1, endColumn: 12 },
-        { messageId: 'missingKey', data: { computed: '', key: 'b' }, type: 'Identifier', line: 1, column: 16, endLine: 1, endColumn: 17 },
-        { messageId: 'extraValue', data: { computed: '', key: 'b' }, type: 'CallExpression', line: 1, column: 17, endLine: 1, endColumn: 20 },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'a' },
+          line: 1,
+          column: 6,
+          endLine: 1,
+          endColumn: 8,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'a' },
+          line: 1,
+          column: 9,
+          endLine: 1,
+          endColumn: 12,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'b' },
+          line: 1,
+          column: 16,
+          endLine: 1,
+          endColumn: 17,
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'b' },
+          line: 1,
+          column: 17,
+          endLine: 1,
+          endColumn: 20,
+        },
       ],
     },
     {
       code: 'bar = { key:value };',
       output: 'bar = { key: value };',
-      options: [{
-        beforeColon: false,
-        afterColon: true,
-      }],
-      errors: [{ messageId: 'missingValue', data: { computed: '', key: 'key' }, type: 'Identifier', line: 1, column: 13 }],
+      options: [
+        {
+          beforeColon: false,
+          afterColon: true,
+        },
+      ],
+      errors: [
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'key' },
+          line: 1,
+          column: 13,
+        },
+      ],
     },
     {
       code: [
@@ -1534,13 +1808,30 @@ run<RuleOptions, MessageIds>({
         '    \'a\'   : (2 * 2)',
         '};',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-      }],
+      options: [
+        {
+          align: 'colon',
+        },
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'key' }, type: 'Identifier', line: 2, column: 5 },
-        { messageId: 'extraValue', data: { computed: '', key: 'key' }, type: 'Identifier', line: 2, column: 8 },
-        { messageId: 'missingValue', data: { computed: '', key: 'foobar' }, type: 'CallExpression', line: 3, column: 12 },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'key' },
+          line: 2,
+          column: 5,
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'key' },
+          line: 2,
+          column: 8,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'foobar' },
+          line: 3,
+          column: 12,
+        },
       ],
     },
     {
@@ -1560,15 +1851,32 @@ run<RuleOptions, MessageIds>({
         '    c   :call()',
         '}).a();',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-        beforeColon: true,
-        afterColon: false,
-      }],
+      options: [
+        {
+          align: 'colon',
+          beforeColon: true,
+          afterColon: false,
+        },
+      ],
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'a' }, type: 'Identifier', line: 2, column: 9 },
-        { messageId: 'missingKey', data: { computed: '', key: 'foo' }, type: 'Identifier', line: 3, column: 5 },
-        { messageId: 'extraKey', data: { computed: '', key: 'b' }, type: 'Identifier', line: 4, column: 6 },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'a' },
+          line: 2,
+          column: 9,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'foo' },
+          line: 3,
+          column: 5,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'b' },
+          line: 4,
+          column: 6,
+        },
       ],
     },
     {
@@ -1590,15 +1898,37 @@ run<RuleOptions, MessageIds>({
         '    [a]: value',
         '};',
       ].join('\n'),
-      options: [{
-        align: 'value',
-      }],
+      options: [
+        {
+          align: 'value',
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'a' }, type: 'CallExpression', line: 2, column: 6 },
-        { messageId: 'extraKey', data: { computed: '', key: 'b' }, type: 'Literal', line: 3, column: 8 },
-        { messageId: 'missingValue', data: { computed: '', key: 'foo' }, type: 'Identifier', line: 4, column: 9 },
-        { messageId: 'extraKey', data: { computed: 'computed ', key: 'a' }, type: 'Identifier', line: 6, column: 8 },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'a' },
+          line: 2,
+          column: 6,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'b' },
+          line: 3,
+          column: 8,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'foo' },
+          line: 4,
+          column: 9,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: 'computed ', key: 'a' },
+          line: 6,
+          column: 8,
+        },
       ],
     },
     {
@@ -1618,14 +1948,26 @@ run<RuleOptions, MessageIds>({
         '    bar :call()',
         '};',
       ].join('\n'),
-      options: [{
-        align: 'value',
-        beforeColon: true,
-        afterColon: false,
-      }],
+      options: [
+        {
+          align: 'value',
+          beforeColon: true,
+          afterColon: false,
+        },
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'a' }, type: 'Identifier', line: 2, column: 5 },
-        { messageId: 'extraValue', data: { computed: '', key: 'bar' }, type: 'CallExpression', line: 5, column: 9 },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'a' },
+          line: 2,
+          column: 5,
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'bar' },
+          line: 5,
+          column: 9,
+        },
       ],
     },
     {
@@ -1647,13 +1989,30 @@ run<RuleOptions, MessageIds>({
         '    fg: 0',
         '})',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-      }],
+      options: [
+        {
+          align: 'colon',
+        },
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'a' }, type: 'Identifier', line: 2, column: 5 },
-        { messageId: 'missingKey', data: { computed: '', key: 'e' }, type: 'Identifier', line: 5, column: 5 },
-        { messageId: 'missingValue', data: { computed: '', key: 'fg' }, type: 'Literal', line: 6, column: 8 },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'a' },
+          line: 2,
+          column: 5,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'e' },
+          line: 5,
+          column: 5,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'fg' },
+          line: 6,
+          column: 8,
+        },
       ],
     },
     {
@@ -1671,13 +2030,25 @@ run<RuleOptions, MessageIds>({
         '    key2:anotherLongValue',
         '};',
       ].join('\n'),
-      options: [{
-        beforeColon: false,
-        afterColon: false,
-      }],
+      options: [
+        {
+          beforeColon: false,
+          afterColon: false,
+        },
+      ],
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'key' }, type: 'Identifier', line: 2, column: 8 },
-        { messageId: 'extraKey', data: { computed: '', key: 'key2' }, type: 'Identifier', line: 4, column: 9 },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'key' },
+          line: 2,
+          column: 8,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'key2' },
+          line: 4,
+          column: 9,
+        },
       ],
     },
     {
@@ -1701,34 +2072,59 @@ run<RuleOptions, MessageIds>({
         '    key123: \'forty two\'',
         '};',
       ].join('\n'),
-      options: [{
-        align: 'value',
-      }],
+      options: [
+        {
+          align: 'value',
+        },
+      ],
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'key1' }, type: 'Literal' },
-        { messageId: 'missingValue', data: { computed: '', key: 'key12' }, type: 'Literal' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'key1' },
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'key12' },
+        },
       ],
     },
     {
       code: 'foo = { key:(1+2) };',
       output: 'foo = { key: (1+2) };',
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'key' }, line: 1, column: 13, type: 'BinaryExpression' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'key' },
+          line: 1,
+          column: 13,
+        },
       ],
     },
     {
       code: 'foo = { key:( ( (1+2) ) ) };',
       output: 'foo = { key: ( ( (1+2) ) ) };',
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'key' }, line: 1, column: 13, type: 'BinaryExpression' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'key' },
+          line: 1,
+          column: 13,
+        },
       ],
     },
     {
       code: 'var obj = {a  : \'foo\', bar: \'bam\'};',
       output: 'var obj = {a: \'foo\', bar: \'bam\'};',
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'a' }, line: 1, column: 13, type: 'Identifier' },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'a' },
+          line: 1,
+          column: 13,
+        },
       ],
     },
     {
@@ -1744,9 +2140,16 @@ run<RuleOptions, MessageIds>({
         '  , b  : 20',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'b' }, line: 3, column: 6, type: 'Identifier' },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'b' },
+          line: 3,
+          column: 6,
+        },
       ],
     },
     {
@@ -1762,9 +2165,16 @@ run<RuleOptions, MessageIds>({
         ' /*lol*/  b   : 20',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon', beforeColon: true }],
+      options: [
+        { align: 'colon', beforeColon: true },
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'b' }, line: 3, column: 11, type: 'Identifier' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'b' },
+          line: 3,
+          column: 11,
+        },
       ],
     },
     {
@@ -1776,12 +2186,19 @@ run<RuleOptions, MessageIds>({
         'obj = { key ',
         ' : longName };',
       ].join('\n'),
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+        },
+      ],
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'key' }, line: 2, column: 2, type: 'Identifier' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'key' },
+          line: 2,
+          column: 2,
+        },
       ],
     },
     {
@@ -1799,10 +2216,17 @@ run<RuleOptions, MessageIds>({
         '    baz:    456',
         '};',
       ].join('\n'),
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'baz' }, line: 4, column: 10, type: 'Literal' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'baz' },
+          line: 4,
+          column: 10,
+        },
       ],
     },
     {
@@ -1820,10 +2244,17 @@ run<RuleOptions, MessageIds>({
         '    baz:    456',
         '};',
       ].join('\n'),
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'foobar' }, line: 2, column: 11, type: 'Literal' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'foobar' },
+          line: 2,
+          column: 11,
+        },
       ],
     },
     {
@@ -1841,10 +2272,17 @@ run<RuleOptions, MessageIds>({
         '    baz:    456',
         '};',
       ].join('\n'),
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'baz' }, line: 4, column: 10, type: 'Literal' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'baz' },
+          line: 4,
+          column: 10,
+        },
       ],
     },
     {
@@ -1862,10 +2300,17 @@ run<RuleOptions, MessageIds>({
         '    baz:    456',
         '};',
       ].join('\n'),
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'foobar' }, line: 2, column: 11, type: 'Literal' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'foobar' },
+          line: 2,
+          column: 11,
+        },
       ],
     },
     {
@@ -1891,10 +2336,17 @@ run<RuleOptions, MessageIds>({
         '    10',
         '};',
       ].join('\n'),
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'baz' }, line: 6, column: 8, type: 'Literal' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'baz' },
+          line: 6,
+          column: 8,
+        },
       ],
     },
     {
@@ -1910,9 +2362,16 @@ run<RuleOptions, MessageIds>({
         '  , cats: cats',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'foo' }, line: 2, column: 5, type: 'Identifier' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'foo' },
+          line: 2,
+          column: 5,
+        },
       ],
     },
     {
@@ -1928,9 +2387,16 @@ run<RuleOptions, MessageIds>({
         '  , cats: cats',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'cats' }, line: 3, column: 9, type: 'Identifier' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'cats' },
+          line: 3,
+          column: 9,
+        },
       ],
     },
     {
@@ -1944,9 +2410,16 @@ run<RuleOptions, MessageIds>({
         '          , cats: cats',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'foo' }, line: 1, column: 13, type: 'Identifier' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'foo' },
+          line: 1,
+          column: 13,
+        },
       ],
     },
     {
@@ -1960,9 +2433,16 @@ run<RuleOptions, MessageIds>({
         '          , cats: cats',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'foo' }, line: 1, column: 16, type: 'Identifier' },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'foo' },
+          line: 1,
+          column: 16,
+        },
       ],
     },
     {
@@ -1976,9 +2456,16 @@ run<RuleOptions, MessageIds>({
         '          , cats: cats',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'foo' }, line: 1, column: 18, type: 'Identifier' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'foo' },
+          line: 1,
+          column: 18,
+        },
       ],
     },
     {
@@ -1992,9 +2479,16 @@ run<RuleOptions, MessageIds>({
         '          , cats: cats',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'foo' }, line: 1, column: 17, type: 'Identifier' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'foo' },
+          line: 1,
+          column: 17,
+        },
       ],
     },
     {
@@ -2008,9 +2502,16 @@ run<RuleOptions, MessageIds>({
         '          , cats: cats',
         '};',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'cats' }, line: 2, column: 17, type: 'Identifier' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'cats' },
+          line: 2,
+          column: 17,
+        },
       ],
     },
     // https://github.com/eslint/eslint/issues/4763
@@ -2045,11 +2546,23 @@ run<RuleOptions, MessageIds>({
         '    f: 0',
         '})',
       ].join('\n'),
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
       parserOptions: { ecmaVersion: 2018 },
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'a' }, line: 3, column: 5, type: 'Identifier' },
-        { messageId: 'extraKey', data: { computed: '', key: 'f' }, line: 12, column: 6, type: 'Identifier' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'a' },
+          line: 3,
+          column: 5,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'f' },
+          line: 12,
+          column: 6,
+        },
       ],
     },
     // https://github.com/eslint/eslint/issues/4792
@@ -2066,11 +2579,18 @@ run<RuleOptions, MessageIds>({
         '    get b() { return 42; }',
         '})',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-      }],
+      options: [
+        {
+          align: 'colon',
+        },
+      ],
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'a' }, line: 2, column: 6, type: 'Identifier' },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'a' },
+          line: 2,
+          column: 6,
+        },
       ],
     },
     {
@@ -2086,11 +2606,18 @@ run<RuleOptions, MessageIds>({
         '    c: 42',
         '})',
       ].join('\n'),
-      options: [{
-        align: 'value',
-      }],
+      options: [
+        {
+          align: 'value',
+        },
+      ],
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'c' }, line: 3, column: 6, type: 'Identifier' },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'c' },
+          line: 3,
+          column: 6,
+        },
       ],
     },
     {
@@ -2110,11 +2637,18 @@ run<RuleOptions, MessageIds>({
         '    def: 42',
         '})',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-      }],
+      options: [
+        {
+          align: 'colon',
+        },
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'a' }, line: 2, column: 5, type: 'Identifier' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'a' },
+          line: 2,
+          column: 5,
+        },
       ],
     },
     {
@@ -2136,20 +2670,27 @@ run<RuleOptions, MessageIds>({
         '    def2 : {a1:1, b1:2, c1:3}',
         '})',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          afterColon: false,
-          beforeColon: false,
+      options: [
+        {
+          singleLine: {
+            afterColon: false,
+            beforeColon: false,
+          },
+          multiLine: {
+            mode: 'minimum',
+            afterColon: true,
+            beforeColon: true,
+            align: 'value',
+          },
         },
-        multiLine: {
-          mode: 'minimum',
-          afterColon: true,
-          beforeColon: true,
-          align: 'value',
-        },
-      }],
+      ],
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'a1' }, line: 6, column: 15, type: 'Literal' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'a1' },
+          line: 6,
+          column: 15,
+        },
       ],
     },
     {
@@ -2171,19 +2712,26 @@ run<RuleOptions, MessageIds>({
         '    de1: {a2 : 1, b2 : 2, c2 : 3}',
         '})',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          afterColon: true,
-          beforeColon: false,
-          align: 'colon',
+      options: [
+        {
+          multiLine: {
+            afterColon: true,
+            beforeColon: false,
+            align: 'colon',
+          },
+          singleLine: {
+            afterColon: true,
+            beforeColon: true,
+          },
         },
-        singleLine: {
-          afterColon: true,
-          beforeColon: true,
-        },
-      }],
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'a2' }, line: 6, column: 11, type: 'Identifier' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'a2' },
+          line: 6,
+          column: 11,
+        },
       ],
     },
     {
@@ -2201,14 +2749,21 @@ run<RuleOptions, MessageIds>({
         '   ex: e',
         '};',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-        beforeColon: false,
-        afterColon: true,
-        mode: 'minimum',
-      }],
+      options: [
+        {
+          align: 'colon',
+          beforeColon: false,
+          afterColon: true,
+          mode: 'minimum',
+        },
+      ],
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'ex' }, line: 4, column: 7, type: 'Identifier' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'ex' },
+          line: 4,
+          column: 7,
+        },
       ],
     },
     {
@@ -2226,14 +2781,21 @@ run<RuleOptions, MessageIds>({
         '   ex: e',
         '};',
       ].join('\n'),
-      options: [{
-        align: 'colon',
-        beforeColon: false,
-        afterColon: true,
-        mode: 'minimum',
-      }],
+      options: [
+        {
+          align: 'colon',
+          beforeColon: false,
+          afterColon: true,
+          mode: 'minimum',
+        },
+      ],
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'ex' }, line: 4, column: 6, type: 'Identifier' },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'ex' },
+          line: 4,
+          column: 6,
+        },
       ],
     },
     {
@@ -2253,26 +2815,50 @@ run<RuleOptions, MessageIds>({
         '    defInv: 43',
         '})',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          afterColon: true,
-          align: 'colon',
+      options: [
+        {
+          multiLine: {
+            afterColon: true,
+            align: 'colon',
+          },
         },
-      }],
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'aInv' }, line: 2, column: 5, type: 'Identifier' },
-        { messageId: 'missingValue', data: { computed: '', key: 'aInv' }, line: 2, column: 11, type: 'Literal' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'aInv' },
+          line: 2,
+          column: 5,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'aInv' },
+          line: 2,
+          column: 11,
+        },
       ],
     },
     // https://github.com/eslint/eslint/issues/5724
     {
       code: '({ a:b, ...object, c : d })',
       output: '({ a: b, ...object, c: d })',
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
       parserOptions: { ecmaVersion: 2018 },
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'a' }, line: 1, column: 6, type: 'Identifier' },
-        { messageId: 'extraKey', data: { computed: '', key: 'c' }, line: 1, column: 21, type: 'Identifier' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'a' },
+          line: 1,
+          column: 6,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'c' },
+          line: 1,
+          column: 21,
+        },
       ],
     },
     // https://github.com/eslint/eslint/issues/5613
@@ -2291,20 +2877,42 @@ run<RuleOptions, MessageIds>({
         '    xs       : 3',
         '})',
       ].join('\n'),
-      options: [{
-        align: {
-          on: 'colon',
-          beforeColon: true,
-          afterColon: true,
-          mode: 'strict',
+      options: [
+        {
+          align: {
+            on: 'colon',
+            beforeColon: true,
+            afterColon: true,
+            mode: 'strict',
+          },
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'longName' }, line: 2, column: 5, type: 'Identifier' },
-        { messageId: 'missingValue', data: { computed: '', key: 'longName' }, line: 2, column: 14, type: 'Literal' },
-        { messageId: 'missingValue', data: { computed: '', key: 'small' }, line: 3, column: 15, type: 'Literal' },
-        { messageId: 'missingKey', data: { computed: '', key: 'xs' }, line: 4, column: 5, type: 'Identifier' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'longName' },
+          line: 2,
+          column: 5,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'longName' },
+          line: 2,
+          column: 14,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'small' },
+          line: 3,
+          column: 15,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'xs' },
+          line: 4,
+          column: 5,
+        },
       ],
     },
     {
@@ -2336,25 +2944,52 @@ run<RuleOptions, MessageIds>({
         '    singleLine: 10',
         '})',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          beforeColon: false,
-          afterColon: true,
+      options: [
+        {
+          multiLine: {
+            beforeColon: false,
+            afterColon: true,
+          },
+          align: {
+            on: 'colon',
+            beforeColon: true,
+            afterColon: true,
+            mode: 'strict',
+          },
         },
-        align: {
-          on: 'colon',
-          beforeColon: true,
-          afterColon: true,
-          mode: 'strict',
-        },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'func' }, line: 2, column: 10, type: 'FunctionExpression' },
-        { messageId: 'missingKey', data: { computed: '', key: 'longName' }, line: 5, column: 5, type: 'Identifier' },
-        { messageId: 'missingKey', data: { computed: '', key: 'small' }, line: 6, column: 5, type: 'Identifier' },
-        { messageId: 'extraKey', data: { computed: '', key: 'xs' }, line: 7, column: 7, type: 'Identifier' },
-        { messageId: 'extraKey', data: { computed: '', key: 'singleLine' }, line: 11, column: 15, type: 'Identifier' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'func' },
+          line: 2,
+          column: 10,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'longName' },
+          line: 5,
+          column: 5,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'small' },
+          line: 6,
+          column: 5,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'xs' },
+          line: 7,
+          column: 7,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'singleLine' },
+          line: 11,
+          column: 15,
+        },
       ],
     },
     {
@@ -2386,26 +3021,58 @@ run<RuleOptions, MessageIds>({
         '    singleLine: 10',
         '})',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          beforeColon: false,
-          afterColon: true,
-          align: {
-            on: 'colon',
-            beforeColon: true,
-            afterColon: false,
-            mode: 'strict',
+      options: [
+        {
+          multiLine: {
+            beforeColon: false,
+            afterColon: true,
+            align: {
+              on: 'colon',
+              beforeColon: true,
+              afterColon: false,
+              mode: 'strict',
+            },
           },
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'func' }, line: 2, column: 10, type: 'FunctionExpression' },
-        { messageId: 'missingKey', data: { computed: '', key: 'small' }, line: 6, column: 5, type: 'Identifier' },
-        { messageId: 'extraKey', data: { computed: '', key: 'xs' }, line: 7, column: 7, type: 'Identifier' },
-        { messageId: 'extraValue', data: { computed: '', key: 'xs' }, line: 7, column: 19, type: 'Literal' },
-        { messageId: 'extraValue', data: { computed: '', key: 'func2' }, line: 8, column: 14, type: 'FunctionExpression' },
-        { messageId: 'extraKey', data: { computed: '', key: 'singleLine' }, line: 11, column: 15, type: 'Identifier' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'func' },
+          line: 2,
+          column: 10,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'small' },
+          line: 6,
+          column: 5,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'xs' },
+          line: 7,
+          column: 7,
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'xs' },
+          line: 7,
+          column: 19,
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'func2' },
+          line: 8,
+          column: 14,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'singleLine' },
+          line: 11,
+          column: 15,
+        },
       ],
     },
     {
@@ -2429,61 +3096,85 @@ run<RuleOptions, MessageIds>({
         '    key4: 4',
         '}',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          beforeColon: false,
-          afterColon: true,
-          mode: 'strict',
+      options: [
+        {
+          multiLine: {
+            beforeColon: false,
+            afterColon: true,
+            mode: 'strict',
+            align: {
+              beforeColon: false,
+              afterColon: true,
+              on: 'colon',
+            },
+          },
+        },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+      errors: [
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'key2' },
+          line: 4,
+          column: 9,
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'key3' },
+          line: 5,
+          column: 9,
+        },
+      ],
+    },
+    {
+      code: [
+        'var obj = {',
+        '    key1: 1,',
+        '',
+        '    key2:    2,',
+        '    key3:    3,',
+        '',
+        '    key4: 4',
+        '}',
+      ].join('\n'),
+      output: [
+        'var obj = {',
+        '    key1: 1,',
+        '',
+        '    key2: 2,',
+        '    key3: 3,',
+        '',
+        '    key4: 4',
+        '}',
+      ].join('\n'),
+      options: [
+        {
+          multiLine: {
+            beforeColon: false,
+            afterColon: true,
+            mode: 'strict',
+          },
           align: {
             beforeColon: false,
             afterColon: true,
             on: 'colon',
           },
         },
-      }],
-      parserOptions: { ecmaVersion: 6 },
-      errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'key2' }, line: 4, column: 9, type: 'Literal' },
-        { messageId: 'extraValue', data: { computed: '', key: 'key3' }, line: 5, column: 9, type: 'Literal' },
       ],
-    },
-    {
-      code: [
-        'var obj = {',
-        '    key1: 1,',
-        '',
-        '    key2:    2,',
-        '    key3:    3,',
-        '',
-        '    key4: 4',
-        '}',
-      ].join('\n'),
-      output: [
-        'var obj = {',
-        '    key1: 1,',
-        '',
-        '    key2: 2,',
-        '    key3: 3,',
-        '',
-        '    key4: 4',
-        '}',
-      ].join('\n'),
-      options: [{
-        multiLine: {
-          beforeColon: false,
-          afterColon: true,
-          mode: 'strict',
-        },
-        align: {
-          beforeColon: false,
-          afterColon: true,
-          on: 'colon',
-        },
-      }],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'key2' }, line: 4, column: 9, type: 'Literal' },
-        { messageId: 'extraValue', data: { computed: '', key: 'key3' }, line: 5, column: 9, type: 'Literal' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'key2' },
+          line: 4,
+          column: 9,
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'key3' },
+          line: 5,
+          column: 9,
+        },
       ],
     },
     {
@@ -2491,21 +3182,49 @@ run<RuleOptions, MessageIds>({
       // https://github.com/eslint/eslint/issues/7603
       code: '({ foo/* comment */ : bar })',
       output: '({ foo/* comment */: bar })',
-      errors: [{ messageId: 'extraKey', data: { computed: '', key: 'foo' }, line: 1, column: 20, type: 'Identifier' }],
+      errors: [
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'foo' },
+          line: 1,
+          column: 20,
+        },
+      ],
     },
     {
       code: '({ foo: /* comment */bar })',
       output: '({ foo:/* comment */bar })',
-      options: [{ afterColon: false }],
-      errors: [{ messageId: 'extraValue', data: { computed: '', key: 'foo' }, line: 1, column: 7, type: 'Identifier' }],
+      options: [
+        { afterColon: false },
+      ],
+      errors: [
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'foo' },
+          line: 1,
+          column: 7,
+        },
+      ],
     },
     {
       code: '({ foo/*comment*/:/*comment*/bar })',
       output: '({ foo/*comment*/ : /*comment*/bar })',
-      options: [{ beforeColon: true, afterColon: true }],
+      options: [
+        { beforeColon: true, afterColon: true },
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'foo' }, line: 1, column: 7, type: 'Identifier' },
-        { messageId: 'missingValue', data: { computed: '', key: 'foo' }, line: 1, column: 19, type: 'Identifier' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'foo' },
+          line: 1,
+          column: 7,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'foo' },
+          line: 1,
+          column: 19,
+        },
       ],
     },
     {
@@ -2519,24 +3238,56 @@ run<RuleOptions, MessageIds>({
         '    foo : 1, \'bar\' : 2, baz : 3',
         '}',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          multiLine: {
+            beforeColon: true,
+            afterColon: true,
+            align: 'colon',
+          },
         },
-        multiLine: {
-          beforeColon: true,
-          afterColon: true,
-          align: 'colon',
-        },
-      }],
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'foo' }, line: 2, column: 5, type: 'Identifier' },
-        { messageId: 'missingValue', data: { computed: '', key: 'foo' }, line: 2, column: 9, type: 'Literal' },
-        { messageId: 'missingKey', data: { computed: '', key: 'bar' }, line: 2, column: 12, type: 'Literal' },
-        { messageId: 'missingValue', data: { computed: '', key: 'bar' }, line: 2, column: 18, type: 'Literal' },
-        { messageId: 'missingKey', data: { computed: '', key: 'baz' }, line: 2, column: 21, type: 'Identifier' },
-        { messageId: 'missingValue', data: { computed: '', key: 'baz' }, line: 2, column: 25, type: 'Literal' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'foo' },
+          line: 2,
+          column: 5,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'foo' },
+          line: 2,
+          column: 9,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'bar' },
+          line: 2,
+          column: 12,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'bar' },
+          line: 2,
+          column: 18,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'baz' },
+          line: 2,
+          column: 21,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'baz' },
+          line: 2,
+          column: 25,
+        },
       ],
     },
     {
@@ -2550,16 +3301,38 @@ run<RuleOptions, MessageIds>({
         '    foo: 1, \'bar\': 2, baz: 3, longlonglong: 4',
         '}',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          align: 'value',
+      options: [
+        {
+          multiLine: {
+            align: 'value',
+          },
         },
-      }],
+      ],
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'foo' }, line: 2, column: 8, type: 'Identifier' },
-        { messageId: 'extraKey', data: { computed: '', key: 'bar' }, line: 2, column: 19, type: 'Literal' },
-        { messageId: 'extraKey', data: { computed: '', key: 'baz' }, line: 2, column: 28, type: 'Identifier' },
-        { messageId: 'extraKey', data: { computed: '', key: 'longlonglong' }, line: 2, column: 46, type: 'Identifier' },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'foo' },
+          line: 2,
+          column: 8,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'bar' },
+          line: 2,
+          column: 19,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'baz' },
+          line: 2,
+          column: 28,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'longlonglong' },
+          line: 2,
+          column: 46,
+        },
       ],
     },
     {
@@ -2573,17 +3346,24 @@ run<RuleOptions, MessageIds>({
         '    foo: 1',
         '}',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          multiLine: {
+            align: 'value',
+          },
         },
-        multiLine: {
-          align: 'value',
-        },
-      }],
+      ],
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'foo' }, line: 2, column: 9, type: 'Literal' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'foo' },
+          line: 2,
+          column: 9,
+        },
       ],
     },
     {
@@ -2597,36 +3377,65 @@ run<RuleOptions, MessageIds>({
         '    bar: 1',
         '})',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          align: {
+            on: 'colon',
+          },
         },
-        align: {
-          on: 'colon',
-        },
-      }],
+      ],
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'bar' }, line: 2, column: 9, type: 'Literal' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'bar' },
+          line: 2,
+          column: 9,
+        },
       ],
     },
     {
       code: 'var obj = { foo: 1, \'bar\': 2, baz :3, longlonglong :4 }',
       output: 'var obj = { foo:1, \'bar\':2, baz:3, longlonglong:4 }',
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          align: {
+            on: 'colon',
+          },
         },
-        align: {
-          on: 'colon',
-        },
-      }],
+      ],
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'foo' }, line: 1, column: 16, type: 'Literal' },
-        { messageId: 'extraValue', data: { computed: '', key: 'bar' }, line: 1, column: 26, type: 'Literal' },
-        { messageId: 'extraKey', data: { computed: '', key: 'baz' }, line: 1, column: 34, type: 'Identifier' },
-        { messageId: 'extraKey', data: { computed: '', key: 'longlonglong' }, line: 1, column: 51, type: 'Identifier' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'foo' },
+          line: 1,
+          column: 16,
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'bar' },
+          line: 1,
+          column: 26,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'baz' },
+          line: 1,
+          column: 34,
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'longlonglong' },
+          line: 1,
+          column: 51,
+        },
       ],
     },
     {
@@ -2642,19 +3451,36 @@ run<RuleOptions, MessageIds>({
         '    \'bar\'       : 2, baz         : 3, longlonglong: 4',
         '}',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          align: {
+            on: 'colon',
+          },
         },
-        align: {
-          on: 'colon',
-        },
-      }],
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'foo' }, line: 2, column: 5, type: 'Identifier' },
-        { messageId: 'missingKey', data: { computed: '', key: 'bar' }, line: 3, column: 5, type: 'Literal' },
-        { messageId: 'missingKey', data: { computed: '', key: 'baz' }, line: 3, column: 15, type: 'Identifier' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'foo' },
+          line: 2,
+          column: 5,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'bar' },
+          line: 3,
+          column: 5,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'baz' },
+          line: 3,
+          column: 15,
+        },
       ],
     },
     {
@@ -2672,19 +3498,36 @@ run<RuleOptions, MessageIds>({
         '    longlonglong: 4',
         '}',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          align: {
+            on: 'colon',
+          },
         },
-        align: {
-          on: 'colon',
-        },
-      }],
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'foo' }, line: 2, column: 5, type: 'Identifier' },
-        { messageId: 'missingKey', data: { computed: '', key: 'bar' }, line: 3, column: 5, type: 'Literal' },
-        { messageId: 'missingKey', data: { computed: '', key: 'baz' }, line: 3, column: 16, type: 'Identifier' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'foo' },
+          line: 2,
+          column: 5,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'bar' },
+          line: 3,
+          column: 5,
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'baz' },
+          line: 3,
+          column: 16,
+        },
       ],
     },
     {
@@ -2702,19 +3545,36 @@ run<RuleOptions, MessageIds>({
         '    longlonglong: 4',
         '}',
       ].join('\n'),
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          align: {
+            on: 'value',
+          },
         },
-        align: {
-          on: 'value',
-        },
-      }],
+      ],
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'foo' }, line: 2, column: 10, type: 'Literal' },
-        { messageId: 'missingValue', data: { computed: '', key: 'bar' }, line: 3, column: 12, type: 'Literal' },
-        { messageId: 'missingValue', data: { computed: '', key: 'baz' }, line: 3, column: 20, type: 'Literal' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'foo' },
+          line: 2,
+          column: 10,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'bar' },
+          line: 3,
+          column: 12,
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'baz' },
+          line: 3,
+          column: 20,
+        },
       ],
     },
     {
@@ -2730,14 +3590,19 @@ run<RuleOptions, MessageIds>({
             [ 𐌘 ]: "baz"
         };
       `,
-      options: [{
-        align: {
-          on: 'value',
+      options: [
+        {
+          align: {
+            on: 'value',
+          },
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'missingValue', data: { computed: '', key: 'a' }, type: 'Literal' },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'a' },
+        },
       ],
     },
     {
@@ -2753,14 +3618,19 @@ run<RuleOptions, MessageIds>({
             [ 𐌘 ]: "baz"
         };
       `,
-      options: [{
-        align: {
-          on: 'colon',
+      options: [
+        {
+          align: {
+            on: 'colon',
+          },
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'a' }, type: 'Literal' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'a' },
+        },
       ],
     },
     {
@@ -2776,14 +3646,19 @@ run<RuleOptions, MessageIds>({
             "𐌘": "baz"
         };
       `,
-      options: [{
-        align: {
-          on: 'value',
+      options: [
+        {
+          align: {
+            on: 'value',
+          },
         },
-      }],
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'a' }, type: 'Literal' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'a' },
+        },
       ],
     },
     {
@@ -2803,15 +3678,26 @@ run<RuleOptions, MessageIds>({
             "🏳️‍🌈": "xyz", // 1 grapheme, 4 code points, 6 code units
         };
       `,
-      options: [{
-        align: {
-          on: 'value',
+      options: [
+        {
+          align: {
+            on: 'value',
+          },
         },
-      }],
+      ],
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: '🌷' }, type: 'Literal' },
-        { messageId: 'extraValue', data: { computed: '', key: '🎁' }, type: 'Literal' },
-        { messageId: 'extraValue', data: { computed: '', key: '🇮🇳' }, type: 'Literal' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: '🌷' },
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: '🎁' },
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: '🇮🇳' },
+        },
       ],
     },
     // https://github.com/eslint/eslint/issues/16490
@@ -2836,14 +3722,25 @@ run<RuleOptions, MessageIds>({
             "some value on the next line",
         };
       `,
-      options: [{
-        align: 'value',
-      }],
+      options: [
+        {
+          align: 'value',
+        },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'id' }, type: 'Literal' },
-        { messageId: 'extraValue', data: { computed: '', key: 'code' }, type: 'Literal' },
-        { messageId: 'extraValue', data: { computed: 'computed ', key: 'n' }, type: 'Literal' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'id' },
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'code' },
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: 'computed ', key: 'n' },
+        },
       ],
     },
     {
@@ -2865,13 +3762,21 @@ run<RuleOptions, MessageIds>({
             "some value on the next line",
         };
       `,
-      options: [{
-        align: 'colon',
-        beforeColon: true,
-      }],
+      options: [
+        {
+          align: 'colon',
+          beforeColon: true,
+        },
+      ],
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'id' }, type: 'Identifier' },
-        { messageId: 'extraKey', data: { computed: '', key: 'code' }, type: 'Identifier' },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'id' },
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'code' },
+        },
       ],
     },
     {
@@ -2891,11 +3796,16 @@ run<RuleOptions, MessageIds>({
             2
         })
       `,
-      options: [{
-        align: 'value',
-      }],
+      options: [
+        {
+          align: 'value',
+        },
+      ],
       errors: [
-        { messageId: 'extraValue', data: { computed: '', key: 'a' }, type: 'Literal' },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'a' },
+        },
       ],
     },
     {
@@ -2917,18 +3827,26 @@ run<RuleOptions, MessageIds>({
         '    }',
         '})',
       ].join('\n'),
-      options: [{
-        multiLine: {
-          beforeColon: false,
+      options: [
+        {
+          multiLine: {
+            beforeColon: false,
+          },
+          align: {
+            on: 'colon',
+            beforeColon: true,
+          },
         },
-        align: {
-          on: 'colon',
-          beforeColon: true,
-        },
-      }],
+      ],
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'singleLine' }, type: 'Identifier' },
-        { messageId: 'extraKey', data: { computed: '', key: 'newGroup' }, type: 'Identifier' },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'singleLine' },
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'newGroup' },
+        },
       ],
     },
     // https://github.com/eslint/eslint/issues/16674
@@ -2949,9 +3867,14 @@ run<RuleOptions, MessageIds>({
             ),
         };
       `,
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'item' }, type: 'Identifier' },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'item' },
+        },
       ],
     },
     {
@@ -2962,8 +3885,14 @@ run<RuleOptions, MessageIds>({
         import foo from "./foo" with { type: "json" }
       `,
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'type' } },
-        { messageId: 'missingValue', data: { computed: '', key: 'type' } },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'type' },
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'type' },
+        },
       ],
     },
     {
@@ -2974,8 +3903,14 @@ run<RuleOptions, MessageIds>({
         import "./foo" with { type: "json" }
       `,
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'type' } },
-        { messageId: 'missingValue', data: { computed: '', key: 'type' } },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'type' },
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'type' },
+        },
       ],
     },
     {
@@ -2986,8 +3921,14 @@ run<RuleOptions, MessageIds>({
         export {foo} from "./foo" with { type: "json" }
       `,
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'type' } },
-        { messageId: 'missingValue', data: { computed: '', key: 'type' } },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'type' },
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'type' },
+        },
       ],
     },
     {
@@ -2998,8 +3939,14 @@ run<RuleOptions, MessageIds>({
         export * from "./foo" with { type: "json" }
       `,
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'type' } },
-        { messageId: 'missingValue', data: { computed: '', key: 'type' } },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'type' },
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'type' },
+        },
       ],
     },
     {
@@ -3011,21 +3958,35 @@ run<RuleOptions, MessageIds>({
         import foo from "./foo" with
             { type:"json", foo:"bar" }
       `,
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          multiLine: {
+            beforeColon: true,
+            afterColon: true,
+          },
         },
-        multiLine: {
-          beforeColon: true,
-          afterColon: true,
-        },
-      }],
+      ],
       errors: [
-        { messageId: 'extraKey', data: { computed: '', key: 'type' } },
-        { messageId: 'extraValue', data: { computed: '', key: 'type' } },
-        { messageId: 'extraKey', data: { computed: '', key: 'foo' } },
-        { messageId: 'extraValue', data: { computed: '', key: 'foo' } },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'type' },
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'type' },
+        },
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'foo' },
+        },
+        {
+          messageId: 'extraValue',
+          data: { computed: '', key: 'foo' },
+        },
       ],
     },
     {
@@ -3039,45 +4000,64 @@ run<RuleOptions, MessageIds>({
             { type : "json",
               foo : "bar" }
       `,
-      options: [{
-        singleLine: {
-          beforeColon: false,
-          afterColon: false,
+      options: [
+        {
+          singleLine: {
+            beforeColon: false,
+            afterColon: false,
+          },
+          multiLine: {
+            beforeColon: true,
+            afterColon: true,
+          },
         },
-        multiLine: {
+      ],
+      errors: [
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'type' },
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'type' },
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'foo' },
+        },
+        {
+          messageId: 'missingValue',
+          data: { computed: '', key: 'foo' },
+        },
+      ],
+    },
+    {
+      code: $`
+        import foo from "./foo" with
+            {
+              type : "json",
+              foo : "bar"
+            }
+      `,
+      output: $`
+        import foo from "./foo" with
+            {
+              type : "json",
+              foo  : "bar"
+            }
+      `,
+      options: [
+        {
           beforeColon: true,
           afterColon: true,
+          align: 'colon',
         },
-      }],
-      errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'type' } },
-        { messageId: 'missingValue', data: { computed: '', key: 'type' } },
-        { messageId: 'missingKey', data: { computed: '', key: 'foo' } },
-        { messageId: 'missingValue', data: { computed: '', key: 'foo' } },
       ],
-    },
-    {
-      code: $`
-        import foo from "./foo" with
-            {
-              type : "json",
-              foo : "bar"
-            }
-      `,
-      output: $`
-        import foo from "./foo" with
-            {
-              type : "json",
-              foo  : "bar"
-            }
-      `,
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-        align: 'colon',
-      }],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'foo' } },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'foo' },
+        },
       ],
     },
     {
@@ -3095,13 +4075,18 @@ run<RuleOptions, MessageIds>({
               foo  : "bar"
             }
       `,
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-        align: 'colon',
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+          align: 'colon',
+        },
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'foo' } },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'foo' },
+        },
       ],
     },
     {
@@ -3117,14 +4102,22 @@ run<RuleOptions, MessageIds>({
           foo  : "bar"
         }})
       `,
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-        align: 'colon',
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+          align: 'colon',
+        },
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'with' } },
-        { messageId: 'missingKey', data: { computed: '', key: 'foo' } },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'with' },
+        },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'foo' },
+        },
       ],
     },
     {
@@ -3142,13 +4135,18 @@ run<RuleOptions, MessageIds>({
               foo  : "bar"
             }
       `,
-      options: [{
-        beforeColon: true,
-        afterColon: true,
-        align: 'colon',
-      }],
+      options: [
+        {
+          beforeColon: true,
+          afterColon: true,
+          align: 'colon',
+        },
+      ],
       errors: [
-        { messageId: 'missingKey', data: { computed: '', key: 'foo' } },
+        {
+          messageId: 'missingKey',
+          data: { computed: '', key: 'foo' },
+        },
       ],
     },
   ],

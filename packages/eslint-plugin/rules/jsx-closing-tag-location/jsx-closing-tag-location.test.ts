@@ -110,7 +110,9 @@ run<RuleOptions, MessageIds>({
           foo
         </App>
       `,
-      errors: [{ messageId: 'matchIndent' }],
+      errors: [
+        { messageId: 'matchIndent' },
+      ],
     },
     {
       code: `
@@ -122,7 +124,9 @@ run<RuleOptions, MessageIds>({
           foo
         </App>
       `,
-      errors: [{ messageId: 'onOwnLine' }],
+      errors: [
+        { messageId: 'onOwnLine' },
+      ],
     },
     {
       code: `
@@ -136,7 +140,9 @@ run<RuleOptions, MessageIds>({
           foo
         </>
       `,
-      errors: [{ messageId: 'matchIndent' }],
+      errors: [
+        { messageId: 'matchIndent' },
+      ],
     },
     {
       code: `
@@ -149,7 +155,9 @@ run<RuleOptions, MessageIds>({
           foo
         </>
       `,
-      errors: [{ messageId: 'onOwnLine' }],
+      errors: [
+        { messageId: 'onOwnLine' },
+      ],
     },
     {
       code: `
@@ -165,7 +173,9 @@ run<RuleOptions, MessageIds>({
           </App>
         }
       `,
-      errors: [{ messageId: 'onOwnLine' }],
+      errors: [
+        { messageId: 'onOwnLine' },
+      ],
       options: ['line-aligned'],
     },
     {
@@ -179,7 +189,9 @@ run<RuleOptions, MessageIds>({
               foo
         </App>
       `,
-      errors: [{ messageId: 'alignWithOpening' }],
+      errors: [
+        { messageId: 'alignWithOpening' },
+      ],
       options: ['line-aligned'],
     },
   ),

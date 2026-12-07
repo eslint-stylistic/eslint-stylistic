@@ -1,6 +1,5 @@
 import type { MessageIds, RuleOptions } from './types'
 import { $, run } from '#test'
-import { AST_TOKEN_TYPES } from '#utils/ast'
 import rule from './lines-around-comment'
 
 run<RuleOptions, MessageIds>({
@@ -325,7 +324,9 @@ interface A {
           /* this is pragmatic */
         }
       `,
-      options: [{ ignorePattern: 'pragma' }],
+      options: [
+        { ignorePattern: 'pragma' },
+      ],
     },
     {
       code: $`
@@ -334,7 +335,9 @@ interface A {
           /* this is pragmatic */
         }
       `,
-      options: [{ applyDefaultIgnorePatterns: false, ignorePattern: 'pragma' }],
+      options: [
+        { applyDefaultIgnorePatterns: false, ignorePattern: 'pragma' },
+      ],
     },
     {
       code: $`
@@ -342,7 +345,9 @@ interface A {
           foo: string; // this is inline line comment
         }
       `,
-      options: [{ beforeLineComment: true }],
+      options: [
+        { beforeLineComment: true },
+      ],
     },
     {
       code: $`
@@ -482,7 +487,9 @@ interface A {
          */
         var a = 1;
       `,
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Block }],
+      errors: [
+        { messageId: 'before' },
+      ],
     },
 
     // interface
@@ -506,7 +513,9 @@ interface A {
           allowInterfaceStart: true,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Line, line: 3 }],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code: $`
@@ -530,7 +539,9 @@ interface A {
           allowInterfaceStart: true,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Block, line: 3 }],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code: $`
@@ -552,7 +563,9 @@ interface A {
           allowInterfaceStart: false,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Line, line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: $`
@@ -576,7 +589,9 @@ interface A {
           allowInterfaceStart: false,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Block, line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: $`
@@ -598,7 +613,9 @@ interface A {
           allowInterfaceEnd: false,
         },
       ],
-      errors: [{ messageId: 'after', type: AST_TOKEN_TYPES.Line, line: 3 }],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
     {
       code: $`
@@ -623,7 +640,9 @@ interface A {
           allowInterfaceEnd: false,
         },
       ],
-      errors: [{ messageId: 'after', type: AST_TOKEN_TYPES.Block, line: 3 }],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
 
     // type
@@ -647,7 +666,9 @@ interface A {
           allowInterfaceStart: true,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Line, line: 3 }],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code: $`
@@ -671,7 +692,9 @@ interface A {
           allowInterfaceStart: true,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Block, line: 3 }],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code: $`
@@ -693,7 +716,9 @@ interface A {
           allowInterfaceStart: false,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Line, line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: $`
@@ -717,7 +742,9 @@ interface A {
           allowInterfaceStart: false,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Block, line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: $`
@@ -739,7 +766,9 @@ interface A {
           allowInterfaceEnd: false,
         },
       ],
-      errors: [{ messageId: 'after', type: AST_TOKEN_TYPES.Line, line: 3 }],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
     {
       code: $`
@@ -764,7 +793,9 @@ interface A {
           allowInterfaceEnd: false,
         },
       ],
-      errors: [{ messageId: 'after', type: AST_TOKEN_TYPES.Block, line: 3 }],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
 
     // Enum
@@ -788,7 +819,9 @@ interface A {
           allowEnumStart: true,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Line, line: 3 }],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code: $`
@@ -812,7 +845,9 @@ interface A {
           allowEnumStart: true,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Block, line: 3 }],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code: $`
@@ -834,7 +869,9 @@ interface A {
           allowEnumStart: false,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Line, line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: $`
@@ -858,7 +895,9 @@ interface A {
           allowEnumStart: false,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Block, line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: $`
@@ -880,7 +919,9 @@ interface A {
           allowEnumEnd: false,
         },
       ],
-      errors: [{ messageId: 'after', type: AST_TOKEN_TYPES.Line, line: 3 }],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
     {
       code: $`
@@ -905,7 +946,9 @@ interface A {
           allowEnumEnd: false,
         },
       ],
-      errors: [{ messageId: 'after', type: AST_TOKEN_TYPES.Block, line: 3 }],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
 
     // TS module
@@ -929,7 +972,9 @@ interface A {
           allowModuleStart: true,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Line, line: 3 }],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code: $`
@@ -953,7 +998,9 @@ interface A {
           allowModuleStart: true,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Block, line: 3 }],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code: $`
@@ -975,7 +1022,9 @@ interface A {
           allowModuleStart: false,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Line, line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: $`
@@ -999,7 +1048,9 @@ interface A {
           allowModuleStart: false,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Block, line: 2 }],
+      errors: [
+        { messageId: 'before', line: 2 },
+      ],
     },
     {
       code: $`
@@ -1021,7 +1072,9 @@ interface A {
           allowModuleEnd: false,
         },
       ],
-      errors: [{ messageId: 'after', type: AST_TOKEN_TYPES.Line, line: 3 }],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
     {
       code: $`
@@ -1046,7 +1099,9 @@ interface A {
           allowModuleEnd: false,
         },
       ],
-      errors: [{ messageId: 'after', type: AST_TOKEN_TYPES.Block, line: 3 }],
+      errors: [
+        { messageId: 'after', line: 3 },
+      ],
     },
 
     // multiple comments in one line
@@ -1070,7 +1125,9 @@ interface A {
           allowInterfaceEnd: false,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Block, line: 3 }],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code: $`
@@ -1092,7 +1149,9 @@ interface A {
           allowInterfaceEnd: false,
         },
       ],
-      errors: [{ messageId: 'before', type: AST_TOKEN_TYPES.Block, line: 3 }],
+      errors: [
+        { messageId: 'before', line: 3 },
+      ],
     },
     {
       code: $`
@@ -1115,7 +1174,9 @@ interface A {
           allowInterfaceStart: false,
         },
       ],
-      errors: [{ messageId: 'after', type: AST_TOKEN_TYPES.Block, line: 2 }],
+      errors: [
+        { messageId: 'after', line: 2 },
+      ],
     },
     {
       code: $`
@@ -1138,15 +1199,21 @@ interface A {
           allowInterfaceStart: false,
         },
       ],
-      errors: [{ messageId: 'after', type: AST_TOKEN_TYPES.Line, line: 2 }],
+      errors: [
+        { messageId: 'after', line: 2 },
+      ],
     },
 
     // Hashbang comment
     {
       code: '#!foo\nvar a = 1;',
       output: '#!foo\n\nvar a = 1;',
-      options: [{ afterHashbangComment: true }],
-      errors: [{ messageId: 'after', type: 'Shebang' }],
+      options: [
+        { afterHashbangComment: true },
+      ],
+      errors: [
+        { messageId: 'after' },
+      ],
     },
   ],
 })

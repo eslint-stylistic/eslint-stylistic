@@ -4,7 +4,7 @@
  */
 
 import type { MessageIds, RuleOptions } from './types'
-import { run } from '#test'
+import { run, skipBabel } from '#test'
 import { languageOptionsForBabelFlow } from '#test/parsers-flow'
 import rule from './object-curly-spacing'
 
@@ -15,158 +15,683 @@ run<RuleOptions, MessageIds>({
   valid: [
 
     // always - object literals
-    { code: 'var obj = { foo: bar, baz: qux };', options: ['always'] },
-    { code: 'var obj = { foo: { bar: quxx }, baz: qux };', options: ['always'] },
-    { code: 'var obj = {\nfoo: bar,\nbaz: qux\n};', options: ['always'] },
-    { code: 'var obj = { /**/foo:bar/**/ };', options: ['always'] },
-    { code: 'var obj = { //\nfoo:bar };', options: ['always'] },
+    {
+      code: 'var obj = { foo: bar, baz: qux };',
+      options: ['always'],
+    },
+    {
+      code: 'var obj = { foo: { bar: quxx }, baz: qux };',
+      options: ['always'],
+    },
+    {
+      code: 'var obj = {\nfoo: bar,\nbaz: qux\n};',
+      options: ['always'],
+    },
+    {
+      code: 'var obj = { /**/foo:bar/**/ };',
+      options: ['always'],
+    },
+    {
+      code: 'var obj = { //\nfoo:bar };',
+      options: ['always'],
+    },
 
     // always - destructuring
-    { code: 'var { x } = y', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var { x, y } = y', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var { x,y } = y', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {\nx,y } = y', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {\nx,y\n} = z', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var { /**/x/**/ } = y', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var { //\nx } = y', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var { x = 10, y } = y', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var { x: { z }, y } = y', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {\ny,\n} = x', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var { y, } = x', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var { y: x } = x', options: ['always'], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var { x } = y',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var { x, y } = y',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var { x,y } = y',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {\nx,y } = y',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {\nx,y\n} = z',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var { /**/x/**/ } = y',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var { //\nx } = y',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var { x = 10, y } = y',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var { x: { z }, y } = y',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {\ny,\n} = x',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var { y, } = x',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var { y: x } = x',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // always - import / export
-    { code: 'import door from \'room\'', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import * as door from \'room\'', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import { door } from \'room\'', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import {\ndoor } from \'room\'', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import { /**/door/**/ } from \'room\'', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import { //\ndoor } from \'room\'', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export { door } from \'room\'', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import { house, mouse } from \'caravan\'', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import house, { mouse } from \'caravan\'', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import door, { house, mouse } from \'caravan\'', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'var door = 0;export { door }', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import \'room\'', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import { bar as x } from \'foo\';', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import { x, } from \'foo\';', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import {\nx,\n} from \'foo\';', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export { x, } from \'foo\';', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export {\nx,\n} from \'foo\';', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export { /**/x/**/ } from \'foo\';', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export { //\nx } from \'foo\';', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'var x = 1;\nexport { /**/x/**/ };', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'var x = 1;\nexport { //\nx };', options: ['always'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
+    {
+      code: 'import door from \'room\'',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import * as door from \'room\'',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import { door } from \'room\'',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import {\ndoor } from \'room\'',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import { /**/door/**/ } from \'room\'',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import { //\ndoor } from \'room\'',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export { door } from \'room\'',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import { house, mouse } from \'caravan\'',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import house, { mouse } from \'caravan\'',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import door, { house, mouse } from \'caravan\'',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'var door = 0;export { door }',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import \'room\'',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import { bar as x } from \'foo\';',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import { x, } from \'foo\';',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import {\nx,\n} from \'foo\';',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export { x, } from \'foo\';',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export {\nx,\n} from \'foo\';',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export { /**/x/**/ } from \'foo\';',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export { //\nx } from \'foo\';',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'var x = 1;\nexport { /**/x/**/ };',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'var x = 1;\nexport { //\nx };',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
 
     // always - empty object
-    { code: 'var foo = {};', options: ['always'] },
+    {
+      code: 'var foo = {};',
+      options: ['always'],
+    },
 
     // always - objectsInObjects
-    { code: 'var obj = { \'foo\': { \'bar\': 1, \'baz\': 2 }};', options: ['always', { objectsInObjects: false }] },
-    { code: 'var a = { noop: function () {} };', options: ['always', { objectsInObjects: false }] },
-    { code: 'var { y: { z }} = x', options: ['always', { objectsInObjects: false }], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var obj = { \'foo\': { \'bar\': 1, \'baz\': 2 }};',
+      options: [
+        'always',
+        { objectsInObjects: false },
+      ],
+    },
+    {
+      code: 'var a = { noop: function () {} };',
+      options: [
+        'always',
+        { objectsInObjects: false },
+      ],
+    },
+    {
+      code: 'var { y: { z }} = x',
+      options: [
+        'always',
+        { objectsInObjects: false },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // always - arraysInObjects
-    { code: 'var obj = { \'foo\': [ 1, 2 ]};', options: ['always', { arraysInObjects: false }] },
-    { code: 'var a = { thingInList: list[0] };', options: ['always', { arraysInObjects: false }] },
+    {
+      code: 'var obj = { \'foo\': [ 1, 2 ]};',
+      options: [
+        'always',
+        { arraysInObjects: false },
+      ],
+    },
+    {
+      code: 'var a = { thingInList: list[0] };',
+      options: [
+        'always',
+        { arraysInObjects: false },
+      ],
+    },
 
     // always - arraysInObjects, objectsInObjects
-    { code: 'var obj = { \'qux\': [ 1, 2 ], \'foo\': { \'bar\': 1, \'baz\': 2 }};', options: ['always', { arraysInObjects: false, objectsInObjects: false }] },
+    {
+      code: 'var obj = { \'qux\': [ 1, 2 ], \'foo\': { \'bar\': 1, \'baz\': 2 }};',
+      options: [
+        'always',
+        { arraysInObjects: false, objectsInObjects: false },
+      ],
+    },
 
     // always - arraysInObjects, objectsInObjects (reverse)
-    { code: 'var obj = { \'foo\': { \'bar\': 1, \'baz\': 2 }, \'qux\': [ 1, 2 ]};', options: ['always', { arraysInObjects: false, objectsInObjects: false }] },
+    {
+      code: 'var obj = { \'foo\': { \'bar\': 1, \'baz\': 2 }, \'qux\': [ 1, 2 ]};',
+      options: [
+        'always',
+        { arraysInObjects: false, objectsInObjects: false },
+      ],
+    },
 
     // never
-    { code: 'var obj = {foo: bar,\nbaz: qux\n};', options: ['never'] },
-    { code: 'var obj = {\nfoo: bar,\nbaz: qux};', options: ['never'] },
+    {
+      code: 'var obj = {foo: bar,\nbaz: qux\n};',
+      options: ['never'],
+    },
+    {
+      code: 'var obj = {\nfoo: bar,\nbaz: qux};',
+      options: ['never'],
+    },
 
     // never - object literals
-    { code: 'var obj = {foo: bar, baz: qux};', options: ['never'] },
-    { code: 'var obj = {foo: {bar: quxx}, baz: qux};', options: ['never'] },
-    { code: 'var obj = {foo: {\nbar: quxx}, baz: qux\n};', options: ['never'] },
-    { code: 'var obj = {foo: {\nbar: quxx\n}, baz: qux};', options: ['never'] },
-    { code: 'var obj = {\nfoo: bar,\nbaz: qux\n};', options: ['never'] },
-    { code: 'var obj = {foo: bar, baz: qux /* */};', options: ['never'] },
-    { code: 'var obj = {/* */ foo: bar, baz: qux};', options: ['never'] },
-    { code: 'var obj = {//\n foo: bar};', options: ['never'] },
-    { code: 'var obj = { // line comment exception\n foo: bar};', options: ['never'] },
+    {
+      code: 'var obj = {foo: bar, baz: qux};',
+      options: ['never'],
+    },
+    {
+      code: 'var obj = {foo: {bar: quxx}, baz: qux};',
+      options: ['never'],
+    },
+    {
+      code: 'var obj = {foo: {\nbar: quxx}, baz: qux\n};',
+      options: ['never'],
+    },
+    {
+      code: 'var obj = {foo: {\nbar: quxx\n}, baz: qux};',
+      options: ['never'],
+    },
+    {
+      code: 'var obj = {\nfoo: bar,\nbaz: qux\n};',
+      options: ['never'],
+    },
+    {
+      code: 'var obj = {foo: bar, baz: qux /* */};',
+      options: ['never'],
+    },
+    {
+      code: 'var obj = {/* */ foo: bar, baz: qux};',
+      options: ['never'],
+    },
+    {
+      code: 'var obj = {//\n foo: bar};',
+      options: ['never'],
+    },
+    {
+      code: 'var obj = { // line comment exception\n foo: bar};',
+      options: ['never'],
+    },
 
     // never - destructuring
-    { code: 'var {x} = y', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {x, y} = y', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {x,y} = y', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {\nx,y\n} = y', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {x = 10} = y', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {x = 10, y} = y', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {x: {z}, y} = y', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {\nx: {z\n}, y} = y', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {\ny,\n} = x', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {y,} = x', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {y:x} = x', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {/* */ y} = x', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {y /* */} = x', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {//\n y} = x', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var { // line comment exception\n y} = x', options: ['never'], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var {x} = y',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {x, y} = y',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {x,y} = y',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {\nx,y\n} = y',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {x = 10} = y',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {x = 10, y} = y',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {x: {z}, y} = y',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {\nx: {z\n}, y} = y',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {\ny,\n} = x',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {y,} = x',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {y:x} = x',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {/* */ y} = x',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {y /* */} = x',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {//\n y} = x',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var { // line comment exception\n y} = x',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // never - import / export
-    { code: 'import door from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import * as door from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import {door} from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export {door} from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import {/* */ door} from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export {/* */ door} from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import {door /* */} from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export {door /* */} from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import {//\n door} from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export {//\n door} from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'var door = foo;\nexport {//\n door}', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import { // line comment exception\n door} from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export { // line comment exception\n door} from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'var door = foo; export { // line comment exception\n door}', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import {\ndoor} from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export {\ndoor\n} from \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import {house,mouse} from \'caravan\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import {house, mouse} from \'caravan\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'var door = 0;export {door}', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import \'room\'', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import x, {bar} from \'foo\';', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import x, {bar, baz} from \'foo\';', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import {bar as y} from \'foo\';', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import {x,} from \'foo\';', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'import {\nx,\n} from \'foo\';', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export {x,} from \'foo\';', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export {\nx,\n} from \'foo\';', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
+    {
+      code: 'import door from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import * as door from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import {door} from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export {door} from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import {/* */ door} from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export {/* */ door} from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import {door /* */} from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export {door /* */} from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import {//\n door} from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export {//\n door} from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'var door = foo;\nexport {//\n door}',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import { // line comment exception\n door} from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export { // line comment exception\n door} from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'var door = foo; export { // line comment exception\n door}',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import {\ndoor} from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export {\ndoor\n} from \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import {house,mouse} from \'caravan\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import {house, mouse} from \'caravan\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'var door = 0;export {door}',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import \'room\'',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import x, {bar} from \'foo\';',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import x, {bar, baz} from \'foo\';',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import {bar as y} from \'foo\';',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import {x,} from \'foo\';',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'import {\nx,\n} from \'foo\';',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export {x,} from \'foo\';',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export {\nx,\n} from \'foo\';',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
 
     // never - empty object
-    { code: 'var foo = {};', options: ['never'] },
+    {
+      code: 'var foo = {};',
+      options: ['never'],
+    },
 
     // never - objectsInObjects
-    { code: 'var obj = {\'foo\': {\'bar\': 1, \'baz\': 2} };', options: ['never', { objectsInObjects: true }] },
+    {
+      code: 'var obj = {\'foo\': {\'bar\': 1, \'baz\': 2} };',
+      options: [
+        'never',
+        { objectsInObjects: true },
+      ],
+    },
 
     /**
      * https://github.com/eslint/eslint/issues/3658
      * Empty cases.
      */
-    { code: 'var {} = foo;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [] = foo;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {a: {}} = foo;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {a: []} = foo;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'import {} from \'foo\';', parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export {} from \'foo\';', parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export {};', parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'var {} = foo;', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [] = foo;', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {a: {}} = foo;', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {a: []} = foo;', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'import {} from \'foo\';', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export {} from \'foo\';', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export {};', options: ['never'], parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-
-    // https://github.com/eslint/eslint/issues/6940
     {
-      code: 'function foo ({a, b}: Props) {\n}',
+      code: 'var {} = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [] = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {a: {}} = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {a: []} = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'import {} from \'foo\';',
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export {} from \'foo\';',
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export {};',
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'var {} = foo;',
       options: ['never'],
-      languageOptions: languageOptionsForBabelFlow,
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [] = foo;',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {a: {}} = foo;',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {a: []} = foo;',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'import {} from \'foo\';',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export {} from \'foo\';',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export {};',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/906
+    `import foo, * as bar from 'mod'`,
+    {
+      code: 'var obj = {   /*comment*/   };',
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
+    },
+    {
+      code: 'var obj = {/*comment*/};',
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
+    },
+    {
+      code: 'var obj = { /* comment */ \nfoo: bar\n};',
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
+    },
+    {
+      code: 'var obj = {};',
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
+    },
+    {
+      code: 'var obj = { };',
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
+    },
+    {
+      code: 'var {} = y;',
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
+    },
+    {
+      code: 'var { } = y;',
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
+    },
+    {
+      code: 'import {} from "room";',
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
+    },
+    {
+      code: 'import { } from "room";',
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
+    },
+    {
+      code: 'export {}',
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
+    },
+    {
+      code: 'export { }',
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
     },
   ],
 
@@ -180,7 +705,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 8,
           endLine: 1,
@@ -189,7 +713,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 12,
           endLine: 1,
@@ -206,7 +729,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 18,
           endLine: 1,
@@ -223,7 +745,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 8,
           endLine: 1,
@@ -232,7 +753,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 17,
           endLine: 1,
@@ -249,7 +769,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 13,
           endLine: 1,
@@ -266,7 +785,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 16,
           endLine: 1,
@@ -284,7 +802,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 21,
           endLine: 1,
@@ -301,7 +818,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 11,
           endLine: 1,
@@ -318,7 +834,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 11,
           endLine: 1,
@@ -335,7 +850,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 21,
           endLine: 1,
@@ -353,7 +867,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 11,
           endLine: 1,
@@ -362,7 +875,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 15,
           endLine: 1,
@@ -380,7 +892,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 11,
           endLine: 1,
@@ -389,7 +900,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 20,
           endLine: 1,
@@ -406,7 +916,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 8,
           endLine: 1,
@@ -415,7 +924,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 13,
           endLine: 1,
@@ -433,7 +941,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 9,
           endLine: 1,
@@ -442,7 +949,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 14,
           endLine: 1,
@@ -459,7 +965,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 9,
           endLine: 1,
@@ -468,7 +973,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 26,
           endLine: 1,
@@ -485,7 +989,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ExportNamedDeclaration',
           line: 2,
           column: 8,
           endLine: 2,
@@ -494,7 +997,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ExportNamedDeclaration',
           line: 2,
           column: 12,
         },
@@ -509,7 +1011,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ExportNamedDeclaration',
           line: 2,
           column: 8,
           endLine: 2,
@@ -518,7 +1019,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ExportNamedDeclaration',
           line: 2,
           column: 24,
           endLine: 2,
@@ -535,7 +1035,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ExportNamedDeclaration',
           line: 2,
           column: 8,
           endLine: 2,
@@ -552,7 +1051,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ExportNamedDeclaration',
           line: 2,
           column: 9,
           endLine: 2,
@@ -561,7 +1059,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ExportNamedDeclaration',
           line: 2,
           column: 25,
           endLine: 2,
@@ -574,12 +1071,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = { \'foo\': [ 1, 2 ] };',
       output: 'var obj = { \'foo\': [ 1, 2 ]};',
-      options: ['always', { arraysInObjects: false }],
+      options: [
+        'always',
+        { arraysInObjects: false },
+      ],
       errors: [
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 28,
           endLine: 1,
@@ -590,12 +1089,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = { \'foo\': [ 1, 2 ] , \'bar\': [ \'baz\', \'qux\' ] };',
       output: 'var obj = { \'foo\': [ 1, 2 ] , \'bar\': [ \'baz\', \'qux\' ]};',
-      options: ['always', { arraysInObjects: false }],
+      options: [
+        'always',
+        { arraysInObjects: false },
+      ],
       errors: [
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 54,
           endLine: 1,
@@ -608,12 +1109,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = { \'foo\': { \'bar\': 1, \'baz\': 2 } };',
       output: 'var obj = { \'foo\': { \'bar\': 1, \'baz\': 2 }};',
-      options: ['always', { objectsInObjects: false }],
+      options: [
+        'always',
+        { objectsInObjects: false },
+      ],
       errors: [
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 42,
           endLine: 1,
@@ -624,12 +1127,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = { \'foo\': [ 1, 2 ] , \'bar\': { \'baz\': 1, \'qux\': 2 } };',
       output: 'var obj = { \'foo\': [ 1, 2 ] , \'bar\': { \'baz\': 1, \'qux\': 2 }};',
-      options: ['always', { objectsInObjects: false }],
+      options: [
+        'always',
+        { objectsInObjects: false },
+      ],
       errors: [
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 60,
           endLine: 1,
@@ -648,7 +1153,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 9,
           endLine: 1,
@@ -665,7 +1169,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 8,
           endLine: 1,
@@ -682,7 +1185,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 9,
           endLine: 1,
@@ -699,7 +1201,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectPattern',
           line: 1,
           column: 6,
           endLine: 1,
@@ -708,7 +1209,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 10,
           endLine: 1,
@@ -725,7 +1225,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectPattern',
           line: 1,
           column: 6,
           endLine: 1,
@@ -734,7 +1233,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 11,
           endLine: 1,
@@ -751,7 +1249,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectPattern',
           line: 1,
           column: 6,
           endLine: 1,
@@ -760,7 +1257,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 12,
           endLine: 1,
@@ -773,12 +1269,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = {\'foo\': {\'bar\': 1, \'baz\': 2}};',
       output: 'var obj = {\'foo\': {\'bar\': 1, \'baz\': 2} };',
-      options: ['never', { objectsInObjects: true }],
+      options: [
+        'never',
+        { objectsInObjects: true },
+      ],
       errors: [
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 39,
           endLine: 1,
@@ -789,12 +1287,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = {\'foo\': [1, 2] , \'bar\': {\'baz\': 1, \'qux\': 2}};',
       output: 'var obj = {\'foo\': [1, 2] , \'bar\': {\'baz\': 1, \'qux\': 2} };',
-      options: ['never', { objectsInObjects: true }],
+      options: [
+        'never',
+        { objectsInObjects: true },
+      ],
       errors: [
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 55,
           endLine: 1,
@@ -812,7 +1312,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectExpression',
           line: 1,
           column: 11,
           endLine: 1,
@@ -821,7 +1320,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 30,
           endLine: 1,
@@ -837,7 +1335,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectExpression',
           line: 1,
           column: 11,
           endLine: 1,
@@ -853,7 +1350,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectExpression',
           line: 1,
           column: 11,
           endLine: 1,
@@ -869,7 +1365,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectExpression',
           line: 1,
           column: 11,
           endLine: 1,
@@ -885,7 +1380,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 31,
           endLine: 1,
@@ -901,7 +1395,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 36,
           endLine: 1,
@@ -917,7 +1410,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectExpression',
           line: 1,
           column: 12,
           endLine: 1,
@@ -926,7 +1418,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 31,
           endLine: 1,
@@ -942,7 +1433,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectExpression',
           line: 1,
           column: 12,
           endLine: 1,
@@ -951,7 +1441,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 32,
           endLine: 1,
@@ -967,7 +1456,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 30,
           endLine: 1,
@@ -983,7 +1471,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 30,
           endLine: 1,
@@ -999,7 +1486,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 36,
           endLine: 1,
@@ -1015,7 +1501,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectExpression',
           line: 1,
           column: 12,
           endLine: 1,
@@ -1031,7 +1516,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectExpression',
           line: 1,
           column: 12,
           endLine: 1,
@@ -1047,7 +1531,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectExpression',
           line: 1,
           column: 12,
           endLine: 1,
@@ -1063,7 +1546,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 2,
           column: 10,
           endLine: 2,
@@ -1079,7 +1561,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectExpression',
           line: 1,
           column: 12,
           endLine: 1,
@@ -1088,7 +1569,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectExpression',
           line: 1,
           column: 19,
           endLine: 1,
@@ -1104,7 +1584,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 27,
           endLine: 1,
@@ -1113,7 +1592,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 39,
           endLine: 1,
@@ -1130,7 +1608,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectExpression',
           line: 1,
           column: 22,
           endLine: 1,
@@ -1149,7 +1626,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectPattern',
           line: 1,
           column: 5,
           endLine: 1,
@@ -1158,7 +1634,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 10,
           endLine: 1,
@@ -1175,7 +1650,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 11,
           endLine: 1,
@@ -1192,7 +1666,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 16,
           endLine: 1,
@@ -1209,7 +1682,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectPattern',
           line: 1,
           column: 5,
           endLine: 1,
@@ -1226,7 +1698,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectPattern',
           line: 1,
           column: 5,
           endLine: 1,
@@ -1243,7 +1714,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectPattern',
           line: 1,
           column: 6,
           endLine: 1,
@@ -1252,7 +1722,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 11,
           endLine: 1,
@@ -1269,7 +1738,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 10,
           endLine: 1,
@@ -1286,7 +1754,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 15,
           endLine: 1,
@@ -1303,7 +1770,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectPattern',
           line: 1,
           column: 6,
           endLine: 1,
@@ -1320,7 +1786,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectPattern',
           line: 1,
           column: 11,
           endLine: 1,
@@ -1337,7 +1802,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requireSpaceAfter',
           data: { token: '{' },
-          type: 'ObjectPattern',
           line: 1,
           column: 5,
           endLine: 1,
@@ -1350,12 +1814,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = {\'foo\': [1, 2]};',
       output: 'var obj = {\'foo\': [1, 2] };',
-      options: ['never', { arraysInObjects: true }],
+      options: [
+        'never',
+        { arraysInObjects: true },
+      ],
       errors: [
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 25,
           endLine: 1,
@@ -1366,12 +1832,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var obj = {\'foo\': [1, 2] , \'bar\': [\'baz\', \'qux\']};',
       output: 'var obj = {\'foo\': [1, 2] , \'bar\': [\'baz\', \'qux\'] };',
-      options: ['never', { arraysInObjects: true }],
+      options: [
+        'never',
+        { arraysInObjects: true },
+      ],
       errors: [
         {
           messageId: 'requireSpaceBefore',
           data: { token: '}' },
-          type: 'ObjectExpression',
           line: 1,
           column: 49,
           endLine: 1,
@@ -1380,23 +1848,237 @@ run<RuleOptions, MessageIds>({
       ],
     },
 
-    // https://github.com/eslint/eslint/issues/6940
     {
-      code: 'function foo ({a, b }: Props) {\n}',
-      output: 'function foo ({a, b}: Props) {\n}',
-      options: ['never'],
-      languageOptions: languageOptionsForBabelFlow,
+      code: 'var obj = {};',
+      output: 'var obj = { };',
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
       errors: [
         {
-          messageId: 'unexpectedSpaceBefore',
-          data: { token: '}' },
-          type: 'ObjectPattern',
+          messageId: 'requiredSpaceInEmptyObject',
+          data: { node: 'ObjectExpression' },
           line: 1,
-          column: 20,
+          column: 12,
           endLine: 1,
-          endColumn: 21,
+          endColumn: 12,
+        },
+      ],
+    },
+    {
+      code: 'var {} = y;',
+      output: 'var { } = y;',
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
+      errors: [
+        {
+          messageId: 'requiredSpaceInEmptyObject',
+          data: { node: 'ObjectPattern' },
+          line: 1,
+          column: 6,
+          endLine: 1,
+          endColumn: 6,
+        },
+      ],
+    },
+    {
+      code: 'import {} from "room";',
+      output: 'import { } from "room";',
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
+      errors: [
+        {
+          messageId: 'requiredSpaceInEmptyObject',
+          data: { node: 'ImportDeclaration' },
+          line: 1,
+          column: 9,
+          endLine: 1,
+          endColumn: 9,
+        },
+      ],
+    },
+    {
+      code: 'export {}',
+      output: 'export { }',
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
+      errors: [
+        {
+          messageId: 'requiredSpaceInEmptyObject',
+          data: { node: 'ExportNamedDeclaration' },
+          line: 1,
+          column: 9,
+          endLine: 1,
+          endColumn: 9,
+        },
+      ],
+    },
+    {
+      code: 'var obj = { };',
+      output: 'var obj = {};',
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedSpaceInEmptyObject',
+          data: { node: 'ObjectExpression' },
+          line: 1,
+          column: 12,
+          endLine: 1,
+          endColumn: 13,
+        },
+      ],
+    },
+    {
+      code: 'var { } = y;',
+      output: 'var {} = y;',
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedSpaceInEmptyObject',
+          data: { node: 'ObjectPattern' },
+          line: 1,
+          column: 6,
+          endLine: 1,
+          endColumn: 7,
+        },
+      ],
+    },
+    {
+      code: 'import { } from "room";',
+      output: 'import {} from "room";',
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedSpaceInEmptyObject',
+          data: { node: 'ImportDeclaration' },
+          line: 1,
+          column: 9,
+          endLine: 1,
+          endColumn: 10,
+        },
+      ],
+    },
+    {
+      code: 'export {      }',
+      output: 'export {}',
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedSpaceInEmptyObject',
+          data: { node: 'ExportNamedDeclaration' },
+          line: 1,
+          column: 9,
+          endLine: 1,
+          endColumn: 15,
+        },
+      ],
+    },
+    {
+      code: 'var {      } = y;',
+      output: 'var { } = y;',
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
+      errors: [
+        {
+          messageId: 'requiredSpaceInEmptyObject',
+          data: { node: 'ObjectPattern' },
+          line: 1,
+          column: 6,
+          endLine: 1,
+          endColumn: 12,
+        },
+      ],
+    },
+    {
+      code: 'import {    } from "room";',
+      output: 'import { } from "room";',
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
+      errors: [
+        {
+          messageId: 'requiredSpaceInEmptyObject',
+          data: { node: 'ImportDeclaration' },
+          line: 1,
+          column: 9,
+          endLine: 1,
+          endColumn: 13,
+        },
+      ],
+    },
+    {
+      code: 'export {      }',
+      output: 'export { }',
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
+      errors: [
+        {
+          messageId: 'requiredSpaceInEmptyObject',
+          data: { node: 'ExportNamedDeclaration' },
+          line: 1,
+          column: 9,
+          endLine: 1,
+          endColumn: 15,
         },
       ],
     },
   ],
 })
+
+if (!skipBabel) {
+  run<RuleOptions, MessageIds>({
+    name: 'object-curly-spacing_babel',
+    rule,
+    valid: [
+      // https://github.com/eslint/eslint/issues/6940
+      {
+        code: 'function foo ({a, b}: Props) {\n}',
+        options: ['never'],
+        languageOptions: languageOptionsForBabelFlow,
+      },
+    ],
+    invalid: [
+      // https://github.com/eslint/eslint/issues/6940
+      {
+        code: 'function foo ({a, b }: Props) {\n}',
+        output: 'function foo ({a, b}: Props) {\n}',
+        options: ['never'],
+        languageOptions: languageOptionsForBabelFlow,
+        errors: [
+          {
+            messageId: 'unexpectedSpaceBefore',
+            data: { token: '}' },
+            line: 1,
+            column: 20,
+            endLine: 1,
+            endColumn: 21,
+          },
+        ],
+      },
+    ],
+  })
+}

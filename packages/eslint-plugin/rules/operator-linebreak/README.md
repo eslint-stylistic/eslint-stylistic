@@ -1,6 +1,4 @@
 ---
-title: operator-linebreak
-rule_type: layout
 related_rules:
   - comma-style
 ---
@@ -43,6 +41,15 @@ Object option:
 - `"overrides"` overrides the global setting for specified operators
 
 The default configuration is `"after", { "overrides": { "?": "before", ":": "before" } }`
+
+> [!NOTE]
+> In TypeScript type aliases whose type annotation starts with `|` or `&`, the `=` operator uses the `"after"` style unless it is configured as `"ignore"`.
+>
+> ```ts
+> type Result =
+>   | Success
+>   | Failure;
+> ```
 
 ### after
 

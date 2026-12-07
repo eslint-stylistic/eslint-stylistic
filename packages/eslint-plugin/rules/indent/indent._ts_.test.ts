@@ -1,5 +1,3 @@
-// this rule tests the spacing, which prettier will want to fix and break the tests
-
 import type { InvalidTestCase, TestCaseError, TestCasesOptions, ValidTestCase } from '#test'
 import type { MessageIds, RuleOptions } from './types'
 import { $, run } from '#test'
@@ -94,6 +92,17 @@ const individualNodeTests = [
             b: boolean
         } : string;
       `,
+      $`
+        type Foo<T> = T extends string ? readonly T[]
+            : T extends number ? readonly T[]
+            : T;
+      `,
+      $`
+        type Foo<T> = T extends string ? 1
+            : T extends number ? 2
+            : T extends boolean ? 3
+            : 4;
+      `,
     ],
   },
   {
@@ -155,13 +164,13 @@ const individualNodeTests = [
             baz = 1,
         }
       `,
-      `
-enum Foo
-{
-    bar = 1,
-    baz = 1,
-}
-            `,
+      $`
+        enum Foo
+        {
+            bar = 1,
+            baz = 1,
+        }
+      `,
     ],
   },
   {
@@ -330,6 +339,11 @@ enum Foo
       $`
         type Partial<T> = {
             [P in keyof T]: T[P];
+        }
+      `,
+      $`
+        type Partial<T> = {
+            readonly [P in keyof T]: T[P];
         }
       `,
       $`
@@ -589,6 +603,57 @@ run<RuleOptions, MessageIds>({
   rule,
   valid: [
     ...individualNodeTests.valid!,
+    // type predicates have no colon before their type annotation
+    {
+      code: $`
+        function isString(value: unknown): value is string
+        function isString(value: unknown[]): value is string[]
+        function isString(value: unknown): boolean {
+          return typeof value === 'string'
+        }
+      `,
+      options: [2],
+    },
+    {
+      code: $`
+        declare function assertString(value: unknown): asserts value is string
+        declare function assertNumber(value: unknown): asserts value is number
+      `,
+      options: [2],
+    },
+    {
+      code: $`
+        interface Guards {
+          isString(value: unknown): value is string
+          isNumber(value: unknown): value is number
+        }
+      `,
+      options: [2],
+    },
+    {
+      code: $`
+        class Foo {
+          isFoo(): this is Foo
+          isFoo(value?: unknown): boolean {
+            return true
+          }
+        }
+      `,
+      options: [2],
+    },
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1216
+    {
+      code: $`
+        export type Helper<T> =
+            | (T extends string ? readonly T[]
+                : T extends number ? readonly T[]
+                : T);
+      `,
+      options: [
+        4,
+        { VariableDeclarator: 1, MemberExpression: 1 },
+      ],
+    },
     $`
       @Component({
           components: {
@@ -648,7 +713,12 @@ run<RuleOptions, MessageIds>({
                     },
                     bar = 1;
       `,
-      options: [4, { VariableDeclarator: { const: 3 } }],
+      options: [
+        4,
+        {
+          VariableDeclarator: { const: 3 },
+        },
+      ],
     },
     {
       code: $`
@@ -658,7 +728,12 @@ run<RuleOptions, MessageIds>({
                     },
                     bar = 1;
       `,
-      options: [4, { VariableDeclarator: { const: 3 } }],
+      options: [
+        4,
+        {
+          VariableDeclarator: { const: 3 },
+        },
+      ],
     },
     {
       code: $`
@@ -670,7 +745,12 @@ run<RuleOptions, MessageIds>({
                 .toUpperCase()
                 .trim();
       `,
-      options: [2, { VariableDeclarator: { const: 3 } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { const: 3 },
+        },
+      ],
     },
     {
       code: $`
@@ -682,12 +762,12 @@ run<RuleOptions, MessageIds>({
                 .text('Cancel')
                 .appendTo(div);
       `,
-      options: [2, { VariableDeclarator: { const: 3 } }],
-    },
-
-    // https://github.com/typescript-eslint/typescript-eslint/issues/1115
-    {
-      code: 'const foo = function<> (): void {}',
+      options: [
+        2,
+        {
+          VariableDeclarator: { const: 3 },
+        },
+      ],
     },
 
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/229
@@ -783,7 +863,10 @@ run<RuleOptions, MessageIds>({
         await using c = baz(),
           d = qux();
       `,
-      options: [2, { VariableDeclarator: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1 },
+      ],
     },
     {
       code: $`
@@ -792,7 +875,12 @@ run<RuleOptions, MessageIds>({
         await using c = baz(),
                     d = qux();
       `,
-      options: [2, { VariableDeclarator: { using: 'first' } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { using: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -852,6 +940,49 @@ run<RuleOptions, MessageIds>({
       `,
       options: [2],
     },
+    {
+      code: $`
+        condition
+          ? JSON.stringify({
+              foo: 'bar'
+            } satisfies Options)
+          : undefined
+      `,
+      options: [
+        2,
+        { offsetTernaryExpressions: true },
+      ],
+    },
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1326
+    {
+      code: $`
+        export const users = [
+          <User>{
+            name: 'Alice',
+          },
+          <User>(
+            createUser()
+          ),
+        ]
+      `,
+      options: [2],
+    },
+    {
+      code: $`
+        const user = <
+          User
+        >input
+      `,
+      options: [2],
+    },
+    {
+      code: $`
+        const user = <{
+          a: 1
+        }>input
+      `,
+      options: [2],
+    },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/875
     $`
       export function isAuthenticated(authResult: AuthenticationResult | null | undefined)
@@ -859,9 +990,168 @@ run<RuleOptions, MessageIds>({
           return !! authResult && authResult.isAuthenticated();
       }
     `,
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/901
+    $`
+      type SomeType =
+        'one'
+        | 'two'
+        | 'four'
+      ;
+    `,
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/909
+    $`
+      genericFunction<
+          () => void
+      >(
+          () => {
+              console.log("Test");
+          }
+      );
+    `,
+    $`
+      genericFunction<() => void>(
+          () => {
+              console.log("Test");
+          }
+      )
+    `,
+    $`
+      function foo<
+          T
+              =
+                  Foo
+      >() {}
+    `,
+    $`
+      import foo
+          =
+              require('source')
+    `,
   ],
   invalid: [
     ...individualNodeTests.invalid!,
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1326
+    {
+      code: $`
+        export const users = [
+        <User>{
+          name: 'Alice',
+        },
+        ]
+      `,
+      output: $`
+        export const users = [
+          <User>{
+            name: 'Alice',
+          },
+        ]
+      `,
+      options: [2],
+      errors: [
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 0 },
+          line: 2,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '4 spaces', actual: 2 },
+          line: 3,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 0 },
+          line: 4,
+        },
+      ],
+    },
+    {
+      code: $`
+        const user = <
+        User
+          >input
+      `,
+      output: $`
+        const user = <
+          User
+        >input
+      `,
+      options: [2],
+      errors: [
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 0 },
+          line: 2,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '0 spaces', actual: 2 },
+          line: 3,
+        },
+      ],
+    },
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1216
+    {
+      code: $`
+        export type Helper<T> =
+            | (T extends string ? readonly T[]
+                : T extends number ? readonly T[]
+                    : T);
+      `,
+      output: $`
+        export type Helper<T> =
+            | (T extends string ? readonly T[]
+                : T extends number ? readonly T[]
+                : T);
+      `,
+      options: [
+        4,
+        { VariableDeclarator: 1, MemberExpression: 1 },
+      ],
+      errors: [
+        {
+          messageId: 'wrongIndentation',
+          data: {
+            expected: '8 spaces',
+            actual: 12,
+          },
+          line: 4,
+          column: 1,
+        },
+      ],
+    },
+    {
+      code: $`
+        function foo(
+          a:
+          number
+        ) {
+          
+        }
+      `,
+      output: $`
+        function foo(
+          a:
+            number
+        ) {
+          
+        }
+      `,
+      options: [2],
+      errors: [
+        {
+          messageId: 'wrongIndentation',
+          column: 1,
+          endColumn: 3,
+          endLine: 3,
+          line: 3,
+          data: {
+            expected: '4 spaces',
+            actual: 2,
+          },
+        },
+      ],
+    },
     {
       code: $`
         type Foo = {
@@ -1676,6 +1966,44 @@ class Foo {}
     },
     {
       code: $`
+        enum Foo
+            {
+            bar,
+            baz = 1,
+            buzz = '',
+            }
+      `,
+      output: $`
+        enum Foo
+        {
+            bar,
+            baz = 1,
+            buzz = '',
+        }
+      `,
+      errors: [
+        {
+          messageId: 'wrongIndentation',
+          data: {
+            expected: '0 spaces',
+            actual: 4,
+          },
+          line: 2,
+          column: 1,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: {
+            expected: '0 spaces',
+            actual: 4,
+          },
+          line: 6,
+          column: 1,
+        },
+      ],
+    },
+    {
+      code: $`
         const enum Foo {
         bar,
         baz = 1,
@@ -2084,8 +2412,39 @@ declare function h(x: number): number;
       `,
       options: [2],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 0 } },
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 4 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 0 },
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 4 },
+        },
+      ],
+    },
+    {
+      code: $`
+        abstract class Foo {
+        abstract protected bar: number
+            abstract accessor [baz]: string
+        }
+      `,
+      output: $`
+        abstract class Foo {
+          abstract protected bar: number
+          abstract accessor [baz]: string
+        }
+      `,
+      options: [2],
+      errors: [
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 0 },
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 4 },
+        },
       ],
     },
     {
@@ -2104,9 +2463,24 @@ declare function h(x: number): number;
         }
       `,
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '0 spaces', actual: 1 }, line: 1, column: 1 },
-        { messageId: 'wrongIndentation', data: { expected: '0 spaces', actual: 2 }, line: 2, column: 1 },
-        { messageId: 'wrongIndentation', data: { expected: '4 spaces', actual: 6 }, line: 4, column: 1 },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '0 spaces', actual: 1 },
+          line: 1,
+          column: 1,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '0 spaces', actual: 2 },
+          line: 2,
+          column: 1,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '4 spaces', actual: 6 },
+          line: 4,
+          column: 1,
+        },
       ],
     },
     {
@@ -2122,10 +2496,19 @@ declare function h(x: number): number;
         await using c = baz(),
                     d = qux();
       `,
-      options: [2, { VariableDeclarator: 'first' }],
+      options: [
+        2,
+        { VariableDeclarator: 'first' },
+      ],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '6 spaces', actual: 2 } },
-        { messageId: 'wrongIndentation', data: { expected: '12 spaces', actual: 2 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '6 spaces', actual: 2 },
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '12 spaces', actual: 2 },
+        },
       ],
     },
     {
@@ -2141,10 +2524,21 @@ declare function h(x: number): number;
         await using c = baz(),
           d = qux();
       `,
-      options: [2, { VariableDeclarator: { using: 1 } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { using: 1 },
+        },
+      ],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 6 } },
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 12 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 6 },
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 12 },
+        },
       ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/875
@@ -2161,9 +2555,17 @@ declare function h(x: number): number;
           return !! authResult && authResult.isAuthenticated();
         }
       `,
-      options: [2, { FunctionDeclaration: { returnType: 2 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { returnType: 2 },
+        },
+      ],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '4 spaces', actual: 0 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '4 spaces', actual: 0 },
+        },
       ],
     },
     {
@@ -2177,9 +2579,65 @@ declare function h(x: number): number;
         : a is 'a' {
         }
       `,
-      options: [2, { FunctionExpression: { returnType: 0 } }],
+      options: [
+        2,
+        {
+          FunctionExpression: { returnType: 0 },
+        },
+      ],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '0 spaces', actual: 2 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '0 spaces', actual: 2 },
+        },
+      ],
+    },
+    {
+      code: $`
+        function foo<
+            T
+            =
+            Foo
+        >() {}
+      `,
+      output: $`
+        function foo<
+            T
+                =
+                    Foo
+        >() {}
+      `,
+      errors: [
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '8 spaces', actual: 4 },
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '12 spaces', actual: 4 },
+        },
+      ],
+    },
+    {
+      code: $`
+        import foo
+        =
+        require('source')
+      `,
+      output: $`
+        import foo
+            =
+                require('source')
+      `,
+      errors: [
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '4 spaces', actual: 0 },
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '8 spaces', actual: 0 },
+        },
       ],
     },
   ],

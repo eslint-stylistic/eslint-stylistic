@@ -3,10 +3,11 @@
  * @author Teddy Katz
  */
 
-import type { Token, Tree } from '#types'
+import type { ASTNode, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { isClosingParenToken, isFunction, isOpeningParenToken, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { safeReplaceTextBetween } from '#utils/fix'
 
 interface ParensPair {
   leftParen: Token
@@ -17,19 +18,32 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'function-paren-newline',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce consistent line breaks inside function parentheses',
     },
-
     fixable: 'whitespace',
-
+    deprecated: {
+      message: 'This rule is deprecated and replaced by list-style.',
+      replacedBy: [
+        {
+          plugin: { name: '@stylistic' },
+          rule: { name: 'list-style' },
+        },
+      ],
+      deprecatedSince: '6.0.0',
+    },
     schema: [
       {
         oneOf: [
           {
             type: 'string',
-            enum: ['always', 'never', 'consistent', 'multiline', 'multiline-arguments'],
+            enum: [
+              'always',
+              'never',
+              'consistent',
+              'multiline',
+              'multiline-arguments',
+            ],
           },
           {
             type: 'object',
@@ -44,7 +58,7 @@ export default createRule<RuleOptions, MessageIds>({
         ],
       },
     ],
-
+    defaultOptions: ['multiline'],
     messages: {
       expectedBefore: 'Expected newline before \')\'.',
       expectedAfter: 'Expected newline after \'(\'.',
@@ -53,10 +67,8 @@ export default createRule<RuleOptions, MessageIds>({
       unexpectedAfter: 'Unexpected newline after \'(\'.',
     },
   },
-
-  create(context) {
+  create(context, [rawOption]) {
     const sourceCode = context.sourceCode
-    const rawOption = context.options[0] || 'multiline'
     const multilineOption = rawOption === 'multiline'
     const multilineArgumentsOption = rawOption === 'multiline-arguments'
     const consistentOption = rawOption === 'consistent'
@@ -106,13 +118,7 @@ export default createRule<RuleOptions, MessageIds>({
         context.report({
           node: leftParen,
           messageId: 'unexpectedAfter',
-          fix(fixer) {
-            return sourceCode.getText().slice(leftParen.range[1], tokenAfterLeftParen.range[0]).trim()
-
-            // If there is a comment between the ( and the first element, don't do a fix.
-              ? null
-              : fixer.removeRange([leftParen.range[1], tokenAfterLeftParen.range[0]])
-          },
+          fix: safeReplaceTextBetween(sourceCode, leftParen, tokenAfterLeftParen, ''),
         })
       }
       else if (!hasLeftNewline && needsNewlines) {
@@ -127,13 +133,7 @@ export default createRule<RuleOptions, MessageIds>({
         context.report({
           node: rightParen,
           messageId: 'unexpectedBefore',
-          fix(fixer) {
-            return sourceCode.getText().slice(tokenBeforeRightParen.range[1], rightParen.range[0]).trim()
-
-            // If there is a comment between the last element and the ), don't do a fix.
-              ? null
-              : fixer.removeRange([tokenBeforeRightParen.range[1], rightParen.range[0]])
-          },
+          fix: safeReplaceTextBetween(sourceCode, tokenBeforeRightParen, rightParen, ''),
         })
       }
       else if (!hasRightNewline && needsNewlines) {
@@ -198,7 +198,9 @@ export default createRule<RuleOptions, MessageIds>({
           if (token.type === 'Punctuator' && token.value === '>')
             typeParameterOpeningLevel -= 1
 
-          return typeParameterOpeningLevel !== 0 ? false : isOpeningParenToken(token)
+          return typeParameterOpeningLevel !== 0
+            ? false
+            : isOpeningParenToken(token)
         }
       }
 
@@ -209,8 +211,7 @@ export default createRule<RuleOptions, MessageIds>({
               isOpeningParenToken(sourceCode.getLastToken(node, { skip: 1 })!)
               && isClosingParenToken(sourceCode.getLastToken(node)!)
               && node.callee.range[1] < node.range[1]
-            )
-          ) {
+            )) {
             // If the NewExpression does not have parens (e.g. `new Foo`), return null.
             return null
           }
@@ -234,7 +235,9 @@ export default createRule<RuleOptions, MessageIds>({
         }
 
         case 'ArrowFunctionExpression': {
-          const firstToken = sourceCode.getFirstToken(node, { skip: (node.async ? 1 : 0) })!
+          const firstToken = sourceCode.getFirstToken(node, {
+            skip: (node.async ? 1 : 0),
+          })!
 
           if (!isOpeningParenToken(firstToken)) {
             // If the ArrowFunctionExpression has a single param without parens, return null.
@@ -259,7 +262,7 @@ export default createRule<RuleOptions, MessageIds>({
         }
 
         default:
-          throw new TypeError(`unexpected node with type ${node.type}`)
+          throw new TypeError(`unexpected node with type ${(node as ASTNode).type}`)
       }
     }
 
@@ -283,12 +286,20 @@ export default createRule<RuleOptions, MessageIds>({
         const parens = getParenTokens(node)
         let params
 
-        if (node.type === 'ImportExpression')
-          params = [node.source, ...node.options ? [node.options] : []]
-        else if (isFunction(node))
+        if (node.type === 'ImportExpression') {
+          params = [
+            node.source,
+            ...node.options
+              ? [node.options]
+              : [],
+          ]
+        }
+        else if (isFunction(node)) {
           params = node.params
-        else
+        }
+        else {
           params = node.arguments
+        }
 
         if (parens) {
           validateParens(parens, params)

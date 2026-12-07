@@ -1,6 +1,3 @@
-// this rule tests new lines which prettier tries to fix, breaking the tests
-/* /plugin-test-formatting": ["error", { formatWithPrettier: false }] */
-
 import type { MessageIds, RuleOptions } from './types'
 import { $, run } from '#test'
 import rule from './padding-line-between-statements'
@@ -132,15 +129,21 @@ run<RuleOptions, MessageIds>({
 
     {
       code: 'var a = 2;\nmodule.exports = a;',
-      options: [{ blankLine: 'never', prev: '*', next: 'exports' }],
+      options: [
+        { blankLine: 'never', prev: '*', next: 'exports' },
+      ],
     },
     {
       code: 'module.exports = 2;',
-      options: [{ blankLine: 'never', prev: '*', next: 'exports' }],
+      options: [
+        { blankLine: 'never', prev: '*', next: 'exports' },
+      ],
     },
     {
       code: 'var a = 2;\n// foo\nmodule.exports = a;',
-      options: [{ blankLine: 'never', prev: '*', next: 'exports' }],
+      options: [
+        { blankLine: 'never', prev: '*', next: 'exports' },
+      ],
     },
 
     /**
@@ -154,15 +157,21 @@ run<RuleOptions, MessageIds>({
      */
     {
       code: 'var a = 2;\n\nfoo.exports = a;',
-      options: [{ blankLine: 'never', prev: '*', next: 'exports' }],
+      options: [
+        { blankLine: 'never', prev: '*', next: 'exports' },
+      ],
     },
     {
       code: 'var a = 2;\n\nmodule.foo = a;',
-      options: [{ blankLine: 'never', prev: '*', next: 'exports' }],
+      options: [
+        { blankLine: 'never', prev: '*', next: 'exports' },
+      ],
     },
     {
       code: 'var a = 2;\n\nfoo = a;',
-      options: [{ blankLine: 'never', prev: '*', next: 'exports' }],
+      options: [
+        { blankLine: 'never', prev: '*', next: 'exports' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -172,23 +181,33 @@ run<RuleOptions, MessageIds>({
 
     {
       code: 'module.exports = 2;',
-      options: [{ blankLine: 'always', prev: '*', next: 'exports' }],
+      options: [
+        { blankLine: 'always', prev: '*', next: 'exports' },
+      ],
     },
     {
       code: 'var a = 2;\n\nmodule.exports = a;',
-      options: [{ blankLine: 'always', prev: '*', next: 'exports' }],
+      options: [
+        { blankLine: 'always', prev: '*', next: 'exports' },
+      ],
     },
     {
       code: 'var a = 2;\nfoo.exports = a;',
-      options: [{ blankLine: 'always', prev: '*', next: 'exports' }],
+      options: [
+        { blankLine: 'always', prev: '*', next: 'exports' },
+      ],
     },
     {
       code: 'var a = 2;\nmodule.foo = a;',
-      options: [{ blankLine: 'always', prev: '*', next: 'exports' }],
+      options: [
+        { blankLine: 'always', prev: '*', next: 'exports' },
+      ],
     },
     {
       code: 'if (true) {\nmodule.exports = a;\n}',
-      options: [{ blankLine: 'always', prev: '*', next: 'exports' }],
+      options: [
+        { blankLine: 'always', prev: '*', next: 'exports' },
+      ],
     },
 
     {
@@ -232,8 +251,67 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
+    {
+      code: $`
+        export function before() {}
+        
+        export function foo(a: string): void;
+        export function foo(a: number): void;
+        export function foo(a: string | number): void {
+          return;
+        }
+      `,
+      options: [
+        {
+          blankLine: 'always',
+          prev: 'export',
+          next: 'export',
+        },
+        {
+          blankLine: 'never',
+          prev: { selector: 'ExportNamedDeclaration[declaration.type="TSDeclareFunction"]' },
+          next: { selector: 'ExportNamedDeclaration[declaration.type="TSDeclareFunction"]' },
+        },
+        {
+          blankLine: 'never',
+          prev: { selector: 'ExportNamedDeclaration[declaration.type="TSDeclareFunction"]' },
+          next: { selector: 'ExportNamedDeclaration[declaration.type="FunctionDeclaration"]' },
+        },
+      ],
+    },
   ],
   invalid: [
+    {
+      code: $`
+        export function foo(a: string): void;
+        
+        export function foo(a: string | number): void {
+          return;
+        }
+      `,
+      output: $`
+        export function foo(a: string): void;
+        export function foo(a: string | number): void {
+          return;
+        }
+      `,
+      options: [
+        {
+          blankLine: 'always',
+          prev: 'export',
+          next: 'export',
+        },
+        {
+          blankLine: 'never',
+          prev: { selector: 'ExportNamedDeclaration[declaration.type="TSDeclareFunction"]' },
+          next: { selector: 'ExportNamedDeclaration[declaration.type="FunctionDeclaration"]' },
+        },
+      ],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
+    },
+
     // ----------------------------------------------------------------------
     // exports
     // ----------------------------------------------------------------------
@@ -241,38 +319,62 @@ run<RuleOptions, MessageIds>({
     {
       code: 'module.exports=1\n\nfoo()',
       output: 'module.exports=1\nfoo()',
-      options: [{ blankLine: 'never', prev: 'exports', next: '*' }],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      options: [
+        { blankLine: 'never', prev: 'exports', next: '*' },
+      ],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'module.exports=1\nfoo()',
       output: 'module.exports=1\n\nfoo()',
-      options: [{ blankLine: 'always', prev: 'exports', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'exports', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'module.exports.foo=1\nfoo()',
       output: 'module.exports.foo=1\n\nfoo()',
-      options: [{ blankLine: 'always', prev: 'exports', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'exports', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'module.exports[foo]=1\nfoo()',
       output: 'module.exports[foo]=1\n\nfoo()',
-      options: [{ blankLine: 'always', prev: 'exports', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'exports', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'exports.foo=1\nfoo()',
       output: 'exports.foo=1\n\nfoo()',
-      options: [{ blankLine: 'always', prev: 'exports', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'exports', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'exports[foo]=1\nfoo()',
       output: 'exports[foo]=1\n\nfoo()',
-      options: [{ blankLine: 'always', prev: 'exports', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'exports', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -282,26 +384,42 @@ run<RuleOptions, MessageIds>({
     {
       code: 'const foo=require("foo")\n\nfoo()',
       output: 'const foo=require("foo")\nfoo()',
-      options: [{ blankLine: 'never', prev: 'require', next: '*' }],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      options: [
+        { blankLine: 'never', prev: 'require', next: '*' },
+      ],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'const foo=require("foo")\nfoo()',
       output: 'const foo=require("foo")\n\nfoo()',
-      options: [{ blankLine: 'always', prev: 'require', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'require', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'const foo=require("foo").Foo\nfoo()',
       output: 'const foo=require("foo").Foo\n\nfoo()',
-      options: [{ blankLine: 'always', prev: 'require', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'require', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'const foo=require("foo")[a]\nfoo()',
       output: 'const foo=require("foo")[a]\n\nfoo()',
-      options: [{ blankLine: 'always', prev: 'require', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'require', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -311,14 +429,22 @@ run<RuleOptions, MessageIds>({
     {
       code: 'type a=number\n\nfoo()',
       output: 'type a=number\nfoo()',
-      options: [{ blankLine: 'never', prev: 'type', next: '*' }],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      options: [
+        { blankLine: 'never', prev: 'type', next: '*' },
+      ],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
     {
       code: 'type a=number\nfoo()',
       output: 'type a=number\n\nfoo()',
-      options: [{ blankLine: 'always', prev: 'type', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'type', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -328,8 +454,12 @@ run<RuleOptions, MessageIds>({
     {
       code: 'enum Test{\nA = 0\n}\nfoo()',
       output: 'enum Test{\nA = 0\n}\n\nfoo()',
-      options: [{ blankLine: 'always', prev: 'enum', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'enum', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -339,8 +469,12 @@ run<RuleOptions, MessageIds>({
     {
       code: 'interface Test{\na:number;\n}\nfoo()',
       output: 'interface Test{\na:number;\n}\n\nfoo()',
-      options: [{ blankLine: 'always', prev: 'interface', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'interface', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -351,8 +485,12 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a = 2;\n\nmodule.exports = a;',
       output: 'var a = 2;\nmodule.exports = a;',
-      options: [{ blankLine: 'never', prev: '*', next: 'exports' }],
-      errors: [{ messageId: 'unexpectedBlankLine' }],
+      options: [
+        { blankLine: 'never', prev: '*', next: 'exports' },
+      ],
+      errors: [
+        { messageId: 'unexpectedBlankLine' },
+      ],
     },
 
     // ----------------------------------------------------------------------
@@ -363,8 +501,12 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a = 2;\nmodule.exports = a;',
       output: 'var a = 2;\n\nmodule.exports = a;',
-      options: [{ blankLine: 'always', prev: '*', next: 'exports' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: '*', next: 'exports' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     {
@@ -397,7 +539,11 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [
-        { blankLine: 'always', prev: '*', next: ['interface', 'type'] },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: ['interface', 'type'],
+        },
       ],
       errors: [
         { messageId: 'expectedBlankLine' },
@@ -409,15 +555,23 @@ run<RuleOptions, MessageIds>({
       code: 'export function foo(arg1: string): number;\nexport function foo(arg2: number) {\n return arg2;\n}',
       output:
         'export function foo(arg1: string): number;\n\nexport function foo(arg2: number) {\n return arg2;\n}',
-      options: [{ blankLine: 'always', prev: '*', next: 'block-like' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: '*', next: 'block-like' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: 'function foo(arg1: string): number;\nfunction foo(arg2: number) {\n return arg2;\n}',
       output:
         'function foo(arg1: string): number;\n\nfunction foo(arg2: number) {\n return arg2;\n}',
-      options: [{ blankLine: 'always', prev: '*', next: 'block-like' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: '*', next: 'block-like' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
 
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/71
@@ -429,8 +583,12 @@ run<RuleOptions, MessageIds>({
       output: $`
         interface Foo {\na(): string;\n\nb(): number;\n\nc(): boolean;\n\nd(): string;\n}
       `,
-      options: [{ blankLine: 'always', prev: '*', next: 'ts-method' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: '*', next: 'ts-method' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
     {
       code: $`
@@ -439,8 +597,33 @@ run<RuleOptions, MessageIds>({
       output: $`
         type Foo = {\na(): string;\n\nb(): number;\n\nc(): boolean;\n\nd(): string;\n}
       `,
-      options: [{ blankLine: 'always', prev: 'ts-method', next: '*' }],
-      errors: [{ messageId: 'expectedBlankLine' }],
+      options: [
+        { blankLine: 'always', prev: 'ts-method', next: '*' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
+    },
+    {
+      code: $`
+        type Foo = number
+        type Bar = {
+          x: string
+        }
+      `,
+      output: $`
+        type Foo = number
+        
+        type Bar = {
+          x: string
+        }
+      `,
+      options: [
+        { blankLine: 'always', prev: '*', next: 'multiline-type' },
+      ],
+      errors: [
+        { messageId: 'expectedBlankLine' },
+      ],
     },
   ],
 })

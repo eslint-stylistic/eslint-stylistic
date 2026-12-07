@@ -1,8 +1,3 @@
-/**
- * @fileoverview Validate props indentation in JSX
- * @author Yannick Croissant
- */
-
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
 import { invalids, valids } from '#test/parsers-jsx'
@@ -291,7 +286,9 @@ run<RuleOptions, MessageIds>({
           <span aria-hidden={'true'}/>
         </a>
       `,
-      options: [{ indentMode: 2 }],
+      options: [
+        { indentMode: 2 },
+      ],
     },
     {
       code: `

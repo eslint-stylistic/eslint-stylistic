@@ -12,13 +12,20 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'array-bracket-spacing',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce consistent spacing inside array brackets',
     },
-
     fixable: 'whitespace',
-
+    deprecated: {
+      message: 'This rule is deprecated and replaced by list-style.',
+      replacedBy: [
+        {
+          plugin: { name: '@stylistic' },
+          rule: { name: 'list-style' },
+        },
+      ],
+      deprecatedSince: '6.0.0',
+    },
     schema: [
       {
         type: 'string',
@@ -40,7 +47,7 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-
+    defaultOptions: ['never'],
     messages: {
       unexpectedSpaceAfter: 'There should be no space after \'{{tokenValue}}\'.',
       unexpectedSpaceBefore: 'There should be no space before \'{{tokenValue}}\'.',
@@ -48,8 +55,8 @@ export default createRule<RuleOptions, MessageIds>({
       missingSpaceBefore: 'A space is required before \'{{tokenValue}}\'.',
     },
   },
-  create(context) {
-    const spaced = context.options[0] === 'always'
+  create(context, [style]) {
+    const spaced = style === 'always'
     const sourceCode = context.sourceCode
 
     /**
@@ -60,7 +67,9 @@ export default createRule<RuleOptions, MessageIds>({
      * @returns Whether or not the property is excluded.
      */
     function isOptionSet(option: keyof NonNullable<RuleOptions[1]>) {
-      return context.options[1] ? context.options[1][option] === !spaced : false
+      return context.options[1]
+        ? context.options[1][option] === !spaced
+        : false
     }
 
     const options = {
@@ -186,16 +195,18 @@ export default createRule<RuleOptions, MessageIds>({
       const lastElement = node.elements[node.elements.length - 1]
 
       const openingBracketMustBeSpaced
-                = firstElement && options.objectsInArraysException && isObjectType(firstElement)
-                  || firstElement && options.arraysInArraysException && isArrayType(firstElement)
-                  || options.singleElementException && node.elements.length === 1
-                  ? !options.spaced : options.spaced
+        = firstElement && options.objectsInArraysException && isObjectType(firstElement)
+          || firstElement && options.arraysInArraysException && isArrayType(firstElement)
+          || options.singleElementException && node.elements.length === 1
+          ? !options.spaced
+          : options.spaced
 
       const closingBracketMustBeSpaced
-                = lastElement && options.objectsInArraysException && isObjectType(lastElement)
-                  || lastElement && options.arraysInArraysException && isArrayType(lastElement)
-                  || options.singleElementException && node.elements.length === 1
-                  ? !options.spaced : options.spaced
+        = lastElement && options.objectsInArraysException && isObjectType(lastElement)
+          || lastElement && options.arraysInArraysException && isArrayType(lastElement)
+          || options.singleElementException && node.elements.length === 1
+          ? !options.spaced
+          : options.spaced
 
       if (isTokenOnSameLine(first, second)) {
         if (openingBracketMustBeSpaced && !sourceCode.isSpaceBetween(first, second))

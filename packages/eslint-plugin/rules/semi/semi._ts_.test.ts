@@ -1,6 +1,3 @@
-// this rule tests the semis, which prettier will want to fix and break the tests
-/* /plugin-test-formatting": ["error", { formatWithPrettier: false }] */
-
 import type { InvalidTestCase, ValidTestCase } from '#test'
 import type { MessageIds, RuleOptions } from './types'
 import { $, run } from '#test'
@@ -69,7 +66,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: ['always'],
-      errors: [{ messageId: 'missingSemi' }],
+      errors: [
+        { messageId: 'missingSemi' },
+      ],
     },
     {
       code: $`
@@ -89,7 +88,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: ['never'],
-      errors: [{ messageId: 'extraSemi' }],
+      errors: [
+        { messageId: 'extraSemi' },
+      ],
     },
     {
       code: $`
@@ -104,8 +105,13 @@ run<RuleOptions, MessageIds>({
             // ...
         })()
       `,
-      options: ['never', { beforeStatementContinuationChars: 'always' }],
-      errors: [{ messageId: 'missingSemi' }],
+      options: [
+        'never',
+        { beforeStatementContinuationChars: 'always' },
+      ],
+      errors: [
+        { messageId: 'missingSemi' },
+      ],
     },
     {
       code: $`
@@ -124,7 +130,9 @@ run<RuleOptions, MessageIds>({
         'never',
         { beforeStatementContinuationChars: 'never' },
       ],
-      errors: [{ messageId: 'extraSemi' }],
+      errors: [
+        { messageId: 'extraSemi' },
+      ],
     },
 
     ...[
@@ -218,7 +226,10 @@ run<RuleOptions, MessageIds>({
             accessor [bar];
           }
         `,
-        errors: [{ line: 2 }, { line: 3 }],
+        errors: [
+          { line: 2 },
+          { line: 3 },
+        ],
       },
       {
         code: $`
@@ -227,7 +238,10 @@ run<RuleOptions, MessageIds>({
             accessor [bar];
           }
         `,
-        errors: [{ line: 2 }, { line: 3 }],
+        errors: [
+          { line: 2 },
+          { line: 3 },
+        ],
       },
     ].reduce<InvalidTestCase<RuleOptions, MessageIds>[]>((acc, test) => {
       acc.push({
