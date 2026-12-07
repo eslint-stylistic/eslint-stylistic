@@ -136,9 +136,27 @@ function createNeverStylePattern(markers: string[]) {
 
 type Style = 'block' | 'line'
 
-let lastSpacedCommentStyle: unknown
-let lastSpacedCommentConfig: unknown
-let lastSpacedCommentRules: { [key in Style]: StyleRuleRegExp } | undefined
+interface SpacedCommentCacheEntry {
+  requireSpace: boolean
+  balanced: boolean
+  blockMarkers: string[]
+  blockExceptions: string[]
+  lineMarkers: string[]
+  lineExceptions: string[]
+  rules: { [key in Style]: StyleRuleRegExp }
+}
+
+let lastSpacedCommentCache: SpacedCommentCacheEntry | undefined
+
+function sameStringArray(a: readonly string[], b: readonly string[]): boolean {
+  if (a.length !== b.length)
+    return false
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i])
+      return false
+  }
+  return true
+}
 
 interface StyleRuleRegExp {
   beginRegex: RegExp
@@ -242,17 +260,33 @@ export default createRule<RuleOptions, MessageIds>({
      * If markers don't include `"*"`, it's added automatically for JSDoc
      * comments.
      */
-    const balanced = config.block && config.block.balanced
+    const balanced = Boolean(config.block && config.block.balanced)
+
+    const blockMarkersRaw = (config.block && config.block.markers) || config.markers || []
+    const blockExceptionsRaw = (config.block && config.block.exceptions) || config.exceptions || []
+    const lineMarkersRaw = (config.line && config.line.markers) || config.markers || []
+    const lineExceptionsRaw = (config.line && config.line.exceptions) || config.exceptions || []
 
     let styleRules: { [key in Style]: StyleRuleRegExp }
-    if (lastSpacedCommentStyle === style && lastSpacedCommentConfig === config && lastSpacedCommentRules) {
-      styleRules = lastSpacedCommentRules
+    if (
+      lastSpacedCommentCache
+      && lastSpacedCommentCache.requireSpace === requireSpace
+      && lastSpacedCommentCache.balanced === balanced
+      && sameStringArray(lastSpacedCommentCache.blockMarkers, blockMarkersRaw)
+      && sameStringArray(lastSpacedCommentCache.blockExceptions, blockExceptionsRaw)
+      && sameStringArray(lastSpacedCommentCache.lineMarkers, lineMarkersRaw)
+      && sameStringArray(lastSpacedCommentCache.lineExceptions, lineExceptionsRaw)
+    ) {
+      styleRules = lastSpacedCommentCache.rules
     }
     else {
-      styleRules = ['block', 'line'].reduce((rule, type: string) => {
-        const nodeType = type as Style
-        const markers = parseMarkersOption(config[nodeType] && config[nodeType]?.markers || config.markers || [])
-        const exceptions = config[nodeType] && config[nodeType]?.exceptions || config.exceptions || []
+      const rawByType: Record<Style, { markers: string[], exceptions: string[] }> = {
+        block: { markers: blockMarkersRaw, exceptions: blockExceptionsRaw },
+        line: { markers: lineMarkersRaw, exceptions: lineExceptionsRaw },
+      }
+      styleRules = (['block', 'line'] as const).reduce((rule, nodeType) => {
+        const markers = parseMarkersOption(rawByType[nodeType].markers)
+        const exceptions = rawByType[nodeType].exceptions
         const endNeverPattern = '[ \t]+$'
 
         // Create RegExp object for valid patterns.
@@ -270,9 +304,15 @@ export default createRule<RuleOptions, MessageIds>({
 
         return rule
       }, {} as { [key in Style]: StyleRuleRegExp })
-      lastSpacedCommentStyle = style
-      lastSpacedCommentConfig = config
-      lastSpacedCommentRules = styleRules
+      lastSpacedCommentCache = {
+        requireSpace,
+        balanced,
+        blockMarkers: blockMarkersRaw.slice(),
+        blockExceptions: blockExceptionsRaw.slice(),
+        lineMarkers: lineMarkersRaw.slice(),
+        lineExceptions: lineExceptionsRaw.slice(),
+        rules: styleRules,
+      }
     }
 
     /**

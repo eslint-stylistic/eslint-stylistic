@@ -5,9 +5,9 @@ import { createRule } from '#utils/create-rule'
 
 const SIMPLE_ASCII_IDENT_RE = /^[a-z_$][\w$]*$/i
 const SIMPLE_UINT_RE = /^(?:0|[1-9]\d*)$/
-// None of these characters can appear in a redundant Identifier, Keyword, Null, Boolean, or canonical Numeric key
-// (even `1e+5`/`1e-5` fails `String(+val) === val`).
-const NON_REDUNDANT_CHAR_RE = /[\s\-/:@!?,;*()[\]{}#%^&+=<>|~`'"]/
+// None of these characters can appear in a redundant Identifier, Keyword, Null, Boolean, or canonical Numeric key.
+// `+` and `-` are excluded so canonical exponent keys such as `1e-7` and `1e+21` reach the tokenizer.
+const NON_REDUNDANT_CHAR_RE = /[\s/:@!?,;*()[\]{}#%^&=<>|~`'"]/
 
 // Result codes:
 // 0 = not redundant, not keyword

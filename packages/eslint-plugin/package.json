@@ -25,7 +25,8 @@
     },
     "./rule-options": {
       "types": "./dist/dts/rule-options.d.ts"
-    }
+    },
+    "./rules/*": "./dist/rules/*"
   },
   "types": "./dist/dts/index.d.ts",
   "files": [

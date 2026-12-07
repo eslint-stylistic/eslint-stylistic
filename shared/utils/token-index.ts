@@ -38,6 +38,8 @@ export function lowerBoundToken(tokens: readonly Token[], pos: number): number {
 
 export class FastTokenIndex {
   readonly sourceCode: SourceCode
+  readonly ast: ASTNode | undefined
+  readonly sourceTokensAndComments: readonly Token[] | undefined
   readonly tokens: readonly Token[]
   readonly comments: readonly Tree.Comment[]
   readonly tokensAndComments: readonly Token[]
@@ -45,21 +47,29 @@ export class FastTokenIndex {
   private _tokenStarts: Int32Array | null = null
   private _allStarts: Int32Array | null = null
   private _firstTokensByLine: (Token | undefined)[] | null = null
+  private _firstTokensStartingOnLine: (Token | undefined)[] | null = null
   private _lastTokensByLine: (Token | undefined)[] | null = null
 
   constructor(sourceCode: SourceCode) {
     this.sourceCode = sourceCode
+    this.ast = sourceCode.ast
+    this.sourceTokensAndComments = sourceCode.tokensAndComments
     const rawTokens = sourceCode.ast?.tokens ?? []
     const rawComments = sourceCode.ast?.comments ?? []
     const all = sourceCode.tokensAndComments ?? rawTokens
 
     // Detect wrapped SourceCodes (e.g., eslint-plugin-vue's <template> proxy) where
     // `tokensAndComments` comes from a different token stream than `ast.tokens`.
-    const isStandardStream = all.length === rawTokens.length + rawComments.length
-      && (rawTokens.length === 0 || all.length === 0 || (
-        rawTokens[0].range[0] >= all[0].range[0]
-        && rawTokens[rawTokens.length - 1].range[1] <= all[all.length - 1].range[1]
-      ))
+    // In a standard stream, `all` is the sorted merge of `rawTokens` and `rawComments`,
+    // so its first/last entries must be identical (`===`) to endpoints of `rawTokens` or `rawComments`.
+    let isStandardStream = all.length === rawTokens.length + rawComments.length
+    if (isStandardStream && all.length > 0) {
+      const first = all[0]
+      const last = all[all.length - 1]
+      isStandardStream
+        = (first === rawTokens[0] || first === rawComments[0])
+          && (last === rawTokens[rawTokens.length - 1] || last === rawComments[rawComments.length - 1])
+    }
 
     if (isStandardStream) {
       this.tokens = rawTokens
@@ -352,6 +362,28 @@ export class FastTokenIndex {
   }
 
   /**
+   * Dense 1-based array mapping line number -> first token or comment whose `loc.start.line` equals that line.
+   */
+  getFirstTokensStartingOnLine(): (Token | undefined)[] {
+    if (this._firstTokensStartingOnLine)
+      return this._firstTokensStartingOnLine
+
+    const linesLen = this.sourceCode.lines.length
+    const byLine: (Token | undefined)[] = new Array(linesLen + 1)
+    const tokens = this.tokensAndComments
+
+    for (let i = 0; i < tokens.length; i++) {
+      const token = tokens[i]
+      const startLine = token.loc.start.line
+      if (byLine[startLine] === undefined)
+        byLine[startLine] = token
+    }
+
+    this._firstTokensStartingOnLine = byLine
+    return byLine
+  }
+
+  /**
    * Dense 1-based array mapping line number -> last token or comment ending on that line.
    */
   getLastTokensByLine(): (Token | undefined)[] {
@@ -376,7 +408,13 @@ const tokenIndexCache = new WeakMap<SourceCode, FastTokenIndex>()
 
 export function getTokenIndex(sourceCode: SourceCode): FastTokenIndex {
   let index = tokenIndexCache.get(sourceCode)
-  if (!index) {
+  // Re-validate stream identity because runtimes like oxlint reuse a single
+  // `context.sourceCode` object across files.
+  if (
+    !index
+    || index.sourceTokensAndComments !== sourceCode.tokensAndComments
+    || index.ast !== sourceCode.ast
+  ) {
     index = new FastTokenIndex(sourceCode)
     tokenIndexCache.set(sourceCode, index)
   }

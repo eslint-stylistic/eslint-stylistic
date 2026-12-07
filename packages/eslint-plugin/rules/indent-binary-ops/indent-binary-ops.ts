@@ -81,7 +81,7 @@ export default createRule<RuleOptions, MessageIds>({
 
     function isGreaterThanCloseBracketOfLine(line: number) {
       const tokensAndComments = tokenIndex.tokensAndComments
-      const firstOnLine = tokenIndex.getFirstTokensByLine()[line]
+      const firstOnLine = tokenIndex.getFirstTokensStartingOnLine()[line]
       if (!firstOnLine)
         return false
 
@@ -141,7 +141,7 @@ export default createRule<RuleOptions, MessageIds>({
 
       const tokenBeforeAll = tokenIndex.getTokenBefore(node)
       const leftLine = tokenLeft.loc.start.line
-      const firstTokenOfLineLeft = tokenIndex.getFirstTokensByLine()[leftLine]
+      const firstTokenOfLineLeft = tokenIndex.getFirstTokensStartingOnLine()[leftLine]
       const lastTokenOfLineLeft = tokenIndex.getLastTokensByLine()[leftLine]
       const hasMoreCloseParensOnLeftLine = lastTokenOfLineLeft?.value === ')' && isGreaterThanCloseBracketOfLine(leftLine)
       const firstLeftVal = firstTokenOfLineLeft?.value || ''

@@ -233,10 +233,17 @@ export default createRule<RuleOptions, MessageIds>({
       if (isTSX && node.type === AST_NODE_TYPES.TSTypeParameterDeclaration && node.params.length === 1)
         return
 
-      // Fast path: if no `,` exists between `lastItem.range[1]` and `node.range[1]`,
-      // there cannot be a trailing comma.
-      const commaPos = sourceText.indexOf(',', lastItem.range[1])
-      if (commaPos === -1 || commaPos >= node.range[1])
+      // Fast path: scan only the trailing slice `[lastItem.range[1], node.range[1])`
+      // so files with many comma-less calls never scan past the current node.
+      let hasComma = false
+      const nodeEnd = node.range[1]
+      for (let i = lastItem.range[1]; i < nodeEnd; i++) {
+        if (sourceText.charCodeAt(i) === 44) {
+          hasComma = true
+          break
+        }
+      }
+      if (!hasComma)
         return
 
       const trailingIdx = getTrailingTokenIndex(node, lastItem)
