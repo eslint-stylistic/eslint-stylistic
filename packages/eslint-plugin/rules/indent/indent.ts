@@ -1392,8 +1392,12 @@ export default createRule<RuleOptions, MessageIds>({
               const startLine = firstTokenOfLine.loc.start.line + 1
               const endLine = firstTokenOfLine.loc.end.line
               // comment can have same indent with before token or after token
-              const indent = isAllowCommentIndent ? tokenInfo.getTokenIndent(firstTokenOfLine) : offsets.getDesiredIndent(firstTokenOfLine)!
-              const neededIndentStr = `${new Array(indent.length + 1).join(indentType === 'space' ? ' ' : '\t')} `
+              const indent = isAllowCommentIndent
+                ? tokenInfo.getTokenIndent(firstTokenOfLine)
+                : offsets.getDesiredIndent(firstTokenOfLine)!
+              const neededIndentStr = `${new Array(indent.length + 1).join(indentType === 'space'
+                ? ' '
+                : '\t')} `
 
               for (let i = startLine; i <= endLine; i++) {
                 const line = sourceCode.lines[i - 1]
@@ -1410,21 +1414,32 @@ export default createRule<RuleOptions, MessageIds>({
                     column: line.match(/^\s*/)?.[0].length || 0,
                   },
                 }
-                const range: [number, number] = [sourceCode.getIndexFromLoc(loc.start), sourceCode.getIndexFromLoc(loc.end)]
+                const range: [number, number] = [
+                  sourceCode.getIndexFromLoc(loc.start),
+                  sourceCode.getIndexFromLoc(loc.end),
+                ]
                 const actualIndentStr = sourceCode.text.slice(range[0], range[1])
                 const actualIndent = Array.from(actualIndentStr)
                 const numSpaces = actualIndent.filter(char => char === ' ').length
                 const numTabs = actualIndent.filter(char => char === '\t').length
                 if (sourceCode.text.slice(range[1], range[1] + 1) !== '*') {
-                  const indentNum = indentType === 'space' ? numSpaces : numTabs
+                  const indentNum = indentType === 'space'
+                    ? numSpaces
+                    : numTabs
                   const lastIndentChar = sourceCode.text.slice(range[1] - 1, range[1])
                   if (indentNum < indent.length || lastIndentChar !== ' ') {
                     context.report({
                       loc,
                       messageId: 'wrongIndentation',
-                      data: createErrorMessageData(indent.length + (indentType === 'space' ? 1 : 0), numSpaces, numTabs),
+                      data: createErrorMessageData(indent.length + (indentType === 'space'
+                        ? 1
+                        : 0), numSpaces, numTabs),
                       fix(fixer) {
-                        return fixer.replaceTextRange(range, `${(indentType === 'space' ? ' ' : '\t').repeat(Math.max(indent.length - indentNum, 0))}${actualIndentStr}${lastIndentChar === ' ' ? '' : ' '}`)
+                        return fixer.replaceTextRange(range, `${(indentType === 'space'
+                          ? ' '
+                          : '\t').repeat(Math.max(indent.length - indentNum, 0))}${actualIndentStr}${lastIndentChar === ' '
+                          ? ''
+                          : ' '}`)
                       },
                     })
                   }
@@ -1434,7 +1449,9 @@ export default createRule<RuleOptions, MessageIds>({
                     context.report({
                       loc,
                       messageId: 'wrongIndentation',
-                      data: createErrorMessageData(indent.length + (indentType === 'space' ? 1 : 0), numSpaces, numTabs),
+                      data: createErrorMessageData(indent.length + (indentType === 'space'
+                        ? 1
+                        : 0), numSpaces, numTabs),
                       fix(fixer) {
                         return fixer.replaceTextRange(range, neededIndentStr)
                       },
