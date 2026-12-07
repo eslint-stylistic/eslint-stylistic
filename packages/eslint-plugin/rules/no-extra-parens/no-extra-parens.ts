@@ -1528,7 +1528,11 @@ export default createRule<RuleOptions, MessageIds>({
         const hasIgnored = ignoreNodes.size > 0
         for (let i = 0, len = queuedNodes.length; i < len; i++) {
           const node = queuedNodes[i]
-          if (!hasIgnored || !ignoreNodes.has(node))
+          // The init exit closes the reports buffer that its ForStatement opened, so they're ignored together
+          const owner = queuedListeners[i] === baseListeners['ForStatement > *.init:exit']
+            ? node.parent!
+            : node
+          if (!hasIgnored || !ignoreNodes.has(owner))
             queuedListeners[i](node)
         }
       },
