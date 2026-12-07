@@ -113,7 +113,9 @@ export function addElementListIndent(
     return sourceCode.getTokenAfter(token)!
   }
 
-  const offsetNumber = typeof offset === 'number' ? offset : 1
+  const offsetNumber = typeof offset === 'number'
+    ? offset
+    : 1
 
   // Run through all the tokens in the list, and offset them by one indent level (mainly for comments, other things will end up overridden)
   offsets.setDesiredOffsets(

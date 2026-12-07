@@ -7592,7 +7592,10 @@ run<RuleOptions, MessageIds>({
           'not found. Please bootstrap a local MySQL Router instance for development first.', {},
           "OK");
       `,
-      options: [2, { offsetMultilineExpressions: true }],
+      options: [
+        2,
+        { offsetMultilineExpressions: true },
+      ],
     },
   ],
 
@@ -16208,7 +16211,10 @@ run<RuleOptions, MessageIds>({
             bar
           }];
       `,
-      options: [2, { offsetMultilineExpressions: true }],
+      options: [
+        2,
+        { offsetMultilineExpressions: true },
+      ],
     },
     {
       code: $`
@@ -16223,7 +16229,10 @@ run<RuleOptions, MessageIds>({
           },
           "aa")
       `,
-      options: [2, { offsetMultilineExpressions: true }],
+      options: [
+        2,
+        { offsetMultilineExpressions: true },
+      ],
     },
     {
       code: $`
@@ -16240,7 +16249,10 @@ run<RuleOptions, MessageIds>({
           a = 2
         }
       `,
-      options: [2, { offsetMultilineExpressions: true }],
+      options: [
+        2,
+        { offsetMultilineExpressions: true },
+      ],
     },
     {
       code: $`
@@ -16257,7 +16269,10 @@ run<RuleOptions, MessageIds>({
             d: 3
         }
       `,
-      options: [2, { ObjectExpression: 2, offsetMultilineExpressions: true }],
+      options: [
+        2,
+        { ObjectExpression: 2, offsetMultilineExpressions: true },
+      ],
     },
   ],
 })
