@@ -167,81 +167,135 @@ run<RuleOptions, MessageIds>({
     // allowSingleLine: true
     {
       code: 'function foo () { return; }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'function foo () { a(); b(); return; }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'function a(b,c,d) { }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: '!function foo () { return; }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: '!function a(b,c,d) { }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'if (foo) {  bar(); }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'if (a) { b(); } else { c(); }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'while (foo) {  bar(); }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'for (;;) {  bar(); }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'switch (foo) {  case "bar": break; }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'try {  bar(); } catch (e) { baz();  }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'do {  bar(); } while (true)',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'for (foo in bar) {  baz();  }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'if (a && b && c) {  }',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'switch(0) {}',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: $`
         if (foo) {}
         else {}
       `,
-      options: ['stroustrup', { allowSingleLine: true }],
+      options: [
+        'stroustrup',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: $`
         try {  bar(); }
         catch (e) { baz();  }
       `,
-      options: ['stroustrup', { allowSingleLine: true }],
+      options: [
+        'stroustrup',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'var foo = () => { return; }',
-      options: ['stroustrup', { allowSingleLine: true }],
+      options: [
+        'stroustrup',
+        { allowSingleLine: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -249,18 +303,27 @@ run<RuleOptions, MessageIds>({
         if (foo) {}
         else {}
       `,
-      options: ['allman', { allowSingleLine: true }],
+      options: [
+        'allman',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: $`
         try {  bar(); }
         catch (e) { baz();  }
       `,
-      options: ['allman', { allowSingleLine: true }],
+      options: [
+        'allman',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'var foo = () => { return; }',
-      options: ['allman', { allowSingleLine: true }],
+      options: [
+        'allman',
+        { allowSingleLine: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -269,7 +332,10 @@ run<RuleOptions, MessageIds>({
           boom();
         }
       `,
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: $`
@@ -277,7 +343,10 @@ run<RuleOptions, MessageIds>({
           boom();
         }
       `,
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: $`
@@ -286,7 +355,10 @@ run<RuleOptions, MessageIds>({
           boom();
         }
       `,
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: $`
@@ -294,7 +366,10 @@ run<RuleOptions, MessageIds>({
           handleError();
         }
       `,
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: $`
@@ -330,7 +405,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'switch(x) {}',
-      options: ['allman', { allowSingleLine: true }],
+      options: [
+        'allman',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: $`
@@ -373,19 +451,31 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'class Foo {}',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: 'class Foo {}',
-      options: ['allman', { allowSingleLine: true }],
+      options: [
+        'allman',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: '(class {})',
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
     },
     {
       code: '(class {})',
-      options: ['allman', { allowSingleLine: true }],
+      options: [
+        'allman',
+        { allowSingleLine: true },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/7908
@@ -470,7 +560,10 @@ run<RuleOptions, MessageIds>({
             static { foo; }
         }
       `,
-      options: ['1tbs', { allowSingleLine: true }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
@@ -502,7 +595,10 @@ run<RuleOptions, MessageIds>({
             static { foo; }
         }
       `,
-      options: ['stroustrup', { allowSingleLine: true }],
+      options: [
+        'stroustrup',
+        { allowSingleLine: true },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
@@ -541,7 +637,10 @@ run<RuleOptions, MessageIds>({
             { foo; }
         }
       `,
-      options: ['allman', { allowSingleLine: true }],
+      options: [
+        'allman',
+        { allowSingleLine: true },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
@@ -574,7 +673,9 @@ run<RuleOptions, MessageIds>({
         } else
           baz;
       `,
-      errors: [{ messageId: 'nextLineClose' }],
+      errors: [
+        { messageId: 'nextLineClose' },
+      ],
     },
     {
       code: 'var foo = () => { return; }',
@@ -653,78 +754,106 @@ run<RuleOptions, MessageIds>({
     {
       code: 'switch (foo) \n { }',
       output: 'switch (foo) { }',
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'try \n { \n bar(); \n } catch (e) {}',
       output: 'try { \n bar(); \n } catch (e) {}',
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'try { \n bar(); \n } catch (e) \n {}',
       output: 'try { \n bar(); \n } catch (e) {}',
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'do \n { \n bar(); \n} while (true)',
       output: 'do { \n bar(); \n} while (true)',
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'for (foo in bar) \n { \n baz(); \n }',
       output: 'for (foo in bar) { \n baz(); \n }',
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'for (foo of bar) \n { \n baz(); \n }',
       output: 'for (foo of bar) { \n baz(); \n }',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'try { \n bar(); \n }\ncatch (e) {\n}',
       output: 'try { \n bar(); \n } catch (e) {\n}',
-      errors: [{ messageId: 'nextLineClose' }],
+      errors: [
+        { messageId: 'nextLineClose' },
+      ],
     },
     {
       code: 'try { \n bar(); \n } catch (e) {\n}\n finally {\n}',
       output: 'try { \n bar(); \n } catch (e) {\n} finally {\n}',
-      errors: [{ messageId: 'nextLineClose' }],
+      errors: [
+        { messageId: 'nextLineClose' },
+      ],
     },
     {
       code: 'if (a) { \nb();\n } \n else { \nc();\n }',
       output: 'if (a) { \nb();\n } else { \nc();\n }',
-      errors: [{ messageId: 'nextLineClose' }],
+      errors: [
+        { messageId: 'nextLineClose' },
+      ],
     },
     {
       code: 'try { \n bar(); \n }\ncatch (e) {\n} finally {\n}',
       output: 'try { \n bar(); \n }\ncatch (e) {\n}\n finally {\n}',
       options: ['stroustrup'],
-      errors: [{ messageId: 'sameLineClose' }],
+      errors: [
+        { messageId: 'sameLineClose' },
+      ],
     },
     {
       code: 'try { \n bar(); \n } catch (e) {\n}\n finally {\n}',
       output: 'try { \n bar(); \n }\n catch (e) {\n}\n finally {\n}',
       options: ['stroustrup'],
-      errors: [{ messageId: 'sameLineClose' }],
+      errors: [
+        { messageId: 'sameLineClose' },
+      ],
     },
     {
       code: 'if (a) { \nb();\n } else { \nc();\n }',
       output: 'if (a) { \nb();\n }\n else { \nc();\n }',
       options: ['stroustrup'],
-      errors: [{ messageId: 'sameLineClose' }],
+      errors: [
+        { messageId: 'sameLineClose' },
+      ],
     },
     {
       code: 'if (foo) {\nbaz();\n} else if (bar) {\nbaz();\n}\nelse {\nqux();\n}',
       output: 'if (foo) {\nbaz();\n}\n else if (bar) {\nbaz();\n}\nelse {\nqux();\n}',
       options: ['stroustrup'],
-      errors: [{ messageId: 'sameLineClose' }],
+      errors: [
+        { messageId: 'sameLineClose' },
+      ],
     },
     {
       code: 'if (foo) {\npoop();\n} \nelse if (bar) {\nbaz();\n} else if (thing) {\nboom();\n}\nelse {\nqux();\n}',
       output: 'if (foo) {\npoop();\n} \nelse if (bar) {\nbaz();\n}\n else if (thing) {\nboom();\n}\nelse {\nqux();\n}',
       options: ['stroustrup'],
-      errors: [{ messageId: 'sameLineClose' }],
+      errors: [
+        { messageId: 'sameLineClose' },
+      ],
     },
     {
       code: 'try { \n bar(); \n }\n catch (e) {\n}\n finally {\n}',
@@ -800,139 +929,253 @@ run<RuleOptions, MessageIds>({
     {
       code: 'function foo() { return; \n}',
       output: 'function foo() {\n return; \n}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'blockSameLine' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'blockSameLine' },
+      ],
     },
     {
       code: 'function foo() { a(); b(); return; \n}',
       output: 'function foo() {\n a(); b(); return; \n}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'blockSameLine' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'blockSameLine' },
+      ],
     },
     {
       code: 'function foo() { \n return; }',
       output: 'function foo() { \n return; \n}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'singleLineClose' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'singleLineClose' },
+      ],
     },
     {
       code: 'function foo() {\na();\nb();\nreturn; }',
       output: 'function foo() {\na();\nb();\nreturn; \n}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'singleLineClose' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'singleLineClose' },
+      ],
     },
     {
       code: '!function foo() { \n return; }',
       output: '!function foo() { \n return; \n}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'singleLineClose' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'singleLineClose' },
+      ],
     },
     {
       code: 'if (a) { b();\n } else { c(); }',
       output: 'if (a) {\n b();\n } else { c(); }',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'blockSameLine' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'blockSameLine' },
+      ],
     },
     {
       code: 'if (a) { b(); }\nelse { c(); }',
       output: 'if (a) { b(); } else { c(); }',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'nextLineClose' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'nextLineClose' },
+      ],
     },
     {
       code: 'while (foo) { \n bar(); }',
       output: 'while (foo) { \n bar(); \n}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'singleLineClose' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'singleLineClose' },
+      ],
     },
     {
       code: 'for (;;) { bar(); \n }',
       output: 'for (;;) {\n bar(); \n }',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'blockSameLine' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'blockSameLine' },
+      ],
     },
     {
       code: 'switch (foo) \n { \n case "bar": break; }',
       output: 'switch (foo) { \n case "bar": break; \n}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'nextLineOpen' }, { messageId: 'singleLineClose' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'nextLineOpen' },
+        { messageId: 'singleLineClose' },
+      ],
     },
     {
       code: 'switch (foo) \n { }',
       output: 'switch (foo) { }',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'nextLineOpen' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'try {  bar(); }\ncatch (e) { baz();  }',
       output: 'try {  bar(); } catch (e) { baz();  }',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'nextLineClose' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'nextLineClose' },
+      ],
     },
     {
       code: 'try \n { \n bar(); \n } catch (e) {}',
       output: 'try { \n bar(); \n } catch (e) {}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'nextLineOpen' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'try { \n bar(); \n } catch (e) \n {}',
       output: 'try { \n bar(); \n } catch (e) {}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'nextLineOpen' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'do \n { \n bar(); \n} while (true)',
       output: 'do { \n bar(); \n} while (true)',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'nextLineOpen' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'for (foo in bar) \n { \n baz(); \n }',
       output: 'for (foo in bar) { \n baz(); \n }',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'nextLineOpen' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'try { \n bar(); \n }\ncatch (e) {\n}',
       output: 'try { \n bar(); \n } catch (e) {\n}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'nextLineClose' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'nextLineClose' },
+      ],
     },
     {
       code: 'try { \n bar(); \n } catch (e) {\n}\n finally {\n}',
       output: 'try { \n bar(); \n } catch (e) {\n} finally {\n}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'nextLineClose' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'nextLineClose' },
+      ],
     },
     {
       code: 'if (a) { \nb();\n } \n else { \nc();\n }',
       output: 'if (a) { \nb();\n } else { \nc();\n }',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'nextLineClose' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'nextLineClose' },
+      ],
     },
     {
       code: 'try { \n bar(); \n }\ncatch (e) {\n} finally {\n}',
       output: 'try { \n bar(); \n }\ncatch (e) {\n}\n finally {\n}',
-      options: ['stroustrup', { allowSingleLine: true }],
-      errors: [{ messageId: 'sameLineClose' }],
+      options: [
+        'stroustrup',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'sameLineClose' },
+      ],
     },
     {
       code: 'try { \n bar(); \n } catch (e) {\n}\n finally {\n}',
       output: 'try { \n bar(); \n }\n catch (e) {\n}\n finally {\n}',
-      options: ['stroustrup', { allowSingleLine: true }],
-      errors: [{ messageId: 'sameLineClose' }],
+      options: [
+        'stroustrup',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'sameLineClose' },
+      ],
     },
     {
       code: 'if (a) { \nb();\n } else { \nc();\n }',
       output: 'if (a) { \nb();\n }\n else { \nc();\n }',
-      options: ['stroustrup', { allowSingleLine: true }],
-      errors: [{ messageId: 'sameLineClose' }],
+      options: [
+        'stroustrup',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'sameLineClose' },
+      ],
     },
     {
       code: 'if (foo)\n{ poop();\n} \nelse if (bar) {\nbaz();\n} else if (thing) {\nboom();\n}\nelse {\nqux();\n}',
       output: 'if (foo)\n{\n poop();\n} \nelse if (bar) \n{\nbaz();\n}\n else if (thing) \n{\nboom();\n}\nelse \n{\nqux();\n}',
-      options: ['allman', { allowSingleLine: true }],
+      options: [
+        'allman',
+        { allowSingleLine: true },
+      ],
       errors: [
         { messageId: 'blockSameLine' },
         { messageId: 'sameLineOpen' },
@@ -946,31 +1189,46 @@ run<RuleOptions, MessageIds>({
     {
       code: 'if (foo) // comment \n{\nbar();\n}',
       output: null,
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/7493
     {
       code: 'if (foo) {\n bar\n.baz }',
       output: 'if (foo) {\n bar\n.baz \n}',
-      errors: [{ messageId: 'singleLineClose' }],
+      errors: [
+        { messageId: 'singleLineClose' },
+      ],
     },
     {
       code: 'if (foo)\n{\n bar\n.baz }',
       output: 'if (foo)\n{\n bar\n.baz \n}',
       options: ['allman'],
-      errors: [{ messageId: 'singleLineClose' }],
+      errors: [
+        { messageId: 'singleLineClose' },
+      ],
     },
     {
       code: 'if (foo) { bar\n.baz }',
       output: 'if (foo) {\n bar\n.baz \n}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'blockSameLine' }, { messageId: 'singleLineClose' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'blockSameLine' },
+        { messageId: 'singleLineClose' },
+      ],
     },
     {
       code: 'if (foo) { bar\n.baz }',
       output: 'if (foo) \n{\n bar\n.baz \n}',
-      options: ['allman', { allowSingleLine: true }],
+      options: [
+        'allman',
+        { allowSingleLine: true },
+      ],
       errors: [
         { messageId: 'sameLineOpen' },
         { messageId: 'blockSameLine' },
@@ -980,46 +1238,65 @@ run<RuleOptions, MessageIds>({
     {
       code: 'switch (x) {\n case 1: foo() }',
       output: 'switch (x) {\n case 1: foo() \n}',
-      options: ['1tbs', { allowSingleLine: true }],
-      errors: [{ messageId: 'singleLineClose' }],
+      options: [
+        '1tbs',
+        { allowSingleLine: true },
+      ],
+      errors: [
+        { messageId: 'singleLineClose' },
+      ],
     },
     {
       code: 'class Foo\n{\n}',
       output: 'class Foo {\n}',
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: '(class\n{\n})',
       output: '(class {\n})',
-      errors: [{ messageId: 'nextLineOpen' }],
+      errors: [
+        { messageId: 'nextLineOpen' },
+      ],
     },
     {
       code: 'class Foo{\n}',
       output: 'class Foo\n{\n}',
       options: ['allman'],
-      errors: [{ messageId: 'sameLineOpen' }],
+      errors: [
+        { messageId: 'sameLineOpen' },
+      ],
     },
     {
       code: '(class {\n})',
       output: '(class \n{\n})',
       options: ['allman'],
-      errors: [{ messageId: 'sameLineOpen' }],
+      errors: [
+        { messageId: 'sameLineOpen' },
+      ],
     },
     {
       code: 'class Foo {\nbar() {\n}}',
       output: 'class Foo {\nbar() {\n}\n}',
-      errors: [{ messageId: 'singleLineClose' }],
+      errors: [
+        { messageId: 'singleLineClose' },
+      ],
     },
     {
       code: '(class Foo {\nbar() {\n}})',
       output: '(class Foo {\nbar() {\n}\n})',
-      errors: [{ messageId: 'singleLineClose' }],
+      errors: [
+        { messageId: 'singleLineClose' },
+      ],
     },
     {
       code: 'class\nFoo{}',
       output: 'class\nFoo\n{}',
       options: ['allman'],
-      errors: [{ messageId: 'sameLineOpen' }],
+      errors: [
+        { messageId: 'sameLineOpen' },
+      ],
     },
 
     // https://github.com/eslint/eslint/issues/7621

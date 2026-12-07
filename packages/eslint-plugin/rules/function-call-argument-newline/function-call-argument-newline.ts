@@ -22,6 +22,16 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce line breaks between arguments of a function call',
     },
     fixable: 'whitespace',
+    deprecated: {
+      message: 'This rule is deprecated and replaced by list-style.',
+      replacedBy: [
+        {
+          plugin: { name: '@stylistic' },
+          rule: { name: 'list-style' },
+        },
+      ],
+      deprecatedSince: '6.0.0',
+    },
     schema: [
       {
         type: 'string',
@@ -79,7 +89,9 @@ export default createRule<RuleOptions, MessageIds>({
               end: currentArgToken.loc.start,
             },
             messageId: checker.messageId,
-            fix: hasLineCommentBefore ? null : checker.createFix(currentArgToken, tokenBefore),
+            fix: hasLineCommentBefore
+              ? null
+              : checker.createFix(currentArgToken, tokenBefore),
           })
         }
       }

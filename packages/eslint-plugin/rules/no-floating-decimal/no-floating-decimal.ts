@@ -23,31 +23,35 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create(context) {
     const sourceCode = context.sourceCode
+    if (!sourceCode.text.includes('.'))
+      return {}
 
     return {
       Literal(node) {
-        if (typeof node.value === 'number') {
-          if (node.raw.startsWith('.')) {
-            context.report({
-              node,
-              messageId: 'leading',
-              fix(fixer) {
-                const tokenBefore = sourceCode.getTokenBefore(node)
-                const needsSpaceBefore = tokenBefore
-                  && tokenBefore.range[1] === node.range[0]
-                  && !canTokensBeAdjacent(tokenBefore, `0${node.raw}`)
+        if (typeof node.value !== 'number')
+          return
 
-                return fixer.insertTextBefore(node, needsSpaceBefore ? ' 0' : '0')
-              },
-            })
-          }
-          if (node.raw.indexOf('.') === node.raw.length - 1) {
-            context.report({
-              node,
-              messageId: 'trailing',
-              fix: fixer => fixer.insertTextAfter(node, '0'),
-            })
-          }
+        const raw = node.raw
+        if (raw.charCodeAt(0) === 46) {
+          context.report({
+            node,
+            messageId: 'leading',
+            fix(fixer) {
+              const tokenBefore = sourceCode.getTokenBefore(node)
+              const needsSpaceBefore = tokenBefore
+                && tokenBefore.range[1] === node.range[0]
+                && !canTokensBeAdjacent(tokenBefore, `0${raw}`)
+
+              return fixer.insertTextBefore(node, needsSpaceBefore ? ' 0' : '0')
+            },
+          })
+        }
+        if (raw.charCodeAt(raw.length - 1) === 46) {
+          context.report({
+            node,
+            messageId: 'trailing',
+            fix: fixer => fixer.insertTextAfter(node, '0'),
+          })
         }
       },
     }

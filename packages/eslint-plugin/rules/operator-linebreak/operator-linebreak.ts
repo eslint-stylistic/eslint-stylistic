@@ -7,6 +7,7 @@ import type { ASTNode, ReportFixFunction, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { AST_TOKEN_TYPES, createGlobalLinebreakMatcher, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex } from '#utils/token-index'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'operator-linebreak',
@@ -42,8 +43,7 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    // eslint-disable-next-line eslint-plugin/require-meta-default-options
-    defaultOptions: [],
+    defaultOptions: [null],
     messages: {
       operatorAtBeginning: '\'{{operator}}\' should be placed at the beginning of the line.',
       operatorAtEnd: '\'{{operator}}\' should be placed at the end of the line.',
@@ -52,11 +52,12 @@ export default createRule<RuleOptions, MessageIds>({
     },
   },
   create(context) {
-    // TODO: `usedDefaultGlobal` break the `defaultOptions`. Fix it in v6
     const usedDefaultGlobal = !context.options[0]
     const globalStyle = context.options[0] || 'after'
     const options = context.options[1] || {}
-    const styleOverrides = options.overrides ? Object.assign({}, options.overrides) : {}
+    const styleOverrides = options.overrides
+      ? Object.assign({}, options.overrides)
+      : {}
 
     if (usedDefaultGlobal && !styleOverrides['?'])
       styleOverrides['?'] = 'before'
@@ -65,6 +66,8 @@ export default createRule<RuleOptions, MessageIds>({
       styleOverrides[':'] = 'before'
 
     const sourceCode = context.sourceCode
+    const tokenIndex = getTokenIndex(sourceCode)
+    const allTokens = tokenIndex.tokens
 
     /**
      * Gets a fixer function to fix rule issues
@@ -82,8 +85,12 @@ export default createRule<RuleOptions, MessageIds>({
         const hasCommentAfter = tokenAfterIncludingComments !== tokenAfter
         const hasBlockCommentBefore = hasCommentBefore && tokenBeforeIncludingComments?.type === AST_TOKEN_TYPES.Block
         const hasBlockCommentAfter = hasCommentAfter && tokenAfterIncludingComments?.type === AST_TOKEN_TYPES.Block
-        const tokenBeforeForSwap = desiredStyle === 'after' && hasBlockCommentBefore ? tokenBeforeIncludingComments : tokenBefore
-        const tokenAfterForSwap = desiredStyle === 'before' && hasBlockCommentAfter ? tokenAfterIncludingComments : tokenAfter
+        const tokenBeforeForSwap = desiredStyle === 'after' && hasBlockCommentBefore
+          ? tokenBeforeIncludingComments
+          : tokenBefore
+        const tokenAfterForSwap = desiredStyle === 'before' && hasBlockCommentAfter
+          ? tokenAfterIncludingComments
+          : tokenAfter
         const textBefore = sourceCode.text.slice(tokenBeforeForSwap.range[1], operatorToken.range[0])
         const textAfter = sourceCode.text.slice(operatorToken.range[1], tokenAfterForSwap.range[0])
         const hasLinebreakBefore = !isTokenOnSameLine(tokenBefore, operatorToken)
@@ -111,8 +118,12 @@ export default createRule<RuleOptions, MessageIds>({
           const LINEBREAK_REGEX = createGlobalLinebreakMatcher()
 
           // Otherwise, if no linebreak is desired and no comments interfere, replace the linebreaks with empty strings.
-          newTextBefore = desiredStyle === 'before' || textBefore.trim() ? textBefore : textBefore.replace(LINEBREAK_REGEX, '')
-          newTextAfter = desiredStyle === 'after' || textAfter.trim() ? textAfter : textAfter.replace(LINEBREAK_REGEX, '')
+          newTextBefore = desiredStyle === 'before' || textBefore.trim()
+            ? textBefore
+            : textBefore.replace(LINEBREAK_REGEX, '')
+          newTextAfter = desiredStyle === 'after' || textAfter.trim()
+            ? textAfter
+            : textAfter.replace(LINEBREAK_REGEX, '')
 
           // If there was no change (due to interfering comments), don't output a fix.
           if (newTextBefore === textBefore && newTextAfter === textAfter)
@@ -136,26 +147,32 @@ export default createRule<RuleOptions, MessageIds>({
      * @private
      */
     function validateNode(node: ASTNode, rightSide: ASTNode, operator: string) {
-      /**
-       * Find the operator token by searching from the right side, because between the left side and the operator
-       * there could be additional tokens from type annotations. Search specifically for the token which
-       * value equals the operator, in order to skip possible opening parentheses before the right side node.
-       */
-      const operatorToken = sourceCode.getTokenBefore(rightSide, token => token.value === operator)!
-      const leftToken = sourceCode.getTokenBefore(operatorToken)!
-      const rightToken = sourceCode.getTokenAfter(operatorToken)!
-      const operatorStyleOverride = styleOverrides[operator]
-      const style = operatorStyleOverride || globalStyle
-      const fix = getFixer(operatorToken, style)
+      if (node.loc.start.line === node.loc.end.line && node.loc.end.line === rightSide.loc.end.line)
+        return
 
-      // if single line
-      if (isTokenOnSameLine(leftToken, operatorToken) && isTokenOnSameLine(operatorToken, rightToken)) {
-        // do nothing.
-      }
-      else if (
+      let opIdx = tokenIndex.lowerBound(rightSide.range[0]) - 1
+      while (opIdx >= 0 && allTokens[opIdx].value !== operator)
+        opIdx--
+
+      const operatorToken = allTokens[opIdx]
+      const leftToken = allTokens[opIdx - 1]
+      const rightToken = allTokens[opIdx + 1]
+
+      // Fast path: single-line operator placement
+      if (leftToken.loc.end.line === operatorToken.loc.start.line && operatorToken.loc.end.line === rightToken.loc.start.line)
+        return
+
+      const operatorStyleOverride = styleOverrides[operator]
+      let style = operatorStyleOverride || globalStyle
+      // Keep the type alias `=` next to its leading `|`/`&`, unless the
+      // operator is explicitly configured as `before` through `overrides`.
+      if (operatorStyleOverride !== 'before' && style !== 'ignore' && node.type === 'TSTypeAliasDeclaration' && (rightToken.value === '|' || rightToken.value === '&'))
+        style = 'after'
+
+      if (
         operatorStyleOverride !== 'ignore'
-        && !isTokenOnSameLine(leftToken, operatorToken)
-        && !isTokenOnSameLine(operatorToken, rightToken)
+        && leftToken.loc.end.line !== operatorToken.loc.start.line
+        && operatorToken.loc.end.line !== rightToken.loc.start.line
       ) {
         // lone operator
         context.report({
@@ -165,10 +182,10 @@ export default createRule<RuleOptions, MessageIds>({
           data: {
             operator,
           },
-          fix,
+          fix: getFixer(operatorToken, style),
         })
       }
-      else if (style === 'before' && isTokenOnSameLine(leftToken, operatorToken)) {
+      else if (style === 'before' && leftToken.loc.end.line === operatorToken.loc.start.line) {
         context.report({
           node,
           loc: operatorToken.loc,
@@ -176,10 +193,10 @@ export default createRule<RuleOptions, MessageIds>({
           data: {
             operator,
           },
-          fix,
+          fix: getFixer(operatorToken, style),
         })
       }
-      else if (style === 'after' && isTokenOnSameLine(operatorToken, rightToken)) {
+      else if (style === 'after' && operatorToken.loc.end.line === rightToken.loc.start.line) {
         context.report({
           node,
           loc: operatorToken.loc,
@@ -187,7 +204,7 @@ export default createRule<RuleOptions, MessageIds>({
           data: {
             operator,
           },
-          fix,
+          fix: getFixer(operatorToken, style),
         })
       }
       else if (style === 'none') {
@@ -198,7 +215,7 @@ export default createRule<RuleOptions, MessageIds>({
           data: {
             operator,
           },
-          fix,
+          fix: getFixer(operatorToken, style),
         })
       }
     }

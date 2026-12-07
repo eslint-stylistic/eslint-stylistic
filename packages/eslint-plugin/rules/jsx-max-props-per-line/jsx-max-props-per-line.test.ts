@@ -21,23 +21,33 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<App foo bar />',
-      options: [{ maximum: 2 }],
+      options: [
+        { maximum: 2 },
+      ],
     },
     {
       code: '<App foo bar />',
-      options: [{ when: 'multiline' }],
+      options: [
+        { when: 'multiline' },
+      ],
     },
     {
       code: '<App foo {...this.props} />',
-      options: [{ when: 'multiline' }],
+      options: [
+        { when: 'multiline' },
+      ],
     },
     {
       code: '<App foo bar baz />',
-      options: [{ maximum: 2, when: 'multiline' }],
+      options: [
+        { maximum: 2, when: 'multiline' },
+      ],
     },
     {
       code: '<App {...this.props} bar />',
-      options: [{ maximum: 2 }],
+      options: [
+        { maximum: 2 },
+      ],
     },
     {
       code: `
@@ -54,7 +64,9 @@ run<RuleOptions, MessageIds>({
           baz
         />
       `,
-      options: [{ maximum: 2 }],
+      options: [
+        { maximum: 2 },
+      ],
     },
     {
       code: `
@@ -63,7 +75,11 @@ run<RuleOptions, MessageIds>({
           baz
         />
       `,
-      options: [{ maximum: { multi: 2 } }],
+      options: [
+        {
+          maximum: { multi: 2 },
+        },
+      ],
     },
     {
       code: `
@@ -72,15 +88,27 @@ run<RuleOptions, MessageIds>({
           baz
         />
       `,
-      options: [{ maximum: { multi: 2, single: 1 } }],
+      options: [
+        {
+          maximum: { multi: 2, single: 1 },
+        },
+      ],
     },
     {
       code: '<App foo baz bar />',
-      options: [{ maximum: { multi: 2, single: 3 } }],
+      options: [
+        {
+          maximum: { multi: 2, single: 3 },
+        },
+      ],
     },
     {
       code: '<App {...this.props} bar />',
-      options: [{ maximum: { single: 2 } }],
+      options: [
+        {
+          maximum: { single: 2 },
+        },
+      ],
     },
     {
       code: `
@@ -89,11 +117,19 @@ run<RuleOptions, MessageIds>({
           baz bor
         />
       `,
-      options: [{ maximum: { multi: 2, single: 1 } }],
+      options: [
+        {
+          maximum: { multi: 2, single: 1 },
+        },
+      ],
     },
     {
       code: '<App foo baz bar />',
-      options: [{ maximum: { multi: 2 } }],
+      options: [
+        {
+          maximum: { multi: 2 },
+        },
+      ],
     },
     {
       code: `
@@ -102,7 +138,11 @@ run<RuleOptions, MessageIds>({
           baz bor
         />
       `,
-      options: [{ maximum: { single: 1 } }],
+      options: [
+        {
+          maximum: { single: 1 },
+        },
+      ],
     },
     {
       code: `
@@ -110,7 +150,11 @@ run<RuleOptions, MessageIds>({
           baz bor
         />
       `,
-      options: [{ maximum: { single: 2, multi: 2 } }],
+      options: [
+        {
+          maximum: { single: 2, multi: 2 },
+        },
+      ],
     },
     {
       code: `
@@ -118,7 +162,9 @@ run<RuleOptions, MessageIds>({
           baz bor
         />
       `,
-      options: [{ maximum: 2 }],
+      options: [
+        { maximum: 2 },
+      ],
     },
     {
       code: `
@@ -126,7 +172,9 @@ run<RuleOptions, MessageIds>({
           bar
         />
       `,
-      options: [{ maximum: 1, when: 'multiline' }],
+      options: [
+        { maximum: 1, when: 'multiline' },
+      ],
     },
   ),
 
@@ -155,7 +203,9 @@ baz />;
         <App foo bar
 baz />;
       `,
-      options: [{ maximum: 2 }],
+      options: [
+        { maximum: 2 },
+      ],
       errors: [
         {
           messageId: 'newLine',
@@ -283,7 +333,9 @@ bar />
         }}
 baz />
       `,
-      options: [{ maximum: 2 }],
+      options: [
+        { maximum: 2 },
+      ],
       errors: [
         {
           messageId: 'newLine',
@@ -364,7 +416,9 @@ bar />
 baz bor
         />
       `,
-      options: [{ maximum: 2 }],
+      options: [
+        { maximum: 2 },
+      ],
       errors: [
         {
           messageId: 'newLine',
@@ -381,7 +435,11 @@ baz bor
 bar
 baz />
       `,
-      options: [{ maximum: { single: 1, multi: 1 } }],
+      options: [
+        {
+          maximum: { single: 1, multi: 1 },
+        },
+      ],
       errors: [
         {
           messageId: 'newLine',
@@ -402,7 +460,11 @@ bar
 baz
         />
       `,
-      options: [{ maximum: { single: 1, multi: 1 } }],
+      options: [
+        {
+          maximum: { single: 1, multi: 1 },
+        },
+      ],
       errors: [
         {
           messageId: 'newLine',
@@ -422,7 +484,11 @@ baz
 baz
         />
       `,
-      options: [{ maximum: { single: 1, multi: 1 } }],
+      options: [
+        {
+          maximum: { single: 1, multi: 1 },
+        },
+      ],
       errors: [
         {
           messageId: 'newLine',
@@ -442,7 +508,11 @@ baz
 bor
         />
       `,
-      options: [{ maximum: { single: 1, multi: 2 } }],
+      options: [
+        {
+          maximum: { single: 1, multi: 2 },
+        },
+      ],
       errors: [
         {
           messageId: 'newLine',
@@ -458,7 +528,11 @@ bor
         <App foo bar baz
 bor />
       `,
-      options: [{ maximum: { single: 3, multi: 2 } }],
+      options: [
+        {
+          maximum: { single: 3, multi: 2 },
+        },
+      ],
       errors: [
         {
           messageId: 'newLine',
@@ -480,7 +554,11 @@ bor />
 baz bor
         />
       `,
-      options: [{ maximum: { multi: 2 } }],
+      options: [
+        {
+          maximum: { multi: 2 },
+        },
+      ],
       errors: [
         {
           messageId: 'newLine',
@@ -502,7 +580,11 @@ baz bor
 baz bor
         />
       `,
-      options: [{ maximum: { multi: 2, single: 1 } }],
+      options: [
+        {
+          maximum: { multi: 2, single: 1 },
+        },
+      ],
       errors: [
         {
           messageId: 'newLine',
@@ -530,7 +612,11 @@ items={items}
           ]}
         />
       `,
-      options: [{ maximum: { multi: 1, single: 1 } }],
+      options: [
+        {
+          maximum: { multi: 1, single: 1 },
+        },
+      ],
       errors: [
         {
           messageId: 'newLine',
@@ -560,7 +646,11 @@ items={items}
           ]}
         />
       `,
-      options: [{ maximum: { multi: 1, single: 1 } }],
+      options: [
+        {
+          maximum: { multi: 1, single: 1 },
+        },
+      ],
       errors: [
         {
           messageId: 'newLine',

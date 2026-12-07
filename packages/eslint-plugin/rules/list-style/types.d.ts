@@ -1,10 +1,11 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: bO-QF1vmjhbG-SOI1py-wrNSdizWYw_vlRpd_N-bzaA */
+/* @checksum: aPUyl_hHy9tKpYY0CXQItQCWKTMQnkS395GsyYTMsws */
 
 export type OverrideConfig = BaseConfig | 'off'
 
 export interface ListStyleSchema0 {
+  empty?: 'ignore' | 'always' | 'never'
   singleLine?: SingleLineConfig
   multiLine?: MultiLineConfig
   overrides?: {
@@ -45,15 +46,16 @@ export interface MultiLineConfig {
   minItems?: number
 }
 export interface BaseConfig {
+  empty?: 'ignore' | 'always' | 'never'
   singleLine?: SingleLineConfig
-  multiline?: MultiLineConfig
+  multiLine?: MultiLineConfig
 }
 
 export type ListStyleRuleOptions = [ListStyleSchema0?]
 
 export type RuleOptions = ListStyleRuleOptions
-export type MessageIds
-  = | 'shouldSpacing'
-    | 'shouldNotSpacing'
-    | 'shouldWrap'
-    | 'shouldNotWrap'
+export type MessageIds =
+  | 'shouldSpacing'
+  | 'shouldNotSpacing'
+  | 'shouldWrap'
+  | 'shouldNotWrap'

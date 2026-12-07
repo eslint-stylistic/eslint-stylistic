@@ -24,11 +24,17 @@ function minEcmaVersion(features: any, parserOptions: any) {
       ...Object.entries(minEcmaVersionForFeatures).flatMap((entry) => {
         const f = entry[0]
         const y = entry[1]
-        return features.has(f) ? y : []
+        return features.has(f)
+          ? y
+          : []
       }),
-    ].filter(Boolean).map(y => (y > 5 && y < 2015 ? y + 2009 : y)), // normalize editions to years
+    ].filter(Boolean).map(y => (y > 5 && y < 2015
+      ? y + 2009
+      : y)), // normalize editions to years
   )
-  return Number.isFinite(result) ? result : undefined
+  return Number.isFinite(result)
+    ? result
+    : undefined
 }
 
 export const BABEL_ESLINT = await import('@babel/eslint-parser').then(m => m.default)
@@ -55,7 +61,10 @@ export function babelParserOptions<RuleOptions = any>(test: Partial<InvalidTestC
       plugins: [
         '@babel/plugin-syntax-do-expressions',
         '@babel/plugin-syntax-function-bind',
-        ['@babel/plugin-syntax-decorators', { legacy: true }],
+        [
+          '@babel/plugin-syntax-decorators',
+          { legacy: true },
+        ],
       ],
       parserOpts: {
         allowSuperOutsideMethod: false,
@@ -94,9 +103,15 @@ function applyAllParsers<RuleOptions = any, MessageIds extends string = string>(
       const extras = [
         `features: [${Array.from(features).join(',')}]`,
         `parser: ${parser}`,
-        testObject.parserOptions ? `parserOptions: ${JSON.stringify(testObject.parserOptions)}` : '',
-        testObject.options ? `options: ${JSON.stringify(testObject.options)}` : '',
-        testObject.settings ? `settings: ${JSON.stringify(testObject.settings)}` : '',
+        testObject.parserOptions
+          ? `parserOptions: ${JSON.stringify(testObject.parserOptions)}`
+          : '',
+        testObject.options
+          ? `options: ${JSON.stringify(testObject.options)}`
+          : '',
+        testObject.settings
+          ? `settings: ${JSON.stringify(testObject.settings)}`
+          : '',
       ]
 
       const extraComment = `\n// ${extras.join(', ')}`
@@ -157,28 +172,34 @@ function applyAllParsers<RuleOptions = any, MessageIds extends string = string>(
     const tsNew = !skipTS && !features.has('no-ts-new')
 
     return [].concat(
-      skipBase ? [] : addComment(
-        Object.assign({}, test, typeof es === 'number' && {
-          languageOptions: {
-            parserOptions: Object.assign({}, test.parserOptions, {
-              ecmaVersion: es,
+      skipBase
+        ? []
+        : addComment(
+            Object.assign({}, test, typeof es === 'number' && {
+              languageOptions: {
+                parserOptions: Object.assign({}, test.parserOptions, {
+                  ecmaVersion: es,
+                }),
+              },
             }),
-          },
-        }),
-        'default',
-      ),
-      skipNewBabel ? [] : addComment(Object.assign({}, test, {
-        languageOptions: {
-          parser: BABEL_ESLINT,
-          parserOptions: babelParserOptions(test, features),
-        },
-      }), '@babel/eslint-parser'),
-      tsNew ? addComment(Object.assign({}, test, {
-        languageOptions: {
-          parser: TYPESCRIPT_ESLINT,
-          parserOptions: tsParserOptions(test, features),
-        },
-      }), '@typescript-eslint/parser') : [],
+            'default',
+          ),
+      skipNewBabel
+        ? []
+        : addComment(Object.assign({}, test, {
+            languageOptions: {
+              parser: BABEL_ESLINT,
+              parserOptions: babelParserOptions(test, features),
+            },
+          }), '@babel/eslint-parser'),
+      tsNew
+        ? addComment(Object.assign({}, test, {
+            languageOptions: {
+              parser: TYPESCRIPT_ESLINT,
+              parserOptions: tsParserOptions(test, features),
+            },
+          }), '@typescript-eslint/parser')
+        : [],
     )
   })
 

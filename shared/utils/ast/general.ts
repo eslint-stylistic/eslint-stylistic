@@ -1,15 +1,29 @@
-import type { ASTNode, SourceCode, Token, Tree } from '#types'
 import type { AST_NODE_TYPES } from '@typescript-eslint/types'
-import { isClosingParenToken, isColonToken, isCommentToken, isFunction, isOpeningParenToken, isTokenOnSameLine, LINEBREAK_MATCHER } from '@typescript-eslint/utils/ast-utils'
+import type * as espreeModule from 'espree'
+import type { ASTNode, SourceCode, Token, Tree } from '#types'
+import { createRequire } from 'node:module'
 import { visitorKeys } from '@typescript-eslint/visitor-keys'
-import { latestEcmaVersion, tokenize } from 'espree'
+import { getTokenIndex } from '../token-index'
+import { isClosingParenToken, isColonToken, isFunction, isOpeningParenToken, isTokenOnSameLine, LINEBREAK_MATCHER } from './predicates'
 
-export const COMMENTS_IGNORE_PATTERN = /^\s*(?:eslint|jshint\s+|jslint\s+|istanbul\s+|globals?\s+|exported\s+|jscs|\/\s*<(?:reference|amd-))/u
+let _espree: typeof espreeModule | undefined
+export function getEspree(): typeof espreeModule {
+  if (!_espree) {
+    const req = createRequire(import.meta.url)
+    _espree = req('espree') as typeof espreeModule
+  }
+  return _espree
+}
 
 export const LINEBREAKS = /* @__PURE__ */ new Set(['\r\n', '\r', '\n', '\u2028', '\u2029'])
 
 // A set of node types that can contain a list of statements
-export const STATEMENT_LIST_PARENTS = /* @__PURE__ */ new Set(['Program', 'BlockStatement', 'StaticBlock', 'SwitchCase'])
+export const STATEMENT_LIST_PARENTS = /* @__PURE__ */ new Set([
+  'Program',
+  'BlockStatement',
+  'StaticBlock',
+  'SwitchCase',
+])
 
 export const DECIMAL_INTEGER_PATTERN = /^(?:0|0[0-7]*[89]\d*|[1-9](?:_?\d)*)$/u
 
@@ -21,7 +35,25 @@ export const OCTAL_OR_NON_OCTAL_DECIMAL_ESCAPE_PATTERN = /^(?:[^\\]|\\.)*\\(?:[1
  * @see https://github.com/estree/estree/blob/master/es2016.md#assignmentoperator
  * @see https://github.com/estree/estree/blob/master/es2021.md#assignmentoperator
  */
-export const ASSIGNMENT_OPERATOR = ['=', '+=', '-=', '*=', '/=', '%=', '<<=', '>>=', '>>>=', '|=', '^=', '&=', '**=', '||=', '&&=', '??=']
+export const ASSIGNMENT_OPERATOR = [
+  '=',
+  '+=',
+  '-=',
+  '*=',
+  '/=',
+  '%=',
+  '<<=',
+  '>>=',
+  '>>>=',
+  '|=',
+  '^=',
+  '&=',
+  '**=',
+  '||=',
+  '&&=',
+  '??=',
+]
+export const ASSIGNMENT_OPERATOR_SET = /* @__PURE__ */ new Set(ASSIGNMENT_OPERATOR)
 
 /**
  * A shared list of ES3 keywords.
@@ -89,6 +121,8 @@ export const ES3_KEYWORDS = [
   'with',
 ]
 
+export const ES3_KEYWORDS_SET = /* @__PURE__ */ new Set(ES3_KEYWORDS)
+
 /**
  * A shared list of keywords.
  * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#keywords
@@ -124,8 +158,6 @@ export function createGlobalLinebreakMatcher() {
   return new RegExp(LINEBREAK_MATCHER.source, 'gu')
 }
 
-const anyFunctionPattern = /^(?:Function(?:Declaration|Expression)|ArrowFunctionExpression)$/u
-
 /**
  * Finds a function node from ancestors of a node.
  * @param node A start node to find.
@@ -133,7 +165,8 @@ const anyFunctionPattern = /^(?:Function(?:Declaration|Expression)|ArrowFunction
  */
 export function getUpperFunction(node: ASTNode) {
   for (let currentNode: ASTNode | undefined = node; currentNode; currentNode = currentNode.parent) {
-    if (anyFunctionPattern.test(currentNode.type))
+    const t = currentNode.type
+    if (t === 'FunctionDeclaration' || t === 'FunctionExpression' || t === 'ArrowFunctionExpression')
       return currentNode
   }
   return null
@@ -262,7 +295,9 @@ export function getStaticPropertyName(node: ASTNode) {
  * @returns The `ChainExpression#expression` value if the node is a `ChainExpression` node. Otherwise, the node.
  */
 export function skipChainExpression(node: ASTNode) {
-  return node && node.type === 'ChainExpression' ? node.expression : node
+  return node && node.type === 'ChainExpression'
+    ? node.expression
+    : node
 }
 
 /**
@@ -273,12 +308,12 @@ export function skipChainExpression(node: ASTNode) {
  * @private
  */
 export function isParenthesised(sourceCode: SourceCode, node: ASTNode) {
-  const previousToken = sourceCode.getTokenBefore(node)
-  const nextToken = sourceCode.getTokenAfter(node)
-
-  return !!previousToken && !!nextToken
-    && isOpeningParenToken(previousToken) && previousToken.range[1] <= node.range![0]
-    && isClosingParenToken(nextToken) && nextToken.range[0] >= node.range![1]
+  const tokenIndex = getTokenIndex(sourceCode)
+  const previousToken = tokenIndex.getTokenBefore(node)
+  if (!previousToken || !isOpeningParenToken(previousToken) || previousToken.range[1] > node.range![0])
+    return false
+  const nextToken = tokenIndex.getTokenAfter(node)
+  return !!nextToken && isClosingParenToken(nextToken) && nextToken.range[0] >= node.range![1]
 }
 
 /**
@@ -514,6 +549,9 @@ export function getPrecedence(node: ASTNode) {
       return 6
     case 'TSIntersectionType':
       return 8
+    case 'TSInferType':
+      // The constraint of `infer U extends C` takes in a union or intersection that follows it, like the return type of `TSFunctionType`
+      return node.typeParameter.constraint ? 1 : 16
     case 'TSTypeOperator':
       switch (node.operator) {
         case 'keyof':
@@ -674,15 +712,16 @@ export function isNumericLiteral(node: ASTNode): node is Tree.NumberLiteral | Tr
  * next to each other, behavior is undefined (although it should return `true` in most cases).
  */
 export function canTokensBeAdjacent(leftValue: Token | string, rightValue: Token | string) {
-  const espreeOptions = {
-    comment: true,
-    ecmaVersion: latestEcmaVersion,
-    range: true,
-  }
-
+  let espreeOptions: espreeModule.Options | undefined
   let leftToken
 
   if (typeof leftValue === 'string') {
+    const { latestEcmaVersion, tokenize } = getEspree()
+    espreeOptions = {
+      comment: true,
+      ecmaVersion: latestEcmaVersion,
+      range: true,
+    }
     let tokens
 
     try {
@@ -712,6 +751,12 @@ export function canTokensBeAdjacent(leftValue: Token | string, rightValue: Token
   let rightToken
 
   if (typeof rightValue === 'string') {
+    const { latestEcmaVersion, tokenize } = getEspree()
+    espreeOptions ??= {
+      comment: true,
+      ecmaVersion: latestEcmaVersion,
+      range: true,
+    }
     let tokens
 
     try {
@@ -789,7 +834,9 @@ export const WHITE_SPACES_PATTERN = /^\s*$/u
  * @param value
  */
 export function isWhiteSpaces(value: string): boolean {
-  return typeof value === 'string' ? WHITE_SPACES_PATTERN.test(value) : false
+  return typeof value === 'string'
+    ? WHITE_SPACES_PATTERN.test(value)
+    : false
 }
 
 /**
@@ -858,14 +905,7 @@ export function isSingleLine(node: ASTNode | Token) {
  * @returns The comments exist between the given 2 tokens.
  */
 export function getCommentsBetween(sourceCode: SourceCode, left: ASTNode | Token, right: ASTNode | Token) {
-  return sourceCode.getTokensBetween(
-    left,
-    right,
-    {
-      includeComments: true,
-      filter: isCommentToken,
-    },
-  )
+  return getTokenIndex(sourceCode).getCommentsBetween(left, right)
 }
 
 export function isJSDocComment(token: ASTNode | Token): token is Tree.BlockComment {

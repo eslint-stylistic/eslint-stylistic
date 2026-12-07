@@ -1,7 +1,7 @@
 import type { BinarySourceCode } from '@eslint/core'
 import type { MessageIds, RuleOptions } from './types'
-import { run } from '#test'
 import { VisitNodeStep } from '@eslint/plugin-kit'
+import { run } from '#test'
 import rule from './eol-last'
 
 run<RuleOptions, MessageIds>({
@@ -29,7 +29,9 @@ run<RuleOptions, MessageIds>({
             },
             createSourceCode(file, ast): BinarySourceCode {
               const encoder = new TextEncoder()
-              const body = typeof file.body === 'string' ? encoder.encode(file.body) : file.body
+              const body = typeof file.body === 'string'
+                ? encoder.encode(file.body)
+                : file.body
               return {
                 ast,
                 body,

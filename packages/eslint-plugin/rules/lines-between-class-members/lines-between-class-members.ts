@@ -16,9 +16,15 @@ interface NodeTestObject {
  * @private
  */
 const ClassMemberTypes: Record<string, NodeTestObject> = {
-  '*': { test: () => true },
-  'field': { test: node => node.type === 'PropertyDefinition' },
-  'method': { test: node => node.type === 'MethodDefinition' },
+  '*': {
+    test: () => true,
+  },
+  'field': {
+    test: node => node.type === 'PropertyDefinition',
+  },
+  'method': {
+    test: node => node.type === 'MethodDefinition',
+  },
 }
 
 export default createRule<RuleOptions, MessageIds>({
@@ -40,9 +46,18 @@ export default createRule<RuleOptions, MessageIds>({
                 items: {
                   type: 'object',
                   properties: {
-                    blankLine: { type: 'string', enum: ['always', 'never'] },
-                    prev: { type: 'string', enum: ['method', 'field', '*'] },
-                    next: { type: 'string', enum: ['method', 'field', '*'] },
+                    blankLine: {
+                      type: 'string',
+                      enum: ['always', 'never'],
+                    },
+                    prev: {
+                      type: 'string',
+                      enum: ['method', 'field', '*'],
+                    },
+                    next: {
+                      type: 'string',
+                      enum: ['method', 'field', '*'],
+                    },
                   },
                   additionalProperties: false,
                   required: ['blankLine', 'prev', 'next'],
@@ -85,7 +100,11 @@ export default createRule<RuleOptions, MessageIds>({
     },
   },
   create(context, [firstOption, secondOption]) {
-    const configureList = typeof firstOption === 'object' ? firstOption.enforce : [{ blankLine: firstOption, prev: '*', next: '*' }]
+    const configureList = typeof firstOption === 'object'
+      ? firstOption.enforce
+      : [
+          { blankLine: firstOption, prev: '*', next: '*' },
+        ]
     const { exceptAfterSingleLine } = secondOption!
     const exceptAfterOverload
       = secondOption?.exceptAfterOverload && (

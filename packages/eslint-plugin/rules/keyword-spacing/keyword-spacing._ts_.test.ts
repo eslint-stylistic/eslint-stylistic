@@ -21,17 +21,25 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'const foo = {} as {};',
-      options: [override('as', BOTH)],
+      options: [
+        override('as', BOTH),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
       code: 'const foo = {}as{};',
-      options: [override('as', NEITHER)],
+      options: [
+        override('as', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     {
       code: 'const foo = {} as {};',
-      options: [{ overrides: { as: {} } }],
+      options: [
+        {
+          overrides: { as: {} },
+        },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
     'const foo = {} satisfies {}',
@@ -41,15 +49,21 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'const foo = {} satisfies {};',
-      options: [override('satisfies', BOTH)],
+      options: [
+        override('satisfies', BOTH),
+      ],
     },
     {
       code: 'const foo = {}satisfies{};',
-      options: [override('satisfies', NEITHER)],
+      options: [
+        override('satisfies', NEITHER),
+      ],
     },
     {
       code: 'const foo = {} satisfies {};',
-      options: [override('satisfies', BOTH)],
+      options: [
+        override('satisfies', BOTH),
+      ],
     },
     {
       code: 'const a = 1 as any',
@@ -208,7 +222,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: `export * from 'package.json'with{ type: 'json' }`,
-      options: [override('with', NEITHER)],
+      options: [
+        override('with', NEITHER),
+      ],
     },
     {
       code: 'class A { delete() {} }',
@@ -358,7 +374,11 @@ run<RuleOptions, MessageIds>({
     {
       code: 'const foo = {} as{};',
       output: 'const foo = {} as {};',
-      options: [{ overrides: { as: {} } }],
+      options: [
+        {
+          overrides: { as: {} },
+        },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: expectedAfter('as'),
     },
@@ -387,7 +407,11 @@ run<RuleOptions, MessageIds>({
     {
       code: 'const foo = {} satisfies{};',
       output: 'const foo = {} satisfies {};',
-      options: [{ overrides: { satisfies: {} } }],
+      options: [
+        {
+          overrides: { satisfies: {} },
+        },
+      ],
       errors: expectedAfter('satisfies'),
     },
     {
@@ -399,28 +423,36 @@ run<RuleOptions, MessageIds>({
     {
       code: 'import type{ foo } from "foo";',
       output: 'import type { foo } from "foo";',
-      options: [{ after: true, before: true }],
+      options: [
+        { after: true, before: true },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: expectedAfter('type'),
     },
     {
       code: 'import type { foo } from"foo";',
       output: 'import type{ foo } from"foo";',
-      options: [{ after: false, before: true }],
+      options: [
+        { after: false, before: true },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: unexpectedAfter('type'),
     },
     {
       code: 'import type* as foo from "foo";',
       output: 'import type * as foo from "foo";',
-      options: [{ after: true, before: true }],
+      options: [
+        { after: true, before: true },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: expectedAfter('type'),
     },
     {
       code: 'import type * as foo from"foo";',
       output: 'import type* as foo from"foo";',
-      options: [{ after: false, before: true }],
+      options: [
+        { after: false, before: true },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: unexpectedAfter('type'),
     },
@@ -450,35 +482,49 @@ run<RuleOptions, MessageIds>({
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: [
-        { messageId: 'unexpectedAfter', data: { value: 'type' } },
-        { messageId: 'unexpectedAfter', data: { value: 'from' } },
+        {
+          messageId: 'unexpectedAfter',
+          data: { value: 'type' },
+        },
+        {
+          messageId: 'unexpectedAfter',
+          data: { value: 'from' },
+        },
       ],
     },
     {
       code: 'export type{ foo } from "foo";',
       output: 'export type { foo } from "foo";',
-      options: [{ after: true, before: true }],
+      options: [
+        { after: true, before: true },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: expectedAfter('type'),
     },
     {
       code: 'export type { foo } from"foo";',
       output: 'export type{ foo } from"foo";',
-      options: [{ after: false, before: true }],
+      options: [
+        { after: false, before: true },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: unexpectedAfter('type'),
     },
     {
       code: 'export type* as foo from "foo";',
       output: 'export type * as foo from "foo";',
-      options: [{ after: true, before: true }],
+      options: [
+        { after: true, before: true },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: expectedAfter('type'),
     },
     {
       code: 'export type * as foo from"foo";',
       output: 'export type* as foo from"foo";',
-      options: [{ after: false, before: true }],
+      options: [
+        { after: false, before: true },
+      ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: unexpectedAfter('type'),
     },
@@ -508,8 +554,14 @@ run<RuleOptions, MessageIds>({
       ],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: [
-        { messageId: 'unexpectedAfter', data: { value: 'type' } },
-        { messageId: 'unexpectedAfter', data: { value: 'from' } },
+        {
+          messageId: 'unexpectedAfter',
+          data: { value: 'type' },
+        },
+        {
+          messageId: 'unexpectedAfter',
+          data: { value: 'from' },
+        },
       ],
     },
     {
@@ -517,9 +569,18 @@ run<RuleOptions, MessageIds>({
       output: 'import type{}from"foo";',
       options: [NEITHER],
       errors: [
-        { messageId: 'unexpectedAfter', data: { value: 'type' } },
-        { messageId: 'unexpectedBefore', data: { value: 'from' } },
-        { messageId: 'unexpectedAfter', data: { value: 'from' } },
+        {
+          messageId: 'unexpectedAfter',
+          data: { value: 'type' },
+        },
+        {
+          messageId: 'unexpectedBefore',
+          data: { value: 'from' },
+        },
+        {
+          messageId: 'unexpectedAfter',
+          data: { value: 'from' },
+        },
       ],
     },
     {
@@ -527,9 +588,18 @@ run<RuleOptions, MessageIds>({
       output: 'export type{}from"foo";',
       options: [NEITHER],
       errors: [
-        { messageId: 'unexpectedAfter', data: { value: 'type' } },
-        { messageId: 'unexpectedBefore', data: { value: 'from' } },
-        { messageId: 'unexpectedAfter', data: { value: 'from' } },
+        {
+          messageId: 'unexpectedAfter',
+          data: { value: 'type' },
+        },
+        {
+          messageId: 'unexpectedBefore',
+          data: { value: 'from' },
+        },
+        {
+          messageId: 'unexpectedAfter',
+          data: { value: 'from' },
+        },
       ],
     },
     // ----------------------------------------------------------------------
@@ -540,8 +610,14 @@ run<RuleOptions, MessageIds>({
       output: `import pkgJson from'package.json'with{ type: 'json' }`,
       options: [NEITHER],
       errors: [
-        { messageId: 'unexpectedBefore', data: { value: 'with' } },
-        { messageId: 'unexpectedAfter', data: { value: 'with' } },
+        {
+          messageId: 'unexpectedBefore',
+          data: { value: 'with' },
+        },
+        {
+          messageId: 'unexpectedAfter',
+          data: { value: 'with' },
+        },
       ],
     },
     {
@@ -549,17 +625,31 @@ run<RuleOptions, MessageIds>({
       output: `export { name } from 'package.json' with { type: 'json' }`,
       options: [BOTH],
       errors: [
-        { messageId: 'expectedBefore', data: { value: 'with' } },
-        { messageId: 'expectedAfter', data: { value: 'with' } },
+        {
+          messageId: 'expectedBefore',
+          data: { value: 'with' },
+        },
+        {
+          messageId: 'expectedAfter',
+          data: { value: 'with' },
+        },
       ],
     },
     {
       code: `export*from'package.json'with{ type: 'json' }`,
       output: `export*from'package.json' with { type: 'json' }`,
-      options: [override('with', BOTH)],
+      options: [
+        override('with', BOTH),
+      ],
       errors: [
-        { messageId: 'expectedBefore', data: { value: 'with' } },
-        { messageId: 'expectedAfter', data: { value: 'with' } },
+        {
+          messageId: 'expectedBefore',
+          data: { value: 'with' },
+        },
+        {
+          messageId: 'expectedAfter',
+          data: { value: 'with' },
+        },
       ],
     },
 
@@ -581,13 +671,17 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}using a = b',
       output: '{} using a = b',
-      options: [override('using', BOTH)],
+      options: [
+        override('using', BOTH),
+      ],
       errors: expectedBefore('using'),
     },
     {
       code: '{} using a = b',
       output: '{}using a = b',
-      options: [override('using', NEITHER)],
+      options: [
+        override('using', NEITHER),
+      ],
       errors: unexpectedBefore('using'),
     },
     {
@@ -606,14 +700,18 @@ run<RuleOptions, MessageIds>({
     {
       code: '{}await using a = b',
       output: '{} await using a = b',
-      options: [override('await', BOTH)],
+      options: [
+        override('await', BOTH),
+      ],
       parserOptions: { ecmaVersion: 2026 },
       errors: expectedBefore('await'),
     },
     {
       code: '{} await using a = b',
       output: '{}await using a = b',
-      options: [override('await', NEITHER)],
+      options: [
+        override('await', NEITHER),
+      ],
       parserOptions: { ecmaVersion: 2026 },
       errors: unexpectedBefore('await'),
     },

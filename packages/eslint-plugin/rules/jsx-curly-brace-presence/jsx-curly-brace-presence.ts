@@ -37,7 +37,9 @@ export default createRule<RuleOptions, MessageIds>({
         ],
       },
     ],
-    defaultOptions: [{ props: 'never', children: 'never', propElementValues: 'ignore' }],
+    defaultOptions: [
+      { props: 'never', children: 'never', propElementValues: 'ignore' },
+    ],
     messages: {
       unnecessaryCurly: 'Curly braces are unnecessary here.',
       missingCurly: 'Need to wrap this literal in a JSX expression.',
@@ -52,11 +54,11 @@ export default createRule<RuleOptions, MessageIds>({
       propElementValues,
     } = typeof options === 'string'
       ? {
-        props: options,
-        children: options,
-        // TODO: set `always` by default in v6
-        propElementValues: 'ignore',
-      } satisfies RuleOptions[0]
+          props: options,
+          children: options,
+          // TODO: set `always` by default in v6
+          propElementValues: 'ignore',
+        } satisfies RuleOptions[0]
       : options!
 
     function containsLineTerminators(rawStringValue: string) {
@@ -106,7 +108,9 @@ export default createRule<RuleOptions, MessageIds>({
     function containsWhitespaceExpression(child: Tree.JSXExpressionContainer) {
       if (child.type === 'JSXExpressionContainer') {
         const value = (child.expression as Tree.StringLiteral).value
-        return value ? isWhiteSpaces(value) : false
+        return value
+          ? isWhiteSpaces(value)
+          : false
       }
       return false
     }
@@ -118,7 +122,9 @@ export default createRule<RuleOptions, MessageIds>({
     function wrapNonHTMLEntities(text: string) {
       const HTML_ENTITY = '<HTML_ENTITY>'
       const withCurlyBraces = text.split(HTML_ENTITY_REGEX()).map(word => (
-        word === '' ? '' : `{${JSON.stringify(word)}}`
+        word === ''
+          ? ''
+          : `{${JSON.stringify(word)}}`
       )).join(HTML_ENTITY)
 
       const htmlEntities = text.match(HTML_ENTITY_REGEX())!
@@ -177,7 +183,8 @@ export default createRule<RuleOptions, MessageIds>({
             }
             else {
               textToReplace = expression.type === 'TemplateLiteral'
-                ? expression.quasis[0].value.cooked! : expression.value
+                ? expression.quasis[0].value.cooked!
+                : expression.value
             }
           }
 
@@ -295,7 +302,10 @@ export default createRule<RuleOptions, MessageIds>({
       if (!children)
         return false
 
-      const childrenExcludingWhitespaceLiteral = children.filter(child => !isWhiteSpaceLiteral(child))
+      const childrenExcludingWhitespaceLiteral = children.filter(child => (
+        !isWhiteSpaceLiteral(child)
+        && !(child.type === 'JSXText' && isLineBreak(child.value))
+      ))
       const adjSiblings = getAdjacentSiblings(node, childrenExcludingWhitespaceLiteral)
 
       return adjSiblings.some(x => x.type && x.type === 'JSXExpressionContainer')
@@ -368,10 +378,28 @@ export default createRule<RuleOptions, MessageIds>({
       return areRuleConditionsSatisfied(parent, 'always')
     }
 
+    function checkJSXChildren(node: Tree.JSXElement | Tree.JSXFragment) {
+      const nodeChildren = node.children
+      for (let i = 0; i < nodeChildren.length; i++) {
+        const child = nodeChildren[i]
+        if ((child.type === 'JSXText' || (child as any).type === 'Literal') && shouldCheckForMissingCurly(child as any))
+          reportMissingCurly(child as any)
+      }
+    }
+
     return {
-      'JSXAttribute > JSXExpressionContainer > JSXElement': function (node: Tree.JSXElement) {
-        if (propElementValues === 'never')
-          reportUnnecessaryCurly(node.parent as Tree.JSXExpressionContainer)
+      JSXAttribute(node) {
+        const val = node.value
+        if (!val)
+          return
+
+        if (val.type === 'JSXExpressionContainer' && val.expression.type === 'JSXElement') {
+          if (propElementValues === 'never')
+            reportUnnecessaryCurly(val)
+        }
+        else if ((val.type === 'JSXElement' || val.type === 'Literal') && shouldCheckForMissingCurly(val as any)) {
+          reportMissingCurly(val as any)
+        }
       },
 
       JSXExpressionContainer(node) {
@@ -379,10 +407,8 @@ export default createRule<RuleOptions, MessageIds>({
           lintUnnecessaryCurly(node)
       },
 
-      'JSXAttribute > JSXElement, Literal, JSXText': function (node: Tree.Literal | Tree.JSXText | Tree.JSXElement) {
-        if (shouldCheckForMissingCurly(node))
-          reportMissingCurly(node)
-      },
+      JSXElement: checkJSXChildren,
+      JSXFragment: checkJSXChildren,
     }
   },
 })

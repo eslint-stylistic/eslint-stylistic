@@ -400,45 +400,83 @@ run<RuleOptions, MessageIds>({
     `type Foo<T extends { type: string } = never> = T`,
     {
       code: 'var foo: string|number = 123;',
-      options: [{
-        ignoreTypes: true,
-      }],
+      options: [
+        {
+          ignoreTypes: true,
+        },
+      ],
     },
     {
       code: 'var foo: string&number = 123;',
-      options: [{
-        ignoreTypes: true,
-      }],
+      options: [
+        {
+          ignoreTypes: true,
+        },
+      ],
     },
     {
       code: 'function foo(): string|number {}',
-      options: [{
-        ignoreTypes: true,
-      }],
+      options: [
+        {
+          ignoreTypes: true,
+        },
+      ],
     },
     {
       code: 'function foo(): string&number {}',
-      options: [{
-        ignoreTypes: true,
-      }],
+      options: [
+        {
+          ignoreTypes: true,
+        },
+      ],
+    },
+    {
+      code: 'type Test = string|number;',
+      options: [
+        {
+          ignoreOperators: ['|'],
+          ignoreTypes: false,
+        },
+      ],
+    },
+    {
+      code: 'type Test = string&number;',
+      options: [
+        {
+          ignoreOperators: ['&'],
+          ignoreTypes: false,
+        },
+      ],
+    },
+    {
+      code: 'type Test<T> = T extends boolean?true:false',
+      options: [
+        {
+          ignoreOperators: ['?', ':'],
+        },
+      ],
     },
     {
       code: `
         interface IFoo {
           id: string&number;
         }`,
-      options: [{
-        ignoreTypes: true,
-      }],
+      options: [
+        {
+          ignoreTypes: true,
+        },
+      ],
     },
     {
       code: `
         interface IFoo {
           id: string & number;
         }`,
-      options: [{
-        ignoreTypes: true,
-      }],
+      options: [
+        {
+          ignoreTypes: true,
+        },
+      ],
     },
   ],
   invalid: [
@@ -2028,7 +2066,9 @@ run<RuleOptions, MessageIds>({
           accessor optional? = false;
         }
       `,
-      errors: [{ messageId: 'missingSpace', column: 29, line: 3 }],
+      errors: [
+        { messageId: 'missingSpace', column: 29, line: 3 },
+      ],
     },
     {
       code: `
@@ -2456,6 +2496,19 @@ run<RuleOptions, MessageIds>({
       errors: [
         { messageId: 'missingSpace', line: 1, column: 36 },
         { messageId: 'missingSpace', line: 1, column: 43 },
+      ],
+    },
+    {
+      code: `type Test = string|number&boolean;`,
+      output: `type Test = string|number & boolean;`,
+      options: [
+        {
+          ignoreOperators: ['|'],
+          ignoreTypes: false,
+        },
+      ],
+      errors: [
+        { messageId: 'missingSpace', line: 1, column: 26 },
       ],
     },
   ],

@@ -25,7 +25,9 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{ component: true, html: true }],
+    defaultOptions: [
+      { component: true, html: true },
+    ],
     messages: {
       notSelfClosing: 'Empty components are self-closing',
     },

@@ -8,6 +8,9 @@ import type { MessageIds, RuleOptions } from './types'
 import { isCommentToken } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
+const SPACES_WITH_TABS_RE = /[ \t]{2}/
+const SPACES_ONLY_RE = / {2}/
+
 export default createRule<RuleOptions, MessageIds>({
   name: 'no-multi-spaces',
   meta: {
@@ -39,10 +42,12 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{
-      ignoreEOLComments: false,
-      includeTabs: true,
-    }],
+    defaultOptions: [
+      {
+        ignoreEOLComments: false,
+        includeTabs: true,
+      },
+    ],
     messages: {
       multipleSpaces: 'Multiple spaces found before \'{{displayValue}}\'.',
     },
@@ -55,61 +60,61 @@ export default createRule<RuleOptions, MessageIds>({
     } = options!
 
     const sourceCode = context.sourceCode
-    const hasExceptions = exceptions && Object.keys(exceptions).some(key => exceptions[key])
+    const hasExceptions = !!exceptions && Object.keys(exceptions).some(key => exceptions[key])
+    const spacesRe = includeTabs ? SPACES_WITH_TABS_RE : SPACES_ONLY_RE
 
-    const spacesRe = includeTabs ? /[ \t]{2}/ : / {2}/
-
-    /**
-     * Formats value of given comment token for error message by truncating its length.
-     * @param token comment token
-     * @returns formatted value
-     * @private
-     */
     function formatReportedCommentValue(token: Token): string {
       const valueLines = token.value.split('\n')
       const value = valueLines[0]
       const formattedValue = `${value.slice(0, 12)}...`
 
-      return valueLines.length === 1 && value.length <= 12 ? value : formattedValue
+      return valueLines.length === 1 && value.length <= 12
+        ? value
+        : formattedValue
     }
 
     return {
       Program() {
-        sourceCode.tokensAndComments.forEach((leftToken, leftIndex, tokensAndComments) => {
-          if (leftIndex === tokensAndComments.length - 1)
-            return
+        const tokensAndComments = sourceCode.tokensAndComments
+        const lastIdx = tokensAndComments.length - 1
+        const text = sourceCode.text
 
+        for (let leftIndex = 0; leftIndex < lastIdx; leftIndex++) {
+          const leftToken = tokensAndComments[leftIndex]
           const rightToken = tokensAndComments[leftIndex + 1]
 
-          // Ignore tokens that don't have 2 spaces between them or are on different lines
+          // Fast path: 99%+ of adjacent tokens are separated by 0 or 1 char or are on different lines
           if (
-            !spacesRe.test(sourceCode.text.slice(leftToken.range[1], rightToken.range[0]))
+            rightToken.range[0] - leftToken.range[1] < 2
             || leftToken.loc.end.line < rightToken.loc.start.line
           ) {
-            return
+            continue
           }
+
+          if (!spacesRe.test(text.slice(leftToken.range[1], rightToken.range[0])))
+            continue
 
           // Ignore comments that are the last token on their line if `ignoreEOLComments` is active.
           if (
             ignoreEOLComments
             && isCommentToken(rightToken)
             && (
-              leftIndex === tokensAndComments.length - 2
+              leftIndex === lastIdx - 1
               || rightToken.loc.end.line < tokensAndComments[leftIndex + 2].loc.start.line
             )
           ) {
-            return
+            continue
           }
 
           // Ignore tokens that are in a node in the "exceptions" object
           if (hasExceptions) {
             const parentNode = sourceCode.getNodeByRangeIndex(rightToken.range[0] - 1)
 
-            if (parentNode && exceptions[parentNode.type])
-              return
+            if (parentNode && exceptions![parentNode.type])
+              continue
           }
 
-          let displayValue
+          let displayValue: string
 
           if (rightToken.type === 'Block')
             displayValue = `/*${formatReportedCommentValue(rightToken)}*/`
@@ -125,7 +130,7 @@ export default createRule<RuleOptions, MessageIds>({
             data: { displayValue },
             fix: fixer => fixer.replaceTextRange([leftToken.range[1], rightToken.range[0]], ' '),
           })
-        })
+        }
       },
     }
   },

@@ -5,8 +5,21 @@
 
 import type { ASTNode } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { isNotSemicolonToken } from '#utils/ast'
+import { isClosingBraceToken, isNotSemicolonToken, isSemicolonToken } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex } from '#utils/token-index'
+
+const SINGLE_CHILD_ALLOWED_SET = new Set([
+  'DoWhileStatement',
+  'ForStatement',
+  'ForInStatement',
+  'ForOfStatement',
+  'IfStatement',
+  'LabeledStatement',
+  'WhileStatement',
+  'ExportDefaultDeclaration',
+  'ExportNamedDeclaration',
+])
 
 const listeningNodes = [
   'BreakStatement',
@@ -41,6 +54,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce a maximum number of statements allowed per line',
     },
+    fixable: 'whitespace',
     schema: [
       {
         type: 'object',
@@ -60,7 +74,9 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{ max: 1 }],
+    defaultOptions: [
+      { max: 1 },
+    ],
     messages: {
       exceed: 'This line has {{numberOfStatementsOnThisLine}} {{statements}}. Maximum allowed is {{maxStatementsPerLine}}.',
     },
@@ -72,38 +88,48 @@ export default createRule<RuleOptions, MessageIds>({
     } = options!
 
     const sourceCode = context.sourceCode
+    const tokenIndex = getTokenIndex(sourceCode)
 
     let lastStatementLine = 0
     let numberOfStatementsOnThisLine = 0
     let firstExtraStatement: ASTNode | null = null
-
-    const SINGLE_CHILD_ALLOWED = /^(?:(?:DoWhile|For|ForIn|ForOf|If|Labeled|While)Statement|Export(?:Default|Named)Declaration)$/u
 
     /**
      * Reports with the first extra statement, and clears it.
      */
     function reportFirstExtraStatementAndClear() {
       if (firstExtraStatement) {
+        const node = firstExtraStatement
+        const prevToken = sourceCode.getTokenBefore(node)!
+
+        /**
+         * Only split right after a previous statement (`;` or `}`), and not inside a block
+         * that starts on the same line (e.g. `if (a) { b; c; }`, `case a: b; break;`).
+         */
+        const canFix = (isSemicolonToken(prevToken) || isClosingBraceToken(prevToken))
+          && (node.parent!.type === 'Program' || node.parent!.loc.start.line < node.loc.start.line)
+
         context.report({
-          node: firstExtraStatement,
+          node,
           messageId: 'exceed',
           data: {
             numberOfStatementsOnThisLine,
             maxStatementsPerLine,
-            statements: numberOfStatementsOnThisLine === 1 ? 'statement' : 'statements',
+            statements: numberOfStatementsOnThisLine === 1
+              ? 'statement'
+              : 'statements',
           },
+          fix: canFix
+            ? (fixer) => {
+                const nextToken = sourceCode.getTokenAfter(prevToken, { includeComments: true })!
+                const indent = sourceCode.lines[node.loc.start.line - 1].match(/^\s*/u)![0]
+
+                return fixer.replaceTextRange([prevToken.range[1], nextToken.range[0]], `\n${indent}`)
+              }
+            : null,
         })
       }
       firstExtraStatement = null
-    }
-
-    /**
-     * Gets the actual last token of a given node.
-     * @param node A node to get. This is a node except EmptyStatement.
-     * @returns The actual last token.
-     */
-    function getActualLastToken(node: ASTNode) {
-      return sourceCode.getLastToken(node, isNotSemicolonToken)
     }
 
     /**
@@ -120,7 +146,7 @@ export default createRule<RuleOptions, MessageIds>({
        * But `if (a) foo(); else foo();` should be counted as 2.
        */
       if (node.parent
-        && SINGLE_CHILD_ALLOWED.test(node.parent.type)
+        && SINGLE_CHILD_ALLOWED_SET.has(node.parent.type)
         && (!('alternate' in node.parent) || node.parent.alternate !== node)) {
         return
       }
@@ -145,7 +171,9 @@ export default createRule<RuleOptions, MessageIds>({
      * @param node A node to check.
      */
     function leaveStatement(node: ASTNode) {
-      const line = getActualLastToken(node)!.loc.end.line
+      const line = node.loc.start.line === node.loc.end.line
+        ? node.loc.end.line
+        : tokenIndex.getLastTokenMatching(node, isNotSemicolonToken)!.loc.end.line
 
       // Update state.
       if (line !== lastStatementLine) {

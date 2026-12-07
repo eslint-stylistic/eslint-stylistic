@@ -33,7 +33,7 @@ export const packages: Readonly<PackageInfo[]> = Object.freeze([
           "docs": {
             "description": "Enforce consistent spacing inside array brackets",
             "experimental": false,
-            "recommended": true
+            "recommended": false
           }
         }
       },
@@ -680,15 +680,15 @@ export const packages: Readonly<PackageInfo[]> = Object.freeze([
       },
       {
         "name": "list-style",
-        "ruleId": "@stylistic/exp-list-style",
+        "ruleId": "@stylistic/list-style",
         "entry": "packages/eslint-plugin/rules/list-style/list-style.ts",
         "docsEntry": "packages/eslint-plugin/rules/list-style/README.md",
         "meta": {
           "fixable": "whitespace",
           "docs": {
             "description": "Enforce consistent spacing and line break styles inside brackets.",
-            "experimental": true,
-            "recommended": false
+            "experimental": false,
+            "recommended": true
           }
         }
       },
@@ -711,6 +711,7 @@ export const packages: Readonly<PackageInfo[]> = Object.freeze([
         "entry": "packages/eslint-plugin/rules/max-statements-per-line/max-statements-per-line.ts",
         "docsEntry": "packages/eslint-plugin/rules/max-statements-per-line/README.md",
         "meta": {
+          "fixable": "whitespace",
           "docs": {
             "description": "Enforce a maximum number of statements allowed per line",
             "experimental": false,
@@ -977,7 +978,7 @@ export const packages: Readonly<PackageInfo[]> = Object.freeze([
           "docs": {
             "description": "Enforce consistent spacing inside braces",
             "experimental": false,
-            "recommended": true
+            "recommended": false
           }
         }
       },

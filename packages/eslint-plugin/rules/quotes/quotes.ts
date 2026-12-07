@@ -1,4 +1,4 @@
-import type { ASTNode, Tree } from '#types'
+import type { ASTNode, RuleListener, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import {
   AST_NODE_TYPES,
@@ -287,54 +287,53 @@ export default createRule<RuleOptions, MessageIds>({
       return false
     }
 
-    return {
-      Literal(node) {
-        if (ignoreStringLiterals)
-          return
+    const quoteCharCode = settings.quote.charCodeAt(0)
 
+    const listeners: RuleListener = {}
+
+    if (!ignoreStringLiterals) {
+      listeners.Literal = (node) => {
         const val = node.value
-        const rawVal = node.raw
-
-        if (settings && typeof val === 'string') {
-          let isValid = (quoteOption === 'backtick' && isAllowedAsNonBacktick(node))
-            || isJSXLiteral(node)
-            || isSurroundedBy(rawVal, settings.quote)
-
-          if (!isValid && avoidEscape)
-            isValid = isSurroundedBy(rawVal, settings.alternateQuote) && rawVal.includes(settings.quote)
-
-          if (!isValid) {
-            context.report({
-              node,
-              messageId: 'wrongQuotes',
-              data: {
-                description: settings.description,
-              },
-              fix(fixer) {
-                if (quoteOption === 'backtick' && hasOctalOrNonOctalDecimalEscapeSequence(rawVal)) {
-                  /**
-                   * An octal or non-octal decimal escape sequence in a template literal would
-                   * produce syntax error, even in non-strict mode.
-                   */
-                  return null
-                }
-
-                return fixer.replaceText(node, settings.convert(node.raw))
-              },
-            })
-          }
-        }
-      },
-
-      TemplateLiteral(node) {
-        // Don't throw an error if backticks are expected or a template literal feature is in use.
-        if (
-          allowTemplateLiteralsAlways
-          || quoteOption === 'backtick'
-          || isUsingFeatureOfTemplateLiteral(node)
-        ) {
+        if (typeof val !== 'string')
           return
+
+        const rawVal = node.raw
+        if (rawVal.length >= 2 && rawVal.charCodeAt(0) === quoteCharCode && rawVal.charCodeAt(rawVal.length - 1) === quoteCharCode)
+          return
+
+        let isValid = (quoteOption === 'backtick' && isAllowedAsNonBacktick(node))
+          || isJSXLiteral(node)
+
+        if (!isValid && avoidEscape)
+          isValid = isSurroundedBy(rawVal, settings.alternateQuote) && rawVal.includes(settings.quote)
+
+        if (!isValid) {
+          context.report({
+            node,
+            messageId: 'wrongQuotes',
+            data: {
+              description: settings.description,
+            },
+            fix(fixer) {
+              if (quoteOption === 'backtick' && hasOctalOrNonOctalDecimalEscapeSequence(rawVal)) {
+                /**
+                 * An octal or non-octal decimal escape sequence in a template literal would
+                 * produce syntax error, even in non-strict mode.
+                 */
+                return null
+              }
+
+              return fixer.replaceText(node, settings.convert(node.raw))
+            },
+          })
         }
+      }
+    }
+
+    if (!allowTemplateLiteralsAlways && quoteOption !== 'backtick' && sourceCode.text.includes('`')) {
+      listeners.TemplateLiteral = (node) => {
+        if (isUsingFeatureOfTemplateLiteral(node))
+          return
 
         if (allowTemplateLiteralsToAvoidEscape && avoidEscape && sourceCode.getText(node).includes(settings.quote))
           return
@@ -356,7 +355,9 @@ export default createRule<RuleOptions, MessageIds>({
             return fixer.replaceText(node, settings.convert(sourceCode.getText(node)))
           },
         })
-      },
+      }
     }
+
+    return listeners
   },
 })

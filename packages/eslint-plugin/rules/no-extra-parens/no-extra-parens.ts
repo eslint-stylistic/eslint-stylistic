@@ -78,7 +78,15 @@ export default createRule<RuleOptions, MessageIds>({
                 ternaryOperandBinaryExpressions: { type: 'boolean' },
                 nestedBinaryExpressions: { type: 'boolean' },
                 returnAssign: { type: 'boolean' },
-                ignoreJSX: { type: 'string', enum: ['none', 'all', 'single-line', 'multi-line'] },
+                ignoreJSX: {
+                  type: 'string',
+                  enum: [
+                    'none',
+                    'all',
+                    'single-line',
+                    'multi-line',
+                  ],
+                },
                 /** @deprecated */
                 enforceForArrowConditionals: { type: 'boolean' },
                 enforceForSequenceExpressions: { type: 'boolean' },
@@ -123,6 +131,8 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create(context, [nodes, options]) {
     const sourceCode = context.sourceCode
+    if (!sourceCode.text.includes('('))
+      return {}
 
     const tokensToIgnore = new WeakSet()
     const ALL_NODES = nodes !== 'functions'
@@ -305,7 +315,16 @@ export default createRule<RuleOptions, MessageIds>({
      * @private
      */
     function ruleApplies(node: ASTNode) {
-      if (node.type === 'JSXElement' || node.type === 'JSXFragment') {
+      if (!ALL_NODES) {
+        const t = node.type
+        return t === 'FunctionExpression'
+          || t === 'ArrowFunctionExpression'
+          || t === 'TSAsExpression'
+          || t === 'TSSatisfiesExpression'
+          || t === 'TSTypeAssertion'
+      }
+
+      if (IGNORE_JSX && (node.type === 'JSXElement' || node.type === 'JSXFragment')) {
         switch (IGNORE_JSX) {
           // Exclude this JSX element from linting
           case 'all':
@@ -327,19 +346,13 @@ export default createRule<RuleOptions, MessageIds>({
         }
       }
 
-      if (node.type === 'SequenceExpression' && IGNORE_SEQUENCE_EXPRESSIONS)
+      if (IGNORE_SEQUENCE_EXPRESSIONS && node.type === 'SequenceExpression')
         return false
 
-      if (isImmediateFunctionPrototypeMethodCall(node) && IGNORE_FUNCTION_PROTOTYPE_METHODS)
+      if (IGNORE_FUNCTION_PROTOTYPE_METHODS && isImmediateFunctionPrototypeMethodCall(node))
         return false
 
-      if (node.type === 'FunctionExpression' || node.type === 'ArrowFunctionExpression')
-        return true
-
-      if (isTypeAssertion(node))
-        return true
-
-      return ALL_NODES
+      return true
     }
 
     /**
@@ -712,8 +725,12 @@ export default createRule<RuleOptions, MessageIds>({
           fix: isFixable(node)
             ? (fixer) => {
                 return [
-                  fixer.replaceText(leftParenToken, requiresLeadingSpace(node) ? ' ' : ''),
-                  fixer.replaceText(rightParenToken, requiresTrailingSpace(node) ? ' ' : ''),
+                  fixer.replaceText(leftParenToken, requiresLeadingSpace(node)
+                    ? ' '
+                    : ''),
+                  fixer.replaceText(rightParenToken, requiresTrailingSpace(node)
+                    ? ' '
+                    : ''),
                 ]
               }
             : null,
@@ -855,10 +872,16 @@ export default createRule<RuleOptions, MessageIds>({
      * @param node The ExpressionStatement.expression or ExportDefaultDeclaration.declaration node
      */
     function checkExpressionOrExportStatement(node: Tree.ExportDefaultDeclaration | Tree.ExpressionStatement | Tree.DefaultExportDeclarations) {
-      const firstToken = isParenthesised(node) ? sourceCode.getTokenBefore(node)! : sourceCode.getFirstToken(node)!
+      const firstToken = isParenthesised(node)
+        ? sourceCode.getTokenBefore(node)!
+        : sourceCode.getFirstToken(node)!
       const secondToken = sourceCode.getTokenAfter(firstToken, isNotOpeningParenToken)!
-      const thirdToken = secondToken ? sourceCode.getTokenAfter(secondToken) : null
-      const tokenAfterClosingParens = secondToken ? sourceCode.getTokenAfter(secondToken, isNotClosingParenToken) : null
+      const thirdToken = secondToken
+        ? sourceCode.getTokenAfter(secondToken)
+        : null
+      const tokenAfterClosingParens = secondToken
+        ? sourceCode.getTokenAfter(secondToken, isNotClosingParenToken)
+        : null
 
       if (
         isOpeningParenToken(firstToken)
@@ -896,6 +919,19 @@ export default createRule<RuleOptions, MessageIds>({
         report(node.value)
     }
 
+    function checkSpread(node: Tree.SpreadElement | Tree.JSXSpreadAttribute) {
+      if (isTypeAssertion(node.argument))
+        return
+
+      if (ALLOW_NODES_IN_SPREAD && ALLOW_NODES_IN_SPREAD.has(node.argument.type))
+        return
+
+      if (!hasExcessParensWithPrecedence(node.argument, PRECEDENCE_OF_ASSIGNMENT_EXPR))
+        return
+
+      report(node.argument)
+    }
+
     function checkTSBinaryType(node: Tree.TSUnionType | Tree.TSIntersectionType) {
       node.types.forEach((type) => {
         const shouldReport = IGNORE_NESTED_BINARY && isNodeOfTypes([AST_NODE_TYPES.TSUnionType, AST_NODE_TYPES.TSIntersectionType])(type)
@@ -922,6 +958,12 @@ export default createRule<RuleOptions, MessageIds>({
         })
       },
       ArrowFunctionExpression(node) {
+        const firstBodyToken = sourceCode.getFirstToken(node.body, isNotOpeningParenToken)!
+        const tokenBeforeFirst = sourceCode.getTokenBefore(firstBodyToken)!
+
+        if (isOpeningParenToken(tokenBeforeFirst) && isOpeningBraceToken(firstBodyToken))
+          tokensToIgnore.add(firstBodyToken)
+
         if (isTypeAssertion(node.body))
           return
 
@@ -937,12 +979,6 @@ export default createRule<RuleOptions, MessageIds>({
 
         if (node.body.type === 'BlockStatement')
           return
-
-        const firstBodyToken = sourceCode.getFirstToken(node.body, isNotOpeningParenToken)!
-        const tokenBeforeFirst = sourceCode.getTokenBefore(firstBodyToken)!
-
-        if (isOpeningParenToken(tokenBeforeFirst) && isOpeningBraceToken(firstBodyToken))
-          tokensToIgnore.add(firstBodyToken)
 
         if (hasExcessParensWithPrecedence(node.body, PRECEDENCE_OF_ASSIGNMENT_EXPR))
           report(node.body)
@@ -1173,6 +1209,7 @@ export default createRule<RuleOptions, MessageIds>({
           report(source)
         }
       },
+      'JSXSpreadAttribute': checkSpread,
       'LogicalExpression': checkBinaryLogical,
       MemberExpression(node) {
         const isObjectTypeAssertion = isTypeAssertion(node.object)
@@ -1296,18 +1333,7 @@ export default createRule<RuleOptions, MessageIds>({
             report(expression)
         })
       },
-      SpreadElement(node) {
-        if (isTypeAssertion(node.argument))
-          return
-
-        if (ALLOW_NODES_IN_SPREAD && ALLOW_NODES_IN_SPREAD.has(node.argument.type))
-          return
-
-        if (!hasExcessParensWithPrecedence(node.argument, PRECEDENCE_OF_ASSIGNMENT_EXPR))
-          return
-
-        report(node.argument)
-      },
+      'SpreadElement': checkSpread,
       SwitchCase(node) {
         if (node.test && !isTypeAssertion(node.test) && hasExcessParens(node.test))
           report(node.test)
@@ -1386,6 +1412,34 @@ export default createRule<RuleOptions, MessageIds>({
         if (hasExcessParensWithPrecedence(node.elementType, precedence(node)))
           report(node.elementType)
       },
+      TSIndexedAccessType(node) {
+        if (hasExcessParensWithPrecedence(node.objectType, precedence(node)))
+          report(node.objectType)
+
+        if (hasExcessParens(node.indexType))
+          report(node.indexType)
+      },
+      // The check type and extends type are not checked, as a nested conditional type needs its parens there.
+      TSConditionalType(node) {
+        if (hasExcessParens(node.trueType))
+          report(node.trueType)
+
+        if (hasExcessParens(node.falseType))
+          report(node.falseType)
+      },
+      TSTypeParameter(node) {
+        if (node.constraint && hasExcessParens(node.constraint))
+          report(node.constraint)
+
+        if (node.default && hasExcessParens(node.default))
+          report(node.default)
+      },
+      TSTypeParameterInstantiation(node) {
+        node.params.forEach((param) => {
+          if (hasExcessParens(param))
+            report(param)
+        })
+      },
       'TSIntersectionType': checkTSBinaryType,
       'TSUnionType': checkTSBinaryType,
       TSTypeAnnotation(node) {
@@ -1407,21 +1461,31 @@ export default createRule<RuleOptions, MessageIds>({
       },
     }
 
+    if (!sourceCode.text.includes('for')) {
+      delete baseListeners.ForStatement
+      delete baseListeners['ForStatement > *.init:exit']
+    }
+
+    if (!options?.ignoredNodes?.length)
+      return baseListeners
+
     const listeners: Record<string, (node: ASTNode) => void> = {}
     const ignoreNodes = new Set<ASTNode>()
-    const listenerCallQueue: {
-      node: ASTNode
-      listener: RuleFunction<ASTNode>
-    }[] = []
+    const queuedListeners: RuleFunction<ASTNode>[] = []
+    const queuedNodes: ASTNode[] = []
 
     for (const key in baseListeners) {
-      listeners[key] = node => listenerCallQueue.push({ node, listener: baseListeners[key]! as RuleFunction<ASTNode> })
+      const fn = baseListeners[key]! as RuleFunction<ASTNode>
+      listeners[key] = (node) => {
+        queuedNodes.push(node)
+        queuedListeners.push(fn)
+      }
     }
 
     return {
       ...listeners,
 
-      ...options?.ignoredNodes?.reduce(
+      ...options.ignoredNodes.reduce(
         (listener, selector) =>
           Object.assign(listener, {
             [selector]: (node: ASTNode) => ignoreNodes.add(node),
@@ -1430,14 +1494,11 @@ export default createRule<RuleOptions, MessageIds>({
       ),
 
       'Program:exit': function () {
-        for (let i = 0; i < listenerCallQueue.length; i++) {
-          const {
-            node,
-            listener,
-          } = listenerCallQueue[i]
-
-          if (!ignoreNodes.has(node))
-            listener(node)
+        const hasIgnored = ignoreNodes.size > 0
+        for (let i = 0, len = queuedNodes.length; i < len; i++) {
+          const node = queuedNodes[i]
+          if (!hasIgnored || !ignoreNodes.has(node))
+            queuedListeners[i](node)
         }
       },
     }

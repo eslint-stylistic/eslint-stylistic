@@ -273,15 +273,30 @@ export default createRule<RuleOptions, MessageIds>({
           },
           beforeSelfClosing: {
             type: 'string',
-            enum: ['always', 'proportional-always', 'never', 'allow'],
+            enum: [
+              'always',
+              'proportional-always',
+              'never',
+              'allow',
+            ],
           },
           afterOpening: {
             type: 'string',
-            enum: ['always', 'allow-multiline', 'never', 'allow'],
+            enum: [
+              'always',
+              'allow-multiline',
+              'never',
+              'allow',
+            ],
           },
           beforeClosing: {
             type: 'string',
-            enum: ['always', 'proportional-always', 'never', 'allow'],
+            enum: [
+              'always',
+              'proportional-always',
+              'never',
+              'allow',
+            ],
           },
         },
         additionalProperties: false,

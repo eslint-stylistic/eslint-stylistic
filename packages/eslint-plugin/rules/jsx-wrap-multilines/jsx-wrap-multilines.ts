@@ -14,45 +14,95 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Disallow missing parentheses around multiline JSX',
     },
     fixable: 'code',
-    schema: [{
-      type: 'object',
-      // true/false are for backwards compatibility
-      properties: {
-        declaration: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
+    schema: [
+      {
+        type: 'object',
+        // true/false are for backwards compatibility
+        properties: {
+          declaration: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          assignment: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          return: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          arrow: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          condition: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          logical: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          prop: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
+          propertyValue: {
+            type: ['string', 'boolean'],
+            enum: [
+              true,
+              false,
+              'ignore',
+              'parens',
+              'parens-new-line',
+            ],
+          },
         },
-        assignment: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        return: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        arrow: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        condition: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        logical: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        prop: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
-        propertyValue: {
-          type: ['string', 'boolean'],
-          enum: [true, false, 'ignore', 'parens', 'parens-new-line'],
-        },
+        additionalProperties: false,
       },
-      additionalProperties: false,
-    }],
+    ],
     defaultOptions: [
       {
         declaration: 'parens',
@@ -141,9 +191,13 @@ export default createRule<RuleOptions, MessageIds>({
               fix: fixer => fixer.replaceTextRange(
                 [
                   tokenBefore.range[0],
-                  tokenAfter && (tokenAfter.value === ';' || tokenAfter.value === '}') ? tokenAfter.range[0] : node.range[1],
+                  tokenAfter && (tokenAfter.value === ';' || tokenAfter.value === '}')
+                    ? tokenAfter.range[0]
+                    : node.range[1],
                 ],
-                `${trimTokenBeforeNewline(tokenBefore)}(\n${indentBefore}${textBefore}${textBefore.length > 0 ? `\n${indentBefore}` : ''}${sourceCode.getText(node)}\n${indentAfter})`,
+                `${trimTokenBeforeNewline(tokenBefore)}(\n${indentBefore}${textBefore}${textBefore.length > 0
+                  ? `\n${indentBefore}`
+                  : ''}${sourceCode.getText(node)}\n${indentAfter})`,
               ),
             })
           }
@@ -179,76 +233,79 @@ export default createRule<RuleOptions, MessageIds>({
       }
     }
 
+    function checkJSXNode(node: ASTNode) {
+      const parent = node.parent
+      if (!parent)
+        return
+
+      switch (parent.type) {
+        case 'VariableDeclarator':
+          if (parent.init === node && isEnabled('declaration'))
+            check(node, 'declaration')
+          break
+
+        case 'AssignmentExpression':
+          if (parent.right === node && isEnabled('assignment'))
+            check(node, 'assignment')
+          break
+
+        case 'ReturnStatement':
+          if (parent.argument === node && isEnabled('return'))
+            check(node, 'return')
+          break
+
+        case 'ArrowFunctionExpression':
+          if (parent.body === node && isEnabled('arrow'))
+            check(node, 'arrow')
+          break
+
+        case 'ConditionalExpression':
+          if (parent.consequent === node || parent.alternate === node) {
+            if (isEnabled('condition')) {
+              check(node, 'condition')
+            }
+            else {
+              const grandParent = parent.parent
+              if (grandParent?.type === 'VariableDeclarator' && grandParent.init === parent && isEnabled('declaration'))
+                check(node, 'declaration')
+              else if (grandParent?.type === 'AssignmentExpression' && grandParent.right === parent && isEnabled('assignment'))
+                check(node, 'assignment')
+            }
+          }
+          break
+
+        case 'LogicalExpression':
+          if (parent.right === node && isEnabled('logical'))
+            check(node, 'logical')
+          break
+
+        case 'JSXExpressionContainer':
+          if (
+            parent.expression === node
+            && parent.parent?.type === 'JSXAttribute'
+            && parent.parent.value === parent
+            && isEnabled('prop')
+          ) {
+            check(node, 'prop')
+          }
+          break
+
+        case 'Property':
+          if (
+            node.type === 'JSXElement'
+            && parent.value === node
+            && parent.parent?.type === 'ObjectExpression'
+            && isEnabled('propertyValue')
+          ) {
+            check(node, 'propertyValue')
+          }
+          break
+      }
+    }
+
     return {
-      VariableDeclarator(node) {
-        const type = 'declaration'
-        if (!isEnabled(type))
-          return
-
-        if (!isEnabled('condition') && node.init?.type === 'ConditionalExpression') {
-          check(node.init.consequent, type)
-          check(node.init.alternate, type)
-          return
-        }
-        check(node.init, type)
-      },
-
-      AssignmentExpression(node) {
-        const type = 'assignment'
-        if (!isEnabled(type))
-          return
-
-        if (!isEnabled('condition') && node.right.type === 'ConditionalExpression') {
-          check(node.right.consequent, type)
-          check(node.right.alternate, type)
-          return
-        }
-        check(node.right, type)
-      },
-
-      ReturnStatement(node) {
-        const type = 'return'
-        if (isEnabled(type))
-          check(node.argument, type)
-      },
-
-      'ArrowFunctionExpression:exit': (node) => {
-        const arrowBody = node.body
-        const type = 'arrow'
-
-        if (isEnabled(type) && arrowBody.type !== 'BlockStatement')
-          check(arrowBody, type)
-      },
-
-      ConditionalExpression(node) {
-        const type = 'condition'
-        if (isEnabled(type)) {
-          check(node.consequent, type)
-          check(node.alternate, type)
-        }
-      },
-
-      LogicalExpression(node) {
-        const type = 'logical'
-        if (isEnabled(type))
-          check(node.right, type)
-      },
-
-      JSXAttribute(node) {
-        const type = 'prop'
-        if (isEnabled(type) && node.value?.type === 'JSXExpressionContainer')
-          check(node.value.expression, type)
-      },
-
-      ObjectExpression(node) {
-        const type = 'propertyValue'
-        if (isEnabled(type)) {
-          node.properties.forEach((property) => {
-            if (property.type === 'Property' && property.value.type === 'JSXElement')
-              check(property.value, type)
-          })
-        }
-      },
+      JSXElement: checkJSXNode,
+      JSXFragment: checkJSXNode,
     }
   },
 })
