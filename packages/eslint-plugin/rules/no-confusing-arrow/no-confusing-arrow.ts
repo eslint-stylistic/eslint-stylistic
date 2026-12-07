@@ -26,22 +26,26 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Disallow arrow functions where they could be confused with comparisons',
     },
     fixable: 'code',
-    schema: [{
-      type: 'object',
-      properties: {
-        allowParens: {
-          type: 'boolean',
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          allowParens: {
+            type: 'boolean',
+          },
+          onlyOneSimpleParam: {
+            type: 'boolean',
+          },
         },
-        onlyOneSimpleParam: {
-          type: 'boolean',
-        },
+        additionalProperties: false,
       },
-      additionalProperties: false,
-    }],
-    defaultOptions: [{
-      allowParens: true,
-      onlyOneSimpleParam: false,
-    }],
+    ],
+    defaultOptions: [
+      {
+        allowParens: true,
+        onlyOneSimpleParam: false,
+      },
+    ],
     messages: {
       confusing: 'Arrow function used ambiguously with a conditional expression.',
     },
@@ -69,7 +73,9 @@ export default createRule<RuleOptions, MessageIds>({
           messageId: 'confusing',
           fix(fixer) {
             // if `allowParens` is not set to true don't bother wrapping in parens
-            return allowParens ? fixer.replaceText(node.body, `(${sourceCode.getText(node.body)})`) : null
+            return allowParens
+              ? fixer.replaceText(node.body, `(${sourceCode.getText(node.body)})`)
+              : null
           },
         })
       }

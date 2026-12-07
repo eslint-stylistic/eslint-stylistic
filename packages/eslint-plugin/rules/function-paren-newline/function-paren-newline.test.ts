@@ -471,7 +471,9 @@ run<RuleOptions, MessageIds>({
     // minItems option
     {
       code: 'function baz(foo, bar) {}',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
     },
     {
       code: $`
@@ -479,7 +481,9 @@ run<RuleOptions, MessageIds>({
             foo, bar, qux
         ) {}
       `,
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
     },
     {
       code: $`
@@ -487,15 +491,21 @@ run<RuleOptions, MessageIds>({
             foo, bar, qux
         );
       `,
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
     },
     {
       code: 'baz(foo, bar);',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
     },
     {
       code: 'async (foo, bar) => {};',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       parserOptions: { ecmaVersion: 2017 },
     },
     {
@@ -506,31 +516,43 @@ run<RuleOptions, MessageIds>({
             baz
         ) => {};
       `,
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       parserOptions: { ecmaVersion: 2017 },
     },
     {
       code: 'async foo => {};',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       parserOptions: { ecmaVersion: 2017 },
     },
     {
       code: 'import(source)',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       parserOptions: { ecmaVersion: 2020 },
     },
     {
       code: 'import(\n  source\n)',
-      options: [{ minItems: 1 }],
+      options: [
+        { minItems: 1 },
+      ],
       parserOptions: { ecmaVersion: 2020 },
     },
     {
       code: 'import(source, options)',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
     },
     {
       code: 'import(\n  source, options\n)',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
     },
 
     // consistent option
@@ -1426,7 +1448,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'function baz(foo, bar, qux) {}',
       output: 'function baz(\nfoo, bar, qux\n) {}',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
     },
     {
@@ -1438,13 +1462,17 @@ run<RuleOptions, MessageIds>({
       output: $`
         function baz(foo, bar) {}
       `,
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
     },
     {
       code: 'baz(foo, bar, qux);',
       output: 'baz(\nfoo, bar, qux\n);',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
     },
     {
@@ -1458,7 +1486,9 @@ run<RuleOptions, MessageIds>({
         baz(foo,
             bar);
       `,
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
     },
     {
@@ -1472,7 +1502,9 @@ run<RuleOptions, MessageIds>({
         async (foo,
             bar) => {};
       `,
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       parserOptions: { ecmaVersion: 2017 },
       errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
     },
@@ -1486,7 +1518,9 @@ run<RuleOptions, MessageIds>({
         async (foo,
             bar) => {};
       `,
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       parserOptions: { ecmaVersion: 2017 },
       errors: [LEFT_UNEXPECTED_ERROR],
     },
@@ -1499,34 +1533,44 @@ run<RuleOptions, MessageIds>({
         foo, bar, baz
         ) => {};
       `,
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       parserOptions: { ecmaVersion: 2017 },
       errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
     },
     {
       code: 'import(\n  source\n)',
       output: 'import(source)',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       parserOptions: { ecmaVersion: 2020 },
       errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
     },
     {
       code: 'import(source)',
       output: 'import(\nsource\n)',
-      options: [{ minItems: 1 }],
+      options: [
+        { minItems: 1 },
+      ],
       parserOptions: { ecmaVersion: 2020 },
       errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
     },
     {
       code: 'import(\n  source, options\n)',
       output: 'import(source, options)',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
     },
     {
       code: 'import(source, options)',
       output: 'import(\nsource, options\n)',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
       errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
     },
 

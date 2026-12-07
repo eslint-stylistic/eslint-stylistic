@@ -23,7 +23,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'abstract class Foo { constructor() {} abstract method() }',
-      options: [{ anonymous: 'always', named: 'never' }],
+      options: [
+        { anonymous: 'always', named: 'never' },
+      ],
     },
     'class Foo { method<T> () {} static cast<T> () {} }',
     {
@@ -44,7 +46,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'class Foo { method<T>() {} }',
-      options: [{ anonymous: 'always', named: 'never' }],
+      options: [
+        { anonymous: 'always', named: 'never' },
+      ],
     },
     'function foo ();',
     {
@@ -53,7 +57,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'function foo();',
-      options: [{ anonymous: 'always', named: 'never' }],
+      options: [
+        { anonymous: 'always', named: 'never' },
+      ],
     },
   ],
 

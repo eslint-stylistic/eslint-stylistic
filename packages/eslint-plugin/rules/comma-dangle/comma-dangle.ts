@@ -114,9 +114,17 @@ export default createRule<RuleOptions, MessageIds>({
           objects: options,
           imports: options,
           exports: options,
-          functions: !ecmaVersion || ecmaVersion === 'latest' ? options : ecmaVersion < 2017 ? 'ignore' : options,
+          functions: !ecmaVersion || ecmaVersion === 'latest'
+            ? options
+            : ecmaVersion < 2017
+              ? 'ignore'
+              : options,
           importAttributes: options,
-          dynamicImports: !ecmaVersion || ecmaVersion === 'latest' ? options : ecmaVersion < 2025 ? 'ignore' : options,
+          dynamicImports: !ecmaVersion || ecmaVersion === 'latest'
+            ? options
+            : ecmaVersion < 2025
+              ? 'ignore'
+              : options,
           enums: options,
           generics: options,
           tuples: options,

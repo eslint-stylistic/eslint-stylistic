@@ -1,7 +1,7 @@
 {
   "name": "@eslint-stylistic/monorepo",
   "type": "module",
-  "version": "6.0.0-beta.6",
+  "version": "6.0.2",
   "private": true,
   "packageManager": "pnpm@10.34.1",
   "license": "MIT",
@@ -18,7 +18,7 @@
     "publish:ci": "tsx scripts/publish.ts",
     "docs": "pnpm -C docs run docs:dev",
     "docs:build": "pnpm -C docs run docs:build",
-    "release": "bumpp -r",
+    "release": "bumpp -r --pr",
     "play:lint": "pnpm -C playground run lint"
   },
   "devDependencies": {

@@ -10,54 +10,76 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce closing bracket location in JSX',
     },
     fixable: 'code',
-    schema: [{
-      anyOf: [
-        {
-          type: 'string',
-          enum: ['after-props', 'props-aligned', 'tag-aligned', 'line-aligned'],
-        },
-        {
-          type: 'object',
-          properties: {
-            location: {
-              type: 'string',
-              enum: ['after-props', 'props-aligned', 'tag-aligned', 'line-aligned'],
-            },
+    schema: [
+      {
+        anyOf: [
+          {
+            type: 'string',
+            enum: [
+              'after-props',
+              'props-aligned',
+              'tag-aligned',
+              'line-aligned',
+            ],
           },
-          additionalProperties: false,
-        },
-        {
-          type: 'object',
-          properties: {
-            nonEmpty: {
-              oneOf: [
-                {
-                  type: 'string',
-                  enum: ['after-props', 'props-aligned', 'tag-aligned', 'line-aligned'],
-                },
-                {
-                  type: 'boolean',
-                  enum: [false],
-                },
-              ],
+          {
+            type: 'object',
+            properties: {
+              location: {
+                type: 'string',
+                enum: [
+                  'after-props',
+                  'props-aligned',
+                  'tag-aligned',
+                  'line-aligned',
+                ],
+              },
             },
-            selfClosing: {
-              oneOf: [
-                {
-                  type: 'string',
-                  enum: ['after-props', 'props-aligned', 'tag-aligned', 'line-aligned'],
-                },
-                {
-                  type: 'boolean',
-                  enum: [false],
-                },
-              ],
-            },
+            additionalProperties: false,
           },
-          additionalProperties: false,
-        },
-      ],
-    }],
+          {
+            type: 'object',
+            properties: {
+              nonEmpty: {
+                oneOf: [
+                  {
+                    type: 'string',
+                    enum: [
+                      'after-props',
+                      'props-aligned',
+                      'tag-aligned',
+                      'line-aligned',
+                    ],
+                  },
+                  {
+                    type: 'boolean',
+                    enum: [false],
+                  },
+                ],
+              },
+              selfClosing: {
+                oneOf: [
+                  {
+                    type: 'string',
+                    enum: [
+                      'after-props',
+                      'props-aligned',
+                      'tag-aligned',
+                      'line-aligned',
+                    ],
+                  },
+                  {
+                    type: 'boolean',
+                    enum: [false],
+                  },
+                ],
+              },
+            },
+            additionalProperties: false,
+          },
+        ],
+      },
+    ],
     defaultOptions: ['tag-aligned'],
     messages: {
       bracketLocation: 'The closing bracket must be {{location}}{{details}}',

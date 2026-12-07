@@ -15,7 +15,9 @@ run<RuleOptions, MessageIds>({
             | string;
         }
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -37,7 +39,9 @@ run<RuleOptions, MessageIds>({
           defgh: string;
         }
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -46,7 +50,9 @@ run<RuleOptions, MessageIds>({
             | number; abcd: string;
         }
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     // align: value
     {
@@ -56,7 +62,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -65,7 +73,9 @@ run<RuleOptions, MessageIds>({
           abcde: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -74,7 +84,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -88,7 +100,9 @@ run<RuleOptions, MessageIds>({
           "🏳️‍🌈": "xyz", // 6 code points
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -97,7 +111,9 @@ run<RuleOptions, MessageIds>({
           abc: string; c: number;
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -107,7 +123,9 @@ run<RuleOptions, MessageIds>({
           abcef: number;
         };
       `,
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: $`
@@ -117,7 +135,9 @@ run<RuleOptions, MessageIds>({
           abcef: number;
         };
       `,
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: $`
@@ -126,7 +146,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -136,7 +158,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -147,7 +171,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -160,7 +186,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -172,7 +200,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -182,7 +212,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -191,7 +223,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -200,7 +234,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -210,7 +246,9 @@ run<RuleOptions, MessageIds>({
           xbcef: number;
           }
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -220,7 +258,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -229,7 +269,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -239,7 +281,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -248,7 +292,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value', mode: 'minimum' }],
+      options: [
+        { align: 'value', mode: 'minimum' },
+      ],
     },
     {
       code: $`
@@ -279,7 +325,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         }
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     {
       code: $`
@@ -296,7 +344,9 @@ run<RuleOptions, MessageIds>({
           ef:  string;
         }
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
     },
     // align: colon
     {
@@ -306,7 +356,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'colon' }],
+      options: [
+        { align: 'colon' },
+      ],
     },
     {
       code: $`
@@ -315,7 +367,9 @@ run<RuleOptions, MessageIds>({
           abc:string
         };
       `,
-      options: [{ align: 'colon', afterColon: false }],
+      options: [
+        { align: 'colon', afterColon: false },
+      ],
     },
     {
       code: $`
@@ -324,7 +378,9 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'colon', mode: 'minimum' }],
+      options: [
+        { align: 'colon', mode: 'minimum' },
+      ],
     },
     // no align
     {
@@ -343,7 +399,9 @@ run<RuleOptions, MessageIds>({
           abc : string
         };
       `,
-      options: [{ beforeColon: true }],
+      options: [
+        { beforeColon: true },
+      ],
     },
     // singleLine / multiLine
     {
@@ -622,7 +680,11 @@ run<RuleOptions, MessageIds>({
           c :string;
         };
       `,
-      options: [{ ignoredNodes: ['TSTypeLiteral'] }],
+      options: [
+        {
+          ignoredNodes: ['TSTypeLiteral'],
+        },
+      ],
     },
     {
       code: $`
@@ -632,7 +694,11 @@ run<RuleOptions, MessageIds>({
           c :string;
         };
       `,
-      options: [{ ignoredNodes: ['TSInterfaceBody'] }],
+      options: [
+        {
+          ignoredNodes: ['TSInterfaceBody'],
+        },
+      ],
     },
     {
       code: $`
@@ -642,7 +708,11 @@ run<RuleOptions, MessageIds>({
           c :string;
         };
       `,
-      options: [{ ignoredNodes: ['ClassBody'] }],
+      options: [
+        {
+          ignoredNodes: ['ClassBody'],
+        },
+      ],
     },
     {
       code: $`
@@ -651,7 +721,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value', ignoredNodes: ['TSTypeLiteral'] }],
+      options: [
+        {
+          align: 'value',
+          ignoredNodes: ['TSTypeLiteral'],
+        },
+      ],
     },
     {
       code: $`
@@ -660,7 +735,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value', ignoredNodes: ['TSInterfaceBody'] }],
+      options: [
+        {
+          align: 'value',
+          ignoredNodes: ['TSInterfaceBody'],
+        },
+      ],
     },
     {
       code: $`
@@ -669,7 +749,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value', ignoredNodes: ['ClassBody'] }],
+      options: [
+        {
+          align: 'value',
+          ignoredNodes: ['ClassBody'],
+        },
+      ],
     },
   ],
   invalid: [
@@ -687,8 +772,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -703,8 +792,12 @@ run<RuleOptions, MessageIds>({
           "a:c": string
         };
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -719,8 +812,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -735,8 +832,14 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: { on: 'value' } }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        {
+          align: { on: 'value' },
+        },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -761,8 +864,12 @@ run<RuleOptions, MessageIds>({
           "𐌘": string
         };
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -777,8 +884,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -793,8 +904,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value', mode: 'minimum' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value', mode: 'minimum' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       // align: value — the opening paren of a parenthesized value is the
@@ -813,8 +928,12 @@ run<RuleOptions, MessageIds>({
           aaa: (123);
         }
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       // align: value — parenthesized value is aligned from its opening paren
@@ -831,8 +950,12 @@ run<RuleOptions, MessageIds>({
           b:   (123);
         }
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -849,8 +972,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value', mode: 'minimum' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value', mode: 'minimum' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -865,8 +992,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -881,8 +1012,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'extraValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'extraValue' },
+      ],
     },
     {
       code: $`
@@ -897,8 +1032,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'extraValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'extraValue' },
+      ],
     },
     {
       code: $`
@@ -915,8 +1054,12 @@ run<RuleOptions, MessageIds>({
           xbcef: number;
           }
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -933,8 +1076,13 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'extraValue' }, { messageId: 'extraKey' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'extraValue' },
+        { messageId: 'extraKey' },
+      ],
     },
     {
       code: $`
@@ -951,8 +1099,13 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'extraValue' }, { messageId: 'extraKey' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'extraValue' },
+        { messageId: 'extraKey' },
+      ],
     },
     {
       code: $`
@@ -973,8 +1126,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'extraValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'extraValue' },
+      ],
     },
     {
       code: $`
@@ -999,8 +1156,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'extraValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'extraValue' },
+      ],
     },
     {
       code: $`
@@ -1023,8 +1184,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         }
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -1047,8 +1212,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         }
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'missingValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -1071,8 +1240,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         }
       `,
-      options: [{ align: 'value' }],
-      errors: [{ messageId: 'extraValue' }],
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'extraValue' },
+      ],
     },
     {
       code: $`
@@ -1103,7 +1276,9 @@ run<RuleOptions, MessageIds>({
           ef:  string;
         }
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       errors: [
         { messageId: 'extraValue' },
         { messageId: 'missingValue' },
@@ -1126,8 +1301,12 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: 'colon' }],
-      errors: [{ messageId: 'extraKey' }],
+      options: [
+        { align: 'colon' },
+      ],
+      errors: [
+        { messageId: 'extraKey' },
+      ],
     },
     {
       code: $`
@@ -1142,8 +1321,14 @@ run<RuleOptions, MessageIds>({
           abc: string
         };
       `,
-      options: [{ align: { on: 'colon' } }],
-      errors: [{ messageId: 'extraKey' }],
+      options: [
+        {
+          align: { on: 'colon' },
+        },
+      ],
+      errors: [
+        { messageId: 'extraKey' },
+      ],
     },
     {
       code: $`
@@ -1158,8 +1343,12 @@ run<RuleOptions, MessageIds>({
           abc : string
         };
       `,
-      options: [{ align: 'colon', beforeColon: true, afterColon: true }],
-      errors: [{ messageId: 'missingKey' }],
+      options: [
+        { align: 'colon', beforeColon: true, afterColon: true },
+      ],
+      errors: [
+        { messageId: 'missingKey' },
+      ],
     },
     // no align
     {
@@ -1173,7 +1362,9 @@ run<RuleOptions, MessageIds>({
           [x: number]: string;
         }
       `,
-      errors: [{ messageId: 'extraValue' }],
+      errors: [
+        { messageId: 'extraValue' },
+      ],
     },
     {
       code: $`
@@ -1186,7 +1377,9 @@ run<RuleOptions, MessageIds>({
           [x: number]: string;
         }
       `,
-      errors: [{ messageId: 'missingValue' }],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
     },
     // singleLine / multiLine
     {
@@ -1248,7 +1441,10 @@ run<RuleOptions, MessageIds>({
           multiLine: { beforeColon: true, afterColon: true },
         },
       ],
-      errors: [{ messageId: 'extraKey' }, { messageId: 'extraKey' }],
+      errors: [
+        { messageId: 'extraKey' },
+        { messageId: 'extraKey' },
+      ],
     },
     {
       code: $`
@@ -1369,7 +1565,9 @@ run<RuleOptions, MessageIds>({
             abc: number;
         }
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       errors: [
         { messageId: 'missingValue' },
         { messageId: 'missingValue' },
@@ -1433,7 +1631,9 @@ run<RuleOptions, MessageIds>({
             }
         }
       `,
-      options: [{ align: 'value' }],
+      options: [
+        { align: 'value' },
+      ],
       errors: [
         { messageId: 'missingValue' },
         { messageId: 'missingValue' },
@@ -1457,7 +1657,9 @@ run<RuleOptions, MessageIds>({
           a: (b)
         }
       `,
-      errors: [{ messageId: 'extraValue' }],
+      errors: [
+        { messageId: 'extraValue' },
+      ],
     },
     {
       code: $`
@@ -1470,7 +1672,9 @@ run<RuleOptions, MessageIds>({
           a: (b)
         }
       `,
-      errors: [{ messageId: 'extraValue' }],
+      errors: [
+        { messageId: 'extraValue' },
+      ],
     },
     {
       code: $`
@@ -1483,7 +1687,9 @@ run<RuleOptions, MessageIds>({
           a: /** comment */ b
         }
       `,
-      errors: [{ messageId: 'extraValue' }],
+      errors: [
+        { messageId: 'extraValue' },
+      ],
     },
     {
       code: $`
@@ -1496,7 +1702,9 @@ run<RuleOptions, MessageIds>({
           a: (     b)
         }
       `,
-      errors: [{ messageId: 'extraValue' }],
+      errors: [
+        { messageId: 'extraValue' },
+      ],
     },
     {
       code: $`
@@ -1511,7 +1719,10 @@ run<RuleOptions, MessageIds>({
           multiLine: { beforeColon: true, afterColon: true },
         },
       ],
-      errors: [{ messageId: 'missingKey' }, { messageId: 'missingValue' }],
+      errors: [
+        { messageId: 'missingKey' },
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -1526,7 +1737,10 @@ run<RuleOptions, MessageIds>({
           multiLine: { beforeColon: true, afterColon: true },
         },
       ],
-      errors: [{ messageId: 'missingKey' }, { messageId: 'missingValue' }],
+      errors: [
+        { messageId: 'missingKey' },
+        { messageId: 'missingValue' },
+      ],
     },
     {
       code: $`
@@ -1539,7 +1753,9 @@ run<RuleOptions, MessageIds>({
           a: (string | number)
         }
       `,
-      errors: [{ messageId: 'extraValue' }],
+      errors: [
+        { messageId: 'extraValue' },
+      ],
     },
   ],
 })

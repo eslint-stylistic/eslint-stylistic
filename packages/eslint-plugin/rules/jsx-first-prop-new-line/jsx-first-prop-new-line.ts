@@ -13,7 +13,13 @@ export default createRule<RuleOptions, MessageIds>({
     schema: [
       {
         type: 'string',
-        enum: ['always', 'never', 'multiline', 'multiline-multiprop', 'multiprop'],
+        enum: [
+          'always',
+          'never',
+          'multiline',
+          'multiline-multiprop',
+          'multiprop',
+        ],
       },
     ],
     defaultOptions: ['multiline-multiprop'],

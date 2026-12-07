@@ -7,8 +7,10 @@ const TRIPLE_SLASH_REFERENCE_PATTERN = /^\/\s*<(?:reference|amd-)/u
 
 const COMMENT_DIRECTIVE_PATTERNS = [
   /^\s*eslint/u,
+  /^\s*oxlint-(?:disable(?:-next-line|-line)?|enable)(?=\s|$)/u,
   /^\s*@ts-(?:expect-error|ignore|nocheck|check)(?![\w-])/u,
   /^\s*prettier-ignore(?![\w-])/u,
+  /^\s*oxfmt-ignore\s*$/u,
   /^\s*[vc]8\s+ignore(?![\w-])/u,
   /^\s*node:coverage\s+(?:disable|enable|ignore\s+next)(?![\w-])/u,
   /^\s*webpack(?:ChunkName|FetchPriority|Mode|Exports|Include|Exclude|Prefetch|Preload|Ignore)\s*:/u,
@@ -18,6 +20,10 @@ const COMMENT_DIRECTIVE_PATTERNS = [
   /^\s*globals?\s+/u,
   /^\s*exported\s+/u,
   /^\s*jscs/u,
+  /^\s*(?:todo|fixme)(?![\w-])/iu,
+  /^\s*cspell:/u,
+  /^\s*biome-ignore/u,
+  /^\s*#(?:end)?region(?![\w-])/u,
   TRIPLE_SLASH_REFERENCE_PATTERN,
 ] as const
 

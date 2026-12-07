@@ -198,14 +198,41 @@ export default defineConfig({
   },
 
   head: [
-    ['meta', { name: 'theme-color', content: '#ffffff' }],
-    ['link', { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' }],
-    ['meta', { name: 'author', content: 'ESLint Stylistic Team' }],
-    ['meta', { property: 'og:title', content: 'ESLint Stylistic' }],
-    ['meta', { property: 'og:image', content: 'https://eslint.style/og.png' }],
-    ['meta', { property: 'og:description', content: 'Stylistic Formatting for ESLint' }],
-    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://eslint.style/og.png' }],
-    ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' }],
+    [
+      'meta',
+      { name: 'theme-color', content: '#ffffff' },
+    ],
+    [
+      'link',
+      { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' },
+    ],
+    [
+      'meta',
+      { name: 'author', content: 'ESLint Stylistic Team' },
+    ],
+    [
+      'meta',
+      { property: 'og:title', content: 'ESLint Stylistic' },
+    ],
+    [
+      'meta',
+      { property: 'og:image', content: 'https://eslint.style/og.png' },
+    ],
+    [
+      'meta',
+      { property: 'og:description', content: 'Stylistic Formatting for ESLint' },
+    ],
+    [
+      'meta',
+      { name: 'twitter:card', content: 'summary_large_image' },
+    ],
+    [
+      'meta',
+      { name: 'twitter:image', content: 'https://eslint.style/og.png' },
+    ],
+    [
+      'meta',
+      { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' },
+    ],
   ],
 })
