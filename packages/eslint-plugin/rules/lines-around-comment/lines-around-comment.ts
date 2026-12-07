@@ -1,7 +1,10 @@
 import type { ASTNode, Token, Tree } from '#types'
-import type { MessageIds, RuleOptions } from './types'
-import { AST_NODE_TYPES, AST_TOKEN_TYPES, isCommentToken, isDirectiveComment, isHashbangComment, isNodeOfTypes, isOpeningBraceToken, isTokenOnSameLine } from '#utils/ast'
+import type { LinesAroundCommentSchema0, MessageIds, RuleOptions } from './types'
+import { AST_NODE_TYPES, AST_TOKEN_TYPES, isClosingBraceToken, isClosingBracketToken, isClosingParenToken, isCommentToken, isDirectiveComment, isHashbangComment, isNodeOfTypes, isOpeningBraceToken, isOpeningBracketToken, isOpeningParenToken, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+
+type RuleOption = Required<LinesAroundCommentSchema0>
+type GroupTokenValue = RuleOption['allowGroupStart'][number] | RuleOption['allowGroupEnd'][number]
 
 /**
  * @returns an array with with any line numbers that are empty.
@@ -125,6 +128,22 @@ export default createRule<RuleOptions, MessageIds>({
             type: 'boolean',
           },
           ...ALLOW_SCHEMA_PROPERTIES,
+          allowGroupStart: {
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: ['(', '[', '{'],
+            },
+            uniqueItems: true,
+          },
+          allowGroupEnd: {
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: [')', ']', '}'],
+            },
+            uniqueItems: true,
+          },
           ignorePattern: {
             type: 'string',
           },
@@ -171,6 +190,11 @@ export default createRule<RuleOptions, MessageIds>({
     const commentLines = getCommentLineNums(comments)
     const emptyLines = getEmptyLineNums(lines)
     const commentAndEmptyLines = new Set(commentLines.concat(emptyLines))
+
+    const {
+      allowGroupStart = [],
+      allowGroupEnd = [],
+    } = normalizedOptions
 
     /**
      * @returns whether comments are on lines starting with or ending with code.
@@ -315,6 +339,24 @@ export default createRule<RuleOptions, MessageIds>({
       })
     }
 
+    const groupChecker: Record<GroupTokenValue, (token: Token) => boolean> = {
+      '(': isOpeningParenToken,
+      ')': isClosingParenToken,
+      '[': isOpeningBracketToken,
+      ']': isClosingBracketToken,
+      '{': isOpeningBraceToken,
+      '}': isClosingBraceToken,
+    }
+    function isCommentAtGroupStart(token: Tree.Comment, tokenVal: GroupTokenValue): boolean {
+      const beforeToken = sourceCode.getTokenBefore(token, { includeComments: false })
+      return !!beforeToken && groupChecker[tokenVal](beforeToken)
+    }
+
+    function isCommentAtGroupEnd(token: Tree.Comment, tokenVal: GroupTokenValue): boolean {
+      const afterToken = sourceCode.getTokenAfter(token, { includeComments: false })
+      return !!afterToken && groupChecker[tokenVal](afterToken)
+    }
+
     function checkForEmptyLine(
       token: Tree.Comment,
       { before, after }: { before?: boolean, after?: boolean },
@@ -344,7 +386,9 @@ export default createRule<RuleOptions, MessageIds>({
         return
 
       const exceptionStartAllowed = isExceptionAllowed(token, 'Start')
+        || allowGroupStart.some(tokenVal => isCommentAtGroupStart(token, tokenVal))
       const exceptionEndAllowed = isExceptionAllowed(token, 'End')
+        || allowGroupEnd.some(tokenVal => isCommentAtGroupEnd(token, tokenVal))
 
       const previousTokenOrComment = sourceCode.getTokenBefore(token, {
         includeComments: true,

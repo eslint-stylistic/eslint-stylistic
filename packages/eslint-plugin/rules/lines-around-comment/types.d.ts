@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: XYaYl7A35NZmTou65W8oCTk4SGbxTL6a86-vyZM1y8Q */
+/* @checksum: vmijWI_SbLKm99-sEvi6FxMPKgZYS_KGjz6qaMpMrcc */
 
 export interface LinesAroundCommentSchema0 {
   beforeBlockComment?: boolean
@@ -23,6 +23,8 @@ export interface LinesAroundCommentSchema0 {
   allowEnumEnd?: boolean
   allowModuleStart?: boolean
   allowModuleEnd?: boolean
+  allowGroupStart?: ('(' | '[' | '{')[]
+  allowGroupEnd?: (')' | ']' | '}')[]
   ignorePattern?: string
   applyDefaultIgnorePatterns?: boolean
   afterHashbangComment?: boolean
