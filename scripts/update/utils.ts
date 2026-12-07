@@ -1,81 +1,84 @@
 import type { PackageInfo, RuleInfo } from '../../packages/metadata/src/types'
-import { basename, join, posix, relative, resolve, win32 } from 'node:path'
+import fs from 'node:fs/promises'
+import { basename, join, posix, win32 } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { pascalCase } from 'change-case'
-import fg from 'fast-glob'
-
-import fs from 'fs-extra'
+import { camelCase, pascalCase } from 'change-case'
+import { glob } from 'tinyglobby'
 import { customize } from '../../packages/eslint-plugin/configs/customize'
-import { GEN_HEADER, ROOT, RULE_ALIAS, RULE_ORIGINAL_ID_MAP } from './meta'
+import { GEN_HEADER, ROOT } from './meta'
 
-export const rulesInSharedConfig = new Set<string>(Object.keys(customize().rules!))
+const rulesInSharedConfig = new Set<string>(Object.keys(customize().rules!))
 
-export async function readPackage(path: string): Promise<PackageInfo> {
-  const dir = relative(join(ROOT, 'packages'), path)
-  const pkgId = `@stylistic/${dir.replace('eslint-plugin-', '')}`
-  const shortId = pkgId.replace('@stylistic/', '')
-  const pkgJSON = JSON.parse(await fs.readFile(join(path, 'package.json'), 'utf-8'))
-  console.log(`Preparing ${path}`)
-  const rulesDir = (await fg('rules/*', {
-    cwd: path,
+export async function readPackages() {
+  const RULES_DIR = './packages/eslint-plugin/rules/'
+
+  const ruleDirs = await glob('*', {
+    cwd: RULES_DIR,
     onlyDirectories: true,
-  })).sort()
+    absolute: true,
+  })
 
-  const rules = await Promise.all(
-    rulesDir.map(async (ruleDir) => {
-      const realName = basename(ruleDir)
-      const name = resolveAlias(realName)
+  const rulesMeta = await Promise.all(ruleDirs.map(async (path) => {
+    const name = basename(path)
+    return {
+      path,
+      name,
+    }
+  }))
 
-      const docsDir = ruleDir
+  async function createPackageInfo(
+    pkg: string,
+    rules: typeof rulesMeta,
+  ): Promise<PackageInfo> {
+    const pkgId = '@stylistic'
+    const shortId = pkg || 'default'
+    const path = `packages/eslint-plugin`
 
-      if (realName !== name) {
-        const pathSegments = docsDir.split('/')
-        pathSegments.pop()
-        pathSegments.push(name)
-        ruleDir = pathSegments.join('/')
-      }
+    const resolvedRules = await Promise.all(
+      rules
+        .map(async (i) => {
+          const name = i.name
 
-      const entry = join(path, ruleDir, `${name}.ts`).replace(/\\/g, '/')
-      const url = pathToFileURL(entry).href
-      const mod = await import(url)
-      const meta = mod.default?.meta
-      const originalId = shortId === 'js'
-        ? name
-        : shortId === 'ts'
-          ? `@typescript-eslint/${name}`
-          : shortId === 'jsx'
-            ? `react/${name}`
-            : ''
-      const rule: RuleInfo = {
-        name: realName,
-        ruleId: `${pkgId}/${realName}`,
-        originalId: RULE_ORIGINAL_ID_MAP[originalId] || originalId,
-        entry: relative(ROOT, entry).replace(/\\/g, '/'),
-        // TODO: check if entry exists
-        docsEntry: relative(ROOT, resolve(path, docsDir, 'README.md')).replace(/\\/g, '/'),
-        meta: {
-          fixable: meta?.fixable,
-          docs: {
-            description: realName !== name
-              ? `${meta?.docs?.description}. Alias of \`${name}\`.`
-              : meta?.docs?.description,
-            recommended: rulesInSharedConfig.has(`@stylistic/${realName}`),
-          },
-        },
-      }
-      return rule
-    }),
-  )
+          const entry = join(RULES_DIR, name, `${name}.ts`)
+          const url = pathToFileURL(entry).href
+          const mod = await import(url)
+          const meta = mod.default?.meta
+          const experimental = Boolean(meta?.docs?.experimental)
 
-  rules.sort((a, b) => a.name.localeCompare(b.name))
+          const docsBase = join(RULES_DIR, i.name)
+          const docs = join(docsBase, `README.md`)
 
-  return {
-    name: pkgJSON.name,
-    shortId,
-    pkgId,
-    path: relative(ROOT, path),
-    rules,
+          return {
+            name,
+            ruleId: `${pkgId}/${experimental ? 'exp-' : ''}${name}`,
+            entry: normalizePath(entry),
+            docsEntry: normalizePath(docs),
+            meta: {
+              fixable: meta?.fixable,
+              docs: {
+                description: meta?.docs?.description,
+                experimental,
+                recommended: rulesInSharedConfig.has(`@stylistic/${name}`),
+              },
+            },
+          } satisfies RuleInfo
+        }),
+    )
+
+    resolvedRules.sort((a, b) => a.name.localeCompare(b.name))
+
+    return {
+      name: '@stylistic/eslint-plugin',
+      shortId,
+      pkgId,
+      path,
+      rules: resolvedRules,
+    }
   }
+
+  const mainPackage = await createPackageInfo('', rulesMeta)
+
+  return [mainPackage]
 }
 
 export async function writeRulesIndex(pkg: PackageInfo) {
@@ -91,11 +94,10 @@ export async function writeRulesIndex(pkg: PackageInfo) {
     'import type { Rules } from \'../dts\'',
     '',
     ...pkg.rules
-      .filter(i => !(i.name in RULE_ALIAS))
-      .map(i => `import ${camelCase(i.name)} from './${i.name}/${pkg.shortId === 'default' ? 'index' : i.name}'`),
+      .map(i => `import ${camelCase(i.name)} from './${i.name}/${i.name}'`),
     '',
     'export default {',
-    ...pkg.rules.map(i => `  '${i.name}': ${camelCase(resolveAlias(i.name))},`),
+    ...pkg.rules.map(i => `  '${i.ruleId.split('/').at(-1)}': ${camelCase(i.name)},`),
     '} as unknown as Rules',
     '',
   ].join('\n')
@@ -110,7 +112,6 @@ export async function writePackageDTS(pkg: PackageInfo) {
   const lines = [
     GEN_HEADER,
     ...pkg.rules
-      .filter(r => !(r.name in RULE_ALIAS))
       .map((rule) => {
         const path = `../rules/${rule.name}/types`
         return `import type { ${pascalCase(rule.name)}RuleOptions } from '${path}'`
@@ -118,26 +119,24 @@ export async function writePackageDTS(pkg: PackageInfo) {
     '',
     'export interface RuleOptions {',
     ...pkg.rules.flatMap((rule) => {
-      const original = resolveAlias(rule.name)
       return [
         '  /**',
         `   * ${rule.meta?.docs?.description || ''}`,
-        `   * @see https://eslint.style/rules/${original}`,
+        `   * @see https://eslint.style/rules/${rule.name}`,
         '   */',
-        `  '${pkg.name.replace(/eslint-plugin-|\/eslint-plugin$/, '')}/${rule.name}': ${pascalCase(original)}RuleOptions`,
+        `  '${rule.ruleId}': ${pascalCase(rule.name)}RuleOptions`,
       ]
     }),
     '}',
     '',
     'export interface UnprefixedRuleOptions {',
     ...pkg.rules.flatMap((rule) => {
-      const original = resolveAlias(rule.name)
       return [
         '  /**',
         `   * ${rule.meta?.docs?.description || ''}`,
-        `   * @see https://eslint.style/rules/${original}`,
+        `   * @see https://eslint.style/rules/${rule.name}`,
         '   */',
-        `  '${rule.name}': ${pascalCase(original)}RuleOptions`,
+        `  '${rule.ruleId.split('/').at(-1)}': ${pascalCase(rule.name)}RuleOptions`,
       ]
     }),
     '}',
@@ -165,45 +164,11 @@ export {}
   )
 }
 
-export async function updateExports(pkg: PackageInfo) {
-  if (!pkg.rules.length)
-    return
-
-  const pkgJson = JSON.parse(await fs.readFile(join(pkg.path, 'package.json'), 'utf-8'))
-  pkgJson.exports = {
-    '.': {
-      types: './dist/dts/index.d.ts',
-      import: './dist/index.js',
-      default: './dist/index.js',
-    },
-    './define-config-support': {
-      types: './dist/dts/define-config-support.d.ts',
-    },
-    './rule-options': {
-      types: './dist/dts/rule-options.d.ts',
-    },
-    ...Object.fromEntries(
-      pkg.rules.map(i => [`./rules/${i.name}`, `./dist/rules/${i.name}.js`]),
-    ),
-  }
-  pkgJson.types = './dist/dts/index.d.ts'
-  pkgJson.main = './dist/index.js'
-  pkgJson.files = ['dist']
-  await fs.writeFile(join(pkg.path, 'package.json'), `${JSON.stringify(pkgJson, null, 2)}\n`, 'utf-8')
-}
-
 export async function writeREADME(pkg: PackageInfo) {
   if (!pkg.rules.length)
     return
 
-  const description = (i: RuleInfo) => {
-    const desc = i.meta?.docs?.description || ''
-
-    if (i.name !== resolveAlias(i.name))
-      return `${desc}. Alias of \`${resolveAlias(i.name)}\`.`
-
-    return desc
-  }
+  const description = (i: RuleInfo) => i.meta?.docs?.description || ''
 
   const lines = [
     '<!--',
@@ -218,41 +183,6 @@ export async function writeREADME(pkg: PackageInfo) {
   ]
 
   await fs.writeFile(join(pkg.path, 'rules.md'), lines.join('\n'), 'utf-8')
-}
-
-export async function generateConfigs(pkg: PackageInfo) {
-  if (!pkg.rules.length)
-    return
-
-  if (['js', 'ts', 'jsx'].includes(pkg.shortId)) {
-    await fs.ensureDir(join(pkg.path, 'configs'))
-
-    const disabledRules = Object.fromEntries(pkg.rules.map(i => [i.originalId, 0] as const))
-
-    await fs.writeFile(
-      join(pkg.path, 'configs', 'disable-legacy.ts'),
-      [
-        GEN_HEADER,
-        'import type { Linter } from \'eslint\'',
-        `const config: Linter.Config = ${JSON.stringify({ rules: disabledRules }, null, 2)}`,
-        'export default config',
-        '',
-      ].join('\n'),
-      'utf-8',
-    )
-  }
-}
-
-export function camelCase(str: string) {
-  return str
-    .replace(/[^\w-]+/, '')
-    .replace(/-([a-z])/g, (_, c) => c.toUpperCase())
-}
-
-export function resolveAlias(name: string): string {
-  if (RULE_ALIAS[name])
-    return RULE_ALIAS[name]
-  return name
 }
 
 export async function generateMetadata(packages: PackageInfo[]) {

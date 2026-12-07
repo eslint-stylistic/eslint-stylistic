@@ -1,9 +1,10 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: sOySMlf7qRkIbUPnE7seVtr-cQ_-LOzGRtDOZM9HUQQ */
+/* @checksum: 1tBk9eazuWObtClYGd27BeoPht-GOHqh1B--IiASciw */
 
 export interface SpaceInfixOpsSchema0 {
   int32Hint?: boolean
+  ignoreOperators?: string[]
   ignoreTypes?: boolean
 }
 

@@ -1,6 +1,4 @@
 ---
-title: wrap-regex
-rule_type: layout
 ---
 
 # wrap-regex
@@ -22,7 +20,7 @@ Example of **incorrect** code for this rule:
 ::: incorrect
 
 ```js
-/*eslint wrap-regex: "error"*/
+/* eslint @stylistic/wrap-regex: "error" */
 
 function a() {
     return /foo/.test("bar");
@@ -36,7 +34,7 @@ Example of **correct** code for this rule:
 ::: correct
 
 ```js
-/*eslint wrap-regex: "error"*/
+/* eslint @stylistic/wrap-regex: "error" */
 
 function a() {
     return (/foo/).test("bar");

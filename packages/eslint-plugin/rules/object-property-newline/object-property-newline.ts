@@ -1,5 +1,6 @@
 import type { ASTNode, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
+import { isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 export default createRule<RuleOptions, MessageIds>({
@@ -9,32 +10,37 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce placing object properties on separate lines',
     },
+    fixable: 'whitespace',
+    deprecated: {
+      message: 'This rule is deprecated and replaced by list-style.',
+      replacedBy: [
+        { plugin: { name: '@stylistic' }, rule: { name: 'list-style' } },
+      ],
+      deprecatedSince: '6.0.0',
+    },
     schema: [
       {
         type: 'object',
         properties: {
           allowAllPropertiesOnSameLine: {
             type: 'boolean',
-            default: false,
           },
         },
         additionalProperties: false,
       },
     ],
-    fixable: 'whitespace',
+    defaultOptions: [
+      {
+        allowAllPropertiesOnSameLine: false,
+      },
+    ],
     messages: {
       propertiesOnNewlineAll: 'Object properties must go on a new line if they aren\'t all on the same line.',
       propertiesOnNewline: 'Object properties must go on a new line.',
     },
   },
-  defaultOptions: [
-    {
-      allowAllPropertiesOnSameLine: false,
-    },
-  ],
-
-  create(context) {
-    const allowSameLine = context.options[0] && (context.options[0].allowAllPropertiesOnSameLine)
+  create(context, [options]) {
+    const allowSameLine = options!.allowAllPropertiesOnSameLine
 
     const messageId = allowSameLine
       ? 'propertiesOnNewlineAll'
@@ -48,7 +54,7 @@ export default createRule<RuleOptions, MessageIds>({
           const firstTokenOfFirstProperty = sourceCode.getFirstToken(children[0])!
           const lastTokenOfLastProperty = sourceCode.getLastToken(children[children.length - 1])!
 
-          if (firstTokenOfFirstProperty.loc.end.line === lastTokenOfLastProperty.loc.start.line) {
+          if (isTokenOnSameLine(firstTokenOfFirstProperty, lastTokenOfLastProperty)) {
             // All keys and values are on the same line
             return
           }
@@ -59,7 +65,7 @@ export default createRule<RuleOptions, MessageIds>({
         const lastTokenOfPreviousProperty = sourceCode.getLastToken(children[i - 1])!
         const firstTokenOfCurrentProperty = sourceCode.getFirstToken(children[i])!
 
-        if (lastTokenOfPreviousProperty.loc.end.line === firstTokenOfCurrentProperty.loc.start.line) {
+        if (isTokenOnSameLine(lastTokenOfPreviousProperty, firstTokenOfCurrentProperty)) {
           context.report({
             node,
             loc: firstTokenOfCurrentProperty.loc,

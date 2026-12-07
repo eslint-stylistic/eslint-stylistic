@@ -1,6 +1,4 @@
 ---
-title: object-property-newline
-rule_type: layout
 related_rules:
   - brace-style
   - comma-dangle
@@ -66,20 +64,22 @@ const newObject = {
 
 Another benefit of this rule is specificity of diffs when a property is changed:
 
-```diff
-// More specific
- var obj = {
-     foo: "foo",
--    bar: "bar",
-+    bar: "bazz",
-     baz: "baz"
- };
+Less specific:
+
+```js
+var obj = { foo: "foo", bar: "bar", baz: "baz" }; // [!code --]
+var obj = { foo: "foo", bar: "bazz", baz: "baz" }; // [!code ++]
 ```
 
-```diff
-// Less specific
--var obj = { foo: "foo", bar: "bar", baz: "baz" };
-+var obj = { foo: "foo", bar: "bazz", baz: "baz" };
+More specific:
+
+```js
+ var obj = {
+     foo: "foo",
+     bar: "bar", // [!code --]
+     bar: "bazz", // [!code ++]
+     baz: "baz"
+ };
 ```
 
 ### Optional Exception
@@ -187,7 +187,7 @@ Examples of **incorrect** code for this rule, with no object option or with `all
 ::: incorrect
 
 ```js
-/*eslint object-property-newline: "error"*/
+/* eslint @stylistic/object-property-newline: "error" */
 
 const obj0 = { foo: "foo", bar: "bar", baz: "baz" };
 
@@ -227,7 +227,7 @@ Examples of **correct** code for this rule, with no object option or with `allow
 ::: correct
 
 ```js
-/*eslint object-property-newline: "error"*/
+/* eslint @stylistic/object-property-newline: "error" */
 
 const obj1 = {
     foo: "foo",
@@ -261,7 +261,7 @@ Examples of additional **correct** code for this rule with the `{ "allowAllPrope
 ::: correct
 
 ```js
-/*eslint object-property-newline: ["error", { "allowAllPropertiesOnSameLine": true }]*/
+/* eslint @stylistic/object-property-newline: ["error", { "allowAllPropertiesOnSameLine": true }] */
 
 const obj = { foo: "foo", bar: "bar", baz: "baz" };
 

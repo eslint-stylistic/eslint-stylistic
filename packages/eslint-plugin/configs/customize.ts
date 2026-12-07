@@ -13,22 +13,48 @@ type Rules = Partial<{
  * A factory function to customize the recommended config
  */
 export function customize(options: StylisticCustomizeOptions = {}): Linter.Config {
+  const defaultPluginName = plugin.meta.namespace
+
   const {
     arrowParens = false,
     blockSpacing = true,
     braceStyle = 'stroustrup',
     commaDangle = 'always-multiline',
+    experimental: enableExperimentalRules = false,
     indent = 2,
     jsx = true,
-    pluginName = '@stylistic',
+    pluginName = defaultPluginName,
     quoteProps = 'consistent-as-needed',
     quotes = 'single',
     semi = false,
     severity = 'error',
   } = options
 
+  const [
+    indentLevel = 2,
+    indentOptions = {
+      ArrayExpression: 1,
+      CallExpression: { arguments: 1 },
+      flatTernaryExpressions: false,
+      FunctionDeclaration: { body: 1, parameters: 1, returnType: 1 },
+      FunctionExpression: { body: 1, parameters: 1, returnType: 1 },
+      ignoreComments: false,
+      ignoredNodes: [
+        'TSUnionType',
+        'TSIntersectionType',
+      ],
+      ImportDeclaration: 1,
+      MemberExpression: 1,
+      ObjectExpression: 1,
+      offsetTernaryExpressions: true,
+      outerIIFEBody: 1,
+      SwitchCase: 1,
+      tabLength: indentLevel === 'tab' ? 4 : indentLevel,
+      VariableDeclarator: 1,
+    } satisfies RuleOptions['@stylistic/indent'][1],
+  ] = Array.isArray(indent) ? indent : [indent]
+
   let rules: Rules = {
-    '@stylistic/array-bracket-spacing': [severity, 'never'],
     '@stylistic/arrow-parens': [severity, arrowParens ? 'always' : 'as-needed', { requireForBlockBody: true }],
     '@stylistic/arrow-spacing': [severity, { after: true, before: true }],
     '@stylistic/block-spacing': [severity, blockSpacing ? 'always' : 'never'],
@@ -37,36 +63,15 @@ export function customize(options: StylisticCustomizeOptions = {}): Linter.Confi
     '@stylistic/comma-spacing': [severity, { after: true, before: false }],
     '@stylistic/comma-style': [severity, 'last'],
     '@stylistic/computed-property-spacing': [severity, 'never', { enforceForClassMembers: true }],
-    '@stylistic/dot-location': [severity, 'property'],
+    '@stylistic/dot-location': severity,
     '@stylistic/eol-last': severity,
     '@stylistic/generator-star-spacing': [severity, { after: true, before: false }],
-    '@stylistic/indent': [severity, indent, {
-      ArrayExpression: 1,
-      CallExpression: { arguments: 1 },
-      flatTernaryExpressions: false,
-      FunctionDeclaration: { body: 1, parameters: 1 },
-      FunctionExpression: { body: 1, parameters: 1 },
-      ignoreComments: false,
-      ignoredNodes: [
-        'TSUnionType',
-        'TSIntersectionType',
-        'TSTypeParameterInstantiation',
-        'FunctionExpression > .params[decorators.length > 0]',
-        'FunctionExpression > .params > :matches(Decorator, :not(:first-child))',
-      ],
-      ImportDeclaration: 1,
-      MemberExpression: 1,
-      ObjectExpression: 1,
-      offsetTernaryExpressions: true,
-      outerIIFEBody: 1,
-      SwitchCase: 1,
-      tabLength: indent === 'tab' ? 4 : indent,
-      VariableDeclarator: 1,
-    }],
-    '@stylistic/indent-binary-ops': [severity, indent],
+    '@stylistic/indent': [severity, indentLevel, indentOptions],
+    '@stylistic/indent-binary-ops': [severity, indentLevel],
     '@stylistic/key-spacing': [severity, { afterColon: true, beforeColon: false }],
     '@stylistic/keyword-spacing': [severity, { after: true, before: true }],
     '@stylistic/lines-between-class-members': [severity, 'always', { exceptAfterSingleLine: true }],
+    '@stylistic/list-style': severity,
     '@stylistic/max-statements-per-line': [severity, { max: 1 }],
     '@stylistic/member-delimiter-style': [severity, {
       multiline: {
@@ -101,14 +106,13 @@ export function customize(options: StylisticCustomizeOptions = {}): Linter.Confi
     '@stylistic/no-mixed-spaces-and-tabs': severity,
     '@stylistic/no-multi-spaces': severity,
     '@stylistic/no-multiple-empty-lines': [severity, { max: 1, maxBOF: 0, maxEOF: 0 }],
-    '@stylistic/no-tabs': indent === 'tab' ? 'off' : severity,
+    '@stylistic/no-tabs': indentLevel === 'tab' ? 'off' : severity,
     '@stylistic/no-trailing-spaces': severity,
     '@stylistic/no-whitespace-before-property': severity,
-    '@stylistic/object-curly-spacing': [severity, 'always'],
     '@stylistic/operator-linebreak': [severity, 'before'],
     '@stylistic/padded-blocks': [severity, { blocks: 'never', classes: 'never', switches: 'never' }],
     '@stylistic/quote-props': [severity, quoteProps],
-    '@stylistic/quotes': [severity, quotes, { allowTemplateLiterals: true, avoidEscape: false }],
+    '@stylistic/quotes': [severity, quotes, { allowTemplateLiterals: 'always', avoidEscape: false }],
     '@stylistic/rest-spread-spacing': [severity, 'never'],
     '@stylistic/semi': [severity, semi ? 'always' : 'never'],
     '@stylistic/semi-spacing': [severity, { after: true, before: false }],
@@ -146,7 +150,7 @@ export function customize(options: StylisticCustomizeOptions = {}): Linter.Confi
           '@stylistic/jsx-equals-spacing': severity,
           '@stylistic/jsx-first-prop-new-line': severity,
           '@stylistic/jsx-function-call-newline': [severity, 'multiline'],
-          '@stylistic/jsx-indent-props': [severity, indent],
+          '@stylistic/jsx-indent-props': [severity, indentLevel],
           '@stylistic/jsx-max-props-per-line': [severity, { maximum: 1, when: 'multiline' }],
           '@stylistic/jsx-one-expression-per-line': [severity, { allow: 'single-child' }],
           '@stylistic/jsx-quotes': severity,
@@ -176,8 +180,22 @@ export function customize(options: StylisticCustomizeOptions = {}): Linter.Confi
       : {},
   }
 
-  if (pluginName !== '@stylistic') {
-    const regex = /^@stylistic\//
+  if (enableExperimentalRules) {
+    rules = {
+      ...rules,
+      ...jsx
+        ? {
+            '@stylistic/exp-jsx-props-style': severity,
+            '@stylistic/jsx-first-prop-new-line': 'off',
+            '@stylistic/jsx-function-call-newline': 'off',
+            '@stylistic/jsx-max-props-per-line': 'off',
+          }
+        : {},
+    }
+  }
+
+  if (pluginName !== defaultPluginName) {
+    const regex = new RegExp(`^${defaultPluginName}/`)
     rules = Object.fromEntries(
       Object.entries(rules!)
         .map(([ruleName, ruleConfig]) => [

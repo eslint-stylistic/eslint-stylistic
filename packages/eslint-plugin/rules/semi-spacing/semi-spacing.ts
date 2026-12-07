@@ -1,9 +1,13 @@
-import type { ASTNode, Token } from '#types'
-import type { TSESTree } from '@typescript-eslint/utils'
+import type { ASTNode, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { isClosingBraceToken, isClosingParenToken, isSemicolonToken, isTokenOnSameLine } from '#utils/ast'
+import {
+  AST_NODE_TYPES,
+  isClosingBraceToken,
+  isClosingParenToken,
+  isSemicolonToken,
+  isTokenOnSameLine,
+} from '#utils/ast'
 import { createRule } from '#utils/create-rule'
-import { AST_NODE_TYPES } from '@typescript-eslint/utils'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'semi-spacing',
@@ -19,17 +23,15 @@ export default createRule<RuleOptions, MessageIds>({
         properties: {
           before: {
             type: 'boolean',
-            default: false,
           },
           after: {
             type: 'boolean',
-            default: true,
           },
         },
         additionalProperties: false,
       },
     ],
-
+    defaultOptions: [{ before: false, after: true }],
     messages: {
       unexpectedWhitespaceBefore: 'Unexpected whitespace before semicolon.',
       unexpectedWhitespaceAfter: 'Unexpected whitespace after semicolon.',
@@ -37,16 +39,13 @@ export default createRule<RuleOptions, MessageIds>({
       missingWhitespaceAfter: 'Missing whitespace after semicolon.',
     },
   },
-  create(context) {
-    const config = context.options[0]
-    const sourceCode = context.sourceCode
-    let requireSpaceBefore = false
-    let requireSpaceAfter = true
+  create(context, [config]) {
+    const {
+      before: requireSpaceBefore,
+      after: requireSpaceAfter,
+    } = config!
 
-    if (typeof config === 'object') {
-      requireSpaceBefore = config.before!
-      requireSpaceAfter = config.after!
-    }
+    const sourceCode = context.sourceCode
 
     /**
      * Checks if a given token has leading whitespace.
@@ -223,6 +222,7 @@ export default createRule<RuleOptions, MessageIds>({
           checkSemicolonSpacing(sourceCode.getTokenAfter(node.test)!, node)
       },
       PropertyDefinition: checkNode,
+      AccessorProperty: checkNode,
       TSDeclareFunction: checkNode,
       TSTypeAliasDeclaration: checkNode,
       TSTypeAnnotation(node) {
@@ -230,7 +230,7 @@ export default createRule<RuleOptions, MessageIds>({
           AST_NODE_TYPES.TSDeclareFunction,
         ])
         if (node.parent && !excludeNodeTypes.has(node.parent.type))
-          checkNode!(node.parent as TSESTree.ExpressionStatement)
+          checkNode!(node.parent as Tree.ExpressionStatement)
       },
     }
   },

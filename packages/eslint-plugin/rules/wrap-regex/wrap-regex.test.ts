@@ -5,7 +5,7 @@
 
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
-import rule from '.'
+import rule from './wrap-regex'
 
 run<RuleOptions, MessageIds>({
   name: 'wrap-regex',
@@ -21,19 +21,19 @@ run<RuleOptions, MessageIds>({
     {
       code: '/foo/.test(bar);',
       output: '(/foo/).test(bar);',
-      errors: [{ messageId: 'requireParens', type: 'Literal' }],
+      errors: [{ messageId: 'requireParens' }],
     },
     {
       code: '/foo/ig.test(bar);',
       output: '(/foo/ig).test(bar);',
-      errors: [{ messageId: 'requireParens', type: 'Literal' }],
+      errors: [{ messageId: 'requireParens' }],
     },
 
     // https://github.com/eslint/eslint/issues/10573
     {
       code: 'if(/foo/ig.test(bar));',
       output: 'if((/foo/ig).test(bar));',
-      errors: [{ messageId: 'requireParens', type: 'Literal' }],
+      errors: [{ messageId: 'requireParens' }],
     },
   ],
 })

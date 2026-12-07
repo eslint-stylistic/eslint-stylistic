@@ -1,37 +1,30 @@
-/**
- * @fileoverview Rule to check multiple var declarations per line
- * @author Alberto Rodríguez
- */
-
 import type { NodeTypes, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
+import { isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'one-var-declaration-per-line',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Require or disallow newlines around variable declarations',
     },
-
+    fixable: 'whitespace',
     schema: [
       {
         type: 'string',
         enum: ['always', 'initializations'],
       },
     ],
-
-    fixable: 'whitespace',
-
+    defaultOptions: ['initializations'],
     messages: {
       expectVarOnNewline: 'Expected variable declaration to be on a new line.',
     },
   },
-
-  create(context) {
-    const always = context.options[0] === 'always'
+  create(context, [style]) {
+    const { sourceCode } = context
+    const always = style === 'always'
 
     /**
      * Determine if provided keyword is a variant of for specifiers
@@ -53,21 +46,25 @@ export default createRule<RuleOptions, MessageIds>({
         return
 
       const declarations = node.declarations
-      let prev: Tree.LetOrConstOrVarDeclarator
 
-      declarations.forEach((current) => {
-        if (prev && prev.loc.end.line === current.loc.start.line) {
+      for (let i = 1; i < declarations.length; i++) {
+        const prev = declarations[i - 1]
+        const current = declarations[i]
+
+        if (isTokenOnSameLine(prev, current)) {
           if (always || prev.init || current.init) {
             context.report({
               node,
               messageId: 'expectVarOnNewline',
               loc: current.loc,
-              fix: fixer => fixer.insertTextBefore(current, '\n'),
+              fix: (fixer) => {
+                const tokenBefore = sourceCode.getTokenBefore(current)!
+                return fixer.insertTextAfterRange([tokenBefore.range[1], current.range[0]], '\n')
+              },
             })
           }
         }
-        prev = current
-      })
+      }
     }
 
     return {

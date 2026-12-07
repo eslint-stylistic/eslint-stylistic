@@ -3,12 +3,12 @@
  * @author Toru Nagashima
  */
 
-import type { ASTNode, Token } from '#types'
+import type { ASTNode, NodeTypes, Token } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { isSemicolonToken, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
-const SELECTOR = [
+const SELECTOR = ([
   'BreakStatement',
   'ContinueStatement',
   'DebuggerStatement',
@@ -22,7 +22,8 @@ const SELECTOR = [
   'ThrowStatement',
   'VariableDeclaration',
   'PropertyDefinition',
-].join(',')
+  'AccessorProperty',
+] satisfies NodeTypes[]).join(',')
 
 /**
  * Get the child node list of a given node.
@@ -75,22 +76,18 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'semi-style',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce location of semicolons',
     },
-
-    schema: [{ type: 'string', enum: ['last', 'first'] }],
     fixable: 'whitespace',
-
+    schema: [{ type: 'string', enum: ['last', 'first'] }],
+    defaultOptions: ['last'],
     messages: {
       expectedSemiColon: 'Expected this semicolon to be at {{pos}}.',
     },
   },
-
-  create(context) {
+  create(context, [option]) {
     const sourceCode = context.sourceCode
-    const option = context.options[0] || 'last'
 
     /**
      * Check the given semicolon token.
@@ -134,7 +131,7 @@ export default createRule<RuleOptions, MessageIds>({
         const lastToken = sourceCode.getLastToken(node)!
 
         if (isSemicolonToken(lastToken))
-          check(lastToken, option)
+          check(lastToken, option!)
       },
 
       ForStatement(node) {

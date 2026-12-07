@@ -5,7 +5,7 @@
 
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
-import rule from '.'
+import rule from './semi-spacing'
 
 run<RuleOptions, MessageIds>({
   name: 'semi-spacing',
@@ -59,6 +59,8 @@ run<RuleOptions, MessageIds>({
       code: 'class C { foo }',
       parserOptions: { ecmaVersion: 2022 },
     },
+    'class C { accessor foo; accessor [bar]; }',
+    'class C { accessor foo }',
 
     // Empty are ignored (`no-extra-semi` rule will remove those)
     'foo; ;;;;;;;;;',
@@ -74,7 +76,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'unexpectedWhitespaceBefore',
-          type: 'VariableDeclaration',
           line: 1,
           column: 12,
           endLine: 1,
@@ -88,7 +89,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'unexpectedWhitespaceBefore',
-          type: 'VariableDeclaration',
           line: 1,
           column: 12,
           endLine: 1,
@@ -99,59 +99,59 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a = \'b\',\nc = \'d\' ;',
       output: 'var a = \'b\',\nc = \'d\';',
-      errors: [{ messageId: 'unexpectedWhitespaceBefore', type: 'VariableDeclaration', line: 2, column: 8 }],
+      errors: [{ messageId: 'unexpectedWhitespaceBefore', line: 2, column: 8 }],
     },
     {
       code: 'var a = function() {} ;',
       output: 'var a = function() {};',
-      errors: [{ messageId: 'unexpectedWhitespaceBefore', type: 'VariableDeclaration', line: 1, column: 22 }],
+      errors: [{ messageId: 'unexpectedWhitespaceBefore', line: 1, column: 22 }],
     },
     {
       code: 'var a = function() {\n} ;',
       output: 'var a = function() {\n};',
-      errors: [{ messageId: 'unexpectedWhitespaceBefore', type: 'VariableDeclaration', line: 2, column: 2 }],
+      errors: [{ messageId: 'unexpectedWhitespaceBefore', line: 2, column: 2 }],
     },
     {
       code: '/^a$/.test(\'b\') ;',
       output: '/^a$/.test(\'b\');',
-      errors: [{ messageId: 'unexpectedWhitespaceBefore', type: 'ExpressionStatement', line: 1, column: 16 }],
+      errors: [{ messageId: 'unexpectedWhitespaceBefore', line: 1, column: 16 }],
     },
     {
       code: ';(function(){}()) ;',
       output: ';(function(){}());',
-      errors: [{ messageId: 'unexpectedWhitespaceBefore', type: 'ExpressionStatement', line: 1, column: 18 }],
+      errors: [{ messageId: 'unexpectedWhitespaceBefore', line: 1, column: 18 }],
     },
     {
       code: 'while (true) { break ; }',
       output: 'while (true) { break; }',
-      errors: [{ messageId: 'unexpectedWhitespaceBefore', type: 'BreakStatement', line: 1, column: 21 }],
+      errors: [{ messageId: 'unexpectedWhitespaceBefore', line: 1, column: 21 }],
     },
     {
       code: 'while (true) { continue ; }',
       output: 'while (true) { continue; }',
-      errors: [{ messageId: 'unexpectedWhitespaceBefore', type: 'ContinueStatement', line: 1, column: 24 }],
+      errors: [{ messageId: 'unexpectedWhitespaceBefore', line: 1, column: 24 }],
     },
     {
       code: 'debugger ;',
       output: 'debugger;',
-      errors: [{ messageId: 'unexpectedWhitespaceBefore', type: 'DebuggerStatement', line: 1, column: 9 }],
+      errors: [{ messageId: 'unexpectedWhitespaceBefore', line: 1, column: 9 }],
     },
     {
       code: 'function foo() { return ; }',
       output: 'function foo() { return; }',
-      errors: [{ messageId: 'unexpectedWhitespaceBefore', type: 'ReturnStatement', line: 1, column: 24 }],
+      errors: [{ messageId: 'unexpectedWhitespaceBefore', line: 1, column: 24 }],
     },
     {
       code: 'throw new Error(\'foo\') ;',
       output: 'throw new Error(\'foo\');',
-      errors: [{ messageId: 'unexpectedWhitespaceBefore', type: 'ThrowStatement', line: 1, column: 23 }],
+      errors: [{ messageId: 'unexpectedWhitespaceBefore', line: 1, column: 23 }],
     },
     {
       code: 'for (var i = 0 ; i < 10 ; i++) {}',
       output: 'for (var i = 0; i < 10; i++) {}',
       errors: [
-        { messageId: 'unexpectedWhitespaceBefore', type: 'ForStatement', line: 1, column: 15 },
-        { messageId: 'unexpectedWhitespaceBefore', type: 'ForStatement', line: 1, column: 24 },
+        { messageId: 'unexpectedWhitespaceBefore', line: 1, column: 15 },
+        { messageId: 'unexpectedWhitespaceBefore', line: 1, column: 24 },
       ],
     },
     {
@@ -160,7 +160,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'missingWhitespaceAfter',
-          type: 'VariableDeclaration',
           line: 1,
           column: 12,
           endLine: 1,
@@ -175,7 +174,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'missingWhitespaceBefore',
-          type: 'VariableDeclaration',
           line: 1,
           column: 12,
           endLine: 1,
@@ -190,7 +188,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'unexpectedWhitespaceAfter',
-          type: 'VariableDeclaration',
           line: 1,
           column: 13,
           endLine: 1,
@@ -205,7 +202,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'unexpectedWhitespaceAfter',
-          type: 'VariableDeclaration',
           line: 1,
           column: 13,
           endLine: 1,
@@ -219,7 +215,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'missingWhitespaceAfter',
-          type: 'ForStatement',
           line: 1,
           column: 15,
           endLine: 1,
@@ -227,7 +222,6 @@ run<RuleOptions, MessageIds>({
         },
         {
           messageId: 'missingWhitespaceAfter',
-          type: 'ForStatement',
           line: 1,
           column: 22,
           endLine: 1,
@@ -242,7 +236,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'missingWhitespaceBefore',
-          type: 'ForStatement',
           line: 1,
           column: 15,
           endLine: 1,
@@ -250,7 +243,6 @@ run<RuleOptions, MessageIds>({
         },
         {
           messageId: 'missingWhitespaceBefore',
-          type: 'ForStatement',
           line: 1,
           column: 23,
           endLine: 1,
@@ -263,8 +255,8 @@ run<RuleOptions, MessageIds>({
       output: 'for (var i = 0;i < 10;i++) {}',
       options: [{ before: false, after: false }],
       errors: [
-        { messageId: 'unexpectedWhitespaceAfter', type: 'ForStatement', line: 1, column: 16 },
-        { messageId: 'unexpectedWhitespaceAfter', type: 'ForStatement', line: 1, column: 24 },
+        { messageId: 'unexpectedWhitespaceAfter', line: 1, column: 16 },
+        { messageId: 'unexpectedWhitespaceAfter', line: 1, column: 24 },
       ],
     },
     {
@@ -273,7 +265,7 @@ run<RuleOptions, MessageIds>({
       options: [{ before: false, after: true }],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: [
-        { messageId: 'unexpectedWhitespaceBefore', type: 'ImportDeclaration', line: 1, column: 22 },
+        { messageId: 'unexpectedWhitespaceBefore', line: 1, column: 22 },
       ],
     },
     {
@@ -282,7 +274,7 @@ run<RuleOptions, MessageIds>({
       options: [{ before: false, after: true }],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: [
-        { messageId: 'unexpectedWhitespaceBefore', type: 'ImportDeclaration', line: 1, column: 27 },
+        { messageId: 'unexpectedWhitespaceBefore', line: 1, column: 27 },
       ],
     },
     {
@@ -291,7 +283,7 @@ run<RuleOptions, MessageIds>({
       options: [{ before: false, after: true }],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: [
-        { messageId: 'unexpectedWhitespaceBefore', type: 'ExportNamedDeclaration', line: 1, column: 26 },
+        { messageId: 'unexpectedWhitespaceBefore', line: 1, column: 26 },
       ],
     },
     {
@@ -300,7 +292,7 @@ run<RuleOptions, MessageIds>({
       options: [{ before: false, after: true }],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: [
-        { messageId: 'unexpectedWhitespaceBefore', type: 'ExportAllDeclaration', line: 1, column: 20 },
+        { messageId: 'unexpectedWhitespaceBefore', line: 1, column: 20 },
       ],
     },
     {
@@ -309,7 +301,7 @@ run<RuleOptions, MessageIds>({
       options: [{ before: false, after: true }],
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: [
-        { messageId: 'unexpectedWhitespaceBefore', type: 'ExportDefaultDeclaration', line: 1, column: 19 },
+        { messageId: 'unexpectedWhitespaceBefore', line: 1, column: 19 },
       ],
     },
     {
@@ -320,7 +312,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'unexpectedWhitespaceBefore',
-          type: 'ContinueStatement',
           line: 1,
           column: 21,
           endLine: 1,
@@ -336,7 +327,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'unexpectedWhitespaceBefore',
-          type: 'ThrowStatement',
           line: 1,
           column: 27,
           endLine: 1,
@@ -350,14 +340,12 @@ run<RuleOptions, MessageIds>({
       options: [{ before: false, after: false }],
       parserOptions: { ecmaVersion: 6 },
       errors: [{
-        type: 'ForStatement',
         messageId: 'unexpectedWhitespaceBefore',
         line: 1,
         column: 6,
         endLine: 1,
         endColumn: 7,
       }, {
-        type: 'ForStatement',
         messageId: 'unexpectedWhitespaceAfter',
         line: 1,
         column: 8,
@@ -371,7 +359,6 @@ run<RuleOptions, MessageIds>({
       options: [{ before: false, after: false }],
       parserOptions: { ecmaVersion: 6 },
       errors: [{
-        type: 'ForStatement',
         messageId: 'unexpectedWhitespaceBefore',
         line: 1,
         column: 6,
@@ -384,7 +371,6 @@ run<RuleOptions, MessageIds>({
       output: 'do {} while (true);',
       errors: [{
         messageId: 'unexpectedWhitespaceBefore',
-        type: 'DoWhileStatement',
         line: 1,
         column: 19,
         endLine: 1,
@@ -396,7 +382,6 @@ run<RuleOptions, MessageIds>({
       output: 'do {} while (true); foo',
       errors: [{
         messageId: 'missingWhitespaceAfter',
-        type: 'DoWhileStatement',
         line: 1,
         column: 19,
         endLine: 1,
@@ -409,14 +394,12 @@ run<RuleOptions, MessageIds>({
       options: [{ before: true, after: false }],
       errors: [{
         messageId: 'missingWhitespaceBefore',
-        type: 'DoWhileStatement',
         line: 1,
         column: 19,
         endLine: 1,
         endColumn: 20,
       }, {
         messageId: 'unexpectedWhitespaceAfter',
-        type: 'DoWhileStatement',
         line: 1,
         column: 20,
         endLine: 1,
@@ -432,7 +415,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'unexpectedWhitespaceBefore',
-          type: 'PropertyDefinition',
           line: 1,
           column: 14,
           endLine: 1,
@@ -440,7 +422,6 @@ run<RuleOptions, MessageIds>({
         },
         {
           messageId: 'missingWhitespaceAfter',
-          type: 'PropertyDefinition',
           line: 1,
           column: 15,
           endLine: 1,
@@ -456,7 +437,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           messageId: 'missingWhitespaceBefore',
-          type: 'PropertyDefinition',
           line: 1,
           column: 14,
           endLine: 1,
@@ -464,7 +444,6 @@ run<RuleOptions, MessageIds>({
         },
         {
           messageId: 'unexpectedWhitespaceAfter',
-          type: 'PropertyDefinition',
           line: 1,
           column: 15,
           endLine: 1,
@@ -478,12 +457,30 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 2022 },
       errors: [{
         messageId: 'missingWhitespaceAfter',
-        type: 'PropertyDefinition',
         line: 1,
         column: 14,
         endLine: 1,
         endColumn: 15,
       }],
+    },
+    {
+      code: 'class C { accessor foo ;accessor [bar] ;}',
+      output: 'class C { accessor foo; accessor [bar];}',
+      errors: [
+        { messageId: 'unexpectedWhitespaceBefore' },
+        { messageId: 'missingWhitespaceAfter' },
+        { messageId: 'unexpectedWhitespaceBefore' },
+      ],
+    },
+    {
+      code: 'class C { accessor foo; accessor [bar]; }',
+      output: 'class C { accessor foo ;accessor [bar] ; }',
+      options: [{ before: true, after: false }],
+      errors: [
+        { messageId: 'missingWhitespaceBefore' },
+        { messageId: 'unexpectedWhitespaceAfter' },
+        { messageId: 'missingWhitespaceBefore' },
+      ],
     },
   ],
 })

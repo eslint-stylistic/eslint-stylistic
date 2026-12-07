@@ -1,13 +1,18 @@
 import type { ASTNode, ReportFixFunction, RuleListener, SourceCode, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { getStaticPropertyName, isClosingBraceToken, isOpeningBraceToken, LINEBREAK_MATCHER } from '#utils/ast'
-import { createRule } from '#utils/create-rule'
-import { getStringLength } from '#utils/string'
-import { AST_NODE_TYPES } from '@typescript-eslint/utils'
 import {
+  AST_NODE_TYPES,
+  getStaticPropertyName,
+  isClosingBraceToken,
   isClosingBracketToken,
   isColonToken,
-} from '@typescript-eslint/utils/ast-utils'
+  isOpeningBraceToken,
+  isSingleLine,
+  isTokenOnSameLine,
+  LINEBREAK_MATCHER,
+} from '#utils/ast'
+import { createRule } from '#utils/create-rule'
+import { getStringLength } from '#utils/string'
 
 const listeningNodes = [
   'ObjectExpression',
@@ -288,6 +293,7 @@ export default createRule<RuleOptions, MessageIds>({
         },
       ],
     }],
+    defaultOptions: [{ }],
     messages: {
       extraKey: 'Extra space after {{computed}}key \'{{key}}\'.',
       extraValue: 'Extra space before value for {{computed}}key \'{{key}}\'.',
@@ -295,7 +301,6 @@ export default createRule<RuleOptions, MessageIds>({
       missingValue: 'Missing space before value for {{computed}}key \'{{key}}\'.',
     },
   },
-  defaultOptions: [{}],
   create(context, [_options]) {
     // TODO: need to unify the usage of options
     const options: OptionsUnion = _options || {}
@@ -322,15 +327,6 @@ export default createRule<RuleOptions, MessageIds>({
      * @param node AST Node being evaluated.
      * @returns True if the node is a single line.
      */
-    function isSingleLine(node: ASTNode) {
-      return (node.loc.end.line === node.loc.start.line)
-    }
-
-    /**
-     * Checks whether a node is contained on a single line.
-     * @param node AST Node being evaluated.
-     * @returns True if the node is a single line.
-     */
     function isSingleLineImportAttributes(
       node: Tree.ImportDeclaration | Tree.ExportNamedDeclaration | Tree.ExportAllDeclaration | Tree.TSImportType,
       sourceCode: SourceCode,
@@ -343,7 +339,7 @@ export default createRule<RuleOptions, MessageIds>({
       }
       const openingBrace = sourceCode.getTokenBefore(node.attributes[0], isOpeningBraceToken)!
       const closingBrace = sourceCode.getTokenAfter(node.attributes[node.attributes.length - 1], isClosingBraceToken)!
-      return (closingBrace.loc.end.line === openingBrace.loc.start.line)
+      return (isTokenOnSameLine(closingBrace, openingBrace))
     }
 
     /**
@@ -355,7 +351,7 @@ export default createRule<RuleOptions, MessageIds>({
       const [firstProp] = properties
       const lastProp = properties.at(-1)!
 
-      return firstProp.loc.start.line === lastProp.loc.end.line
+      return isTokenOnSameLine(lastProp, firstProp)
     }
 
     /**
@@ -483,8 +479,7 @@ export default createRule<RuleOptions, MessageIds>({
         diff && mode === 'strict'
         || diff < 0 && mode === 'minimum'
         || diff > 0 && !expected && mode === 'minimum')
-      && !(expected && containsLineTerminator(whitespace))
-      ) {
+      && !(expected && containsLineTerminator(whitespace))) {
         const nextColon = getNextColon(property.key)!
         const tokenBeforeColon = sourceCode.getTokenBefore(nextColon, { includeComments: true })!
         const tokenAfterColon = sourceCode.getTokenAfter(nextColon, { includeComments: true })!
@@ -745,10 +740,10 @@ export default createRule<RuleOptions, MessageIds>({
       )
     }
 
-    type KeyTypeNode
-      = | Tree.PropertyDefinition
-        | Tree.TSIndexSignature
-        | Tree.TSPropertySignature
+    type KeyTypeNode =
+      | Tree.PropertyDefinition
+      | Tree.TSIndexSignature
+      | Tree.TSPropertySignature
 
     type KeyTypeNodeWithTypeAnnotation = KeyTypeNode & {
       typeAnnotation: Tree.TSTypeAnnotation
@@ -770,7 +765,7 @@ export default createRule<RuleOptions, MessageIds>({
     ): node is KeyTypeNodeWithTypeAnnotation {
       return (
         isKeyTypeNode(node)
-        && node.typeAnnotation.loc.start.line === node.loc.end.line
+        && isTokenOnSameLine(node, node.typeAnnotation)
       )
     }
 
@@ -972,8 +967,15 @@ export default createRule<RuleOptions, MessageIds>({
           continue
 
         const { typeAnnotation } = node
+        // For value alignment, the value's first token is the token right
+        // after the colon — which for a parenthesized type (`baz: (123)`) is
+        // the `(`, not the inner type node. Using the inner node would
+        // mis-align parenthesized values and let the autofix delete the paren.
+        // Colon alignment still uses the type-annotation node itself. See #189.
         const toCheck
-          = align === 'colon' ? typeAnnotation : typeAnnotation.typeAnnotation
+          = align === 'colon'
+            ? typeAnnotation
+            : sourceCode.getTokenAfter(sourceCode.getFirstToken(typeAnnotation)!)!
         const difference = adjustedColumn(toCheck.loc.start) - alignColumn
 
         if (difference) {
@@ -1057,8 +1059,6 @@ export default createRule<RuleOptions, MessageIds>({
       if (ignoredNodes.includes(body.type))
         return
 
-      const isSingleLine = body.loc.start.line === body.loc.end.line
-
       const members = body.type === AST_NODE_TYPES.TSTypeLiteral
         ? body.members
         : body.body
@@ -1109,7 +1109,7 @@ export default createRule<RuleOptions, MessageIds>({
         checkAlignGroup(group)
 
       for (const node of unalignedElements)
-        checkIndividualNode(node, { singleLine: isSingleLine })
+        checkIndividualNode(node, { singleLine: isSingleLine(body) })
     }
     return {
       ...baseRules,

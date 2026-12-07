@@ -1,26 +1,18 @@
-import type { JSONSchema4 } from 'json-schema'
-import { existsSync, promises as fs } from 'node:fs'
+import type { JSONSchema } from '#types'
+import fs from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { pascalCase } from 'change-case'
-import fg from 'fast-glob'
 import { compile } from 'json-schema-to-typescript-lite'
 import { hash } from 'ohash'
-import { format } from 'prettier'
+import { format } from 'oxfmt'
+import { glob } from 'tinyglobby'
 import { GEN_HEADER } from './meta'
 
 const VERSION = 'v1'
 
-const PACKAGES = [
-  '',
-  'ts',
-  'jsx',
-  'plus',
-  'js',
-]
-
 export async function generateDtsFromSchema() {
-  const dirs = await fg('packages/eslint-plugin/rules/*', {
+  const dirs = await glob('packages/eslint-plugin/rules/*', {
     onlyDirectories: true,
     absolute: true,
   })
@@ -28,15 +20,10 @@ export async function generateDtsFromSchema() {
   for (const dir of dirs) {
     const name = basename(dir)
 
-    const pkgs = PACKAGES
-      .filter(i => existsSync(join(dir, i ? `${name}._${i}_.ts` : `${name}.ts`)))
-    const formatted = await Promise.all(pkgs.map(async (pkg) => {
-      const file = pathToFileURL(join(dir, pkg ? `${name}._${pkg}_.ts` : `${name}.ts`)).href
-      const formatted = await getDts(file, name)
-      return [pkg, formatted] as const
-    }))
+    const file = pathToFileURL(join(dir, `${name}.ts`)).href
+    const formatted = await getDts(file, name)
 
-    await fs.writeFile(resolve(dir, `types.d.ts`), formatted[0][1], 'utf-8')
+    await fs.writeFile(resolve(dir, `types.d.ts`), formatted, 'utf-8')
   }
 }
 
@@ -49,7 +36,7 @@ async function getDts(ruleFile: string, name: string) {
   })
 
   const messageIds = Object.keys(meta.messages ?? {})
-  let schemas = meta.schema as JSONSchema4[] ?? []
+  let schemas = meta.schema as JSONSchema.JSONSchema4[] ?? []
   if (!Array.isArray(schemas))
     schemas = [schemas]
 
@@ -87,12 +74,12 @@ async function getDts(ruleFile: string, name: string) {
     '',
   ]
 
-  const formatted = await format(lines.join('\n'), {
+  const formatted = await format('temp.ts', lines.join('\n'), {
     parser: 'typescript',
     printWidth: 60,
     singleQuote: true,
     semi: false,
   })
 
-  return formatted
+  return formatted.code
 }

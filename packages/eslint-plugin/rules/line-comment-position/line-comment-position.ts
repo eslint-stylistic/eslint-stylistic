@@ -1,0 +1,94 @@
+import type { MessageIds, RuleOptions } from './types'
+import { isDirectiveComment, isTokenOnSameLine } from '#utils/ast'
+import { createRule } from '#utils/create-rule'
+
+export default createRule<RuleOptions, MessageIds>({
+  name: 'line-comment-position',
+  meta: {
+    type: 'layout',
+    docs: {
+      description: 'Enforce position of line comments',
+    },
+    schema: [
+      {
+        oneOf: [
+          {
+            type: 'string',
+            enum: ['above', 'beside'],
+          },
+          {
+            type: 'object',
+            properties: {
+              position: {
+                type: 'string',
+                enum: ['above', 'beside'],
+              },
+              ignorePattern: {
+                type: 'string',
+              },
+              applyDefaultIgnorePatterns: {
+                type: 'boolean',
+              },
+            },
+            additionalProperties: false,
+          },
+        ],
+      },
+    ],
+    defaultOptions: ['above'],
+    messages: {
+      above: 'Expected comment to be above code.',
+      beside: 'Expected comment to be beside code.',
+    },
+  },
+  create(context, [options]) {
+    const {
+      position = 'above',
+      ignorePattern,
+      applyDefaultIgnorePatterns = true,
+    } = typeof options === 'string' ? { position: options } : options!
+
+    const above = position === 'above'
+    const customIgnoreRegExp = ignorePattern ? new RegExp(ignorePattern, 'u') : null
+
+    const fallThroughRegExp = /^\s*falls?\s?through/u
+    const sourceCode = context.sourceCode
+
+    return {
+      Program() {
+        const comments = sourceCode.getAllComments()
+
+        comments.forEach((node) => {
+          if (node.type !== 'Line')
+            return
+
+          if (applyDefaultIgnorePatterns && (isDirectiveComment(node) || fallThroughRegExp.test(node.value)))
+            return
+
+          if (customIgnoreRegExp?.test(node.value))
+            return
+
+          const previous = sourceCode.getTokenBefore(node, { includeComments: true })
+          const isOnSameLine = previous && isTokenOnSameLine(previous, node)
+
+          if (above) {
+            if (isOnSameLine) {
+              context.report({
+                node,
+                messageId: 'above',
+              })
+            }
+          }
+          else {
+            if (!isOnSameLine) {
+              context.report({
+                node,
+                messageId: 'beside',
+              })
+            }
+          }
+        })
+      },
+    }
+  },
+})

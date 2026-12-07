@@ -17,7 +17,6 @@ export default createRule<RuleOptions, MessageIds>({
       unexpected: 'Unnecessary semicolon.',
     },
   },
-  defaultOptions: [],
   create(context) {
     const sourceCode = context.sourceCode
 
@@ -112,6 +111,9 @@ export default createRule<RuleOptions, MessageIds>({
         checkForPartOfClassBody(sourceCode.getTokenAfter(node)!)
       },
       PropertyDefinition(node) {
+        checkForPartOfClassBody(sourceCode.getTokenAfter(node)!)
+      },
+      AccessorProperty(node) {
         checkForPartOfClassBody(sourceCode.getTokenAfter(node)!)
       },
       StaticBlock(node) {

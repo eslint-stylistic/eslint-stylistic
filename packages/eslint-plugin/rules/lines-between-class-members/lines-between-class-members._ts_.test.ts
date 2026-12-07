@@ -1,9 +1,6 @@
-// this rule tests the new lines, which prettier will want to fix and break the tests
-/* /plugin-test-formatting": ["error", { formatWithPrettier: false }] */
-
 import type { MessageIds, RuleOptions } from './types'
 import { $, run } from '#test'
-import rule from '.'
+import rule from './lines-between-class-members'
 
 run<RuleOptions, MessageIds>({
   name: 'lines-between-class-members',

@@ -1,15 +1,11 @@
-/**
- * @fileoverview tests to validate spacing before and after comma.
- * @author Vignesh Anand.
- */
-
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
-import rule from '.'
+import rule from './comma-spacing'
 
 run<RuleOptions, MessageIds>({
   name: 'comma-spacing',
   rule,
+  lang: 'js',
   valid: [
     'myfunc(404, true/* bla bla bla */, \'hello\');',
     'myfunc(404, true /* bla bla bla */, \'hello\');',
@@ -171,12 +167,10 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'before' },
-          type: 'Punctuator',
         },
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -188,12 +182,10 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'before' },
-          type: 'Punctuator',
         },
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -203,12 +195,10 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           message: 'There should be no space before \',\'.',
-          type: 'Punctuator',
         },
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -218,7 +208,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           message: 'There should be no space before \',\'.',
-          type: 'Punctuator',
         },
       ],
     },
@@ -228,7 +217,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           message: 'There should be no space before \',\'.',
-          type: 'Punctuator',
         },
       ],
     },
@@ -238,12 +226,10 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           message: 'There should be no space before \',\'.',
-          type: 'Punctuator',
         },
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -253,7 +239,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           message: 'There should be no space before \',\'.',
-          type: 'Punctuator',
         },
       ],
     },
@@ -265,11 +250,9 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'before' },
-          type: 'Punctuator',
         },
         {
           message: 'There should be no space after \',\'.',
-          type: 'Punctuator',
         },
       ],
     },
@@ -280,7 +263,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           message: 'There should be no space after \',\'.',
-          type: 'Punctuator',
         },
       ],
     },
@@ -292,7 +274,17 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'before' },
-          type: 'Punctuator',
+        },
+      ],
+    },
+    {
+      code: 'var [,,,,f] = [1, 2, 3, 4, 5, 6];',
+      output: 'var [,,,, f] = [1, 2, 3, 4, 5, 6];',
+      parserOptions: { ecmaVersion: 6 },
+      errors: [
+        {
+          messageId: 'missing',
+          data: { loc: 'after' },
         },
       ],
     },
@@ -304,11 +296,9 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'before' },
-          type: 'Punctuator',
         },
         {
           message: 'There should be no space after \',\'.',
-          type: 'Punctuator',
         },
       ],
     },
@@ -320,7 +310,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -331,7 +320,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           message: 'There should be no space before \',\'.',
-          type: 'Punctuator',
         },
       ],
     },
@@ -343,7 +331,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -355,12 +342,10 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'before' },
-          type: 'Punctuator',
         },
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -372,12 +357,10 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'before' },
-          type: 'Punctuator',
         },
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -388,11 +371,9 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           message: 'There should be no space before \',\'.',
-          type: 'Punctuator',
         },
         {
           message: 'There should be no space after \',\'.',
-          type: 'Punctuator',
         },
       ],
     },
@@ -403,12 +384,10 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           message: 'There should be no space before \',\'.',
-          type: 'Punctuator',
         },
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -420,12 +399,10 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'before' },
-          type: 'Punctuator',
         },
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -438,12 +415,10 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'before' },
-          type: 'Punctuator',
         },
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -456,12 +431,10 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'before' },
-          type: 'Punctuator',
         },
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -473,12 +446,10 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           message: 'There should be no space before \',\'.',
-          type: 'Punctuator',
         },
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -489,12 +460,10 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           message: 'There should be no space before \',\'.',
-          type: 'Punctuator',
         },
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -504,7 +473,6 @@ run<RuleOptions, MessageIds>({
       errors: [
         {
           message: 'There should be no space before \',\'.',
-          type: 'Punctuator',
         },
       ],
     },
@@ -515,7 +483,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },
@@ -526,7 +493,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missing',
           data: { loc: 'after' },
-          type: 'Punctuator',
         },
       ],
     },

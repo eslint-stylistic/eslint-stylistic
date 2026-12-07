@@ -1,11 +1,7 @@
 ---
-title: template-tag-spacing
-rule_type: layout
 further_reading:
-  - >-
-    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#Tagged_template_literals
-  - >-
-    https://exploringjs.com/es6/ch_template-literals.html#_examples-of-using-tagged-template-literals
+  - 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#Tagged_template_literals'
+  - 'https://exploringjs.com/es6/ch_template-literals.html#_examples-of-using-tagged-template-literals'
 ---
 
 # template-tag-spacing
@@ -45,7 +41,7 @@ Examples of **incorrect** code for this rule with the default `"never"` option:
 ::: incorrect
 
 ```js
-/*eslint template-tag-spacing: "error"*/
+/* eslint @stylistic/template-tag-spacing: "error" */
 
 func `Hello world`;
 ```
@@ -57,7 +53,7 @@ Examples of **correct** code for this rule with the default `"never"` option:
 ::: correct
 
 ```js
-/*eslint template-tag-spacing: "error"*/
+/* eslint @stylistic/template-tag-spacing: "error" */
 
 func`Hello world`;
 ```
@@ -71,7 +67,7 @@ Examples of **incorrect** code for this rule with the `"always"` option:
 ::: incorrect
 
 ```js
-/*eslint template-tag-spacing: ["error", "always"]*/
+/* eslint @stylistic/template-tag-spacing: ["error", "always"] */
 
 func`Hello world`;
 ```
@@ -83,7 +79,7 @@ Examples of **correct** code for this rule with the `"always"` option:
 ::: correct
 
 ```js
-/*eslint template-tag-spacing: ["error", "always"]*/
+/* eslint @stylistic/template-tag-spacing: ["error", "always"] */
 
 func `Hello world`;
 ```

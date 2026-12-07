@@ -1,6 +1,4 @@
 ---
-title: one-var-declaration-per-line
-rule_type: suggestion
 related_rules:
   - one-var
 ---
@@ -41,8 +39,7 @@ Examples of **incorrect** code for this rule with the default `"initializations"
 ::: incorrect
 
 ```js
-/*eslint one-var-declaration-per-line: ["error", "initializations"]*/
-/*eslint-env es6*/
+/* eslint @stylistic/one-var-declaration-per-line: ["error", "initializations"] */
 
 var a, b, c = 0;
 
@@ -57,8 +54,7 @@ Examples of **correct** code for this rule with the default `"initializations"` 
 ::: correct
 
 ```js
-/*eslint one-var-declaration-per-line: ["error", "initializations"]*/
-/*eslint-env es6*/
+/* eslint @stylistic/one-var-declaration-per-line: ["error", "initializations"] */
 
 var a, b;
 
@@ -78,8 +74,7 @@ Examples of **incorrect** code for this rule with the `"always"` option:
 ::: incorrect
 
 ```js
-/*eslint one-var-declaration-per-line: ["error", "always"]*/
-/*eslint-env es6*/
+/* eslint @stylistic/one-var-declaration-per-line: ["error", "always"] */
 
 var a, b;
 
@@ -95,8 +90,7 @@ Examples of **correct** code for this rule with the `"always"` option:
 ::: correct
 
 ```js
-/*eslint one-var-declaration-per-line: ["error", "always"]*/
-/*eslint-env es6*/
+/* eslint @stylistic/one-var-declaration-per-line: ["error", "always"] */
 
 var a,
     b;

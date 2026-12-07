@@ -1,45 +1,18 @@
-import type { ASTNode, Tree } from '#types'
-import { createRule } from '#utils/create-rule'
-
+import type { Tree } from '#types'
+import type { MessageIds, RuleOptions, TypeAnnotationSpacingSchema0 } from './types'
 import {
   isClassOrTypeElement,
   isFunction,
   isFunctionOrFunctionType,
   isIdentifier,
-  isTSConstructorType,
-  isTSFunctionType,
+  isNotOpeningParenToken,
   isVariableDeclarator,
-} from '@typescript-eslint/utils/ast-utils'
+} from '#utils/ast'
+import { createRule } from '#utils/create-rule'
 
-interface WhitespaceRule {
-  readonly before?: boolean
-  readonly after?: boolean
-}
+type OverrideOptions = Required<Required<TypeAnnotationSpacingSchema0>['overrides']>
 
-interface WhitespaceOverride {
-  readonly colon?: WhitespaceRule
-  readonly arrow?: WhitespaceRule
-  readonly variable?: WhitespaceRule
-  readonly property?: WhitespaceRule
-  readonly parameter?: WhitespaceRule
-  readonly returnType?: WhitespaceRule
-}
-
-interface Config extends WhitespaceRule {
-  readonly overrides?: WhitespaceOverride
-}
-
-type WhitespaceRules = Required<WhitespaceOverride>
-
-type Options = [Config?]
-type MessageIds
-  = | 'expectedSpaceAfter'
-    | 'expectedSpaceBefore'
-    | 'unexpectedSpaceAfter'
-    | 'unexpectedSpaceBefore'
-    | 'unexpectedSpaceBetween'
-
-function createRules(options?: Config): WhitespaceRules {
+function createRules(options: TypeAnnotationSpacingSchema0 | undefined): OverrideOptions {
   const globals = {
     ...(options?.before !== undefined ? { before: options.before } : {}),
     ...(options?.after !== undefined ? { after: options.after } : {}),
@@ -50,26 +23,28 @@ function createRules(options?: Config): WhitespaceRules {
     ...globals,
     ...override?.colon,
   }
-  const arrow = {
-    ...{ before: true, after: true },
-    ...globals,
-    ...override?.arrow,
+  // questionMark governs spacing around the `?` in optional type annotations:
+  // `before` is space before `?`, `after` is space between `?` and `:`. Defaults preserve current behavior.
+  const questionMark = override?.questionMark === 'ignore' ? 'ignore' : {
+    before: colon.before,
+    after: false,
+    ...override.questionMark,
   }
 
   return {
     colon,
-    arrow,
-    variable: { ...colon, ...override?.variable },
-    property: { ...colon, ...override?.property },
-    parameter: { ...colon, ...override?.parameter },
-    returnType: { ...colon, ...override?.returnType },
+    variable: override?.variable === 'ignore' ? 'ignore' : { ...colon, ...override.variable },
+    property: override?.property === 'ignore' ? 'ignore' : { ...colon, ...override.property },
+    parameter: override?.parameter === 'ignore' ? 'ignore' : { ...colon, ...override.parameter },
+    returnType: override?.returnType === 'ignore' ? 'ignore' : { ...colon, ...override.returnType },
+    questionMark,
   }
 }
 
 function getIdentifierRules(
-  rules: WhitespaceRules,
-  node: ASTNode | undefined,
-): WhitespaceRule {
+  rules: OverrideOptions,
+  node: Tree.Identifier,
+) {
   const scope = node?.parent
 
   if (isVariableDeclarator(scope))
@@ -81,14 +56,12 @@ function getIdentifierRules(
 }
 
 function getRules(
-  rules: WhitespaceRules,
+  rules: OverrideOptions,
   node: Tree.TypeNode,
-): WhitespaceRule {
+) {
   const scope = node?.parent?.parent
 
-  if (isTSFunctionType(scope) || isTSConstructorType(scope))
-    return rules.arrow
-  else if (isIdentifier(scope))
+  if (isIdentifier(scope))
     return getIdentifierRules(rules, scope)
   else if (isClassOrTypeElement(scope))
     return rules.property
@@ -98,7 +71,7 @@ function getRules(
   return rules.colon
 }
 
-export default createRule<Options, MessageIds>({
+export default createRule<RuleOptions, MessageIds>({
   name: 'type-annotation-spacing',
   meta: {
     type: 'layout',
@@ -106,14 +79,6 @@ export default createRule<Options, MessageIds>({
       description: 'Require consistent spacing around type annotations',
     },
     fixable: 'whitespace',
-    messages: {
-      expectedSpaceAfter: 'Expected a space after the \'{{type}}\'.',
-      expectedSpaceBefore: 'Expected a space before the \'{{type}}\'.',
-      unexpectedSpaceAfter: 'Unexpected space after the \'{{type}}\'.',
-      unexpectedSpaceBefore: 'Unexpected space before the \'{{type}}\'.',
-      unexpectedSpaceBetween:
-        'Unexpected space between the \'{{previousToken}}\' and the \'{{type}}\'.',
-    },
     schema: [
       {
         $defs: {
@@ -125,6 +90,15 @@ export default createRule<Options, MessageIds>({
             },
             additionalProperties: false,
           },
+          spacingConfigWithIgnore: {
+            oneOf: [
+              {
+                type: 'string',
+                enum: ['ignore'],
+              },
+              { $ref: '#/items/0/$defs/spacingConfig' },
+            ],
+          },
         },
         type: 'object',
         properties: {
@@ -134,11 +108,11 @@ export default createRule<Options, MessageIds>({
             type: 'object',
             properties: {
               colon: { $ref: '#/items/0/$defs/spacingConfig' },
-              arrow: { $ref: '#/items/0/$defs/spacingConfig' },
-              variable: { $ref: '#/items/0/$defs/spacingConfig' },
-              parameter: { $ref: '#/items/0/$defs/spacingConfig' },
-              property: { $ref: '#/items/0/$defs/spacingConfig' },
-              returnType: { $ref: '#/items/0/$defs/spacingConfig' },
+              variable: { $ref: '#/items/0/$defs/spacingConfigWithIgnore' },
+              parameter: { $ref: '#/items/0/$defs/spacingConfigWithIgnore' },
+              property: { $ref: '#/items/0/$defs/spacingConfigWithIgnore' },
+              returnType: { $ref: '#/items/0/$defs/spacingConfigWithIgnore' },
+              questionMark: { $ref: '#/items/0/$defs/spacingConfigWithIgnore' },
             },
             additionalProperties: false,
           },
@@ -146,14 +120,23 @@ export default createRule<Options, MessageIds>({
         additionalProperties: false,
       },
     ],
+    defaultOptions: [
+      // technically there is a default, but the overrides mean
+      // that if we apply them here, it will break the no override case.
+      {},
+    ],
+    messages: {
+      expectedSpaceAfter: 'Expected a space after the \'{{type}}\'.',
+      expectedSpaceBefore: 'Expected a space before the \'{{type}}\'.',
+      unexpectedSpaceAfter: 'Unexpected space after the \'{{type}}\'.',
+      unexpectedSpaceBefore: 'Unexpected space before the \'{{type}}\'.',
+      expectedSpaceBetween:
+        'Expected a space between the \'{{previousToken}}\' and the \'{{type}}\'.',
+      unexpectedSpaceBetween:
+        'Unexpected space between the \'{{previousToken}}\' and the \'{{type}}\'.',
+    },
   },
-  defaultOptions: [
-    // technically there is a default, but the overrides mean
-    // that if we apply them here, it will break the no override case.
-    {},
-  ],
   create(context, [options]) {
-    const punctuators = [':', '=>']
     const sourceCode = context.sourceCode
 
     const ruleSet = createRules(options)
@@ -165,21 +148,42 @@ export default createRule<Options, MessageIds>({
     function checkTypeAnnotationSpacing(
       typeAnnotation: Tree.TypeNode,
     ): void {
-      const nextNode = typeAnnotation
-      const punctuatorTokenEnd = sourceCode.getTokenBefore(nextNode)!
-      let punctuatorTokenStart = punctuatorTokenEnd
-      let previousToken = sourceCode.getTokenBefore(punctuatorTokenEnd)!
+      /** : */
+      const punctuatorTokenEnd = sourceCode.getTokenBefore(typeAnnotation, isNotOpeningParenToken)!
       let type = punctuatorTokenEnd.value
 
-      if (!punctuators.includes(type))
+      if (type !== ':')
         return
 
-      const { before, after } = getRules(ruleSet, typeAnnotation)
+      /** :, ?() */
+      let punctuatorTokenStart = punctuatorTokenEnd
+      let previousToken = sourceCode.getTokenBefore(punctuatorTokenEnd)!
 
-      if (type === ':' && previousToken.value === '?') {
-        if (
-          sourceCode.isSpaceBetween(previousToken, punctuatorTokenStart)
-        ) {
+      const rule = getRules(ruleSet, typeAnnotation)
+      if (rule === 'ignore') {
+        /** ignore means do not report or fix the problem */
+        return void 0
+      }
+      let { before, after } = rule
+
+      if (previousToken.value === '?' && ruleSet.questionMark !== 'ignore') {
+        const questionMark = ruleSet.questionMark
+        const hasInnerSpace = sourceCode.isSpaceBetween(previousToken, punctuatorTokenStart)
+        // space between ? and :
+        if (questionMark.after && !hasInnerSpace) {
+          context.report({
+            node: punctuatorTokenStart,
+            messageId: 'expectedSpaceBetween',
+            data: {
+              type,
+              previousToken: previousToken.value,
+            },
+            fix(fixer) {
+              return fixer.insertTextAfter(previousToken, ' ')
+            },
+          })
+        }
+        else if (!questionMark.after && hasInnerSpace) {
           context.report({
             node: punctuatorTokenStart,
             messageId: 'unexpectedSpaceBetween',
@@ -200,6 +204,8 @@ export default createRule<Options, MessageIds>({
         type = '?:'
         punctuatorTokenStart = previousToken
         previousToken = sourceCode.getTokenBefore(previousToken)!
+        // outer space (before `?`) follows the questionMark override
+        before = questionMark.before
 
         // handle the +/- modifiers for optional modification operators
         if (previousToken.value === '+' || previousToken.value === '-') {
@@ -209,11 +215,9 @@ export default createRule<Options, MessageIds>({
         }
       }
 
-      const previousDelta
-        = punctuatorTokenStart.range[0] - previousToken.range[1]
-      const nextDelta = nextNode.range[0] - punctuatorTokenEnd.range[1]
+      const hasNextSpace = sourceCode.isSpaceBetween(punctuatorTokenEnd, typeAnnotation)
 
-      if (after && nextDelta === 0) {
+      if (after && !hasNextSpace) {
         context.report({
           node: punctuatorTokenEnd,
           messageId: 'expectedSpaceAfter',
@@ -225,7 +229,7 @@ export default createRule<Options, MessageIds>({
           },
         })
       }
-      else if (!after && nextDelta > 0) {
+      else if (!after && hasNextSpace) {
         context.report({
           node: punctuatorTokenEnd,
           messageId: 'unexpectedSpaceAfter',
@@ -235,13 +239,15 @@ export default createRule<Options, MessageIds>({
           fix(fixer) {
             return fixer.removeRange([
               punctuatorTokenEnd.range[1],
-              nextNode.range[0],
+              typeAnnotation.range[0],
             ])
           },
         })
       }
 
-      if (before && previousDelta === 0) {
+      const hasPrevSpace = sourceCode.isSpaceBetween(previousToken, punctuatorTokenStart)
+
+      if (before && !hasPrevSpace) {
         context.report({
           node: punctuatorTokenStart,
           messageId: 'expectedSpaceBefore',
@@ -253,7 +259,7 @@ export default createRule<Options, MessageIds>({
           },
         })
       }
-      else if (!before && previousDelta > 0) {
+      else if (!before && hasPrevSpace) {
         context.report({
           node: punctuatorTokenStart,
           messageId: 'unexpectedSpaceBefore',

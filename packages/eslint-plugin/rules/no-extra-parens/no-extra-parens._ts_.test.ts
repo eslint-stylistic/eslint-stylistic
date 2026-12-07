@@ -1,9 +1,6 @@
-// this rule tests extra parens, which prettier will want to fix and break the tests
-/* /plugin-test-formatting": ["error", { formatWithPrettier: false }] */
-
 import type { MessageIds, RuleOptions } from './types'
 import { $, run } from '#test'
-import rule from '.'
+import rule from './no-extra-parens'
 
 run<RuleOptions, MessageIds>({
   name: 'no-extra-parens',
@@ -16,191 +13,17 @@ run<RuleOptions, MessageIds>({
 
   valid: [
     'async function f(arg: any) { await (arg as Promise<void>); }',
+    'async function f(arg: any) { await (arg satisfies Promise<void>); }',
+    'async function f(arg: any) { await (arg!); }',
     'async function f(arg: Promise<any>) { await arg; }',
     '(0).toString();',
     '(function(){}) ? a() : b();',
-    '(/^a$/).test(x);',
-    'for (a of (b, c));',
-    'for (a of b);',
-    'for (a in b, c);',
-    'for (a in b);',
     'a<import(\'\')>(1);',
     'new a<import(\'\')>(1);',
     'a<A>(1);',
     {
-      code: $`
-        return (
-          a % b == 0
-        )
-      `,
-    },
-    {
       code: '(++(<A>a))(b); ((c as C)++)(d);',
       parserOptions: { ecmaFeatures: { jsx: false } },
-    },
-    {
-      code: $`
-        while ((foo = bar())) {}
-      `,
-      options: ['all', { conditionalAssign: false }],
-    },
-    {
-      code: $`
-        if ((foo = bar())) {}
-      `,
-      options: ['all', { conditionalAssign: false }],
-    },
-    {
-      code: $`
-        do; while ((foo = bar()))
-      `,
-      options: ['all', { conditionalAssign: false }],
-    },
-    {
-      code: $`
-        for (;(a = b););
-      `,
-      options: ['all', { conditionalAssign: false }],
-    },
-    {
-      code: $`
-        function a(b) {
-          return (b = 1);
-        }
-      `,
-      options: ['all', { returnAssign: false }],
-    },
-    {
-      code: $`
-        function a(b) {
-          return b ? (c = d) : (c = e);
-        }
-      `,
-      options: ['all', { returnAssign: false }],
-    },
-    {
-      code: 'b => (b = 1);',
-      options: ['all', { returnAssign: false }],
-    },
-    {
-      code: 'b => b ? (c = d) : (c = e);',
-      options: ['all', { returnAssign: false }],
-    },
-    {
-      code: $`
-        x = a || (b && c);
-      `,
-      options: ['all', { nestedBinaryExpressions: false }],
-    },
-    {
-      code: $`
-        x = a + (b * c);
-      `,
-      options: ['all', { nestedBinaryExpressions: false }],
-    },
-    {
-      code: $`
-        x = (a * b) / c;
-      `,
-      options: ['all', { nestedBinaryExpressions: false }],
-    },
-    {
-      code: $`
-        const Component = (<div />)
-        const Component = (
-            <div
-                prop={true}
-            />
-        )
-      `,
-      options: ['all', { ignoreJSX: 'all' }],
-    },
-    {
-      code: $`
-        const Component = (
-            <div>
-                <p />
-            </div>
-        )
-        const Component = (
-            <div
-                prop={true}
-            />
-        )
-      `,
-      options: ['all', { ignoreJSX: 'multi-line' }],
-    },
-    {
-      code: $`
-        const Component = (<div />)
-      `,
-      options: ['all', { ignoreJSX: 'single-line' }],
-    },
-    {
-      code: $`
-        const Component = (<div><p /></div>)
-      `,
-      options: ['all', { ignoreJSX: 'single-line' }],
-    },
-    {
-      code: $`
-        const b = a => 1 ? 2 : 3;
-      `,
-      options: ['all', { enforceForArrowConditionals: false }],
-    },
-    {
-      code: $`
-        const d = c => (1 ? 2 : 3);
-      `,
-      options: ['all', { enforceForArrowConditionals: false }],
-    },
-    {
-      code: $`
-        (0).toString();
-      `,
-      options: ['functions'],
-    },
-    {
-      code: $`
-        (Object.prototype.toString.call());
-      `,
-      options: ['functions'],
-    },
-    {
-      code: $`
-        ({}.toString.call());
-      `,
-      options: ['functions'],
-    },
-    {
-      code: $`
-        (function(){} ? a() : b());
-      `,
-      options: ['functions'],
-    },
-    {
-      code: $`
-        (/^a$/).test(x);
-      `,
-      options: ['functions'],
-    },
-    {
-      code: $`
-        a = (b * c);
-      `,
-      options: ['functions'],
-    },
-    {
-      code: $`
-        (a * b) + c;
-      `,
-      options: ['functions'],
-    },
-    {
-      code: $`
-        typeof (a);
-      `,
-      options: ['functions'],
     },
     {
       code: 'const x = (1 as 1) | (1 as 1);',
@@ -253,10 +76,6 @@ run<RuleOptions, MessageIds>({
     { code: 'class Foo {}', parserOptions: { ecmaFeatures: { jsx: false } } },
     {
       code: 'class Foo extends (Bar as any) {}',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-    },
-    {
-      code: 'const foo = class {};',
       parserOptions: { ecmaFeatures: { jsx: false } },
     },
     {
@@ -345,6 +164,7 @@ run<RuleOptions, MessageIds>({
       code: 'const x = { ...(1 as 1), ...{} };',
       options: ['all', { nestedBinaryExpressions: false }],
     },
+    '<A {...(b as B)} {...(c satisfies C)} />',
     {
       code: 'throw (1 as 1);',
       options: ['all', { nestedBinaryExpressions: false }],
@@ -514,89 +334,47 @@ run<RuleOptions, MessageIds>({
         },
       },
     },
+    // https://github.com/eslint/eslint/issues/17173
+    {
+      code: 'const x = (1 satisfies number).toFixed();',
+    },
+
+    `type Foo = string & (number | 'bar')`,
+    `type Foo = (a extends string ? 'bar' : number)[]`,
+    {
+      code: `type Foo = boolean | (Bar & Baz)`,
+      options: ['all', { nestedBinaryExpressions: false }],
+    },
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/872
     {
       code: $`
-        f<(number)>(1)
+        type TBar = (
+            First
+            & Second
+            & Third
+        );
       `,
-      parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
+      options: ['all', { ignoredNodes: ['TSTypeAliasDeclaration[typeAnnotation.type="TSIntersectionType"]'] }],
     },
-    {
-      code: $`
-        f<(number) | string>(1)
-      `,
-      parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
-    },
+    `type Foo = (() => string)[]`,
+    `type Foo = (new () => string)[]`,
+    `type Foo = (keyof T)[]`,
+    `type Foo = (keyof T)[K]`,
+    `type Foo = (A | B)[K]`,
+    `type Foo = (() => void)[K]`,
+    `type Foo = typeof x[number]`,
+    `type Foo = T[A | B]`,
+    `type Foo = (A extends B ? 1 : 2) extends C ? D : E`,
+    `type Foo = T extends (A extends B ? 1 : 2) ? D : E`,
+    `type Foo = T extends U ? X | Y : V extends W ? 1 : 2`,
+    `function f<T extends A | B = A | B>() {}`,
+    `type Foo = Map<A, B | C>`,
+    'const f = (w: string) => ({ a: 1 })[w] as number',
+    'const f = (w: string) => ({ a: 1 })[w] satisfies number',
+    'const f = (w: string) => ({ a: 1 })[w]!',
   ],
 
   invalid: [
-    {
-      code: 'a = (b * c);',
-      output: 'a = b * c;',
-      errors: [
-        {
-          messageId: 'unexpected',
-          column: 5,
-        },
-      ],
-    },
-    {
-      code: '(a * b) + c;',
-      output: 'a * b + c;',
-      errors: [
-        {
-          messageId: 'unexpected',
-          column: 1,
-        },
-      ],
-    },
-    {
-      code: 'for (a in (b, c));',
-      output: 'for (a in b, c);',
-      errors: [
-        {
-          messageId: 'unexpected',
-          column: 11,
-        },
-      ],
-    },
-    {
-      code: 'for (a in (b));',
-      output: 'for (a in b);',
-      errors: [
-        {
-          messageId: 'unexpected',
-          column: 11,
-        },
-      ],
-    },
-    {
-      code: 'for (a of (b));',
-      output: 'for (a of b);',
-      errors: [
-        {
-          messageId: 'unexpected',
-          column: 11,
-        },
-      ],
-    },
-    {
-      code: 'typeof (a);',
-      output: 'typeof a;',
-      errors: [
-        {
-          messageId: 'unexpected',
-          column: 8,
-        },
-      ],
-    },
     {
       code: 'a<import(\'\')>((1));',
       output: 'a<import(\'\')>(1);',
@@ -619,22 +397,18 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'a<(A)>((1));',
-      output: 'a<(A)>(1);',
+      output: 'a<A>(1);',
       errors: [
-        {
-          messageId: 'unexpected',
-          column: 8,
-        },
+        { messageId: 'unexpected', column: 3 },
+        { messageId: 'unexpected', column: 8 },
       ],
     },
     {
       code: 'a<(A) | number>((1));',
-      output: 'a<(A) | number>(1);',
+      output: 'a<A | number>(1);',
       errors: [
-        {
-          messageId: 'unexpected',
-          column: 17,
-        },
+        { messageId: 'unexpected', column: 3 },
+        { messageId: 'unexpected', column: 17 },
       ],
     },
     {
@@ -668,16 +442,6 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
-      code: 'class Foo extends (Bar) {}',
-      output: 'class Foo extends Bar {}',
-      errors: [
-        {
-          messageId: 'unexpected',
-          column: 19,
-        },
-      ],
-    },
-    {
       code: 'const foo = class extends ((Bar as any)) {}',
       output: 'const foo = class extends (Bar as any) {}',
       errors: [
@@ -687,135 +451,7 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
-    {
-      code: 'const foo = class extends (Bar) {}',
-      output: 'const foo = class extends Bar {}',
-      errors: [
-        {
-          messageId: 'unexpected',
-          column: 27,
-        },
-      ],
-    },
 
-    {
-      code: $`
-        const Component = (<div />)
-      `,
-      output: $`
-        const Component = <div />
-      `,
-      options: ['all', { ignoreJSX: 'multi-line' }],
-      errors: [
-        {
-          messageId: 'unexpected',
-          column: 19,
-        },
-      ],
-    },
-    {
-      code: $`
-        const Component = (<div><p /></div>)
-      `,
-      output: $`
-        const Component = <div><p /></div>
-      `,
-      options: ['all', { ignoreJSX: 'multi-line' }],
-      errors: [
-        {
-          messageId: 'unexpected',
-          column: 19,
-        },
-      ],
-    },
-
-    {
-      code: $`
-        const Component = (
-            <div>
-                <p />
-            </div>
-        )
-        const Component = (
-            <div
-                prop={true}
-            />
-        )
-      `,
-      // eslint-disable-next-line prefer-template
-      output: $`
-        const Component = 
-            <div>
-                <p />
-            </div>
-        
-        const Component = 
-            <div
-                prop={true}
-            />
-      `
-        + '\n',
-      options: ['all', { ignoreJSX: 'single-line' }],
-      errors: [
-        {
-          messageId: 'unexpected',
-          line: 1,
-          column: 19,
-        },
-        {
-          messageId: 'unexpected',
-          line: 6,
-          column: 19,
-        },
-      ],
-    },
-    {
-      code: $`
-        ((function foo() {}))();
-      `,
-      output: $`
-        (function foo() {})();
-      `,
-      options: ['functions'],
-      errors: [
-        {
-          messageId: 'unexpected',
-          column: 2,
-        },
-      ],
-    },
-    {
-      code: $`
-        var y = (function () {return 1;});
-      `,
-      output: $`
-        var y = function () {return 1;};
-      `,
-      options: ['functions'],
-      errors: [
-        {
-          messageId: 'unexpected',
-          column: 9,
-        },
-      ],
-    },
-    {
-      code: $`
-        function fn(){
-          return (a==b)
-        }
-      `,
-      output: $`
-        function fn(){
-          return a==b
-        }
-      `,
-      errors: [
-        {
-          messageId: 'unexpected',
-        },
-      ],
-    },
     {
       code: 'const x = (a as string)',
       output: 'const x = a as string',
@@ -836,8 +472,35 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: 'const x = ({} satisfies X)',
+      output: 'const x = {} satisfies X',
+      errors: [
+        {
+          messageId: 'unexpected',
+        },
+      ],
+    },
+    {
+      code: 'const x = (foo!)',
+      output: 'const x = foo!',
+      errors: [
+        {
+          messageId: 'unexpected',
+        },
+      ],
+    },
+    {
       code: 'const x = [(b as string)]',
       output: 'const x = [b as string]',
+      errors: [
+        {
+          messageId: 'unexpected',
+        },
+      ],
+    },
+    {
+      code: '((foo as Bar)).baz',
+      output: '(foo as Bar).baz',
       errors: [
         {
           messageId: 'unexpected',
@@ -853,92 +516,175 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
-    // https://github.com/eslint-stylistic/eslint-stylistic/issues/699
     {
-      code: `
-        ((a, b) => {
-          return (
-            a % b == 0
-          ) || (a % b == 1)
-        })()
-      `,
-      output: `
-        ((a, b) => {
-          return (
-            a % b == 0
-          ) || a % b == 1
-        })()
-      `,
+      code: 'class A{ accessor [((foo))] = 1 }',
+      output: 'class A{ accessor [(foo)] = 1 }',
+      errors: [{ messageId: 'unexpected' }],
+    },
+    {
+      code: 'function foo(x: (number)): (boolean) {}',
+      output: 'function foo(x: number): boolean {}',
       errors: [
-        {
-          messageId: 'unexpected',
-        },
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
       ],
     },
     {
-      code: `
-        ((a, b) => {
-          return (
-            (a % b == 0)
-            || a % b == 1
-          )
-        })()
+      code: $`
+        type Foo = ({
+          a: <T>(x: T) => any
+        })
       `,
-      output: `
-        ((a, b) => {
-          return (
-            a % b == 0
-            || a % b == 1
-          )
-        })()
-      `,
-      errors: [
-        {
-          messageId: 'unexpected',
-        },
-      ],
-    },
-    {
-      code: `
-        ((a, b) => {
-          return (a % b == 0)
-            || (a % b == 1)
-        })()
-      `,
-      output: `
-        ((a, b) => {
-          return a % b == 0
-            || a % b == 1
-        })()
-      `,
-      errors: [
-        {
-          messageId: 'unexpected',
-        },
-        {
-          messageId: 'unexpected',
-        },
-      ],
-    },
-    {
-      code: `
-        (a, b) => {
-          return (a % b == 0) || (a % b == 1)
+      output: $`
+        type Foo = {
+          a: <T>(x: T) => any
         }
       `,
-      output: `
-        (a, b) => {
-          return a % b == 0 || a % b == 1
+      errors: [{ messageId: 'unexpected' }],
+    },
+    {
+      code: $`
+        enum Foo {
+          A,
+          B = ("x"),
+        }
+      `,
+      output: $`
+        enum Foo {
+          A,
+          B = "x",
         }
       `,
       errors: [
-        {
-          messageId: 'unexpected',
-        },
-        {
-          messageId: 'unexpected',
-        },
+        { messageId: 'unexpected' },
       ],
+    },
+    {
+      code: `type Foo = (string & number) | 'bar'`,
+      output: `type Foo = string & number | 'bar'`,
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo = ((string | number))[]',
+      output: 'type Foo = (string | number)[]',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: `type Foo = ((import('x')))[]`,
+      output: `type Foo = import('x')[]`,
+      recursive: Number.POSITIVE_INFINITY,
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/904
+    {
+      code: $`
+        type Foo = boolean | ((
+          & Bar
+          & Baz
+        ))
+      `,
+      output: $`
+        type Foo = boolean | (
+          & Bar
+          & Baz
+        )
+      `,
+      options: ['all', { nestedBinaryExpressions: false }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: $`
+        type Foo = boolean | ((Bar & Baz))
+      `,
+      output: $`
+        type Foo = boolean | Bar & Baz
+      `,
+      recursive: Number.POSITIVE_INFINITY,
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'f<(number) | string>(1)',
+      output: 'f<number | string>(1)',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: '((a as A)) | ((b as B))',
+      output: '(a as A) | (b as B)',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1314
+    {
+      code: 'type Foo = (typeof x)[number]',
+      output: 'type Foo = typeof x[number]',
+      errors: [{ messageId: 'unexpected' }],
+    },
+    {
+      code: 'type Foo = (T)[K]',
+      output: 'type Foo = T[K]',
+      errors: [{ messageId: 'unexpected' }],
+    },
+    {
+      code: 'type Foo = ((A | B))[K]',
+      output: 'type Foo = (A | B)[K]',
+      errors: [{ messageId: 'unexpected' }],
+    },
+    {
+      code: 'type Foo = T[(A | B)]',
+      output: 'type Foo = T[A | B]',
+      errors: [{ messageId: 'unexpected' }],
+    },
+    {
+      code: 'type Foo = T extends U ? (X | Y) : (V extends W ? 1 : 2)',
+      output: 'type Foo = T extends U ? X | Y : V extends W ? 1 : 2',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'function f<T extends (A | B) = (A | B)>() {}',
+      output: 'function f<T extends A | B = A | B>() {}',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo = Map<(A), (B | C)>',
+      output: 'type Foo = Map<A, B | C>',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: $`
+        f<(number)>(1)
+      `,
+      output: $`
+        f<number>(1)
+      `,
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+      errors: [{ messageId: 'unexpected' }],
     },
   ],
 })

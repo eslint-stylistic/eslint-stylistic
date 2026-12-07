@@ -4,9 +4,9 @@
  */
 import type { Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { LINEBREAKS } from '#utils/ast'
-import { createRule } from '#utils/create-rule'
 import escapeRegExp from 'escape-string-regexp'
+import { isHashbangComment, isTripleSlashReference, LINEBREAKS } from '#utils/ast'
+import { createRule } from '#utils/create-rule'
 
 /**
  * Escapes the control characters of a given string.
@@ -148,13 +148,10 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'spaced-comment',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce consistent spacing after the `//` or `/*` in a comment',
     },
-
     fixable: 'whitespace',
-
     schema: [
       {
         type: 'string',
@@ -210,7 +207,6 @@ export default createRule<RuleOptions, MessageIds>({
               },
               balanced: {
                 type: 'boolean',
-                default: false,
               },
             },
             additionalProperties: false,
@@ -219,7 +215,7 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-
+    defaultOptions: ['always'],
     messages: {
       unexpectedSpaceAfterMarker: 'Unexpected space or tab after marker ({{refChar}}) in comment.',
       expectedExceptionAfter: 'Expected exception block, space or tab after \'{{refChar}}\' in comment.',
@@ -229,19 +225,16 @@ export default createRule<RuleOptions, MessageIds>({
       expectedSpaceAfter: 'Expected space or tab after \'{{refChar}}\' in comment.',
     },
   },
-
-  create(context) {
+  create(context, [style, config = {}]) {
     const sourceCode = context.sourceCode
 
-    // Unless the first option is never, require a space
-    const requireSpace = context.options[0] !== 'never'
+    const requireSpace = style !== 'never'
 
     /**
      * Parse the second options.
      * If markers don't include `"*"`, it's added automatically for JSDoc
      * comments.
      */
-    const config = context.options[1] || {}
     const balanced = config.block && config.block.balanced
 
     const styleRules = ['block', 'line'].reduce((rule, type: string) => {
@@ -331,9 +324,7 @@ export default createRule<RuleOptions, MessageIds>({
       // Ignores empty comments and comments that consist only of a marker.
       if (node.value.length === 0 || rule.markers.has(node.value))
         return
-
-      // Ignores typescript triple-slash directive.
-      if (type === 'line' && (node.value.startsWith('/ <reference') || node.value.startsWith('/ <amd')))
+      if (isTripleSlashReference(node))
         return
 
       const beginMatch = rule.beginRegex.exec(node.value)
@@ -371,8 +362,10 @@ export default createRule<RuleOptions, MessageIds>({
       Program() {
         const comments = sourceCode.getAllComments()
 
-        // @ts-expect-error 'Shebang' is not in the type definition
-        comments.filter(token => token.type !== 'Shebang').forEach(checkCommentForSpace)
+        comments.forEach((comment) => {
+          if (!isHashbangComment(comment))
+            checkCommentForSpace(comment)
+        })
       },
     }
   },

@@ -5,13 +5,12 @@
 
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
-import rule from '.'
+import rule from './quotes'
 
 run<RuleOptions, MessageIds>({
   name: 'quotes',
   rule,
   lang: 'js',
-
   valid: [
     'var foo = "bar";',
     { code: 'var foo = \'bar\';', options: ['single'] },
@@ -22,10 +21,8 @@ run<RuleOptions, MessageIds>({
     { code: 'var foo = "bar";', options: ['single', { ignoreStringLiterals: true }] },
     { code: 'var foo = "\'";', options: ['single', { avoidEscape: true }] },
     { code: 'var foo = \'"\';', options: ['double', { avoidEscape: true }] },
-    { code: 'var foo = `\'`;', options: ['single', { avoidEscape: true, allowTemplateLiterals: true }] },
     { code: 'var foo = `\'`;', options: ['single', { avoidEscape: true, allowTemplateLiterals: 'always' }] },
     { code: 'var foo = `\'`;', options: ['single', { avoidEscape: true, allowTemplateLiterals: 'avoidEscape' }] },
-    { code: 'var foo = `"`;', options: ['double', { avoidEscape: true, allowTemplateLiterals: true }] },
     { code: 'var foo = `"`;', options: ['double', { avoidEscape: true, allowTemplateLiterals: 'always' }] },
     { code: 'var foo = `"`;', options: ['double', { avoidEscape: true, allowTemplateLiterals: 'avoidEscape' }] },
     { code: 'var foo = <>Hello world</>;', options: ['single'], parserOptions: { ecmaVersion: 6, ecmaFeatures: { jsx: true } } },
@@ -61,11 +58,8 @@ run<RuleOptions, MessageIds>({
     { code: 'var foo = tag`backtick`;', options: ['double'], parserOptions: { ecmaVersion: 6 } },
 
     // Backticks are also okay if allowTemplateLiterals
-    { code: 'var foo = `bar \'foo\' baz` + \'bar\';', options: ['single', { allowTemplateLiterals: true }], parserOptions: { ecmaVersion: 6 } },
     { code: 'var foo = `bar \'foo\' baz` + \'bar\';', options: ['single', { allowTemplateLiterals: 'always' }], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var foo = `bar \'foo\' baz` + "bar";', options: ['double', { allowTemplateLiterals: true }], parserOptions: { ecmaVersion: 6 } },
     { code: 'var foo = `bar \'foo\' baz` + "bar";', options: ['double', { allowTemplateLiterals: 'always' }], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var foo = `bar \'foo\' baz` + `bar`;', options: ['backtick', { allowTemplateLiterals: true }], parserOptions: { ecmaVersion: 6 } },
     { code: 'var foo = `bar \'foo\' baz` + `bar`;', options: ['backtick', { allowTemplateLiterals: 'always' }], parserOptions: { ecmaVersion: 6 } },
 
     // `backtick` should not warn the directive prologues.
@@ -103,7 +97,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'Literal',
       }],
     },
     {
@@ -113,7 +106,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'singlequote' },
-        type: 'Literal',
       }],
     },
     {
@@ -126,7 +118,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'singlequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -139,7 +130,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'singlequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -148,7 +138,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'Literal',
       }],
     },
     {
@@ -159,13 +148,11 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'singlequote' },
-          type: 'Literal',
           column: 11,
         },
         {
           messageId: 'wrongQuotes',
           data: { description: 'singlequote' },
-          type: 'Literal',
           column: 31,
         },
       ],
@@ -177,7 +164,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'Literal',
       }],
     },
     {
@@ -190,7 +176,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -203,7 +188,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -216,7 +200,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'singlequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -226,7 +209,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'singlequote' },
-        type: 'Literal',
       }],
     },
     {
@@ -236,7 +218,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'Literal',
       }],
     },
     {
@@ -246,17 +227,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'Literal',
-      }],
-    },
-    {
-      code: 'var foo = "bar";',
-      output: 'var foo = \'bar\';',
-      options: ['single', { allowTemplateLiterals: true }],
-      errors: [{
-        messageId: 'wrongQuotes',
-        data: { description: 'singlequote' },
-        type: 'Literal',
       }],
     },
     {
@@ -266,17 +236,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'singlequote' },
-        type: 'Literal',
-      }],
-    },
-    {
-      code: 'var foo = \'bar\';',
-      output: 'var foo = "bar";',
-      options: ['double', { allowTemplateLiterals: true }],
-      errors: [{
-        messageId: 'wrongQuotes',
-        data: { description: 'doublequote' },
-        type: 'Literal',
       }],
     },
     {
@@ -286,7 +245,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'Literal',
       }],
     },
     {
@@ -297,7 +255,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'backtick' },
-        type: 'Literal',
       }],
     },
     {
@@ -308,7 +265,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'backtick' },
-        type: 'Literal',
       }],
     },
     {
@@ -319,7 +275,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'backtick' },
-        type: 'Literal',
       }],
     },
     {
@@ -330,7 +285,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'backtick' },
-        type: 'Literal',
       }],
     },
     {
@@ -341,7 +295,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'backtick' },
-        type: 'Literal',
       }],
     },
 
@@ -353,7 +306,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'backtick' },
-        type: 'Literal',
       }],
     },
     {
@@ -363,7 +315,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'backtick' },
-        type: 'Literal',
       }],
     },
     {
@@ -373,7 +324,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'backtick' },
-        type: 'Literal',
       }],
     },
 
@@ -386,12 +336,10 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
     },
@@ -403,12 +351,10 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
     },
@@ -423,7 +369,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'singlequote' },
-          type: 'Literal',
         },
       ],
     },
@@ -436,7 +381,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'doublequote' },
-          type: 'Literal',
         },
       ],
     },
@@ -449,7 +393,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
     },
@@ -461,7 +404,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -470,7 +412,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -479,7 +420,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -488,7 +428,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -498,7 +437,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -508,7 +446,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
 
@@ -519,7 +456,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -528,7 +464,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -537,7 +472,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -546,7 +480,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
         line: 1,
         column: 1,
       }],
@@ -561,7 +494,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'singlequote' },
-          type: 'Literal',
         },
       ],
       parserOptions: { sourceType: 'script' },
@@ -574,7 +506,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'doublequote' },
-          type: 'Literal',
         },
       ],
       parserOptions: { sourceType: 'script' },
@@ -587,7 +518,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
     },
@@ -599,7 +529,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
       parserOptions: { sourceType: 'script' },
@@ -612,7 +541,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
       parserOptions: { sourceType: 'script' },
@@ -625,7 +553,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
       parserOptions: { sourceType: 'script' },
@@ -638,7 +565,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
       parserOptions: { sourceType: 'script' },
@@ -651,7 +577,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
       parserOptions: { sourceType: 'script' },
@@ -664,7 +589,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
       parserOptions: { sourceType: 'script' },
@@ -677,7 +601,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
       parserOptions: { sourceType: 'script' },
@@ -690,7 +613,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
       parserOptions: { sourceType: 'script' },
@@ -706,7 +628,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'doublequote' },
-          type: 'Literal',
         },
       ],
     },
@@ -719,7 +640,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'doublequote' },
-          type: 'Literal',
         },
       ],
     },
@@ -732,7 +652,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'singlequote' },
-          type: 'Literal',
         },
       ],
     },
@@ -745,7 +664,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'singlequote' },
-          type: 'Literal',
         },
       ],
     },
@@ -758,7 +676,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
     },
@@ -771,7 +688,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'wrongQuotes',
           data: { description: 'backtick' },
-          type: 'Literal',
         },
       ],
     },
@@ -783,7 +699,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -793,11 +708,9 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'backtick' },
-        type: 'Literal',
       }, {
         messageId: 'wrongQuotes',
         data: { description: 'backtick' },
-        type: 'Literal',
       }],
     },
     {
@@ -806,7 +719,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'Literal',
       }],
     },
     {
@@ -815,7 +727,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -824,23 +735,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
-      }],
-    },
-    {
-      code: 'var foo = `"bar"`',
-      output: 'var foo = "\\"bar\\""',
-      options: [
-        'double',
-        {
-          avoidEscape: true,
-          allowTemplateLiterals: false,
-        },
-      ],
-      errors: [{
-        messageId: 'wrongQuotes',
-        data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -856,7 +750,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
     {
@@ -872,7 +765,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'wrongQuotes',
         data: { description: 'doublequote' },
-        type: 'TemplateLiteral',
       }],
     },
   ],

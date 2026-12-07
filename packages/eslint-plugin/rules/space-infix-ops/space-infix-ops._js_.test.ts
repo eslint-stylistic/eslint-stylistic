@@ -4,9 +4,9 @@
  */
 
 import type { MessageIds, RuleOptions } from './types'
-import { run } from '#test'
 import tsParser from '@typescript-eslint/parser'
-import rule from '.'
+import { run } from '#test'
+import rule from './space-infix-ops'
 
 run<RuleOptions, MessageIds>({
   name: 'space-infix-ops',
@@ -35,6 +35,14 @@ run<RuleOptions, MessageIds>({
     { code: 'a ** b', parserOptions: { ecmaVersion: 7 } },
     { code: 'a|0', options: [{ int32Hint: true }] },
     { code: 'a |0', options: [{ int32Hint: true }] },
+    { code: 'a^b + c*d + e/f', options: [{ ignoreOperators: ['*', '/', '^'] }] },
+    { code: 'a+b', options: [{ ignoreOperators: ['+'] }] },
+    { code: 'a+=b', options: [{ ignoreOperators: ['+='] }] },
+    { code: 'a&&b', options: [{ ignoreOperators: ['&&'] }] },
+    { code: 'a?b:c', options: [{ ignoreOperators: ['?', ':'] }] },
+    { code: 'var a=b', options: [{ ignoreOperators: ['='] }] },
+    { code: 'a|0', options: [{ int32Hint: true, ignoreOperators: [] }] },
+    { code: 'a|0', options: [{ int32Hint: false, ignoreOperators: ['|'] }] },
 
     // Type Annotations
     { code: 'function foo(a: number = 0) { }', parser: tsParser, parserOptions: { ecmaVersion: 6 } },
@@ -59,12 +67,35 @@ run<RuleOptions, MessageIds>({
   ],
   invalid: [
     {
+      code: 'a^b+c',
+      output: 'a^b + c',
+      options: [{ ignoreOperators: ['*', '/', '^'] }],
+      errors: [{
+        messageId: 'missingSpace',
+        data: { operator: '+' },
+        line: 1,
+        column: 4,
+        endColumn: 5,
+      }],
+    },
+    {
+      code: 'a+=b',
+      output: 'a += b',
+      options: [{ ignoreOperators: ['+'] }],
+      errors: [{
+        messageId: 'missingSpace',
+        data: { operator: '+=' },
+        line: 1,
+        column: 2,
+        endColumn: 4,
+      }],
+    },
+    {
       code: 'a+b',
       output: 'a + b',
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '+' },
-        type: 'BinaryExpression',
         line: 1,
         column: 2,
         endColumn: 3,
@@ -76,7 +107,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '+' },
-        type: 'BinaryExpression',
         line: 1,
         column: 3,
         endColumn: 4,
@@ -88,7 +118,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '+' },
-        type: 'BinaryExpression',
         line: 1,
         column: 2,
         endColumn: 3,
@@ -100,7 +129,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '||' },
-        type: 'LogicalExpression',
         line: 1,
         column: 2,
         endColumn: 4,
@@ -112,7 +140,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '||' },
-        type: 'LogicalExpression',
         line: 1,
         column: 3,
         endColumn: 5,
@@ -124,7 +151,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '||' },
-        type: 'LogicalExpression',
         line: 1,
         column: 2,
         endColumn: 4,
@@ -136,7 +162,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '=' },
-        type: 'AssignmentExpression',
         line: 1,
         column: 2,
       }],
@@ -147,7 +172,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '=' },
-        type: 'AssignmentExpression',
         line: 1,
         column: 2,
       }],
@@ -158,7 +182,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '=' },
-        type: 'AssignmentExpression',
         line: 1,
         column: 3,
       }],
@@ -170,7 +193,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missingSpace',
           data: { operator: '?' },
-          type: 'ConditionalExpression',
           line: 1,
           column: 2,
           endColumn: 3,
@@ -178,7 +200,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missingSpace',
           data: { operator: ':' },
-          type: 'ConditionalExpression',
           line: 1,
           column: 4,
           endColumn: 5,
@@ -192,7 +213,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missingSpace',
           data: { operator: '?' },
-          type: 'ConditionalExpression',
           line: 1,
           column: 2,
           endColumn: 3,
@@ -200,7 +220,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missingSpace',
           data: { operator: ':' },
-          type: 'ConditionalExpression',
           line: 1,
           column: 6,
           endColumn: 7,
@@ -214,7 +233,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missingSpace',
           data: { operator: '?' },
-          type: 'ConditionalExpression',
           line: 1,
           column: 3,
           endColumn: 4,
@@ -222,7 +240,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'missingSpace',
           data: { operator: ':' },
-          type: 'ConditionalExpression',
           line: 1,
           column: 5,
           endColumn: 6,
@@ -235,7 +252,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '?' },
-        type: 'ConditionalExpression',
         line: 1,
         column: 2,
         endColumn: 3,
@@ -247,7 +263,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: ':' },
-        type: 'ConditionalExpression',
         line: 1,
         column: 6,
         endColumn: 7,
@@ -259,7 +274,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '?' },
-        type: 'ConditionalExpression',
         line: 1,
         column: 2,
         endColumn: 3,
@@ -271,7 +285,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '?' },
-        type: 'ConditionalExpression',
         line: 1,
         column: 3,
         endColumn: 4,
@@ -283,7 +296,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: ':' },
-        type: 'ConditionalExpression',
         line: 1,
         column: 6,
         endColumn: 7,
@@ -295,7 +307,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: ':' },
-        type: 'ConditionalExpression',
         line: 1,
         column: 7,
         endColumn: 8,
@@ -307,7 +318,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '=' },
-        type: 'VariableDeclarator',
         line: 1,
         column: 6,
       }],
@@ -318,7 +328,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '=' },
-        type: 'VariableDeclarator',
         line: 1,
         column: 6,
       }],
@@ -329,7 +338,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '=' },
-        type: 'VariableDeclarator',
         line: 1,
         column: 7,
       }],
@@ -340,7 +348,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '=' },
-        type: 'VariableDeclarator',
         line: 1,
         column: 13,
       }],
@@ -354,7 +361,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '|' },
-        type: 'BinaryExpression',
         line: 1,
         column: 2,
       }],
@@ -365,7 +371,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '||' },
-        type: 'LogicalExpression',
         line: 1,
         column: 43,
       }],
@@ -376,7 +381,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '||' },
-        type: 'LogicalExpression',
         line: 1,
         column: 16,
       }],
@@ -387,7 +391,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '||' },
-        type: 'LogicalExpression',
         line: 1,
         column: 15,
       }],
@@ -399,7 +402,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '=' },
-        type: 'VariableDeclarator',
         line: 1,
         column: 16,
       }],
@@ -413,13 +415,11 @@ run<RuleOptions, MessageIds>({
         data: { operator: '=' },
         line: 1,
         column: 7,
-        type: 'AssignmentPattern',
       }, {
         messageId: 'missingSpace',
         data: { operator: '=' },
         line: 1,
         column: 10,
-        type: 'VariableDeclarator',
       }],
     },
     {
@@ -431,7 +431,6 @@ run<RuleOptions, MessageIds>({
         data: { operator: '=' },
         line: 1,
         column: 15,
-        type: 'AssignmentPattern',
       }],
     },
     {
@@ -443,7 +442,6 @@ run<RuleOptions, MessageIds>({
         data: { operator: '**' },
         line: 1,
         column: 2,
-        type: 'BinaryExpression',
       }],
     },
     {
@@ -454,7 +452,6 @@ run<RuleOptions, MessageIds>({
         data: { operator: 'in' },
         line: 1,
         column: 6,
-        type: 'BinaryExpression',
       }],
     },
     {
@@ -465,7 +462,6 @@ run<RuleOptions, MessageIds>({
         data: { operator: 'instanceof' },
         line: 1,
         column: 6,
-        type: 'BinaryExpression',
       }],
     },
 
@@ -477,7 +473,6 @@ run<RuleOptions, MessageIds>({
       errors: [{
         messageId: 'missingSpace',
         data: { operator: '=' },
-        type: 'VariableDeclarator',
         line: 1,
         column: 11,
       }],
@@ -492,7 +487,6 @@ run<RuleOptions, MessageIds>({
         data: { operator: '=' },
         line: 1,
         column: 23,
-        type: 'AssignmentPattern',
       }],
     },
 
@@ -508,7 +502,6 @@ run<RuleOptions, MessageIds>({
         column: 2,
         endLine: 1,
         endColumn: 5,
-        type: 'AssignmentExpression',
       }],
     },
     {
@@ -522,7 +515,6 @@ run<RuleOptions, MessageIds>({
         column: 3,
         endLine: 1,
         endColumn: 6,
-        type: 'AssignmentExpression',
       }],
     },
     {
@@ -536,7 +528,6 @@ run<RuleOptions, MessageIds>({
         column: 2,
         endLine: 1,
         endColumn: 5,
-        type: 'AssignmentExpression',
       }],
     },
 
@@ -552,7 +543,6 @@ run<RuleOptions, MessageIds>({
         column: 12,
         endLine: 1,
         endColumn: 13,
-        type: 'PropertyDefinition',
       }],
     },
     {
@@ -566,7 +556,6 @@ run<RuleOptions, MessageIds>({
         column: 15,
         endLine: 1,
         endColumn: 16,
-        type: 'PropertyDefinition',
       }],
     },
   ],

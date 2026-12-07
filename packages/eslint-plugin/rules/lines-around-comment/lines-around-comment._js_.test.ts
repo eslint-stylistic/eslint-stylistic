@@ -5,7 +5,7 @@
 
 import type { MessageIds, RuleOptions } from './types'
 import { $, run } from '#test'
-import rule from '.'
+import rule from './lines-around-comment'
 
 run<RuleOptions, MessageIds>({
   name: 'lines-around-comment',
@@ -677,9 +677,9 @@ run<RuleOptions, MessageIds>({
     // check for object start comments
     {
       code:
-            'var a,\n\n'
-            + '// line\n'
-            + 'b;',
+        'var a,\n\n'
+        + '// line\n'
+        + 'b;',
       options: [{
         beforeLineComment: true,
         allowObjectStart: true,
@@ -687,10 +687,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'var obj = {\n'
-            + '  // line at object start\n'
-            + '  g: 1\n'
-            + '};',
+        'var obj = {\n'
+        + '  // line at object start\n'
+        + '  g: 1\n'
+        + '};',
       options: [{
         beforeLineComment: true,
         allowObjectStart: true,
@@ -698,13 +698,13 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'function hi() {\n'
-            + '  return {\n'
-            + '    // hi\n'
-            + '    test: function() {\n'
-            + '    }\n'
-            + '  }\n'
-            + '}',
+        'function hi() {\n'
+        + '  return {\n'
+        + '    // hi\n'
+        + '    test: function() {\n'
+        + '    }\n'
+        + '  }\n'
+        + '}',
       options: [{
         beforeLineComment: true,
         allowObjectStart: true,
@@ -712,10 +712,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'var obj = {\n'
-            + '  /* block comment at object start*/\n'
-            + '  g: 1\n'
-            + '};',
+        'var obj = {\n'
+        + '  /* block comment at object start*/\n'
+        + '  g: 1\n'
+        + '};',
       options: [{
         beforeBlockComment: true,
         allowObjectStart: true,
@@ -723,15 +723,15 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'function hi() {\n'
-            + '  return {\n'
-            + '    /**\n'
-            + '    * hi\n'
-            + '    */\n'
-            + '    test: function() {\n'
-            + '    }\n'
-            + '  }\n'
-            + '}',
+        'function hi() {\n'
+        + '  return {\n'
+        + '    /**\n'
+        + '    * hi\n'
+        + '    */\n'
+        + '    test: function() {\n'
+        + '    }\n'
+        + '  }\n'
+        + '}',
       options: [{
         beforeLineComment: true,
         allowObjectStart: true,
@@ -739,22 +739,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'const {\n'
-            + '  // line at object start\n'
-            + '  g: a\n'
-            + '} = {};',
-      options: [{
-        beforeLineComment: true,
-        allowObjectStart: true,
-      }],
-      parserOptions: { ecmaVersion: 6 },
-    },
-    {
-      code:
-            'const {\n'
-            + '  // line at object start\n'
-            + '  g\n'
-            + '} = {};',
+        'const {\n'
+        + '  // line at object start\n'
+        + '  g: a\n'
+        + '} = {};',
       options: [{
         beforeLineComment: true,
         allowObjectStart: true,
@@ -763,10 +751,22 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'const {\n'
-            + '  /* block comment at object-like start*/\n'
-            + '  g: a\n'
-            + '} = {};',
+        'const {\n'
+        + '  // line at object start\n'
+        + '  g\n'
+        + '} = {};',
+      options: [{
+        beforeLineComment: true,
+        allowObjectStart: true,
+      }],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code:
+        'const {\n'
+        + '  /* block comment at object-like start*/\n'
+        + '  g: a\n'
+        + '} = {};',
       options: [{
         beforeBlockComment: true,
         allowObjectStart: true,
@@ -775,10 +775,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'const {\n'
-            + '  /* block comment at object-like start*/\n'
-            + '  g\n'
-            + '} = {};',
+        'const {\n'
+        + '  /* block comment at object-like start*/\n'
+        + '  g\n'
+        + '} = {};',
       options: [{
         beforeBlockComment: true,
         allowObjectStart: true,
@@ -789,9 +789,9 @@ run<RuleOptions, MessageIds>({
     // check for object end comments
     {
       code:
-            'var a,\n'
-            + '// line\n\n'
-            + 'b;',
+        'var a,\n'
+        + '// line\n\n'
+        + 'b;',
       options: [{
         afterLineComment: true,
         allowObjectEnd: true,
@@ -799,10 +799,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'var obj = {\n'
-            + '  g: 1\n'
-            + '  // line at object end\n'
-            + '};',
+        'var obj = {\n'
+        + '  g: 1\n'
+        + '  // line at object end\n'
+        + '};',
       options: [{
         afterLineComment: true,
         allowObjectEnd: true,
@@ -810,13 +810,13 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'function hi() {\n'
-            + '  return {\n'
-            + '    test: function() {\n'
-            + '    }\n'
-            + '    // hi\n'
-            + '  }\n'
-            + '}',
+        'function hi() {\n'
+        + '  return {\n'
+        + '    test: function() {\n'
+        + '    }\n'
+        + '    // hi\n'
+        + '  }\n'
+        + '}',
       options: [{
         afterLineComment: true,
         allowObjectEnd: true,
@@ -824,11 +824,11 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'var obj = {\n'
-            + '  g: 1\n'
-            + '  \n'
-            + '  /* block comment at object end*/\n'
-            + '};',
+        'var obj = {\n'
+        + '  g: 1\n'
+        + '  \n'
+        + '  /* block comment at object end*/\n'
+        + '};',
       options: [{
         afterBlockComment: true,
         allowObjectEnd: true,
@@ -836,16 +836,16 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'function hi() {\n'
-            + '  return {\n'
-            + '    test: function() {\n'
-            + '    }\n'
-            + '    \n'
-            + '    /**\n'
-            + '    * hi\n'
-            + '    */\n'
-            + '  }\n'
-            + '}',
+        'function hi() {\n'
+        + '  return {\n'
+        + '    test: function() {\n'
+        + '    }\n'
+        + '    \n'
+        + '    /**\n'
+        + '    * hi\n'
+        + '    */\n'
+        + '  }\n'
+        + '}',
       options: [{
         afterBlockComment: true,
         allowObjectEnd: true,
@@ -853,10 +853,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'const {\n'
-            + '  g: a\n'
-            + '  // line at object end\n'
-            + '} = {};',
+        'const {\n'
+        + '  g: a\n'
+        + '  // line at object end\n'
+        + '} = {};',
       options: [{
         afterLineComment: true,
         allowObjectEnd: true,
@@ -865,10 +865,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'const {\n'
-            + '  g\n'
-            + '  // line at object end\n'
-            + '} = {};',
+        'const {\n'
+        + '  g\n'
+        + '  // line at object end\n'
+        + '} = {};',
       options: [{
         afterLineComment: true,
         allowObjectEnd: true,
@@ -877,11 +877,11 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'const {\n'
-            + '  g: a\n'
-            + '  \n'
-            + '  /* block comment at object-like end*/\n'
-            + '} = {};',
+        'const {\n'
+        + '  g: a\n'
+        + '  \n'
+        + '  /* block comment at object-like end*/\n'
+        + '} = {};',
       options: [{
         afterBlockComment: true,
         allowObjectEnd: true,
@@ -890,11 +890,11 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'const {\n'
-            + '  g\n'
-            + '  \n'
-            + '  /* block comment at object-like end*/\n'
-            + '} = {};',
+        'const {\n'
+        + '  g\n'
+        + '  \n'
+        + '  /* block comment at object-like end*/\n'
+        + '} = {};',
       options: [{
         afterBlockComment: true,
         allowObjectEnd: true,
@@ -905,9 +905,9 @@ run<RuleOptions, MessageIds>({
     // check for array start comments
     {
       code:
-            'var a,\n\n'
-            + '// line\n'
-            + 'b;',
+        'var a,\n\n'
+        + '// line\n'
+        + 'b;',
       options: [{
         beforeLineComment: true,
         allowArrayStart: true,
@@ -915,10 +915,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'var arr = [\n'
-            + '  // line at array start\n'
-            + '  1\n'
-            + '];',
+        'var arr = [\n'
+        + '  // line at array start\n'
+        + '  1\n'
+        + '];',
       options: [{
         beforeLineComment: true,
         allowArrayStart: true,
@@ -926,10 +926,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'var arr = [\n'
-            + '  /* block comment at array start*/\n'
-            + '  1\n'
-            + '];',
+        'var arr = [\n'
+        + '  /* block comment at array start*/\n'
+        + '  1\n'
+        + '];',
       options: [{
         beforeBlockComment: true,
         allowArrayStart: true,
@@ -937,10 +937,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'const [\n'
-            + '  // line at array start\n'
-            + '  a\n'
-            + '] = [];',
+        'const [\n'
+        + '  // line at array start\n'
+        + '  a\n'
+        + '] = [];',
       options: [{
         beforeLineComment: true,
         allowArrayStart: true,
@@ -949,10 +949,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'const [\n'
-            + '  /* block comment at array start*/\n'
-            + '  a\n'
-            + '] = [];',
+        'const [\n'
+        + '  /* block comment at array start*/\n'
+        + '  a\n'
+        + '] = [];',
       options: [{
         beforeBlockComment: true,
         allowArrayStart: true,
@@ -963,9 +963,9 @@ run<RuleOptions, MessageIds>({
     // check for array end comments
     {
       code:
-            'var a,\n'
-            + '// line\n\n'
-            + 'b;',
+        'var a,\n'
+        + '// line\n\n'
+        + 'b;',
       options: [{
         afterLineComment: true,
         allowArrayEnd: true,
@@ -973,10 +973,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'var arr = [\n'
-            + '  1\n'
-            + '  // line at array end\n'
-            + '];',
+        'var arr = [\n'
+        + '  1\n'
+        + '  // line at array end\n'
+        + '];',
       options: [{
         afterLineComment: true,
         allowArrayEnd: true,
@@ -984,11 +984,11 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'var arr = [\n'
-            + '  1\n'
-            + '  \n'
-            + '  /* block comment at array end*/\n'
-            + '];',
+        'var arr = [\n'
+        + '  1\n'
+        + '  \n'
+        + '  /* block comment at array end*/\n'
+        + '];',
       options: [{
         afterBlockComment: true,
         allowArrayEnd: true,
@@ -996,10 +996,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'const [\n'
-            + '  a\n'
-            + '  // line at array end\n'
-            + '] = [];',
+        'const [\n'
+        + '  a\n'
+        + '  // line at array end\n'
+        + '] = [];',
       options: [{
         afterLineComment: true,
         allowArrayEnd: true,
@@ -1008,11 +1008,11 @@ run<RuleOptions, MessageIds>({
     },
     {
       code:
-            'const [\n'
-            + '  a\n'
-            + '  \n'
-            + '  /* block comment at array end*/\n'
-            + '] = [];',
+        'const [\n'
+        + '  a\n'
+        + '  \n'
+        + '  /* block comment at array end*/\n'
+        + '] = [];',
       options: [{
         afterBlockComment: true,
         allowArrayEnd: true,
@@ -1023,12 +1023,12 @@ run<RuleOptions, MessageIds>({
     // ignorePattern
     {
       code:
-            'foo;\n\n'
-            + '/* eslint-disable no-underscore-dangle */\n\n'
-            + 'this._values = values;\n'
-            + 'this._values2 = true;\n'
-            + '/* eslint-enable no-underscore-dangle */\n'
-            + 'bar',
+        'foo;\n\n'
+        + '/* eslint-disable no-underscore-dangle */\n\n'
+        + 'this._values = values;\n'
+        + 'this._values2 = true;\n'
+        + '/* eslint-enable no-underscore-dangle */\n'
+        + 'bar',
       options: [{
         beforeBlockComment: true,
         afterBlockComment: true,
@@ -1080,7 +1080,7 @@ run<RuleOptions, MessageIds>({
     {
       code: 'bar()\n/** block block block\n * block \n */\nvar a = 1;',
       output: 'bar()\n\n/** block block block\n * block \n */\nvar a = 1;',
-      errors: [{ messageId: 'before', type: 'Block' }],
+      errors: [{ messageId: 'before' }],
     },
 
     // line comments
@@ -1088,25 +1088,25 @@ run<RuleOptions, MessageIds>({
       code: 'baz()\n// A line comment with no empty line after\nvar a = 1;',
       output: 'baz()\n// A line comment with no empty line after\n\nvar a = 1;',
       options: [{ afterLineComment: true }],
-      errors: [{ messageId: 'after', type: 'Line' }],
+      errors: [{ messageId: 'after' }],
     },
     {
       code: 'baz()\n// A line comment with no empty line after\nvar a = 1;',
       output: 'baz()\n\n// A line comment with no empty line after\nvar a = 1;',
       options: [{ beforeLineComment: true, afterLineComment: false }],
-      errors: [{ messageId: 'before', type: 'Line' }],
+      errors: [{ messageId: 'before' }],
     },
     {
       code: '// A line comment with no empty line after\nvar a = 1;',
       output: '// A line comment with no empty line after\n\nvar a = 1;',
       options: [{ beforeLineComment: true, afterLineComment: true }],
-      errors: [{ messageId: 'after', type: 'Line', line: 1, column: 1 }],
+      errors: [{ messageId: 'after', line: 1, column: 1 }],
     },
     {
       code: 'baz()\n// A line comment with no empty line after\nvar a = 1;',
       output: 'baz()\n\n// A line comment with no empty line after\n\nvar a = 1;',
       options: [{ beforeLineComment: true, afterLineComment: true }],
-      errors: [{ messageId: 'before', type: 'Line', line: 2 }, { messageId: 'after', type: 'Line', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }, { messageId: 'after', line: 2 }],
     },
 
     // block comments
@@ -1114,15 +1114,15 @@ run<RuleOptions, MessageIds>({
       code: 'bar()\n/**\n * block block block\n */\nvar a = 1;',
       output: 'bar()\n\n/**\n * block block block\n */\n\nvar a = 1;',
       options: [{ afterBlockComment: true, beforeBlockComment: true }],
-      errors: [{ messageId: 'before', type: 'Block', line: 2 }, { messageId: 'after', type: 'Block', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }, { messageId: 'after', line: 2 }],
     },
     {
       code: 'bar()\n/* first block comment */ /* second block comment */\nvar a = 1;',
       output: 'bar()\n\n/* first block comment */ /* second block comment */\n\nvar a = 1;',
       options: [{ afterBlockComment: true, beforeBlockComment: true }],
       errors: [
-        { messageId: 'before', type: 'Block', line: 2 },
-        { messageId: 'after', type: 'Block', line: 2 },
+        { messageId: 'before', line: 2 },
+        { messageId: 'after', line: 2 },
       ],
     },
     {
@@ -1130,21 +1130,21 @@ run<RuleOptions, MessageIds>({
       output: 'bar()\n\n/* first block comment */ /* second block\n comment */\n\nvar a = 1;',
       options: [{ afterBlockComment: true, beforeBlockComment: true }],
       errors: [
-        { messageId: 'before', type: 'Block', line: 2 },
-        { messageId: 'after', type: 'Block', line: 2 },
+        { messageId: 'before', line: 2 },
+        { messageId: 'after', line: 2 },
       ],
     },
     {
       code: 'bar()\n/**\n * block block block\n */\nvar a = 1;',
       output: 'bar()\n/**\n * block block block\n */\n\nvar a = 1;',
       options: [{ afterBlockComment: true, beforeBlockComment: false }],
-      errors: [{ messageId: 'after', type: 'Block', line: 2 }],
+      errors: [{ messageId: 'after', line: 2 }],
     },
     {
       code: 'bar()\n/**\n * block block block\n */\nvar a = 1;',
       output: 'bar()\n\n/**\n * block block block\n */\nvar a = 1;',
       options: [{ afterBlockComment: false, beforeBlockComment: true }],
-      errors: [{ messageId: 'before', type: 'Block', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
     {
       code: 'var a,\n// line\nb;',
@@ -1153,7 +1153,7 @@ run<RuleOptions, MessageIds>({
         beforeLineComment: true,
         allowBlockStart: true,
       }],
-      errors: [{ messageId: 'before', type: 'Line', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
     {
       code: 'function foo(){\nvar a = 1;\n// line at block start\nvar g = 1;\n}',
@@ -1162,7 +1162,7 @@ run<RuleOptions, MessageIds>({
         beforeLineComment: true,
         allowBlockStart: true,
       }],
-      errors: [{ messageId: 'before', type: 'Line', line: 3 }],
+      errors: [{ messageId: 'before', line: 3 }],
     },
     {
       code: 'var a,\n// line\nb;',
@@ -1171,7 +1171,7 @@ run<RuleOptions, MessageIds>({
         afterLineComment: true,
         allowBlockEnd: true,
       }],
-      errors: [{ messageId: 'after', type: 'Line', line: 2 }],
+      errors: [{ messageId: 'after', line: 2 }],
     },
     {
       code: 'function foo(){\nvar a = 1;\n\n// line at block start\nvar g = 1;\n}',
@@ -1180,7 +1180,7 @@ run<RuleOptions, MessageIds>({
         afterLineComment: true,
         allowBlockEnd: true,
       }],
-      errors: [{ messageId: 'after', type: 'Line', line: 4 }],
+      errors: [{ messageId: 'after', line: 4 }],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\n// line at switch case start\nbreak;\n}',
@@ -1188,7 +1188,7 @@ run<RuleOptions, MessageIds>({
       options: [{
         beforeLineComment: true,
       }],
-      errors: [{ messageId: 'before', type: 'Line', line: 3 }],
+      errors: [{ messageId: 'before', line: 3 }],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\n// line at switch case start\nbreak;\n}',
@@ -1196,7 +1196,7 @@ run<RuleOptions, MessageIds>({
       options: [{
         beforeLineComment: true,
       }],
-      errors: [{ messageId: 'before', type: 'Line', line: 6 }],
+      errors: [{ messageId: 'before', line: 6 }],
     },
     {
       code: 'while(true){\n// line at block start and end\n}',
@@ -1205,7 +1205,7 @@ run<RuleOptions, MessageIds>({
         afterLineComment: true,
         allowBlockStart: true,
       }],
-      errors: [{ messageId: 'after', type: 'Line', line: 2 }],
+      errors: [{ messageId: 'after', line: 2 }],
     },
     {
       code: 'while(true){\n// line at block start and end\n}',
@@ -1214,7 +1214,7 @@ run<RuleOptions, MessageIds>({
         beforeLineComment: true,
         allowBlockEnd: true,
       }],
-      errors: [{ messageId: 'before', type: 'Line', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
     {
       code: 'class A {\n// line at class start\nconstructor() {}\n}',
@@ -1223,7 +1223,7 @@ run<RuleOptions, MessageIds>({
         beforeLineComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', type: 'Line', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
     {
       code: 'class A {\n// line at class start\nconstructor() {}\n}',
@@ -1234,7 +1234,7 @@ run<RuleOptions, MessageIds>({
         beforeLineComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', type: 'Line', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
     {
       code: 'class B {\nconstructor() {}\n\n// line at class end\n}',
@@ -1243,7 +1243,7 @@ run<RuleOptions, MessageIds>({
         afterLineComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', type: 'Line', line: 4 }],
+      errors: [{ messageId: 'after', line: 4 }],
     },
     {
       code: 'class B {\nconstructor() {}\n\n// line at class end\n}',
@@ -1254,7 +1254,7 @@ run<RuleOptions, MessageIds>({
         allowClassEnd: false,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', type: 'Line', line: 4 }],
+      errors: [{ messageId: 'after', line: 4 }],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nvar g = 1;\n\n// line at switch case end\n}',
@@ -1262,7 +1262,7 @@ run<RuleOptions, MessageIds>({
       options: [{
         afterLineComment: true,
       }],
-      errors: [{ messageId: 'after', type: 'Line', line: 5 }],
+      errors: [{ messageId: 'after', line: 5 }],
     },
     {
       code: 'switch (\'foo\'){\ncase \'foo\':\nbreak;\n\ndefault:\nvar g = 1;\n\n// line at switch case end\n}',
@@ -1270,7 +1270,7 @@ run<RuleOptions, MessageIds>({
       options: [{
         afterLineComment: true,
       }],
-      errors: [{ messageId: 'after', type: 'Line', line: 8 }],
+      errors: [{ messageId: 'after', line: 8 }],
     },
     {
       code: $`
@@ -1296,7 +1296,7 @@ run<RuleOptions, MessageIds>({
       }],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'after', type: 'Line', line: 2 },
+        { messageId: 'after', line: 2 },
       ],
     },
     {
@@ -1325,7 +1325,7 @@ run<RuleOptions, MessageIds>({
       }],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'after', type: 'Block', line: 2 },
+        { messageId: 'after', line: 2 },
       ],
     },
     {
@@ -1355,8 +1355,8 @@ run<RuleOptions, MessageIds>({
       }],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'before', type: 'Line', line: 3 },
-        { messageId: 'after', type: 'Line', line: 3 },
+        { messageId: 'before', line: 3 },
+        { messageId: 'after', line: 3 },
       ],
     },
     {
@@ -1388,8 +1388,8 @@ run<RuleOptions, MessageIds>({
       }],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'before', type: 'Block', line: 3 },
-        { messageId: 'after', type: 'Block', line: 3 },
+        { messageId: 'before', line: 3 },
+        { messageId: 'after', line: 3 },
       ],
     },
     {
@@ -1418,7 +1418,7 @@ run<RuleOptions, MessageIds>({
       }],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'after', type: 'Line', line: 3 },
+        { messageId: 'after', line: 3 },
       ],
     },
     {
@@ -1449,7 +1449,7 @@ run<RuleOptions, MessageIds>({
       }],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'after', type: 'Block', line: 3 },
+        { messageId: 'after', line: 3 },
       ],
     },
     {
@@ -1478,7 +1478,7 @@ run<RuleOptions, MessageIds>({
       }],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'before', type: 'Line', line: 4 },
+        { messageId: 'before', line: 4 },
       ],
     },
     {
@@ -1509,7 +1509,7 @@ run<RuleOptions, MessageIds>({
       }],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'before', type: 'Block', line: 4 },
+        { messageId: 'before', line: 4 },
       ],
     },
     {
@@ -1541,8 +1541,8 @@ run<RuleOptions, MessageIds>({
       }],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'before', type: 'Line', line: 4 },
-        { messageId: 'after', type: 'Line', line: 4 },
+        { messageId: 'before', line: 4 },
+        { messageId: 'after', line: 4 },
       ],
     },
     {
@@ -1576,8 +1576,8 @@ run<RuleOptions, MessageIds>({
       }],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'before', type: 'Block', line: 4 },
-        { messageId: 'after', type: 'Block', line: 4 },
+        { messageId: 'before', line: 4 },
+        { messageId: 'after', line: 4 },
       ],
     },
     {
@@ -1604,7 +1604,7 @@ run<RuleOptions, MessageIds>({
       }],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'before', type: 'Line', line: 3 },
+        { messageId: 'before', line: 3 },
       ],
     },
     {
@@ -1633,500 +1633,500 @@ run<RuleOptions, MessageIds>({
       }],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'before', type: 'Block', line: 3 },
+        { messageId: 'before', line: 3 },
       ],
     },
 
     // object start comments
     {
       code:
-            'var obj = {\n'
-            + '  // line at object start\n'
-            + '  g: 1\n'
-            + '};',
+        'var obj = {\n'
+        + '  // line at object start\n'
+        + '  g: 1\n'
+        + '};',
       output:
-            'var obj = {\n'
-            + '\n'
-            + '  // line at object start\n'
-            + '  g: 1\n'
-            + '};',
+        'var obj = {\n'
+        + '\n'
+        + '  // line at object start\n'
+        + '  g: 1\n'
+        + '};',
       options: [{
         beforeLineComment: true,
       }],
-      errors: [{ messageId: 'before', type: 'Line', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
     {
       code:
-            'function hi() {\n'
-            + '  return {\n'
-            + '    // hi\n'
-            + '    test: function() {\n'
-            + '    }\n'
-            + '  }\n'
-            + '}',
+        'function hi() {\n'
+        + '  return {\n'
+        + '    // hi\n'
+        + '    test: function() {\n'
+        + '    }\n'
+        + '  }\n'
+        + '}',
       output:
-            'function hi() {\n'
-            + '  return {\n'
-            + '\n'
-            + '    // hi\n'
-            + '    test: function() {\n'
-            + '    }\n'
-            + '  }\n'
-            + '}',
+        'function hi() {\n'
+        + '  return {\n'
+        + '\n'
+        + '    // hi\n'
+        + '    test: function() {\n'
+        + '    }\n'
+        + '  }\n'
+        + '}',
       options: [{
         beforeLineComment: true,
       }],
-      errors: [{ messageId: 'before', type: 'Line', line: 3 }],
+      errors: [{ messageId: 'before', line: 3 }],
     },
     {
       code:
-            'var obj = {\n'
-            + '  /* block comment at object start*/\n'
-            + '  g: 1\n'
-            + '};',
+        'var obj = {\n'
+        + '  /* block comment at object start*/\n'
+        + '  g: 1\n'
+        + '};',
       output:
-            'var obj = {\n'
-            + '\n'
-            + '  /* block comment at object start*/\n'
-            + '  g: 1\n'
-            + '};',
+        'var obj = {\n'
+        + '\n'
+        + '  /* block comment at object start*/\n'
+        + '  g: 1\n'
+        + '};',
       options: [{
         beforeBlockComment: true,
       }],
-      errors: [{ messageId: 'before', type: 'Block', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
     {
       code:
-            'function hi() {\n'
-            + '  return {\n'
-            + '    /**\n'
-            + '    * hi\n'
-            + '    */\n'
-            + '    test: function() {\n'
-            + '    }\n'
-            + '  }\n'
-            + '}',
+        'function hi() {\n'
+        + '  return {\n'
+        + '    /**\n'
+        + '    * hi\n'
+        + '    */\n'
+        + '    test: function() {\n'
+        + '    }\n'
+        + '  }\n'
+        + '}',
       output:
-            'function hi() {\n'
-            + '  return {\n'
-            + '\n'
-            + '    /**\n'
-            + '    * hi\n'
-            + '    */\n'
-            + '    test: function() {\n'
-            + '    }\n'
-            + '  }\n'
-            + '}',
+        'function hi() {\n'
+        + '  return {\n'
+        + '\n'
+        + '    /**\n'
+        + '    * hi\n'
+        + '    */\n'
+        + '    test: function() {\n'
+        + '    }\n'
+        + '  }\n'
+        + '}',
       options: [{
         beforeLineComment: true,
       }],
-      errors: [{ messageId: 'before', type: 'Block', line: 3 }],
+      errors: [{ messageId: 'before', line: 3 }],
     },
     {
       code:
-            'const {\n'
-            + '  // line at object start\n'
-            + '  g: a\n'
-            + '} = {};',
+        'const {\n'
+        + '  // line at object start\n'
+        + '  g: a\n'
+        + '} = {};',
       output:
-            'const {\n'
-            + '\n'
-            + '  // line at object start\n'
-            + '  g: a\n'
-            + '} = {};',
-      options: [{
-        beforeLineComment: true,
-      }],
-      parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', type: 'Line', line: 2 }],
-    },
-    {
-      code:
-            'const {\n'
-            + '  // line at object start\n'
-            + '  g\n'
-            + '} = {};',
-      output:
-            'const {\n'
-            + '\n'
-            + '  // line at object start\n'
-            + '  g\n'
-            + '} = {};',
+        'const {\n'
+        + '\n'
+        + '  // line at object start\n'
+        + '  g: a\n'
+        + '} = {};',
       options: [{
         beforeLineComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', type: 'Line', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
     {
       code:
-            'const {\n'
-            + '  /* block comment at object-like start*/\n'
-            + '  g: a\n'
-            + '} = {};',
+        'const {\n'
+        + '  // line at object start\n'
+        + '  g\n'
+        + '} = {};',
       output:
-            'const {\n'
-            + '\n'
-            + '  /* block comment at object-like start*/\n'
-            + '  g: a\n'
-            + '} = {};',
+        'const {\n'
+        + '\n'
+        + '  // line at object start\n'
+        + '  g\n'
+        + '} = {};',
       options: [{
-        beforeBlockComment: true,
+        beforeLineComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', type: 'Block', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
     {
       code:
-            'const {\n'
-            + '  /* block comment at object-like start*/\n'
-            + '  g\n'
-            + '} = {};',
+        'const {\n'
+        + '  /* block comment at object-like start*/\n'
+        + '  g: a\n'
+        + '} = {};',
       output:
-            'const {\n'
-            + '\n'
-            + '  /* block comment at object-like start*/\n'
-            + '  g\n'
-            + '} = {};',
+        'const {\n'
+        + '\n'
+        + '  /* block comment at object-like start*/\n'
+        + '  g: a\n'
+        + '} = {};',
       options: [{
         beforeBlockComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', type: 'Block', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
+    },
+    {
+      code:
+        'const {\n'
+        + '  /* block comment at object-like start*/\n'
+        + '  g\n'
+        + '} = {};',
+      output:
+        'const {\n'
+        + '\n'
+        + '  /* block comment at object-like start*/\n'
+        + '  g\n'
+        + '} = {};',
+      options: [{
+        beforeBlockComment: true,
+      }],
+      parserOptions: { ecmaVersion: 6 },
+      errors: [{ messageId: 'before', line: 2 }],
     },
 
     // object end comments
     {
       code:
-            'var obj = {\n'
-            + '  g: 1\n'
-            + '  // line at object end\n'
-            + '};',
+        'var obj = {\n'
+        + '  g: 1\n'
+        + '  // line at object end\n'
+        + '};',
       output:
-            'var obj = {\n'
-            + '  g: 1\n'
-            + '  // line at object end\n'
-            + '\n'
-            + '};',
+        'var obj = {\n'
+        + '  g: 1\n'
+        + '  // line at object end\n'
+        + '\n'
+        + '};',
       options: [{
         afterLineComment: true,
       }],
-      errors: [{ messageId: 'after', type: 'Line', line: 3 }],
+      errors: [{ messageId: 'after', line: 3 }],
     },
     {
       code:
-            'function hi() {\n'
-            + '  return {\n'
-            + '    test: function() {\n'
-            + '    }\n'
-            + '    // hi\n'
-            + '  }\n'
-            + '}',
+        'function hi() {\n'
+        + '  return {\n'
+        + '    test: function() {\n'
+        + '    }\n'
+        + '    // hi\n'
+        + '  }\n'
+        + '}',
       output:
-            'function hi() {\n'
-            + '  return {\n'
-            + '    test: function() {\n'
-            + '    }\n'
-            + '    // hi\n'
-            + '\n'
-            + '  }\n'
-            + '}',
+        'function hi() {\n'
+        + '  return {\n'
+        + '    test: function() {\n'
+        + '    }\n'
+        + '    // hi\n'
+        + '\n'
+        + '  }\n'
+        + '}',
       options: [{
         afterLineComment: true,
       }],
-      errors: [{ messageId: 'after', type: 'Line', line: 5 }],
+      errors: [{ messageId: 'after', line: 5 }],
     },
     {
       code:
-            'var obj = {\n'
-            + '  g: 1\n'
-            + '  \n'
-            + '  /* block comment at object end*/\n'
-            + '};',
+        'var obj = {\n'
+        + '  g: 1\n'
+        + '  \n'
+        + '  /* block comment at object end*/\n'
+        + '};',
       output:
-            'var obj = {\n'
-            + '  g: 1\n'
-            + '  \n'
-            + '  /* block comment at object end*/\n'
-            + '\n'
-            + '};',
+        'var obj = {\n'
+        + '  g: 1\n'
+        + '  \n'
+        + '  /* block comment at object end*/\n'
+        + '\n'
+        + '};',
       options: [{
         afterBlockComment: true,
       }],
-      errors: [{ messageId: 'after', type: 'Block', line: 4 }],
+      errors: [{ messageId: 'after', line: 4 }],
     },
     {
       code:
-            'function hi() {\n'
-            + '  return {\n'
-            + '    test: function() {\n'
-            + '    }\n'
-            + '    \n'
-            + '    /**\n'
-            + '    * hi\n'
-            + '    */\n'
-            + '  }\n'
-            + '}',
+        'function hi() {\n'
+        + '  return {\n'
+        + '    test: function() {\n'
+        + '    }\n'
+        + '    \n'
+        + '    /**\n'
+        + '    * hi\n'
+        + '    */\n'
+        + '  }\n'
+        + '}',
       output:
-            'function hi() {\n'
-            + '  return {\n'
-            + '    test: function() {\n'
-            + '    }\n'
-            + '    \n'
-            + '    /**\n'
-            + '    * hi\n'
-            + '    */\n'
-            + '\n'
-            + '  }\n'
-            + '}',
+        'function hi() {\n'
+        + '  return {\n'
+        + '    test: function() {\n'
+        + '    }\n'
+        + '    \n'
+        + '    /**\n'
+        + '    * hi\n'
+        + '    */\n'
+        + '\n'
+        + '  }\n'
+        + '}',
       options: [{
         afterBlockComment: true,
       }],
-      errors: [{ messageId: 'after', type: 'Block', line: 6 }],
+      errors: [{ messageId: 'after', line: 6 }],
     },
     {
       code:
-            'const {\n'
-            + '  g: a\n'
-            + '  // line at object end\n'
-            + '} = {};',
+        'const {\n'
+        + '  g: a\n'
+        + '  // line at object end\n'
+        + '} = {};',
       output:
-            'const {\n'
-            + '  g: a\n'
-            + '  // line at object end\n'
-            + '\n'
-            + '} = {};',
-      options: [{
-        afterLineComment: true,
-      }],
-      parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', type: 'Line', line: 3 }],
-    },
-    {
-      code:
-            'const {\n'
-            + '  g\n'
-            + '  // line at object end\n'
-            + '} = {};',
-      output:
-            'const {\n'
-            + '  g\n'
-            + '  // line at object end\n'
-            + '\n'
-            + '} = {};',
+        'const {\n'
+        + '  g: a\n'
+        + '  // line at object end\n'
+        + '\n'
+        + '} = {};',
       options: [{
         afterLineComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', type: 'Line', line: 3 }],
+      errors: [{ messageId: 'after', line: 3 }],
     },
     {
       code:
-            'const {\n'
-            + '  g: a\n'
-            + '  \n'
-            + '  /* block comment at object-like end*/\n'
-            + '} = {};',
+        'const {\n'
+        + '  g\n'
+        + '  // line at object end\n'
+        + '} = {};',
       output:
-            'const {\n'
-            + '  g: a\n'
-            + '  \n'
-            + '  /* block comment at object-like end*/\n'
-            + '\n'
-            + '} = {};',
+        'const {\n'
+        + '  g\n'
+        + '  // line at object end\n'
+        + '\n'
+        + '} = {};',
+      options: [{
+        afterLineComment: true,
+      }],
+      parserOptions: { ecmaVersion: 6 },
+      errors: [{ messageId: 'after', line: 3 }],
+    },
+    {
+      code:
+        'const {\n'
+        + '  g: a\n'
+        + '  \n'
+        + '  /* block comment at object-like end*/\n'
+        + '} = {};',
+      output:
+        'const {\n'
+        + '  g: a\n'
+        + '  \n'
+        + '  /* block comment at object-like end*/\n'
+        + '\n'
+        + '} = {};',
       options: [{
         afterBlockComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', type: 'Block', line: 4 }],
+      errors: [{ messageId: 'after', line: 4 }],
     },
     {
       code:
-            'const {\n'
-            + '  g\n'
-            + '  \n'
-            + '  /* block comment at object-like end*/\n'
-            + '} = {};',
+        'const {\n'
+        + '  g\n'
+        + '  \n'
+        + '  /* block comment at object-like end*/\n'
+        + '} = {};',
       output:
-            'const {\n'
-            + '  g\n'
-            + '  \n'
-            + '  /* block comment at object-like end*/\n'
-            + '\n'
-            + '} = {};',
+        'const {\n'
+        + '  g\n'
+        + '  \n'
+        + '  /* block comment at object-like end*/\n'
+        + '\n'
+        + '} = {};',
       options: [{
         afterBlockComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', type: 'Block', line: 4 }],
+      errors: [{ messageId: 'after', line: 4 }],
     },
 
     // array start comments
     {
       code:
-            'var arr = [\n'
-            + '  // line at array start\n'
-            + '  1\n'
-            + '];',
+        'var arr = [\n'
+        + '  // line at array start\n'
+        + '  1\n'
+        + '];',
       output:
-            'var arr = [\n'
-            + '\n'
-            + '  // line at array start\n'
-            + '  1\n'
-            + '];',
+        'var arr = [\n'
+        + '\n'
+        + '  // line at array start\n'
+        + '  1\n'
+        + '];',
       options: [{
         beforeLineComment: true,
       }],
-      errors: [{ messageId: 'before', type: 'Line', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
     {
       code:
-            'var arr = [\n'
-            + '  /* block comment at array start*/\n'
-            + '  1\n'
-            + '];',
+        'var arr = [\n'
+        + '  /* block comment at array start*/\n'
+        + '  1\n'
+        + '];',
       output:
-            'var arr = [\n'
-            + '\n'
-            + '  /* block comment at array start*/\n'
-            + '  1\n'
-            + '];',
+        'var arr = [\n'
+        + '\n'
+        + '  /* block comment at array start*/\n'
+        + '  1\n'
+        + '];',
       options: [{
         beforeBlockComment: true,
       }],
-      errors: [{ messageId: 'before', type: 'Block', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
     {
       code:
-            'const [\n'
-            + '  // line at array start\n'
-            + '  a\n'
-            + '] = [];',
+        'const [\n'
+        + '  // line at array start\n'
+        + '  a\n'
+        + '] = [];',
       output:
-            'const [\n'
-            + '\n'
-            + '  // line at array start\n'
-            + '  a\n'
-            + '] = [];',
+        'const [\n'
+        + '\n'
+        + '  // line at array start\n'
+        + '  a\n'
+        + '] = [];',
       options: [{
         beforeLineComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', type: 'Line', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
     {
       code:
-            'const [\n'
-            + '  /* block comment at array start*/\n'
-            + '  a\n'
-            + '] = [];',
+        'const [\n'
+        + '  /* block comment at array start*/\n'
+        + '  a\n'
+        + '] = [];',
       output:
-            'const [\n'
-            + '\n'
-            + '  /* block comment at array start*/\n'
-            + '  a\n'
-            + '] = [];',
+        'const [\n'
+        + '\n'
+        + '  /* block comment at array start*/\n'
+        + '  a\n'
+        + '] = [];',
       options: [{
         beforeBlockComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'before', type: 'Block', line: 2 }],
+      errors: [{ messageId: 'before', line: 2 }],
     },
 
     // array end comments
     {
       code:
-            'var arr = [\n'
-            + '  1\n'
-            + '  // line at array end\n'
-            + '];',
+        'var arr = [\n'
+        + '  1\n'
+        + '  // line at array end\n'
+        + '];',
       output:
-            'var arr = [\n'
-            + '  1\n'
-            + '  // line at array end\n'
-            + '\n'
-            + '];',
+        'var arr = [\n'
+        + '  1\n'
+        + '  // line at array end\n'
+        + '\n'
+        + '];',
       options: [{
         afterLineComment: true,
       }],
-      errors: [{ messageId: 'after', type: 'Line', line: 3 }],
+      errors: [{ messageId: 'after', line: 3 }],
     },
     {
       code:
-            'var arr = [\n'
-            + '  1\n'
-            + '  \n'
-            + '  /* block comment at array end*/\n'
-            + '];',
+        'var arr = [\n'
+        + '  1\n'
+        + '  \n'
+        + '  /* block comment at array end*/\n'
+        + '];',
       output:
-            'var arr = [\n'
-            + '  1\n'
-            + '  \n'
-            + '  /* block comment at array end*/\n'
-            + '\n'
-            + '];',
+        'var arr = [\n'
+        + '  1\n'
+        + '  \n'
+        + '  /* block comment at array end*/\n'
+        + '\n'
+        + '];',
       options: [{
         afterBlockComment: true,
       }],
-      errors: [{ messageId: 'after', type: 'Block', line: 4 }],
+      errors: [{ messageId: 'after', line: 4 }],
     },
     {
       code:
-            'const [\n'
-            + '  a\n'
-            + '  // line at array end\n'
-            + '] = [];',
+        'const [\n'
+        + '  a\n'
+        + '  // line at array end\n'
+        + '] = [];',
       output:
-            'const [\n'
-            + '  a\n'
-            + '  // line at array end\n'
-            + '\n'
-            + '] = [];',
+        'const [\n'
+        + '  a\n'
+        + '  // line at array end\n'
+        + '\n'
+        + '] = [];',
       options: [{
         afterLineComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', type: 'Line', line: 3 }],
+      errors: [{ messageId: 'after', line: 3 }],
     },
     {
       code:
-            'const [\n'
-            + '  a\n'
-            + '  \n'
-            + '  /* block comment at array end*/\n'
-            + '] = [];',
+        'const [\n'
+        + '  a\n'
+        + '  \n'
+        + '  /* block comment at array end*/\n'
+        + '] = [];',
       output:
-            'const [\n'
-            + '  a\n'
-            + '  \n'
-            + '  /* block comment at array end*/\n'
-            + '\n'
-            + '] = [];',
+        'const [\n'
+        + '  a\n'
+        + '  \n'
+        + '  /* block comment at array end*/\n'
+        + '\n'
+        + '] = [];',
       options: [{
         afterBlockComment: true,
       }],
       parserOptions: { ecmaVersion: 6 },
-      errors: [{ messageId: 'after', type: 'Block', line: 4 }],
+      errors: [{ messageId: 'after', line: 4 }],
     },
 
     // ignorePattern
     {
       code:
-            'foo;\n\n'
-            + '/* eslint-disable no-underscore-dangle */\n\n'
-            + 'this._values = values;\n'
-            + 'this._values2 = true;\n'
-            + '/* eslint-enable no-underscore-dangle */\n'
-            + 'bar',
+        'foo;\n\n'
+        + '/* eslint-disable no-underscore-dangle */\n\n'
+        + 'this._values = values;\n'
+        + 'this._values2 = true;\n'
+        + '/* eslint-enable no-underscore-dangle */\n'
+        + 'bar',
       output:
-            'foo;\n\n'
-            + '/* eslint-disable no-underscore-dangle */\n\n'
-            + 'this._values = values;\n'
-            + 'this._values2 = true;\n'
-            + '\n'
-            + '/* eslint-enable no-underscore-dangle */\n'
-            + '\n'
-            + 'bar',
+        'foo;\n\n'
+        + '/* eslint-disable no-underscore-dangle */\n\n'
+        + 'this._values = values;\n'
+        + 'this._values2 = true;\n'
+        + '\n'
+        + '/* eslint-enable no-underscore-dangle */\n'
+        + '\n'
+        + 'bar',
       options: [{
         beforeBlockComment: true,
         afterBlockComment: true,
@@ -2136,69 +2136,69 @@ run<RuleOptions, MessageIds>({
         reportUnusedDisableDirectives: false,
       },
       errors: [
-        { messageId: 'before', type: 'Block', line: 7 },
-        { messageId: 'after', type: 'Block', line: 7 },
+        { messageId: 'before', line: 7 },
+        { messageId: 'after', line: 7 },
       ],
     },
     {
       code: 'foo;\n/* eslint */',
       output: 'foo;\n\n/* eslint */',
       options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before', type: 'Block' }],
+      errors: [{ messageId: 'before' }],
     },
     {
       code: 'foo;\n/* jshint */',
       output: 'foo;\n\n/* jshint */',
       options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before', type: 'Block' }],
+      errors: [{ messageId: 'before' }],
     },
     {
       code: 'foo;\n/* jslint */',
       output: 'foo;\n\n/* jslint */',
       options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before', type: 'Block' }],
+      errors: [{ messageId: 'before' }],
     },
     {
       code: 'foo;\n/* istanbul */',
       output: 'foo;\n\n/* istanbul */',
       options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before', type: 'Block' }],
+      errors: [{ messageId: 'before' }],
     },
     {
       code: 'foo;\n/* global */',
       output: 'foo;\n\n/* global */',
       options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before', type: 'Block' }],
+      errors: [{ messageId: 'before' }],
     },
     {
       code: 'foo;\n/* globals */',
       output: 'foo;\n\n/* globals */',
       options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before', type: 'Block' }],
+      errors: [{ messageId: 'before' }],
     },
     {
       code: 'foo;\n/* exported */',
       output: 'foo;\n\n/* exported */',
       options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before', type: 'Block' }],
+      errors: [{ messageId: 'before' }],
     },
     {
       code: 'foo;\n/* jscs */',
       output: 'foo;\n\n/* jscs */',
       options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before', type: 'Block' }],
+      errors: [{ messageId: 'before' }],
     },
     {
       code: 'foo\n/* something else */',
       output: 'foo\n\n/* something else */',
       options: [{ ignorePattern: 'pragma' }],
-      errors: [{ messageId: 'before', type: 'Block' }],
+      errors: [{ messageId: 'before' }],
     },
     {
       code: 'foo\n/* eslint */',
       output: 'foo\n\n/* eslint */',
       options: [{ applyDefaultIgnorePatterns: false }],
-      errors: [{ messageId: 'before', type: 'Block' }],
+      errors: [{ messageId: 'before' }],
     },
 
     // "fallthrough" patterns are not ignored by default
@@ -2206,7 +2206,7 @@ run<RuleOptions, MessageIds>({
       code: 'foo;\n/* fallthrough */',
       output: 'foo;\n\n/* fallthrough */',
       options: [],
-      errors: [{ messageId: 'before', type: 'Block' }],
+      errors: [{ messageId: 'before' }],
     },
     {
       code: $`
@@ -2239,7 +2239,7 @@ run<RuleOptions, MessageIds>({
         beforeLineComment: true,
         afterLineComment: true,
       }],
-      errors: [{ messageId: 'before', type: 'Line' }],
+      errors: [{ messageId: 'before' }],
     },
 
     // Hashbang comment
@@ -2247,7 +2247,7 @@ run<RuleOptions, MessageIds>({
       code: '#!foo\nvar a = 1;',
       output: '#!foo\n\nvar a = 1;',
       options: [{ afterHashbangComment: true }],
-      errors: [{ messageId: 'after', type: 'Shebang' }],
+      errors: [{ messageId: 'after' }],
     },
   ],
 

@@ -5,7 +5,7 @@
 
 import type { MessageIds, RuleOptions } from './types'
 import { $, run } from '#test'
-import rule from '.'
+import rule from './semi-style'
 
 run<RuleOptions, MessageIds>({
   name: 'semi-style',
@@ -116,6 +116,25 @@ run<RuleOptions, MessageIds>({
         do
             ;
         while (a)
+      `,
+      options: ['last'],
+    },
+
+    {
+      code: $`
+        class C {
+          ;foo
+          ;accessor bar
+        }
+      `,
+      options: ['first'],
+    },
+    {
+      code: $`
+        class C {
+          foo;
+          accessor bar;
+        }
       `,
       options: ['last'],
     },
@@ -600,6 +619,44 @@ run<RuleOptions, MessageIds>({
         data: {
           pos: 'the beginning of the next line',
         },
+      }],
+    },
+    {
+      code: $`
+        class C {
+          ;accessor foo
+          ;accessor bar
+        }
+      `,
+      output: $`
+        class C {
+          ;accessor foo;
+        accessor bar
+        }
+      `,
+      options: ['last'],
+      errors: [{
+        messageId: 'expectedSemiColon',
+        data: { pos: 'the end of the previous line' },
+      }],
+    },
+    {
+      code: $`
+        class C {
+          accessor foo;
+          accessor bar
+        }
+      `,
+      output: $`
+        class C {
+          accessor foo
+        ;accessor bar
+        }
+      `,
+      options: ['first'],
+      errors: [{
+        messageId: 'expectedSemiColon',
+        data: { pos: 'the beginning of the next line' },
       }],
     },
 
