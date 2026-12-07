@@ -77,7 +77,9 @@ export function countTrailingLinebreaks(string: string) {
   const trailingWhitespace = string.match(/\s*$/u)![0]
   const linebreakMatches = trailingWhitespace.match(createGlobalLinebreakMatcher())
 
-  return linebreakMatches === null ? 0 : linebreakMatches.length
+  return linebreakMatches === null
+    ? 0
+    : linebreakMatches.length
 }
 
 /**
@@ -115,7 +117,9 @@ export function addElementListIndent(
   offsets.setDesiredOffsets(
     [startToken.range[1], endToken.range[0]],
     startToken,
-    typeof offset === 'number' ? offset : 1,
+    typeof offset === 'number'
+      ? offset
+      : 1,
   )
   offsets.setDesiredOffset(endToken, startToken, 0)
 
@@ -248,10 +252,15 @@ export function addParensIndent(ctx: IndentContext, tokens: Token[]) {
   for (let i = 0; i < tokens.length; i++) {
     const nextToken = tokens[i]
 
-    if (isOpeningParenToken(nextToken))
+    if (isOpeningParenToken(nextToken)) {
       parenStack.push(nextToken)
-    else if (isClosingParenToken(nextToken))
-      parenPairs.push({ left: parenStack.pop(), right: nextToken })
+    }
+    else if (isClosingParenToken(nextToken)) {
+      parenPairs.push({
+        left: parenStack.pop(),
+        right: nextToken,
+      })
+    }
   }
 
   for (let i = parenPairs.length - 1; i >= 0; i--) {
@@ -340,7 +349,9 @@ export function checkAssignmentOperator(ctx: IndentContext, operator: Token) {
  */
 export function checkArrayLikeNode(ctx: IndentContext, node: Tree.ArrayExpression | Tree.ArrayPattern | Tree.TSTupleType) {
   const { sourceCode, options } = ctx
-  const elementList = node.type === AST_NODE_TYPES.TSTupleType ? node.elementTypes : node.elements
+  const elementList = node.type === AST_NODE_TYPES.TSTupleType
+    ? node.elementTypes
+    : node.elements
   const openingBracket = sourceCode.getFirstToken(node)!
   const closingBracket = sourceCode.getTokenAfter([...elementList].reverse().find(_ => _) || openingBracket, isClosingBracketToken)!
 
@@ -354,7 +365,9 @@ export function checkObjectLikeNode(ctx: IndentContext, node: Tree.ObjectExpress
   const { sourceCode, options } = ctx
   const openingCurly = sourceCode.getFirstToken(node, isOpeningBraceToken)!
   const closingCurly = sourceCode.getTokenAfter(
-    properties.length ? properties[properties.length - 1] : openingCurly,
+    properties.length
+      ? properties[properties.length - 1]
+      : openingCurly,
     isClosingBraceToken,
   )!
 
@@ -377,7 +390,9 @@ export function checkConditionalNode(
         CallExpression: true,
         AwaitExpression: true,
         NewExpression: true,
-        ...options.offsetTernaryExpressions === true ? {} : options.offsetTernaryExpressions,
+        ...options.offsetTernaryExpressions === true
+          ? {}
+          : options.offsetTernaryExpressions,
       }
     : false
   const firstToken = sourceCode.getFirstToken(node)!
@@ -562,7 +577,9 @@ export function checkBlockLikeNode(ctx: IndentContext, node: Tree.BlockStatement
 
   addElementListIndent(
     ctx,
-    node.type === AST_NODE_TYPES.TSEnumBody ? node.members : node.body,
+    node.type === AST_NODE_TYPES.TSEnumBody
+      ? node.members
+      : node.body,
     sourceCode.getFirstToken(node)!,
     sourceCode.getLastToken(node)!,
     blockIndentLevel,

@@ -591,7 +591,9 @@ run<RuleOptions, MessageIds>({
                  * line comments
                  */
             `,
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -599,7 +601,9 @@ run<RuleOptions, MessageIds>({
                 ///bar
             `,
       output: null,
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -620,7 +624,10 @@ run<RuleOptions, MessageIds>({
                  * qux
                  */
             `,
-      errors: [{ messageId: 'expectedBlock', line: 2 }, { messageId: 'expectedBlock', line: 5 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+        { messageId: 'expectedBlock', line: 5 },
+      ],
     },
     {
       code: `
@@ -637,7 +644,9 @@ run<RuleOptions, MessageIds>({
                  * qux
                  */
             `,
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -654,7 +663,9 @@ run<RuleOptions, MessageIds>({
                  * qux
                  */
             `,
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -671,7 +682,9 @@ run<RuleOptions, MessageIds>({
                  * qux
                  */
             `,
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -685,7 +698,9 @@ run<RuleOptions, MessageIds>({
                  * is missing a newline at the start
                  */
             `,
-      errors: [{ messageId: 'startNewline', line: 2 }],
+      errors: [
+        { messageId: 'startNewline', line: 2 },
+      ],
     },
     {
       code: `
@@ -699,7 +714,9 @@ run<RuleOptions, MessageIds>({
                  * is missing a newline at the start
                  */
             `,
-      errors: [{ messageId: 'startNewline', line: 2 }],
+      errors: [
+        { messageId: 'startNewline', line: 2 },
+      ],
     },
     {
       code: `
@@ -715,7 +732,9 @@ run<RuleOptions, MessageIds>({
                  * at the start
                  */
             `,
-      errors: [{ messageId: 'startNewline', line: 2 }],
+      errors: [
+        { messageId: 'startNewline', line: 2 },
+      ],
     },
     {
       code: `
@@ -727,7 +746,9 @@ run<RuleOptions, MessageIds>({
                  * this Exclamation comment is missing a newline at the start
                  */
             `,
-      errors: [{ messageId: 'startNewline', line: 2 }],
+      errors: [
+        { messageId: 'startNewline', line: 2 },
+      ],
     },
     {
       code: `
@@ -741,7 +762,9 @@ run<RuleOptions, MessageIds>({
                  * is missing a newline at the end
                  */
             `,
-      errors: [{ messageId: 'endNewline', line: 4 }],
+      errors: [
+        { messageId: 'endNewline', line: 4 },
+      ],
     },
     {
       code: `
@@ -756,7 +779,9 @@ run<RuleOptions, MessageIds>({
                  * is missing a '*' at the start
                  */
             `,
-      errors: [{ messageId: 'missingStar', line: 4 }],
+      errors: [
+        { messageId: 'missingStar', line: 4 },
+      ],
     },
     {
       code: `
@@ -771,7 +796,9 @@ run<RuleOptions, MessageIds>({
                  * is missing a '*' at the start
                  */
             `,
-      errors: [{ messageId: 'missingStar', line: 4 }],
+      errors: [
+        { messageId: 'missingStar', line: 4 },
+      ],
     },
     {
       code: `
@@ -786,7 +813,9 @@ run<RuleOptions, MessageIds>({
                  * is missing a '*' at the start
                  */
             `,
-      errors: [{ messageId: 'missingStar', line: 4 }],
+      errors: [
+        { messageId: 'missingStar', line: 4 },
+      ],
     },
     {
       code: `
@@ -801,7 +830,9 @@ run<RuleOptions, MessageIds>({
                  * has a '*' with the wrong offset at the start
                  */
             `,
-      errors: [{ messageId: 'alignment', line: 4 }],
+      errors: [
+        { messageId: 'alignment', line: 4 },
+      ],
     },
     {
       code: `
@@ -816,7 +847,9 @@ run<RuleOptions, MessageIds>({
                    * has a '*' with the wrong offset at the start
                    */
             `,
-      errors: [{ messageId: 'alignment', line: 4 }],
+      errors: [
+        { messageId: 'alignment', line: 4 },
+      ],
     },
     {
       code: `
@@ -831,7 +864,9 @@ run<RuleOptions, MessageIds>({
                  * is misaligned
                  */
             `,
-      errors: [{ messageId: 'alignment', line: 5 }],
+      errors: [
+        { messageId: 'alignment', line: 5 },
+      ],
     },
     {
       code: `
@@ -848,7 +883,9 @@ run<RuleOptions, MessageIds>({
                  * is blank
                  */
             `,
-      errors: [{ messageId: 'alignment', line: 4 }],
+      errors: [
+        { messageId: 'alignment', line: 4 },
+      ],
     },
     {
       code: `
@@ -865,7 +902,9 @@ run<RuleOptions, MessageIds>({
                  * is blank
                  */
             `,
-      errors: [{ messageId: 'alignment', line: 4 }],
+      errors: [
+        { messageId: 'alignment', line: 4 },
+      ],
     },
     {
       code: `
@@ -880,7 +919,9 @@ run<RuleOptions, MessageIds>({
                  * is misaligned
                  */ foo
             `,
-      errors: [{ messageId: 'alignment', line: 5 }],
+      errors: [
+        { messageId: 'alignment', line: 5 },
+      ],
     },
     {
       code: `
@@ -894,7 +935,9 @@ run<RuleOptions, MessageIds>({
                 // bar
             `,
       options: ['separate-lines'],
-      errors: [{ messageId: 'expectedLines', line: 2 }],
+      errors: [
+        { messageId: 'expectedLines', line: 2 },
+      ],
     },
     {
       code: `
@@ -907,8 +950,13 @@ run<RuleOptions, MessageIds>({
                 // JSDoc
                 // Comment
             `,
-      options: ['separate-lines', { checkJSDoc: true }],
-      errors: [{ messageId: 'expectedLines', line: 2 }],
+      options: [
+        'separate-lines',
+        { checkJSDoc: true },
+      ],
+      errors: [
+        { messageId: 'expectedLines', line: 2 },
+      ],
     },
     {
       code: `
@@ -921,8 +969,13 @@ run<RuleOptions, MessageIds>({
                 // Exclamation
                 // Comment
             `,
-      options: ['separate-lines', { checkExclamation: true }],
-      errors: [{ messageId: 'expectedLines', line: 2 }],
+      options: [
+        'separate-lines',
+        { checkExclamation: true },
+      ],
+      errors: [
+        { messageId: 'expectedLines', line: 2 },
+      ],
     },
     {
       code: `
@@ -938,7 +991,9 @@ run<RuleOptions, MessageIds>({
                 // qux
             `,
       options: ['separate-lines'],
-      errors: [{ messageId: 'expectedLines', line: 2 }],
+      errors: [
+        { messageId: 'expectedLines', line: 2 },
+      ],
     },
     {
       code: `
@@ -950,7 +1005,9 @@ run<RuleOptions, MessageIds>({
                    bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -964,7 +1021,9 @@ run<RuleOptions, MessageIds>({
                    bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -976,7 +1035,9 @@ run<RuleOptions, MessageIds>({
                    bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -988,7 +1049,9 @@ run<RuleOptions, MessageIds>({
                      bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1000,7 +1063,9 @@ run<RuleOptions, MessageIds>({
                    bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1016,7 +1081,9 @@ run<RuleOptions, MessageIds>({
                    qux */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1030,7 +1097,9 @@ run<RuleOptions, MessageIds>({
                    bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBareBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBareBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1044,7 +1113,9 @@ run<RuleOptions, MessageIds>({
                    bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBareBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBareBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1058,7 +1129,9 @@ run<RuleOptions, MessageIds>({
                      bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBareBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBareBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1072,7 +1145,9 @@ run<RuleOptions, MessageIds>({
                    bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBareBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBareBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1090,7 +1165,9 @@ run<RuleOptions, MessageIds>({
                    qux */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBareBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBareBlock', line: 2 },
+      ],
     },
     {
       code: $`
@@ -1462,7 +1539,9 @@ run<RuleOptions, MessageIds>({
                 // bar
             `,
       options: ['separate-lines'],
-      errors: [{ messageId: 'expectedLines', line: 2 }],
+      errors: [
+        { messageId: 'expectedLines', line: 2 },
+      ],
     },
     {
       code: `
@@ -1478,7 +1557,9 @@ run<RuleOptions, MessageIds>({
                 // bar
             `,
       options: ['separate-lines'],
-      errors: [{ messageId: 'expectedLines', line: 2 }],
+      errors: [
+        { messageId: 'expectedLines', line: 2 },
+      ],
     },
     {
       code: `
@@ -1494,7 +1575,9 @@ run<RuleOptions, MessageIds>({
                    bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBareBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBareBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1510,7 +1593,9 @@ run<RuleOptions, MessageIds>({
                    bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBareBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBareBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1526,7 +1611,9 @@ run<RuleOptions, MessageIds>({
                  */
             `,
       options: ['starred-block'],
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1542,7 +1629,9 @@ run<RuleOptions, MessageIds>({
                  */
             `,
       options: ['starred-block'],
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1556,7 +1645,9 @@ run<RuleOptions, MessageIds>({
                    bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1570,7 +1661,9 @@ run<RuleOptions, MessageIds>({
                 // bar
             `,
       options: ['separate-lines'],
-      errors: [{ messageId: 'expectedLines', line: 2 }],
+      errors: [
+        { messageId: 'expectedLines', line: 2 },
+      ],
     },
     {
       code: `
@@ -1584,7 +1677,9 @@ ${'                   '}
                 // bar
             `,
       options: ['separate-lines'],
-      errors: [{ messageId: 'expectedLines', line: 2 }],
+      errors: [
+        { messageId: 'expectedLines', line: 2 },
+      ],
     },
     {
       code: $`
@@ -1774,7 +1869,9 @@ ${'                   '}
         foo();
       `,
       options: ['starred-block'],
-      errors: [{ messageId: 'expectedBlock', line: 1 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 1 },
+      ],
     },
     // A directive written with a colon (e.g. `@ts-expect-error: reason`) is still a
     // directive and must not be merged into the block comment.
@@ -1794,7 +1891,9 @@ ${'                   '}
         foo();
       `,
       options: ['starred-block'],
-      errors: [{ messageId: 'expectedBlock', line: 1 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 1 },
+      ],
     },
     // A TypeScript directive in the middle splits the surrounding line comments
     // into two groups and is itself left untouched.
@@ -1820,7 +1919,10 @@ ${'                   '}
         foo();
       `,
       options: ['starred-block'],
-      errors: [{ messageId: 'expectedBlock', line: 1 }, { messageId: 'expectedBlock', line: 4 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 1 },
+        { messageId: 'expectedBlock', line: 4 },
+      ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/1287
     // A task marker splits the line-comment group; prose groups still convert.
@@ -1846,7 +1948,10 @@ ${'                   '}
         foo();
       `,
       options: ['starred-block'],
-      errors: [{ messageId: 'expectedBlock', line: 1 }, { messageId: 'expectedBlock', line: 4 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 1 },
+        { messageId: 'expectedBlock', line: 4 },
+      ],
     },
     // A blank line that holds only whitespace is emitted without padding in every target style.
     {
@@ -1863,7 +1968,9 @@ ${'                   '}
                  */
             `,
       options: ['starred-block'],
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1877,7 +1984,9 @@ ${'                   '}
                    bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 2 },
+      ],
     },
     {
       code: `
@@ -1893,7 +2002,9 @@ ${'                   '}
                 // bar
             `,
       options: ['separate-lines'],
-      errors: [{ messageId: 'expectedLines', line: 2 }],
+      errors: [
+        { messageId: 'expectedLines', line: 2 },
+      ],
     },
     {
       code: `
@@ -1909,7 +2020,9 @@ ${'                   '}
                    bar */
             `,
       options: ['bare-block'],
-      errors: [{ messageId: 'expectedBareBlock', line: 2 }],
+      errors: [
+        { messageId: 'expectedBareBlock', line: 2 },
+      ],
     },
     // Prefix lookalikes are ordinary prose and must still be converted.
     {
@@ -1930,7 +2043,9 @@ ${'                   '}
          */
       `,
       options: ['starred-block'],
-      errors: [{ messageId: 'expectedBlock', line: 1 }],
+      errors: [
+        { messageId: 'expectedBlock', line: 1 },
+      ],
     },
   ],
 })

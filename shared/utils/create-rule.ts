@@ -25,7 +25,9 @@ export function createRule<
 
           if (replacedBy) {
             insted = replacedBy
-              .map(({ rule, plugin }) => `"${rule?.name}"${plugin?.name ? ` in "${plugin.name}"` : ''}`)
+              .map(({ rule, plugin }) => `"${rule?.name}"${plugin?.name
+                ? ` in "${plugin.name}"`
+                : ''}`)
               .join(', ')
           }
         }

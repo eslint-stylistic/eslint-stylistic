@@ -26,15 +26,17 @@ run<RuleOptions, MessageIds>({
           "foo": {"a": "1", "b": "2"}
         }
       `,
-      options: [{
-        overrides: {
-          JSONObjectExpression: {
-            singleLine: {
-              spacing: 'never',
+      options: [
+        {
+          overrides: {
+            JSONObjectExpression: {
+              singleLine: {
+                spacing: 'never',
+              },
             },
           },
         },
-      }],
+      ],
     },
     $`
       {
@@ -49,12 +51,14 @@ run<RuleOptions, MessageIds>({
     {
       code: `{ "array": [ ], "object": {} }`,
       output: `{ "array": [], "object": { } }`,
-      options: [{
-        empty: 'never',
-        overrides: {
-          JSONObjectExpression: { empty: 'always' },
+      options: [
+        {
+          empty: 'never',
+          overrides: {
+            JSONObjectExpression: { empty: 'always' },
+          },
         },
-      }],
+      ],
       errors: [
         { messageId: 'shouldNotSpacing' },
         { messageId: 'shouldSpacing' },

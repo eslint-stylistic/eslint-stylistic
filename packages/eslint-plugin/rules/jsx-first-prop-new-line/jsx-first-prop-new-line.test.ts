@@ -152,7 +152,9 @@ run<RuleOptions, MessageIds>({
 propOne="one" propTwo="two" />
       `,
       options: ['always'],
-      errors: [{ messageId: 'propOnNewLine' }],
+      errors: [
+        { messageId: 'propOnNewLine' },
+      ],
     },
     {
       code: `
@@ -167,7 +169,9 @@ propOne="one"
         />
       `,
       options: ['always'],
-      errors: [{ messageId: 'propOnNewLine' }],
+      errors: [
+        { messageId: 'propOnNewLine' },
+      ],
     },
     {
       code: `
@@ -182,7 +186,9 @@ propOne="one"
         />
       `,
       options: ['never'],
-      errors: [{ messageId: 'propOnSameLine' }],
+      errors: [
+        { messageId: 'propOnSameLine' },
+      ],
     },
     {
       code: `
@@ -195,7 +201,9 @@ prop={{
         }} />
       `,
       options: ['multiline'],
-      errors: [{ messageId: 'propOnNewLine' }],
+      errors: [
+        { messageId: 'propOnNewLine' },
+      ],
     },
     {
       code: `
@@ -208,7 +216,9 @@ bar={{
         }} baz />
       `,
       options: ['multiline-multiprop'],
-      errors: [{ messageId: 'propOnNewLine' }],
+      errors: [
+        { messageId: 'propOnNewLine' },
+      ],
     },
     {
       code: `
@@ -219,7 +229,9 @@ bar={{
 propOne="one" propTwo="two" />
       `,
       options: ['multiprop'],
-      errors: [{ messageId: 'propOnNewLine' }],
+      errors: [
+        { messageId: 'propOnNewLine' },
+      ],
     },
     {
       code: `
@@ -230,7 +242,9 @@ bar />
       <Foo bar />
       `,
       options: ['multiprop'],
-      errors: [{ messageId: 'propOnSameLine' }],
+      errors: [
+        { messageId: 'propOnSameLine' },
+      ],
     },
     {
       code: `
@@ -241,7 +255,9 @@ bar />
       <Foo {...this.props} />
       `,
       options: ['multiprop'],
-      errors: [{ messageId: 'propOnSameLine' }],
+      errors: [
+        { messageId: 'propOnSameLine' },
+      ],
     },
     {
       code: `
@@ -263,7 +279,9 @@ fullscreen keyField="id" items={items}
         />
       `,
       options: ['multiline'],
-      errors: [{ messageId: 'propOnNewLine' }],
+      errors: [
+        { messageId: 'propOnNewLine' },
+      ],
     },
   ),
 })

@@ -46,10 +46,14 @@ export default createRule<RuleOptions, MessageIds>({
       position = 'above',
       ignorePattern,
       applyDefaultIgnorePatterns = true,
-    } = typeof options === 'string' ? { position: options } : options!
+    } = typeof options === 'string'
+      ? { position: options }
+      : options!
 
     const above = position === 'above'
-    const customIgnoreRegExp = ignorePattern ? new RegExp(ignorePattern, 'u') : null
+    const customIgnoreRegExp = ignorePattern
+      ? new RegExp(ignorePattern, 'u')
+      : null
 
     const fallThroughRegExp = /^\s*falls?\s?through/u
     const sourceCode = context.sourceCode

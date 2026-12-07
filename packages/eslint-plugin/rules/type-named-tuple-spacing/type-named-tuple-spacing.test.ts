@@ -19,47 +19,69 @@ run<RuleOptions, MessageIds>({
     {
       code: 'type T = [i:number]',
       output: 'type T = [i: number]',
-      errors: [{ messageId: 'expectedSpaceAfter' }],
+      errors: [
+        { messageId: 'expectedSpaceAfter' },
+      ],
     },
     {
       code: 'type T = [i:  number]',
       output: 'type T = [i: number]',
-      errors: [{ messageId: 'expectedSpaceAfter' }],
+      errors: [
+        { messageId: 'expectedSpaceAfter' },
+      ],
     },
     {
       code: 'type T = [i?:number]',
       output: 'type T = [i?: number]',
-      errors: [{ messageId: 'expectedSpaceAfter' }],
+      errors: [
+        { messageId: 'expectedSpaceAfter' },
+      ],
     },
     {
       code: 'type T = [i?   :number]',
       output: 'type T = [i?: number]',
-      errors: [{ messageId: 'unexpectedSpaceBetween' }, { messageId: 'expectedSpaceAfter' }],
+      errors: [
+        { messageId: 'unexpectedSpaceBetween' },
+        { messageId: 'expectedSpaceAfter' },
+      ],
     },
     {
       code: 'type T = [i : number]',
       output: 'type T = [i: number]',
-      errors: [{ messageId: 'unexpectedSpaceBefore' }],
+      errors: [
+        { messageId: 'unexpectedSpaceBefore' },
+      ],
     },
     {
       code: 'type T = [i  : number]',
       output: 'type T = [i: number]',
-      errors: [{ messageId: 'unexpectedSpaceBefore' }],
+      errors: [
+        { messageId: 'unexpectedSpaceBefore' },
+      ],
     },
     {
       code: 'type T = [i  ?  : number]',
       output: 'type T = [i?: number]',
-      errors: [{ messageId: 'unexpectedSpaceBetween' }, { messageId: 'unexpectedSpaceBefore' }],
+      errors: [
+        { messageId: 'unexpectedSpaceBetween' },
+        { messageId: 'unexpectedSpaceBefore' },
+      ],
     },
     {
       code: 'type T = [i:number, j:number]',
       output: 'type T = [i: number, j: number]',
-      errors: [{ messageId: 'expectedSpaceAfter' }, { messageId: 'expectedSpaceAfter' }],
+      errors: [
+        { messageId: 'expectedSpaceAfter' },
+        { messageId: 'expectedSpaceAfter' },
+      ],
     },
     {
       code: 'type T = [i:()=>void, j:number]',
       output: 'type T = [i: ()=>void, j: number]',
-      errors: [{ messageId: 'expectedSpaceAfter' }, { messageId: 'expectedSpaceAfter' }],
+      errors: [
+        { messageId: 'expectedSpaceAfter' },
+        { messageId: 'expectedSpaceAfter' },
+      ],
     },
     {
       code: $`
@@ -74,7 +96,10 @@ run<RuleOptions, MessageIds>({
           update: [value: string]
         }>()
       `,
-      errors: [{ messageId: 'expectedSpaceAfter' }, { messageId: 'expectedSpaceAfter' }],
+      errors: [
+        { messageId: 'expectedSpaceAfter' },
+        { messageId: 'expectedSpaceAfter' },
+      ],
     },
     {
       code: $`

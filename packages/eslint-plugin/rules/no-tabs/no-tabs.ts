@@ -16,16 +16,20 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Disallow all tabs',
     },
-    schema: [{
-      type: 'object',
-      properties: {
-        allowIndentationTabs: {
-          type: 'boolean',
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          allowIndentationTabs: {
+            type: 'boolean',
+          },
         },
+        additionalProperties: false,
       },
-      additionalProperties: false,
-    }],
-    defaultOptions: [{ allowIndentationTabs: false }],
+    ],
+    defaultOptions: [
+      { allowIndentationTabs: false },
+    ],
     messages: {
       unexpectedTab: 'Unexpected tab character.',
     },

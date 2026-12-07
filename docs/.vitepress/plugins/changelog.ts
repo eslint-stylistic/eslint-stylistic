@@ -37,7 +37,10 @@ function tokenizeSubject(subject: string): CommitPart[] {
   PART_PATTERN.lastIndex = 0
   while ((token = PART_PATTERN.exec(subject)) !== null) {
     if (token[1]?.startsWith('`')) {
-      parts.push({ kind: 'code', content: token[1].slice(1, -1) })
+      parts.push({
+        kind: 'code',
+        content: token[1].slice(1, -1),
+      })
     }
     else if (token[1]?.startsWith('#')) {
       const issue = token[1].slice(1)
@@ -81,8 +84,14 @@ async function getChangelog(from: string) {
       const groups = result[rule] || (result[rule] = [])
 
       if (!currentVersion) {
-        if (!groups.length || !groups[0].isUnreleased)
-          groups.unshift({ version: '', versionDate: '', commits: [], isUnreleased: true })
+        if (!groups.length || !groups[0].isUnreleased) {
+          groups.unshift({
+            version: '',
+            versionDate: '',
+            commits: [],
+            isUnreleased: true,
+          })
+        }
 
         groups[0].commits.push({
           hash: raw.hash,
@@ -130,13 +139,17 @@ export function Changelog(): Plugin {
   return {
     name: 'changelog',
     resolveId: {
-      filter: { id: exactRegex(ID) },
+      filter: {
+        id: exactRegex(ID),
+      },
       handler() {
         return RESOLVED_ID
       },
     },
     load: {
-      filter: { id: exactRegex(RESOLVED_ID) },
+      filter: {
+        id: exactRegex(RESOLVED_ID),
+      },
       handler() {
         return `export default ${JSON.stringify(changelogData)}`
       },

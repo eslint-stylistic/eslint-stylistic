@@ -58,43 +58,48 @@ export default createRule<RuleOptions, MessageIds>({
     fixable: 'code',
     schema: {
       type: 'array',
-      items: [{
-        anyOf: [
-          {
-            type: 'object',
-            additionalProperties: false,
-            properties: {
-              ...BASIC_CONFIG_SCHEMA.properties,
-              attributes: BASIC_CONFIG_OR_BOOLEAN_SCHEMA,
-              children: BASIC_CONFIG_OR_BOOLEAN_SCHEMA,
-            },
-          },
-          {
-            type: 'string',
-            enum: SPACING_VALUES,
-          },
-        ],
-      }, {
-        type: 'object',
-        properties: {
-          allowMultiline: {
-            type: 'boolean',
-          },
-          spacing: {
-            type: 'object',
-            properties: {
-              objectLiterals: {
-                type: 'string',
-                enum: SPACING_VALUES,
+      items: [
+        {
+          anyOf: [
+            {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                ...BASIC_CONFIG_SCHEMA.properties,
+                attributes: BASIC_CONFIG_OR_BOOLEAN_SCHEMA,
+                children: BASIC_CONFIG_OR_BOOLEAN_SCHEMA,
               },
             },
-            additionalProperties: false,
-          },
+            {
+              type: 'string',
+              enum: SPACING_VALUES,
+            },
+          ],
         },
-        additionalProperties: false,
-      }],
+        {
+          type: 'object',
+          properties: {
+            allowMultiline: {
+              type: 'boolean',
+            },
+            spacing: {
+              type: 'object',
+              properties: {
+                objectLiterals: {
+                  type: 'string',
+                  enum: SPACING_VALUES,
+                },
+              },
+              additionalProperties: false,
+            },
+          },
+          additionalProperties: false,
+        },
+      ],
     },
-    defaultOptions: [{ when: 'never', allowMultiline: true }],
+    defaultOptions: [
+      { when: 'never', allowMultiline: true },
+    ],
     messages: {
       noNewlineAfter: 'There should be no newline after \'{{token}}\'',
       noNewlineBefore: 'There should be no newline before \'{{token}}\'',
@@ -125,7 +130,9 @@ export default createRule<RuleOptions, MessageIds>({
         when = defaultWhen,
         allowMultiline = defaultAllowMultiline,
         spacing = defaultSpacing,
-      } = configOrTrue === true ? {} : configOrTrue
+      } = configOrTrue === true
+        ? {}
+        : configOrTrue
 
       return {
         when,
@@ -134,8 +141,12 @@ export default createRule<RuleOptions, MessageIds>({
       }
     }
 
-    const attributesConfig = attributes ? normalizeConfig(attributes) : null
-    const childrenConfig = children ? normalizeConfig(children) : null
+    const attributesConfig = attributes
+      ? normalizeConfig(attributes)
+      : null
+    const childrenConfig = children
+      ? normalizeConfig(children)
+      : null
 
     const sourceCode = context.sourceCode
 
@@ -331,7 +342,9 @@ export default createRule<RuleOptions, MessageIds>({
       if (!penultimate) {
         penultimate = sourceCode.getTokenBefore(last)!
         const trailingComments = sourceCode.getCommentsAfter(penultimate)
-        penultimate = trailingComments ? trailingComments[trailingComments.length - 1] : penultimate
+        penultimate = trailingComments
+          ? trailingComments[trailingComments.length - 1]
+          : penultimate
       }
 
       const isObjectLiteral = first.value === second.value

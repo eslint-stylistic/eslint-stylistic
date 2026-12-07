@@ -15,7 +15,10 @@ export default createRule<RuleOptions, MessageIds>({
     },
     fixable: 'whitespace',
     schema: [
-      { type: 'string', enum: ['always', 'never'] },
+      {
+        type: 'string',
+        enum: ['always', 'never'],
+      },
     ],
     defaultOptions: ['always'],
     messages: {

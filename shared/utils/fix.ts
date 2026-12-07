@@ -6,5 +6,7 @@ export function safeReplaceTextBetween(sourceCode: SourceCode, left: ASTNode | T
 
   const range = [left.range[1], right.range[0]] as const
 
-  return fixer => fixer.replaceTextRange(range, typeof replacement === 'function' ? replacement() : replacement)
+  return fixer => fixer.replaceTextRange(range, typeof replacement === 'function'
+    ? replacement()
+    : replacement)
 }

@@ -19,46 +19,50 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce consistent line break styles for JSX props',
     },
     fixable: 'code',
-    schema: [{
-      type: 'object',
-      additionalProperties: false,
-      properties: {
-        singleLine: {
-          type: 'object',
-          additionalProperties: false,
-          properties: {
-            maxItems: {
-              type: 'integer',
-              minimum: 0,
+    schema: [
+      {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          singleLine: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              maxItems: {
+                type: 'integer',
+                minimum: 0,
+              },
             },
           },
+          multiLine: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              minItems: {
+                type: 'integer',
+                minimum: 0,
+              },
+              maxItemsPerLine: {
+                type: 'integer',
+                minimum: 1,
+              },
+            },
+          },
+        },
+      },
+    ],
+    // #region defaultOptions
+    defaultOptions: [
+      {
+        singleLine: {
+          maxItems: Number.POSITIVE_INFINITY,
         },
         multiLine: {
-          type: 'object',
-          additionalProperties: false,
-          properties: {
-            minItems: {
-              type: 'integer',
-              minimum: 0,
-            },
-            maxItemsPerLine: {
-              type: 'integer',
-              minimum: 1,
-            },
-          },
+          minItems: 0,
+          maxItemsPerLine: 1,
         },
       },
-    }],
-    // #region defaultOptions
-    defaultOptions: [{
-      singleLine: {
-        maxItems: Number.POSITIVE_INFINITY,
-      },
-      multiLine: {
-        minItems: 0,
-        maxItemsPerLine: 1,
-      },
-    }],
+    ],
     // #endregion defaultOptions
     messages: {
       shouldWrap: 'Prop `{{prop}}` must be placed on a new line',

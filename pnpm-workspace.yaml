@@ -29,7 +29,7 @@ catalogs:
     '@codecov/rollup-plugin': ^2.0.1
     tsdown: ^0.23.8
   dev:
-    '@antfu/eslint-config': ^9.5.1
+    '@antfu/eslint-config': ^10.0.0
     '@antfu/eslint-define-config': 1.23.0-2
     '@antfu/utils': ^9.3.0
     '@eslint/core': ^1.2.1

@@ -54,7 +54,9 @@ export default createRule<RuleOptions, MessageIds>({
     const usedDefaultGlobal = !context.options[0]
     const globalStyle = context.options[0] || 'after'
     const options = context.options[1] || {}
-    const styleOverrides = options.overrides ? Object.assign({}, options.overrides) : {}
+    const styleOverrides = options.overrides
+      ? Object.assign({}, options.overrides)
+      : {}
 
     if (usedDefaultGlobal && !styleOverrides['?'])
       styleOverrides['?'] = 'before'
@@ -80,8 +82,12 @@ export default createRule<RuleOptions, MessageIds>({
         const hasCommentAfter = tokenAfterIncludingComments !== tokenAfter
         const hasBlockCommentBefore = hasCommentBefore && tokenBeforeIncludingComments?.type === AST_TOKEN_TYPES.Block
         const hasBlockCommentAfter = hasCommentAfter && tokenAfterIncludingComments?.type === AST_TOKEN_TYPES.Block
-        const tokenBeforeForSwap = desiredStyle === 'after' && hasBlockCommentBefore ? tokenBeforeIncludingComments : tokenBefore
-        const tokenAfterForSwap = desiredStyle === 'before' && hasBlockCommentAfter ? tokenAfterIncludingComments : tokenAfter
+        const tokenBeforeForSwap = desiredStyle === 'after' && hasBlockCommentBefore
+          ? tokenBeforeIncludingComments
+          : tokenBefore
+        const tokenAfterForSwap = desiredStyle === 'before' && hasBlockCommentAfter
+          ? tokenAfterIncludingComments
+          : tokenAfter
         const textBefore = sourceCode.text.slice(tokenBeforeForSwap.range[1], operatorToken.range[0])
         const textAfter = sourceCode.text.slice(operatorToken.range[1], tokenAfterForSwap.range[0])
         const hasLinebreakBefore = !isTokenOnSameLine(tokenBefore, operatorToken)
@@ -109,8 +115,12 @@ export default createRule<RuleOptions, MessageIds>({
           const LINEBREAK_REGEX = createGlobalLinebreakMatcher()
 
           // Otherwise, if no linebreak is desired and no comments interfere, replace the linebreaks with empty strings.
-          newTextBefore = desiredStyle === 'before' || textBefore.trim() ? textBefore : textBefore.replace(LINEBREAK_REGEX, '')
-          newTextAfter = desiredStyle === 'after' || textAfter.trim() ? textAfter : textAfter.replace(LINEBREAK_REGEX, '')
+          newTextBefore = desiredStyle === 'before' || textBefore.trim()
+            ? textBefore
+            : textBefore.replace(LINEBREAK_REGEX, '')
+          newTextAfter = desiredStyle === 'after' || textAfter.trim()
+            ? textAfter
+            : textAfter.replace(LINEBREAK_REGEX, '')
 
           // If there was no change (due to interfering comments), don't output a fix.
           if (newTextBefore === textBefore && newTextAfter === textAfter)

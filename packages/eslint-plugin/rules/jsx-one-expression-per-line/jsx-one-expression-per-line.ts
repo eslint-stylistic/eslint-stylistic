@@ -19,13 +19,21 @@ export default createRule<RuleOptions, MessageIds>({
         properties: {
           allow: {
             type: 'string',
-            enum: ['none', 'literal', 'single-child', 'single-line', 'non-jsx'],
+            enum: [
+              'none',
+              'literal',
+              'single-child',
+              'single-line',
+              'non-jsx',
+            ],
           },
         },
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{ allow: 'none' }],
+    defaultOptions: [
+      { allow: 'none' },
+    ],
     messages: {
       moveToNewLine: '`{{descriptor}}` must be placed on a new line',
     },

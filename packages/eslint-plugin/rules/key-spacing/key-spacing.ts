@@ -114,185 +114,187 @@ export default createRule<RuleOptions, MessageIds>({
         'Enforce consistent spacing between property names and type annotations in types and interfaces',
     },
     fixable: 'whitespace',
-    schema: [{
-      anyOf: [
-        {
-          type: 'object',
-          properties: {
-            align: {
-              anyOf: [
-                {
-                  type: 'string',
-                  enum: ['colon', 'value'],
-                },
-                {
-                  type: 'object',
-                  properties: {
-                    mode: {
-                      type: 'string',
-                      enum: ['strict', 'minimum'],
-                    },
-                    on: {
-                      type: 'string',
-                      enum: ['colon', 'value'],
-                    },
-                    beforeColon: {
-                      type: 'boolean',
-                    },
-                    afterColon: {
-                      type: 'boolean',
-                    },
+    schema: [
+      {
+        anyOf: [
+          {
+            type: 'object',
+            properties: {
+              align: {
+                anyOf: [
+                  {
+                    type: 'string',
+                    enum: ['colon', 'value'],
                   },
-                  additionalProperties: false,
-                },
-              ],
-            },
-            mode: {
-              type: 'string',
-              enum: ['strict', 'minimum'],
-            },
-            beforeColon: {
-              type: 'boolean',
-            },
-            afterColon: {
-              type: 'boolean',
-            },
-            ignoredNodes: {
-              type: 'array',
-              items: {
-                type: 'string',
-                enum: listeningNodes,
-              },
-            },
-          },
-          additionalProperties: false,
-        },
-        {
-          type: 'object',
-          properties: {
-            singleLine: {
-              type: 'object',
-              properties: {
-                mode: {
-                  type: 'string',
-                  enum: ['strict', 'minimum'],
-                },
-                beforeColon: {
-                  type: 'boolean',
-                },
-                afterColon: {
-                  type: 'boolean',
-                },
-              },
-              additionalProperties: false,
-            },
-            multiLine: {
-              type: 'object',
-              properties: {
-                align: {
-                  anyOf: [
-                    {
-                      type: 'string',
-                      enum: ['colon', 'value'],
-                    },
-                    {
-                      type: 'object',
-                      properties: {
-                        mode: {
-                          type: 'string',
-                          enum: ['strict', 'minimum'],
-                        },
-                        on: {
-                          type: 'string',
-                          enum: ['colon', 'value'],
-                        },
-                        beforeColon: {
-                          type: 'boolean',
-                        },
-                        afterColon: {
-                          type: 'boolean',
-                        },
+                  {
+                    type: 'object',
+                    properties: {
+                      mode: {
+                        type: 'string',
+                        enum: ['strict', 'minimum'],
                       },
-                      additionalProperties: false,
+                      on: {
+                        type: 'string',
+                        enum: ['colon', 'value'],
+                      },
+                      beforeColon: {
+                        type: 'boolean',
+                      },
+                      afterColon: {
+                        type: 'boolean',
+                      },
                     },
-                  ],
-                },
-                mode: {
+                    additionalProperties: false,
+                  },
+                ],
+              },
+              mode: {
+                type: 'string',
+                enum: ['strict', 'minimum'],
+              },
+              beforeColon: {
+                type: 'boolean',
+              },
+              afterColon: {
+                type: 'boolean',
+              },
+              ignoredNodes: {
+                type: 'array',
+                items: {
                   type: 'string',
-                  enum: ['strict', 'minimum'],
-                },
-                beforeColon: {
-                  type: 'boolean',
-                },
-                afterColon: {
-                  type: 'boolean',
+                  enum: listeningNodes,
                 },
               },
-              additionalProperties: false,
             },
+            additionalProperties: false,
           },
-          additionalProperties: false,
-        },
-        {
-          type: 'object',
-          properties: {
-            singleLine: {
-              type: 'object',
-              properties: {
-                mode: {
-                  type: 'string',
-                  enum: ['strict', 'minimum'],
+          {
+            type: 'object',
+            properties: {
+              singleLine: {
+                type: 'object',
+                properties: {
+                  mode: {
+                    type: 'string',
+                    enum: ['strict', 'minimum'],
+                  },
+                  beforeColon: {
+                    type: 'boolean',
+                  },
+                  afterColon: {
+                    type: 'boolean',
+                  },
                 },
-                beforeColon: {
-                  type: 'boolean',
-                },
-                afterColon: {
-                  type: 'boolean',
-                },
+                additionalProperties: false,
               },
-              additionalProperties: false,
-            },
-            multiLine: {
-              type: 'object',
-              properties: {
-                mode: {
-                  type: 'string',
-                  enum: ['strict', 'minimum'],
+              multiLine: {
+                type: 'object',
+                properties: {
+                  align: {
+                    anyOf: [
+                      {
+                        type: 'string',
+                        enum: ['colon', 'value'],
+                      },
+                      {
+                        type: 'object',
+                        properties: {
+                          mode: {
+                            type: 'string',
+                            enum: ['strict', 'minimum'],
+                          },
+                          on: {
+                            type: 'string',
+                            enum: ['colon', 'value'],
+                          },
+                          beforeColon: {
+                            type: 'boolean',
+                          },
+                          afterColon: {
+                            type: 'boolean',
+                          },
+                        },
+                        additionalProperties: false,
+                      },
+                    ],
+                  },
+                  mode: {
+                    type: 'string',
+                    enum: ['strict', 'minimum'],
+                  },
+                  beforeColon: {
+                    type: 'boolean',
+                  },
+                  afterColon: {
+                    type: 'boolean',
+                  },
                 },
-                beforeColon: {
-                  type: 'boolean',
-                },
-                afterColon: {
-                  type: 'boolean',
-                },
+                additionalProperties: false,
               },
-              additionalProperties: false,
             },
-            align: {
-              type: 'object',
-              properties: {
-                mode: {
-                  type: 'string',
-                  enum: ['strict', 'minimum'],
-                },
-                on: {
-                  type: 'string',
-                  enum: ['colon', 'value'],
-                },
-                beforeColon: {
-                  type: 'boolean',
-                },
-                afterColon: {
-                  type: 'boolean',
-                },
-              },
-              additionalProperties: false,
-            },
+            additionalProperties: false,
           },
-          additionalProperties: false,
-        },
-      ],
-    }],
+          {
+            type: 'object',
+            properties: {
+              singleLine: {
+                type: 'object',
+                properties: {
+                  mode: {
+                    type: 'string',
+                    enum: ['strict', 'minimum'],
+                  },
+                  beforeColon: {
+                    type: 'boolean',
+                  },
+                  afterColon: {
+                    type: 'boolean',
+                  },
+                },
+                additionalProperties: false,
+              },
+              multiLine: {
+                type: 'object',
+                properties: {
+                  mode: {
+                    type: 'string',
+                    enum: ['strict', 'minimum'],
+                  },
+                  beforeColon: {
+                    type: 'boolean',
+                  },
+                  afterColon: {
+                    type: 'boolean',
+                  },
+                },
+                additionalProperties: false,
+              },
+              align: {
+                type: 'object',
+                properties: {
+                  mode: {
+                    type: 'string',
+                    enum: ['strict', 'minimum'],
+                  },
+                  on: {
+                    type: 'string',
+                    enum: ['colon', 'value'],
+                  },
+                  beforeColon: {
+                    type: 'boolean',
+                  },
+                  afterColon: {
+                    type: 'boolean',
+                  },
+                },
+                additionalProperties: false,
+              },
+            },
+            additionalProperties: false,
+          },
+        ],
+      },
+    ],
     defaultOptions: [{ }],
     messages: {
       extraKey: 'Extra space after {{computed}}key \'{{key}}\'.',
@@ -416,7 +418,9 @@ export default createRule<RuleOptions, MessageIds>({
       candidate: Tree.ObjectLiteralElement | Tree.ImportAttribute,
     ) {
       const groupEndLine = lastMember.loc.start.line
-      const candidateValueStartLine = (isKeyValueProperty(candidate) ? getFirstTokenAfterColon(candidate.key)! : candidate).loc.start.line
+      const candidateValueStartLine = (isKeyValueProperty(candidate)
+        ? getFirstTokenAfterColon(candidate.key)!
+        : candidate).loc.start.line
 
       if (candidateValueStartLine - groupEndLine <= 1)
         return true
@@ -491,7 +495,9 @@ export default createRule<RuleOptions, MessageIds>({
         const locStart = isKeySide ? tokenBeforeColon.loc.end : nextColon.loc.start
         const locEnd = isKeySide ? nextColon.loc.start : tokenAfterColon.loc.start
         const missingLoc = isKeySide ? tokenBeforeColon.loc : tokenAfterColon.loc
-        const loc = isExtra ? { start: locStart, end: locEnd } : missingLoc
+        const loc = isExtra
+          ? { start: locStart, end: locEnd }
+          : missingLoc
 
         let fix: ReportFixFunction
 
@@ -524,17 +530,25 @@ export default createRule<RuleOptions, MessageIds>({
 
         let messageId: 'extraKey' | 'extraValue' | 'missingKey' | 'missingValue'
 
-        if (isExtra)
-          messageId = side === 'key' ? 'extraKey' : 'extraValue'
-        else
-          messageId = side === 'key' ? 'missingKey' : 'missingValue'
+        if (isExtra) {
+          messageId = side === 'key'
+            ? 'extraKey'
+            : 'extraValue'
+        }
+        else {
+          messageId = side === 'key'
+            ? 'missingKey'
+            : 'missingValue'
+        }
 
         context.report({
           node: property[side],
           loc,
           messageId,
           data: {
-            computed: property.type !== 'ImportAttribute' && property.computed ? 'computed ' : '',
+            computed: property.type !== 'ImportAttribute' && property.computed
+              ? 'computed '
+              : '',
             key: getKey(property),
           },
           fix,
@@ -622,7 +636,9 @@ export default createRule<RuleOptions, MessageIds>({
       }
 
       // Conditionally include one space before or after colon
-      targetWidth += (align === 'colon' ? beforeColon : afterColon)
+      targetWidth += (align === 'colon'
+        ? beforeColon
+        : afterColon)
 
       for (let i = 0; i < length; i++) {
         const property = properties[i]
@@ -700,35 +716,41 @@ export default createRule<RuleOptions, MessageIds>({
         verifyAlignment(node.attributes)
     }
 
-    const baseRules: RuleListener = alignmentOptions ? {
-      // Verify vertical alignment
-      ObjectExpression(node) {
-        if (ignoredNodes.includes(node.type))
-          return
-        if (isSingleLine(node))
-          verifyListSpacing(node.properties.filter(isKeyValueProperty), singleLineOptions)
-        else
-          verifyAlignment(node.properties)
-      },
-      ImportDeclaration(node) {
-        verifyImportAttributes(node)
-      },
-      ExportNamedDeclaration(node) {
-        verifyImportAttributes(node)
-      },
-      ExportAllDeclaration(node) {
-        verifyImportAttributes(node)
-      },
-    } : {
-      // Obey beforeColon and afterColon in each property as configured
-      Property(node) {
-        verifySpacing(node, isSingleLine(node.parent) ? singleLineOptions : multiLineOptions)
-      },
-      ImportAttribute(node) {
-        const parent = node.parent
-        verifySpacing(node, isSingleLineImportAttributes(parent, sourceCode) ? singleLineOptions : multiLineOptions)
-      },
-    }
+    const baseRules: RuleListener = alignmentOptions
+      ? {
+          // Verify vertical alignment
+          ObjectExpression(node) {
+            if (ignoredNodes.includes(node.type))
+              return
+            if (isSingleLine(node))
+              verifyListSpacing(node.properties.filter(isKeyValueProperty), singleLineOptions)
+            else
+              verifyAlignment(node.properties)
+          },
+          ImportDeclaration(node) {
+            verifyImportAttributes(node)
+          },
+          ExportNamedDeclaration(node) {
+            verifyImportAttributes(node)
+          },
+          ExportAllDeclaration(node) {
+            verifyImportAttributes(node)
+          },
+        }
+      : {
+          // Obey beforeColon and afterColon in each property as configured
+          Property(node) {
+            verifySpacing(node, isSingleLine(node.parent)
+              ? singleLineOptions
+              : multiLineOptions)
+          },
+          ImportAttribute(node) {
+            const parent = node.parent
+            verifySpacing(node, isSingleLineImportAttributes(parent, sourceCode)
+              ? singleLineOptions
+              : multiLineOptions)
+          },
+        }
 
     /**
      * @returns the column of the position after converting all unicode characters in the line to 1 char length
@@ -808,10 +830,14 @@ export default createRule<RuleOptions, MessageIds>({
       const colon = typeAnnotation.loc.start.column
       const keyEnd = getKeyLocEnd(node)
       const difference = colon - keyEnd.column - expectedWhitespaceBeforeColon
-      if (mode === 'strict' ? difference : difference < 0) {
+      if (mode === 'strict'
+        ? difference
+        : difference < 0) {
         context.report({
           node,
-          messageId: difference > 0 ? 'extraKey' : 'missingKey',
+          messageId: difference > 0
+            ? 'extraKey'
+            : 'missingKey',
           fix: (fixer) => {
             if (difference > 0) {
               return fixer.removeRange([
@@ -847,10 +873,14 @@ export default createRule<RuleOptions, MessageIds>({
           - colonToken.loc.start.column
           - 1
           - expectedWhitespaceAfterColon
-      if (mode === 'strict' ? difference : difference < 0) {
+      if (mode === 'strict'
+        ? difference
+        : difference < 0) {
         context.report({
           node,
-          messageId: difference > 0 ? 'extraValue' : 'missingValue',
+          messageId: difference > 0
+            ? 'extraValue'
+            : 'missingValue',
           fix: (fixer) => {
             if (difference > 0) {
               return fixer.removeRange([
@@ -875,7 +905,9 @@ export default createRule<RuleOptions, MessageIds>({
     ): boolean {
       const groupEndLine = lastMember.loc.start.line
       const candidateValueStartLine = (
-        isKeyTypeNode(candidate) ? candidate.typeAnnotation : candidate
+        isKeyTypeNode(candidate)
+          ? candidate.typeAnnotation
+          : candidate
       ).loc.start.line
 
       if (candidateValueStartLine === groupEndLine)
@@ -1108,8 +1140,11 @@ export default createRule<RuleOptions, MessageIds>({
       for (const group of alignGroups)
         checkAlignGroup(group)
 
-      for (const node of unalignedElements)
-        checkIndividualNode(node, { singleLine: isSingleLine(body) })
+      for (const node of unalignedElements) {
+        checkIndividualNode(node, {
+          singleLine: isSingleLine(body),
+        })
+      }
     }
     return {
       ...baseRules,

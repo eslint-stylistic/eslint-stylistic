@@ -29,162 +29,313 @@ run<RuleOptions, MessageIds>({
     'a = b',
     'a ? b : c',
     'var a = b',
-    { code: 'const my_object = {key: \'value\'};', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var {a = 0} = bar;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'function foo(a = 0) { }', parserOptions: { ecmaVersion: 6 } },
-    { code: 'a ** b', parserOptions: { ecmaVersion: 7 } },
-    { code: 'a|0', options: [{ int32Hint: true }] },
-    { code: 'a |0', options: [{ int32Hint: true }] },
-    { code: 'a^b + c*d + e/f', options: [{ ignoreOperators: ['*', '/', '^'] }] },
-    { code: 'a+b', options: [{ ignoreOperators: ['+'] }] },
-    { code: 'a+=b', options: [{ ignoreOperators: ['+='] }] },
-    { code: 'a&&b', options: [{ ignoreOperators: ['&&'] }] },
-    { code: 'a?b:c', options: [{ ignoreOperators: ['?', ':'] }] },
-    { code: 'var a=b', options: [{ ignoreOperators: ['='] }] },
-    { code: 'a|0', options: [{ int32Hint: true, ignoreOperators: [] }] },
-    { code: 'a|0', options: [{ int32Hint: false, ignoreOperators: ['|'] }] },
+    {
+      code: 'const my_object = {key: \'value\'};',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var {a = 0} = bar;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function foo(a = 0) { }',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'a ** b',
+      parserOptions: { ecmaVersion: 7 },
+    },
+    {
+      code: 'a|0',
+      options: [
+        { int32Hint: true },
+      ],
+    },
+    {
+      code: 'a |0',
+      options: [
+        { int32Hint: true },
+      ],
+    },
+    {
+      code: 'a^b + c*d + e/f',
+      options: [
+        {
+          ignoreOperators: ['*', '/', '^'],
+        },
+      ],
+    },
+    {
+      code: 'a+b',
+      options: [
+        {
+          ignoreOperators: ['+'],
+        },
+      ],
+    },
+    {
+      code: 'a+=b',
+      options: [
+        {
+          ignoreOperators: ['+='],
+        },
+      ],
+    },
+    {
+      code: 'a&&b',
+      options: [
+        {
+          ignoreOperators: ['&&'],
+        },
+      ],
+    },
+    {
+      code: 'a?b:c',
+      options: [
+        {
+          ignoreOperators: ['?', ':'],
+        },
+      ],
+    },
+    {
+      code: 'var a=b',
+      options: [
+        {
+          ignoreOperators: ['='],
+        },
+      ],
+    },
+    {
+      code: 'a|0',
+      options: [
+        { int32Hint: true, ignoreOperators: [] },
+      ],
+    },
+    {
+      code: 'a|0',
+      options: [
+        {
+          int32Hint: false,
+          ignoreOperators: ['|'],
+        },
+      ],
+    },
 
     // Type Annotations
-    { code: 'function foo(a: number = 0) { }', parser: tsParser, parserOptions: { ecmaVersion: 6 } },
-    { code: 'function foo(): Bar { }', parser: tsParser, parserOptions: { ecmaVersion: 6 } },
-    { code: 'var foo: Bar = \'\';', parser: tsParser, parserOptions: { ecmaVersion: 6 } },
-    { code: 'const foo = function(a: number = 0): Bar { };', parser: tsParser, parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'function foo(a: number = 0) { }',
+      parser: tsParser,
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'function foo(): Bar { }',
+      parser: tsParser,
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var foo: Bar = \'\';',
+      parser: tsParser,
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'const foo = function(a: number = 0): Bar { };',
+      parser: tsParser,
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // TypeScript Type Aliases
-    { code: 'type Foo<T> = T;', parser: tsParser, parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'type Foo<T> = T;',
+      parser: tsParser,
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // Logical Assignments
-    { code: 'a &&= b', parserOptions: { ecmaVersion: 2021 } },
-    { code: 'a ||= b', parserOptions: { ecmaVersion: 2021 } },
-    { code: 'a ??= b', parserOptions: { ecmaVersion: 2021 } },
+    {
+      code: 'a &&= b',
+      parserOptions: { ecmaVersion: 2021 },
+    },
+    {
+      code: 'a ||= b',
+      parserOptions: { ecmaVersion: 2021 },
+    },
+    {
+      code: 'a ??= b',
+      parserOptions: { ecmaVersion: 2021 },
+    },
 
     // Class Fields
-    { code: 'class C { a; }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class C { a = b; }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class C { \'a\' = b; }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class C { [a] = b; }', parserOptions: { ecmaVersion: 2022 } },
-    { code: 'class C { #a = b; }', parserOptions: { ecmaVersion: 2022 } },
+    {
+      code: 'class C { a; }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class C { a = b; }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class C { \'a\' = b; }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class C { [a] = b; }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
+    {
+      code: 'class C { #a = b; }',
+      parserOptions: { ecmaVersion: 2022 },
+    },
   ],
   invalid: [
     {
       code: 'a^b+c',
       output: 'a^b + c',
-      options: [{ ignoreOperators: ['*', '/', '^'] }],
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '+' },
-        line: 1,
-        column: 4,
-        endColumn: 5,
-      }],
+      options: [
+        {
+          ignoreOperators: ['*', '/', '^'],
+        },
+      ],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '+' },
+          line: 1,
+          column: 4,
+          endColumn: 5,
+        },
+      ],
     },
     {
       code: 'a+=b',
       output: 'a += b',
-      options: [{ ignoreOperators: ['+'] }],
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '+=' },
-        line: 1,
-        column: 2,
-        endColumn: 4,
-      }],
+      options: [
+        {
+          ignoreOperators: ['+'],
+        },
+      ],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '+=' },
+          line: 1,
+          column: 2,
+          endColumn: 4,
+        },
+      ],
     },
     {
       code: 'a+b',
       output: 'a + b',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '+' },
-        line: 1,
-        column: 2,
-        endColumn: 3,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '+' },
+          line: 1,
+          column: 2,
+          endColumn: 3,
+        },
+      ],
     },
     {
       code: 'a +b',
       output: 'a + b',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '+' },
-        line: 1,
-        column: 3,
-        endColumn: 4,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '+' },
+          line: 1,
+          column: 3,
+          endColumn: 4,
+        },
+      ],
     },
     {
       code: 'a+ b',
       output: 'a + b',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '+' },
-        line: 1,
-        column: 2,
-        endColumn: 3,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '+' },
+          line: 1,
+          column: 2,
+          endColumn: 3,
+        },
+      ],
     },
     {
       code: 'a||b',
       output: 'a || b',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '||' },
-        line: 1,
-        column: 2,
-        endColumn: 4,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '||' },
+          line: 1,
+          column: 2,
+          endColumn: 4,
+        },
+      ],
     },
     {
       code: 'a ||b',
       output: 'a || b',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '||' },
-        line: 1,
-        column: 3,
-        endColumn: 5,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '||' },
+          line: 1,
+          column: 3,
+          endColumn: 5,
+        },
+      ],
     },
     {
       code: 'a|| b',
       output: 'a || b',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '||' },
-        line: 1,
-        column: 2,
-        endColumn: 4,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '||' },
+          line: 1,
+          column: 2,
+          endColumn: 4,
+        },
+      ],
     },
     {
       code: 'a=b',
       output: 'a = b',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 2,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 2,
+        },
+      ],
     },
     {
       code: 'a= b',
       output: 'a = b',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 2,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 2,
+        },
+      ],
     },
     {
       code: 'a =b',
       output: 'a = b',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 3,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 3,
+        },
+      ],
     },
     {
       code: 'a?b:c',
@@ -249,220 +400,263 @@ run<RuleOptions, MessageIds>({
     {
       code: 'a?b : c',
       output: 'a ? b : c',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '?' },
-        line: 1,
-        column: 2,
-        endColumn: 3,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '?' },
+          line: 1,
+          column: 2,
+          endColumn: 3,
+        },
+      ],
     },
     {
       code: 'a ? b:c',
       output: 'a ? b : c',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: ':' },
-        line: 1,
-        column: 6,
-        endColumn: 7,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: ':' },
+          line: 1,
+          column: 6,
+          endColumn: 7,
+        },
+      ],
     },
     {
       code: 'a? b : c',
       output: 'a ? b : c',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '?' },
-        line: 1,
-        column: 2,
-        endColumn: 3,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '?' },
+          line: 1,
+          column: 2,
+          endColumn: 3,
+        },
+      ],
     },
     {
       code: 'a ?b : c',
       output: 'a ? b : c',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '?' },
-        line: 1,
-        column: 3,
-        endColumn: 4,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '?' },
+          line: 1,
+          column: 3,
+          endColumn: 4,
+        },
+      ],
     },
     {
       code: 'a ? b: c',
       output: 'a ? b : c',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: ':' },
-        line: 1,
-        column: 6,
-        endColumn: 7,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: ':' },
+          line: 1,
+          column: 6,
+          endColumn: 7,
+        },
+      ],
     },
     {
       code: 'a ? b :c',
       output: 'a ? b : c',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: ':' },
-        line: 1,
-        column: 7,
-        endColumn: 8,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: ':' },
+          line: 1,
+          column: 7,
+          endColumn: 8,
+        },
+      ],
     },
     {
       code: 'var a=b;',
       output: 'var a = b;',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 6,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 6,
+        },
+      ],
     },
     {
       code: 'var a= b;',
       output: 'var a = b;',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 6,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 6,
+        },
+      ],
     },
     {
       code: 'var a =b;',
       output: 'var a = b;',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 7,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 7,
+        },
+      ],
     },
     {
       code: 'var a = b, c=d;',
       output: 'var a = b, c = d;',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 13,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 13,
+        },
+      ],
     },
     {
       code: 'a| 0',
       output: 'a | 0',
-      options: [{
-        int32Hint: true,
-      }],
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '|' },
-        line: 1,
-        column: 2,
-      }],
+      options: [
+        {
+          int32Hint: true,
+        },
+      ],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '|' },
+          line: 1,
+          column: 2,
+        },
+      ],
     },
     {
       code: 'var output = test || (test && test.value) ||(test2 && test2.value);',
       output: 'var output = test || (test && test.value) || (test2 && test2.value);',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '||' },
-        line: 1,
-        column: 43,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '||' },
+          line: 1,
+          column: 43,
+        },
+      ],
     },
     {
       code: 'var output = a ||(b && c.value) || (d && e.value);',
       output: 'var output = a || (b && c.value) || (d && e.value);',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '||' },
-        line: 1,
-        column: 16,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '||' },
+          line: 1,
+          column: 16,
+        },
+      ],
     },
     {
       code: 'var output = a|| (b && c.value) || (d && e.value);',
       output: 'var output = a || (b && c.value) || (d && e.value);',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '||' },
-        line: 1,
-        column: 15,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '||' },
+          line: 1,
+          column: 15,
+        },
+      ],
     },
     {
       code: 'const my_object={key: \'value\'}',
       output: 'const my_object = {key: \'value\'}',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 16,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 16,
+        },
+      ],
     },
     {
       code: 'var {a=0}=bar;',
       output: 'var {a = 0} = bar;',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 7,
-      }, {
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 10,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 7,
+        },
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 10,
+        },
+      ],
     },
     {
       code: 'function foo(a=0) { }',
       output: 'function foo(a = 0) { }',
       parserOptions: { ecmaVersion: 6 },
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 15,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 15,
+        },
+      ],
     },
     {
       code: 'a**b',
       output: 'a ** b',
       parserOptions: { ecmaVersion: 7 },
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '**' },
-        line: 1,
-        column: 2,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '**' },
+          line: 1,
+          column: 2,
+        },
+      ],
     },
     {
       code: '\'foo\'in{}',
       output: '\'foo\' in {}',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: 'in' },
-        line: 1,
-        column: 6,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: 'in' },
+          line: 1,
+          column: 6,
+        },
+      ],
     },
     {
       code: '\'foo\'instanceof{}',
       output: '\'foo\' instanceof {}',
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: 'instanceof' },
-        line: 1,
-        column: 6,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: 'instanceof' },
+          line: 1,
+          column: 6,
+        },
+      ],
     },
 
     // Type Annotations
@@ -470,24 +664,28 @@ run<RuleOptions, MessageIds>({
       code: 'var a: Foo= b;',
       output: 'var a: Foo = b;',
       parser: tsParser,
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 11,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 11,
+        },
+      ],
     },
     {
       code: 'function foo(a: number=0): Foo { }',
       output: 'function foo(a: number = 0): Foo { }',
       parser: tsParser,
       parserOptions: { ecmaVersion: 6 },
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 23,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 23,
+        },
+      ],
     },
 
     // Logical Assignments
@@ -495,40 +693,46 @@ run<RuleOptions, MessageIds>({
       code: 'a&&=b',
       output: 'a &&= b',
       parserOptions: { ecmaVersion: 2021 },
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '&&=' },
-        line: 1,
-        column: 2,
-        endLine: 1,
-        endColumn: 5,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '&&=' },
+          line: 1,
+          column: 2,
+          endLine: 1,
+          endColumn: 5,
+        },
+      ],
     },
     {
       code: 'a ||=b',
       output: 'a ||= b',
       parserOptions: { ecmaVersion: 2021 },
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '||=' },
-        line: 1,
-        column: 3,
-        endLine: 1,
-        endColumn: 6,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '||=' },
+          line: 1,
+          column: 3,
+          endLine: 1,
+          endColumn: 6,
+        },
+      ],
     },
     {
       code: 'a??= b',
       output: 'a ??= b',
       parserOptions: { ecmaVersion: 2021 },
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '??=' },
-        line: 1,
-        column: 2,
-        endLine: 1,
-        endColumn: 5,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '??=' },
+          line: 1,
+          column: 2,
+          endLine: 1,
+          endColumn: 5,
+        },
+      ],
     },
 
     // Class Fields
@@ -536,27 +740,31 @@ run<RuleOptions, MessageIds>({
       code: 'class C { a=b; }',
       output: 'class C { a = b; }',
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 12,
-        endLine: 1,
-        endColumn: 13,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 12,
+          endLine: 1,
+          endColumn: 13,
+        },
+      ],
     },
     {
       code: 'class C { [a ]= b; }',
       output: 'class C { [a ] = b; }',
       parserOptions: { ecmaVersion: 2022 },
-      errors: [{
-        messageId: 'missingSpace',
-        data: { operator: '=' },
-        line: 1,
-        column: 15,
-        endLine: 1,
-        endColumn: 16,
-      }],
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+          line: 1,
+          column: 15,
+          endLine: 1,
+          endColumn: 16,
+        },
+      ],
     },
   ],
 })

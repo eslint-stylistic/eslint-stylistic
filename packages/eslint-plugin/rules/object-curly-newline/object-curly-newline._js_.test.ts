@@ -110,19 +110,25 @@ run<RuleOptions, MessageIds>({
       code: [
         'var a = {};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: [
         'var b = {a: 1};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: [
         'var c = {a: 1, b: 2};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: [
@@ -131,7 +137,9 @@ run<RuleOptions, MessageIds>({
         '    b: 2',
         '};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: [
@@ -141,7 +149,9 @@ run<RuleOptions, MessageIds>({
         '    }',
         '};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: [
@@ -150,7 +160,9 @@ run<RuleOptions, MessageIds>({
         '    a: 1',
         '};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: [
@@ -158,7 +170,9 @@ run<RuleOptions, MessageIds>({
         '    a: 1',
         '};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
 
     // "minProperties" ----------------------------------------------------------
@@ -166,13 +180,17 @@ run<RuleOptions, MessageIds>({
       code: [
         'var a = {};',
       ].join('\n'),
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
     },
     {
       code: [
         'var b = {a: 1};',
       ].join('\n'),
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
     },
     {
       code: [
@@ -180,7 +198,9 @@ run<RuleOptions, MessageIds>({
         '    a: 1, b: 2',
         '};',
       ].join('\n'),
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
     },
     {
       code: [
@@ -189,7 +209,9 @@ run<RuleOptions, MessageIds>({
         '    b: 2',
         '};',
       ].join('\n'),
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
     },
     {
       code: [
@@ -197,7 +219,9 @@ run<RuleOptions, MessageIds>({
         '    dosomething();',
         '}};',
       ].join('\n'),
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
     },
 
     // "multiline" and "minProperties" ------------------------------------------
@@ -205,13 +229,17 @@ run<RuleOptions, MessageIds>({
       code: [
         'var a = {};',
       ].join('\n'),
-      options: [{ multiline: true, minProperties: 2 }],
+      options: [
+        { multiline: true, minProperties: 2 },
+      ],
     },
     {
       code: [
         'var b = {a: 1};',
       ].join('\n'),
-      options: [{ multiline: true, minProperties: 2 }],
+      options: [
+        { multiline: true, minProperties: 2 },
+      ],
     },
     {
       code: [
@@ -219,7 +247,9 @@ run<RuleOptions, MessageIds>({
         '    a: 1, b: 2',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, minProperties: 2 }],
+      options: [
+        { multiline: true, minProperties: 2 },
+      ],
     },
     {
       code: [
@@ -228,7 +258,9 @@ run<RuleOptions, MessageIds>({
         '    b: 2',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, minProperties: 2 }],
+      options: [
+        { multiline: true, minProperties: 2 },
+      ],
     },
     {
       code: [
@@ -238,7 +270,9 @@ run<RuleOptions, MessageIds>({
         '    }',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, minProperties: 2 }],
+      options: [
+        { multiline: true, minProperties: 2 },
+      ],
     },
 
     // "consistent" ------------------------------------------
@@ -248,13 +282,17 @@ run<RuleOptions, MessageIds>({
         '    a: 1',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
     },
     {
       code: [
         'var c = {a: 1, b: 2};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
     },
     {
       code: [
@@ -264,13 +302,17 @@ run<RuleOptions, MessageIds>({
         '};',
       ].join('\n'),
 
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
     },
     {
       code: [
         'var e = {a: function() { dosomething();}};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
     },
     {
       code: [
@@ -278,20 +320,26 @@ run<RuleOptions, MessageIds>({
         '    a: function() { dosomething();}',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
     },
     {
       code: [
         'let {} = {a: 1};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: [
         'let {a} = {a: 1};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -299,7 +347,9 @@ run<RuleOptions, MessageIds>({
         'let {',
         '} = {a: 1};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -308,14 +358,18 @@ run<RuleOptions, MessageIds>({
         '    a',
         '} = {a: 1};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: [
         'let {a, b} = {a: 1, b: 1};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -324,14 +378,18 @@ run<RuleOptions, MessageIds>({
         '    a, b',
         '} = {a: 1, b: 1};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: [
         'let {k = function() {dosomething();}} = obj;',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -342,7 +400,9 @@ run<RuleOptions, MessageIds>({
         '    }',
         '} = obj;',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -350,14 +410,18 @@ run<RuleOptions, MessageIds>({
         'var c = {a: 1,',
         'b: 2};',
       ].join('\n'),
-      options: [{ multiline: false, consistent: true }],
+      options: [
+        { multiline: false, consistent: true },
+      ],
     },
     {
       code: [
         'let {a,',
         'b} = {a: 1, b: 1};',
       ].join('\n'),
-      options: [{ multiline: false, consistent: true }],
+      options: [
+        { multiline: false, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
 
@@ -366,7 +430,9 @@ run<RuleOptions, MessageIds>({
       code: [
         'var c = { a: 1 };',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true, minProperties: 2 }],
+      options: [
+        { multiline: true, consistent: true, minProperties: 2 },
+      ],
     },
     {
       code: [
@@ -374,7 +440,9 @@ run<RuleOptions, MessageIds>({
         'a: 1',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true, minProperties: 2 }],
+      options: [
+        { multiline: true, consistent: true, minProperties: 2 },
+      ],
     },
     {
       code: [
@@ -382,7 +450,9 @@ run<RuleOptions, MessageIds>({
         'a: 1',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true, minProperties: 2 }],
+      options: [
+        { multiline: true, consistent: true, minProperties: 2 },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -393,7 +463,9 @@ run<RuleOptions, MessageIds>({
         'a: 1',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true, minProperties: 2 }],
+      options: [
+        { multiline: true, consistent: true, minProperties: 2 },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
 
@@ -404,7 +476,9 @@ run<RuleOptions, MessageIds>({
         '    a: 1, b: 2',
         '};',
       ].join('\n'),
-      options: [{ ObjectExpression: 'always', ObjectPattern: 'never' }],
+      options: [
+        { ObjectExpression: 'always', ObjectPattern: 'never' },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
 
@@ -416,19 +490,27 @@ run<RuleOptions, MessageIds>({
         ' b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: 'always' }],
+      options: [
+        { ImportDeclaration: 'always' },
+      ],
     },
     {
       code: [
         'import {a as a, b} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: 'never' }],
+      options: [
+        { ImportDeclaration: 'never' },
+      ],
     },
     {
       code: [
         'import { a, } from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: { multiline: true } }],
+      options: [
+        {
+          ImportDeclaration: { multiline: true },
+        },
+      ],
     },
     {
       code: [
@@ -437,7 +519,11 @@ run<RuleOptions, MessageIds>({
         'b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: { multiline: true } }],
+      options: [
+        {
+          ImportDeclaration: { multiline: true },
+        },
+      ],
     },
     {
       code: [
@@ -445,13 +531,21 @@ run<RuleOptions, MessageIds>({
         ' a,',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: { consistent: true } }],
+      options: [
+        {
+          ImportDeclaration: { consistent: true },
+        },
+      ],
     },
     {
       code: [
         'import { a } from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: { consistent: true } }],
+      options: [
+        {
+          ImportDeclaration: { consistent: true },
+        },
+      ],
     },
     {
       code: [
@@ -459,17 +553,29 @@ run<RuleOptions, MessageIds>({
         'a, b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: { minProperties: 2 } }],
+      options: [
+        {
+          ImportDeclaration: { minProperties: 2 },
+        },
+      ],
     },
     {
       code: [
         'import {a, b} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: { minProperties: 3 } }],
+      options: [
+        {
+          ImportDeclaration: { minProperties: 3 },
+        },
+      ],
     },
     {
       code: 'import DefaultExport, {a} from \'module\';',
-      options: [{ ImportDeclaration: { minProperties: 2 } }],
+      options: [
+        {
+          ImportDeclaration: { minProperties: 2 },
+        },
+      ],
     },
 
     // "ExportDeclaration" ---------------------------------------------
@@ -479,7 +585,9 @@ run<RuleOptions, MessageIds>({
         'export {a,',
         'b};',
       ].join('\n'),
-      options: [{ ExportDeclaration: 'never' }],
+      options: [
+        { ExportDeclaration: 'never' },
+      ],
     },
     {
       code: [
@@ -488,13 +596,19 @@ run<RuleOptions, MessageIds>({
         'a as a, b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ExportDeclaration: 'always' }],
+      options: [
+        { ExportDeclaration: 'always' },
+      ],
     },
     {
       code: [
         'export { a } from \'module\';',
       ].join('\n'),
-      options: [{ ExportDeclaration: { multiline: true } }],
+      options: [
+        {
+          ExportDeclaration: { multiline: true },
+        },
+      ],
     },
     {
       code: [
@@ -503,14 +617,22 @@ run<RuleOptions, MessageIds>({
         'b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ExportDeclaration: { multiline: true } }],
+      options: [
+        {
+          ExportDeclaration: { multiline: true },
+        },
+      ],
     },
     {
       code: [
         'export {a, ',
         'b} from \'module\';',
       ].join('\n'),
-      options: [{ ExportDeclaration: { consistent: true } }],
+      options: [
+        {
+          ExportDeclaration: { consistent: true },
+        },
+      ],
     },
     {
       code: [
@@ -518,13 +640,21 @@ run<RuleOptions, MessageIds>({
         'a, b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ExportDeclaration: { minProperties: 2 } }],
+      options: [
+        {
+          ExportDeclaration: { minProperties: 2 },
+        },
+      ],
     },
     {
       code: [
         'export {a, b} from \'module\';',
       ].join('\n'),
-      options: [{ ExportDeclaration: { minProperties: 3 } }],
+      options: [
+        {
+          ExportDeclaration: { minProperties: 3 },
+        },
+      ],
     },
   ],
   invalid: [
@@ -738,7 +868,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'var a = {};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -751,7 +883,9 @@ run<RuleOptions, MessageIds>({
         '};',
       ].join('\n'),
       output: null,
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -763,7 +897,9 @@ run<RuleOptions, MessageIds>({
         '};',
       ].join('\n'),
       output: null,
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -778,7 +914,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'var b = {a: 1};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -794,7 +932,9 @@ run<RuleOptions, MessageIds>({
         'var b = {a: 1 // comment',
         '};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -809,7 +949,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'var c = {a: 1, b: 2};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -825,7 +967,9 @@ run<RuleOptions, MessageIds>({
         'var c = {a: 1, b: 2 // comment',
         '};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -842,7 +986,9 @@ run<RuleOptions, MessageIds>({
         '    b: 2',
         '};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 9, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -859,7 +1005,9 @@ run<RuleOptions, MessageIds>({
         '    b: 2',
         '};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 9, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -878,7 +1026,9 @@ run<RuleOptions, MessageIds>({
         '}',
         '};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 2, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -897,7 +1047,9 @@ run<RuleOptions, MessageIds>({
         '}',
         '};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 2, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -915,7 +1067,9 @@ run<RuleOptions, MessageIds>({
         '    b: 2, // another comment',
         '};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
       ],
@@ -927,7 +1081,9 @@ run<RuleOptions, MessageIds>({
         '};',
       ].join('\n'),
       output: null,
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
       ],
@@ -944,7 +1100,9 @@ run<RuleOptions, MessageIds>({
         'a: 1',
         '};',
       ].join('\n'),
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         { line: 3, column: 5, messageId: 'expectedLinebreakBeforeClosingBrace' },
       ],
@@ -959,7 +1117,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'var a = {};',
       ].join('\n'),
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -974,7 +1134,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'var b = {a: 1};',
       ].join('\n'),
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -989,7 +1151,9 @@ run<RuleOptions, MessageIds>({
         'a: 1, b: 2',
         '};',
       ].join('\n'),
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 1, column: 20, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1006,7 +1170,9 @@ run<RuleOptions, MessageIds>({
         '    b: 2',
         '};',
       ].join('\n'),
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 9, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1025,7 +1191,9 @@ run<RuleOptions, MessageIds>({
         '        dosomething();',
         '    }};',
       ].join('\n'),
-      options: [{ minProperties: 2 }],
+      options: [
+        { minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 5, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -1041,7 +1209,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'var a = {};',
       ].join('\n'),
-      options: [{ multiline: true, minProperties: 2 }],
+      options: [
+        { multiline: true, minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -1056,7 +1226,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'var b = {a: 1};',
       ].join('\n'),
-      options: [{ multiline: true, minProperties: 2 }],
+      options: [
+        { multiline: true, minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -1071,7 +1243,9 @@ run<RuleOptions, MessageIds>({
         'a: 1, b: 2',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, minProperties: 2 }],
+      options: [
+        { multiline: true, minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 1, column: 20, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1088,7 +1262,9 @@ run<RuleOptions, MessageIds>({
         '    b: 2',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, minProperties: 2 }],
+      options: [
+        { multiline: true, minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 9, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1107,7 +1283,9 @@ run<RuleOptions, MessageIds>({
         '}',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, minProperties: 2 }],
+      options: [
+        { multiline: true, minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 2, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1123,7 +1301,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'var b = {a: 1};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       errors: [
         { line: 2, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
       ],
@@ -1136,7 +1316,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'var b = {a: 1};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
       ],
@@ -1149,7 +1331,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'var c = {a: 1, b: 2};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       errors: [
         { line: 2, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
       ],
@@ -1162,7 +1346,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'var c = {a: 1, b: 2};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
       ],
@@ -1178,7 +1364,9 @@ run<RuleOptions, MessageIds>({
         'b: 2',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 5, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1197,7 +1385,9 @@ run<RuleOptions, MessageIds>({
         '}',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 2, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1211,7 +1401,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'let {a} = {a: 1}',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         { line: 2, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -1225,7 +1417,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'let {a} = {a: 1}',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         { line: 1, column: 5, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
@@ -1239,7 +1433,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'let {a, b} = {a: 1, b: 2}',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         { line: 2, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -1253,7 +1449,9 @@ run<RuleOptions, MessageIds>({
       output: [
         'let {a, b} = {a: 1, b: 2}',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         { line: 1, column: 5, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
@@ -1270,7 +1468,9 @@ run<RuleOptions, MessageIds>({
         'b',
         '} = {a: 1, b: 2}',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         { line: 1, column: 5, messageId: 'expectedLinebreakAfterOpeningBrace' },
@@ -1290,7 +1490,9 @@ run<RuleOptions, MessageIds>({
         '}',
         '} = a;',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true }],
+      options: [
+        { multiline: true, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         { line: 1, column: 5, messageId: 'expectedLinebreakAfterOpeningBrace' },
@@ -1307,7 +1509,9 @@ run<RuleOptions, MessageIds>({
         'var c = {a: 1,',
         'b: 2};',
       ].join('\n'),
-      options: [{ multiline: false, consistent: true }],
+      options: [
+        { multiline: false, consistent: true },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
       ],
@@ -1322,7 +1526,9 @@ run<RuleOptions, MessageIds>({
         'var c = {a: 1,',
         'b: 2};',
       ].join('\n'),
-      options: [{ multiline: false, consistent: true }],
+      options: [
+        { multiline: false, consistent: true },
+      ],
       errors: [
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
       ],
@@ -1337,7 +1543,9 @@ run<RuleOptions, MessageIds>({
         'let {a,',
         'b} = {a: 1, b: 2};',
       ].join('\n'),
-      options: [{ multiline: false, consistent: true }],
+      options: [
+        { multiline: false, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         { line: 1, column: 5, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
@@ -1353,7 +1561,9 @@ run<RuleOptions, MessageIds>({
         'let {a,',
         'b} = {a: 1, b: 2};',
       ].join('\n'),
-      options: [{ multiline: false, consistent: true }],
+      options: [
+        { multiline: false, consistent: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -1370,7 +1580,9 @@ run<RuleOptions, MessageIds>({
         'a: 1, b: 2',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true, minProperties: 2 }],
+      options: [
+        { multiline: true, consistent: true, minProperties: 2 },
+      ],
       errors: [
         { line: 1, column: 9, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 1, column: 20, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1389,7 +1601,9 @@ run<RuleOptions, MessageIds>({
         'a: 1, b: 2',
         '};',
       ].join('\n'),
-      options: [{ multiline: true, consistent: true, minProperties: 2 }],
+      options: [
+        { multiline: true, consistent: true, minProperties: 2 },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         { line: 1, column: 5, messageId: 'expectedLinebreakAfterOpeningBrace' },
@@ -1409,7 +1623,9 @@ run<RuleOptions, MessageIds>({
         'a: 1, b: 2',
         '};',
       ].join('\n'),
-      options: [{ ObjectExpression: 'always', ObjectPattern: 'never' }],
+      options: [
+        { ObjectExpression: 'always', ObjectPattern: 'never' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         { line: 1, column: 5, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
@@ -1431,7 +1647,9 @@ run<RuleOptions, MessageIds>({
         'import {a,',
         ' b} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: 'never' }],
+      options: [
+        { ImportDeclaration: 'never' },
+      ],
       errors: [
         { line: 1, column: 8, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 4, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -1446,7 +1664,9 @@ run<RuleOptions, MessageIds>({
         'a, b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: 'always' }],
+      options: [
+        { ImportDeclaration: 'always' },
+      ],
       errors: [
         { line: 1, column: 8, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 1, column: 13, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1461,7 +1681,9 @@ run<RuleOptions, MessageIds>({
         'a as c, b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: 'always' }],
+      options: [
+        { ImportDeclaration: 'always' },
+      ],
       errors: [
         { line: 1, column: 8, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 1, column: 18, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1478,7 +1700,11 @@ run<RuleOptions, MessageIds>({
         'b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: { multiline: true } }],
+      options: [
+        {
+          ImportDeclaration: { multiline: true },
+        },
+      ],
       errors: [
         { line: 1, column: 8, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 2, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1494,7 +1720,11 @@ run<RuleOptions, MessageIds>({
         'import {a, ',
         'b} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: { consistent: true } }],
+      options: [
+        {
+          ImportDeclaration: { consistent: true },
+        },
+      ],
       errors: [
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
       ],
@@ -1507,7 +1737,11 @@ run<RuleOptions, MessageIds>({
       output: [
         'import {a, b} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: { consistent: true } }],
+      options: [
+        {
+          ImportDeclaration: { consistent: true },
+        },
+      ],
       errors: [
         { line: 2, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
       ],
@@ -1521,7 +1755,11 @@ run<RuleOptions, MessageIds>({
         'a, b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: { minProperties: 2 } }],
+      options: [
+        {
+          ImportDeclaration: { minProperties: 2 },
+        },
+      ],
       errors: [
         { line: 1, column: 8, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 1, column: 13, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1536,7 +1774,11 @@ run<RuleOptions, MessageIds>({
       output: [
         'import {a, b} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: { minProperties: 3 } }],
+      options: [
+        {
+          ImportDeclaration: { minProperties: 3 },
+        },
+      ],
       errors: [
         { line: 1, column: 8, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -1549,7 +1791,11 @@ run<RuleOptions, MessageIds>({
         'a, b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ImportDeclaration: { minProperties: 2 } }],
+      options: [
+        {
+          ImportDeclaration: { minProperties: 2 },
+        },
+      ],
       errors: [
         { line: 1, column: 23, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 1, column: 28, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1570,7 +1816,9 @@ run<RuleOptions, MessageIds>({
         'export {a,',
         '    b};',
       ].join('\n'),
-      options: [{ ExportDeclaration: 'never' }],
+      options: [
+        { ExportDeclaration: 'never' },
+      ],
       errors: [
         { line: 2, column: 8, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 5, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
@@ -1585,7 +1833,9 @@ run<RuleOptions, MessageIds>({
         'a as a, b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ExportDeclaration: 'always' }],
+      options: [
+        { ExportDeclaration: 'always' },
+      ],
       errors: [
         { line: 1, column: 8, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 1, column: 18, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1602,7 +1852,11 @@ run<RuleOptions, MessageIds>({
         'b',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ExportDeclaration: { multiline: true } }],
+      options: [
+        {
+          ExportDeclaration: { multiline: true },
+        },
+      ],
       errors: [
         { line: 1, column: 8, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 2, column: 2, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1618,7 +1872,11 @@ run<RuleOptions, MessageIds>({
         'export {a, ',
         'b,} from \'module\';',
       ].join('\n'),
-      options: [{ ExportDeclaration: { consistent: true } }],
+      options: [
+        {
+          ExportDeclaration: { consistent: true },
+        },
+      ],
       errors: [
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
       ],
@@ -1631,7 +1889,11 @@ run<RuleOptions, MessageIds>({
       output: [
         'export {a, b} from \'module\';',
       ].join('\n'),
-      options: [{ ExportDeclaration: { consistent: true } }],
+      options: [
+        {
+          ExportDeclaration: { consistent: true },
+        },
+      ],
       errors: [
         { line: 2, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },
       ],
@@ -1645,7 +1907,11 @@ run<RuleOptions, MessageIds>({
         'a, b,',
         '} from \'module\';',
       ].join('\n'),
-      options: [{ ExportDeclaration: { minProperties: 2 } }],
+      options: [
+        {
+          ExportDeclaration: { minProperties: 2 },
+        },
+      ],
       errors: [
         { line: 1, column: 8, messageId: 'expectedLinebreakAfterOpeningBrace' },
         { line: 1, column: 14, messageId: 'expectedLinebreakBeforeClosingBrace' },
@@ -1660,7 +1926,11 @@ run<RuleOptions, MessageIds>({
       output: [
         'export {a, b} from \'module\';',
       ].join('\n'),
-      options: [{ ExportDeclaration: { minProperties: 3 } }],
+      options: [
+        {
+          ExportDeclaration: { minProperties: 3 },
+        },
+      ],
       errors: [
         { line: 1, column: 8, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
         { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' },

@@ -66,7 +66,10 @@ export default createRule<RuleOptions, MessageIds>({
           overrideConfig: {
             oneOf: [
               { $ref: '#/items/0/$defs/baseConfig' },
-              { type: 'string', enum: ['off'] },
+              {
+                type: 'string',
+                enum: ['off'],
+              },
             ],
           },
         },
@@ -118,16 +121,18 @@ export default createRule<RuleOptions, MessageIds>({
       },
     ],
     // #region defaultOptions
-    defaultOptions: [{
-      empty: 'ignore',
-      singleLine: {
+    defaultOptions: [
+      {
+        empty: 'ignore',
+        singleLine: {
         // `spacing` defaults to "always" for `{}` and "never" for other brackets
-        maxItems: Number.POSITIVE_INFINITY,
+          maxItems: Number.POSITIVE_INFINITY,
+        },
+        multiLine: {
+          minItems: 0,
+        },
       },
-      multiLine: {
-        minItems: 0,
-      },
-    }],
+    ],
     // #endregion defaultOptions
     messages: {
       shouldSpacing: `Should have space between '{{prev}}' and '{{next}}'`,
@@ -161,7 +166,9 @@ export default createRule<RuleOptions, MessageIds>({
         resolved = 'off'
       }
       else {
-        overridesByParen = typeof overridesByParen === 'object' ? overridesByParen : {}
+        overridesByParen = typeof overridesByParen === 'object'
+          ? overridesByParen
+          : {}
         overridesByNode ??= {}
 
         resolved = {
@@ -173,7 +180,9 @@ export default createRule<RuleOptions, MessageIds>({
             spacing: overridesByNode.singleLine?.spacing
               ?? overridesByParen.singleLine?.spacing
               ?? singleLine?.spacing
-              ?? (parenType === '{}' ? 'always' : 'never'),
+              ?? (parenType === '{}'
+                ? 'always'
+                : 'never'),
           },
           multiLine: {
             ...multiLine,
@@ -191,7 +200,9 @@ export default createRule<RuleOptions, MessageIds>({
       if (root.type !== 'TSInterfaceBody' && root.type !== 'TSTypeLiteral')
         return
 
-      return /(?:,|;)$/.test(current.value) ? undefined : ','
+      return /(?:,|;)$/.test(current.value)
+        ? undefined
+        : ','
     }
 
     function checkSpacing(node: ASTNode, left: Token, right: Token, shouldSpace: boolean) {
@@ -248,7 +259,10 @@ export default createRule<RuleOptions, MessageIds>({
       const lastToken = sourceCode.getTokenBefore(right, { includeComments: true })!
 
       if (firstToken !== right) {
-        for (const [prev, next] of [[left, firstToken], [lastToken, right]] as const) {
+        for (const [prev, next] of [
+          [left, firstToken],
+          [lastToken, right],
+        ] as const) {
           if (isTokenOnSameLine(prev, next)) {
             context.report({
               node,
@@ -274,7 +288,9 @@ export default createRule<RuleOptions, MessageIds>({
           sourceCode,
           left,
           right,
-          () => config.empty === 'always' ? ' ' : '',
+          () => config.empty === 'always'
+            ? ' '
+            : '',
         ),
       })
     }
@@ -330,7 +346,9 @@ export default createRule<RuleOptions, MessageIds>({
               prev: prev.value,
               next: next.value,
             },
-            fix: safeReplaceTextBetween(sourceCode, prev, next, () => items.length === 1 ? '' : getDelimiter(node, prev) ?? ''),
+            fix: safeReplaceTextBetween(sourceCode, prev, next, () => items.length === 1
+              ? ''
+              : getDelimiter(node, prev) ?? ''),
           })
         }
       }
@@ -401,8 +419,11 @@ export default createRule<RuleOptions, MessageIds>({
 
         default: {
           if (items.length === 0) {
-            if (nodeType === 'ImportAttributes')
-              return 'source' in node && node.source ? sourceCode.getTokenAfter(node.source, isOpeningBraceToken) : null
+            if (nodeType === 'ImportAttributes') {
+              return 'source' in node && node.source
+                ? sourceCode.getTokenAfter(node.source, isOpeningBraceToken)
+                : null
+            }
 
             const tokens = sourceCode.getTokens(node)
             const { left, right } = parenMatchers[type]
@@ -416,7 +437,9 @@ export default createRule<RuleOptions, MessageIds>({
           const maybeLeft = sourceCode.getTokenBefore(items[0]!)
           // foo => bar
           const { left: matcher } = parenMatchers[type]
-          return maybeLeft && matcher(maybeLeft) ? maybeLeft : null
+          return maybeLeft && matcher(maybeLeft)
+            ? maybeLeft
+            : null
         }
       }
     }
@@ -424,7 +447,9 @@ export default createRule<RuleOptions, MessageIds>({
     function getRightParen(node: ASTNode, items: (ASTNode | null)[], type: ParenType, left: Token) {
       if (items.length === 0) {
         const maybeRight = sourceCode.getTokenAfter(left)
-        return maybeRight && parenMatchers[type].right(maybeRight) ? maybeRight : null
+        return maybeRight && parenMatchers[type].right(maybeRight)
+          ? maybeRight
+          : null
       }
 
       switch (node.type) {
@@ -433,7 +458,9 @@ export default createRule<RuleOptions, MessageIds>({
         case AST_NODE_TYPES.CallExpression:
         case AST_NODE_TYPES.NewExpression: {
           const maybeRight = sourceCode.getLastToken(node)
-          return maybeRight && isClosingParenToken(maybeRight) ? maybeRight : null
+          return maybeRight && isClosingParenToken(maybeRight)
+            ? maybeRight
+            : null
         }
 
         // const foo = [a, ]
@@ -451,7 +478,9 @@ export default createRule<RuleOptions, MessageIds>({
           const maybeRight = sourceCode.getTokenAfter(items.at(-1)!, isNotCommaToken)
           // foo => bar
           const { right: matcher } = parenMatchers[type]
-          return maybeRight && matcher(maybeRight) ? maybeRight : null
+          return maybeRight && matcher(maybeRight)
+            ? maybeRight
+            : null
         }
       }
     }
@@ -494,7 +523,9 @@ export default createRule<RuleOptions, MessageIds>({
           node,
           left,
           right,
-          isEmpty ? config.empty === 'always' : config.singleLine.spacing === 'always',
+          isEmpty
+            ? config.empty === 'always'
+            : config.singleLine.spacing === 'always',
         )
       }
       else if (items.length === 0) {

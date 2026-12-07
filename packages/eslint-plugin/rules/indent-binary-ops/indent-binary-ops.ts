@@ -33,7 +33,9 @@ export default createRule<RuleOptions, MessageIds>({
   create: (context, options) => {
     const { sourceCode } = context
 
-    const indentStr = options[0] === 'tab' ? '\t' : ' '.repeat(options[0] ?? 2)
+    const indentStr = options[0] === 'tab'
+      ? '\t'
+      : ' '.repeat(options[0] ?? 2)
 
     const indentCache = new Map<number, string>()
     function getIndentOfLine(line: number) {
@@ -168,11 +170,18 @@ export default createRule<RuleOptions, MessageIds>({
           },
           messageId: 'wrongIndentation',
           data: {
-            expected: `${indentTarget.length} ${options[0] === 'tab' ? 'tab' : 'space'}${indentTarget.length === 1 ? '' : 's'}`,
+            expected: `${indentTarget.length} ${options[0] === 'tab'
+              ? 'tab'
+              : 'space'}${indentTarget.length === 1
+              ? ''
+              : 's'}`,
           },
           fix(fixer) {
             return fixer.replaceTextRange(
-              [sourceCode.getIndexFromLoc(start), sourceCode.getIndexFromLoc(end)],
+              [
+                sourceCode.getIndexFromLoc(start),
+                sourceCode.getIndexFromLoc(end),
+              ],
               indentTarget,
             )
           },

@@ -16,14 +16,16 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce closing tag location for multiline JSX',
     },
     fixable: 'whitespace',
-    schema: [{
-      anyOf: [
-        {
-          type: 'string',
-          enum: ['tag-aligned', 'line-aligned'],
-        },
-      ],
-    }],
+    schema: [
+      {
+        anyOf: [
+          {
+            type: 'string',
+            enum: ['tag-aligned', 'line-aligned'],
+          },
+        ],
+      },
+    ],
     defaultOptions: ['tag-aligned'],
     messages: {
       onOwnLine: 'Closing tag of a multiline JSX expression must be on its own line.',

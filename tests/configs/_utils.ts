@@ -31,7 +31,9 @@ export async function runFixtureTest(
     filter: (src) => {
       if (src.includes('node_modules'))
         return false
-      return copyFilter ? copyFilter(src) : true
+      return copyFilter
+        ? copyFilter(src)
+        : true
     },
   })
 
