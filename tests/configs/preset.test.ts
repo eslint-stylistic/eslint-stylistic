@@ -1,10 +1,13 @@
 import type { StylisticCustomizeOptions } from '@stylistic/eslint-plugin'
 import type { Linter } from 'eslint'
 import { promises as fsp } from 'node:fs'
+import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import { x } from 'tinyexec'
 import { afterAll, beforeAll, it } from 'vitest'
 import { fixturesDir, runFixtureTest } from './_utils'
+
+const require = createRequire(import.meta.url)
 
 const targetDir = '_fixtures_eslint'
 
@@ -94,7 +97,9 @@ export default [
   `)
       },
       lintRunner: async (target) => {
-        await x('npx', ['eslint', '.', '--fix'], {
+        // npx on Windows resolves `eslint` inside this fixture directory.
+        const eslintBin = require.resolve('eslint/bin/eslint.js')
+        await x(process.execPath, [eslintBin, '.', '--fix'], {
           nodeOptions: {
             cwd: target,
             stdio: 'pipe',
