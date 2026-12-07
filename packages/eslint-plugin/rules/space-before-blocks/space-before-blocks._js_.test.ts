@@ -1,25 +1,38 @@
-/**
- * @fileoverview Tests for space-before-block rule.
- * @author Mathias Schreck <https://github.com/lo1tuma>
- */
-
 import type { TestCaseError } from '#test'
 import type { MessageIds, RuleOptions } from './types'
-import { run } from '#test'
 import tsParser from '@typescript-eslint/parser'
+import { run } from '#test'
 import rule from './space-before-blocks'
 
 const alwaysArgs: RuleOptions = ['always']
 const neverArgs: RuleOptions = ['never']
-const functionsOnlyArgs: RuleOptions = [{ functions: 'always', keywords: 'never', classes: 'never' }]
-const keywordOnlyArgs: RuleOptions = [{ functions: 'never', keywords: 'always', classes: 'never' }]
-const classesOnlyArgs: RuleOptions = [{ functions: 'never', keywords: 'never', classes: 'always' }]
-const functionsAlwaysOthersOffArgs: RuleOptions = [{ functions: 'always', keywords: 'off', classes: 'off' }]
-const keywordAlwaysOthersOffArgs: RuleOptions = [{ functions: 'off', keywords: 'always', classes: 'off' }]
-const classesAlwaysOthersOffArgs: RuleOptions = [{ functions: 'off', keywords: 'off', classes: 'always' }]
-const functionsNeverOthersOffArgs: RuleOptions = [{ functions: 'never', keywords: 'off', classes: 'off' }]
-const keywordNeverOthersOffArgs: RuleOptions = [{ functions: 'off', keywords: 'never', classes: 'off' }]
-const classesNeverOthersOffArgs: RuleOptions = [{ functions: 'off', keywords: 'off', classes: 'never' }]
+const functionsOnlyArgs: RuleOptions = [
+  { functions: 'always', keywords: 'never', classes: 'never' },
+]
+const keywordOnlyArgs: RuleOptions = [
+  { functions: 'never', keywords: 'always', classes: 'never' },
+]
+const classesOnlyArgs: RuleOptions = [
+  { functions: 'never', keywords: 'never', classes: 'always' },
+]
+const functionsAlwaysOthersOffArgs: RuleOptions = [
+  { functions: 'always', keywords: 'off', classes: 'off' },
+]
+const keywordAlwaysOthersOffArgs: RuleOptions = [
+  { functions: 'off', keywords: 'always', classes: 'off' },
+]
+const classesAlwaysOthersOffArgs: RuleOptions = [
+  { functions: 'off', keywords: 'off', classes: 'always' },
+]
+const functionsNeverOthersOffArgs: RuleOptions = [
+  { functions: 'never', keywords: 'off', classes: 'off' },
+]
+const keywordNeverOthersOffArgs: RuleOptions = [
+  { functions: 'off', keywords: 'never', classes: 'off' },
+]
+const classesNeverOthersOffArgs: RuleOptions = [
+  { functions: 'off', keywords: 'off', classes: 'never' },
+]
 const expectedSpacingError: TestCaseError<MessageIds> = { messageId: 'missingSpace' }
 const expectedNoSpacingError: TestCaseError<MessageIds> = { messageId: 'unexpectedSpace' }
 
@@ -65,8 +78,16 @@ run<RuleOptions, MessageIds>({
       options: keywordOnlyArgs,
       parserOptions: { ecmaVersion: 6, sourceType: 'module' },
     },
-    { code: 'export function a(){}', options: keywordOnlyArgs, parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
-    { code: 'export function a() {}', options: functionsOnlyArgs, parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
+    {
+      code: 'export function a(){}',
+      options: keywordOnlyArgs,
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
+    {
+      code: 'export function a() {}',
+      options: functionsOnlyArgs,
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+    },
     { code: 'function a(){}', options: keywordOnlyArgs },
     { code: 'function a() {}', options: functionsOnlyArgs },
     { code: 'function a(){ if(b) {} }', options: keywordOnlyArgs },
@@ -99,7 +120,9 @@ run<RuleOptions, MessageIds>({
     { code: 'while(a) { function b(){} }', options: keywordOnlyArgs },
     {
       code: 'class test { constructor() {} }',
-      options: [{ functions: 'always', keywords: 'never' }],
+      options: [
+        { functions: 'always', keywords: 'never' },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
@@ -181,14 +204,21 @@ run<RuleOptions, MessageIds>({
     },
 
     // https://github.com/eslint/eslint/issues/3769
-    { code: '()=>{};', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: '() => {};', options: ['never'], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: '()=>{};',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: '() => {};',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // https://github.com/eslint/eslint/issues/1338
     'if(a) {}else{}',
     { code: 'if(a){}else {}', options: neverArgs },
     { code: 'try {}catch(a){}', options: functionsOnlyArgs },
-    { code: 'export default class{}', options: classesOnlyArgs, parserOptions: { ecmaVersion: 6, sourceType: 'module' } },
 
     // https://github.com/eslint/eslint/issues/15082
     { code: 'switch(x) { case 9:{ break; } }', options: alwaysArgs },
@@ -197,24 +227,14 @@ run<RuleOptions, MessageIds>({
     { code: 'switch(x){ case (9): { break; } }', options: neverArgs },
     { code: 'switch(x) { default:{ break; } }', options: alwaysArgs },
     { code: 'switch(x){ default: { break; } }', options: neverArgs },
-
-    // not conflict with `keyword-spacing`
-    {
-      code: '(class{ static{} })',
-      options: ['always'],
-      parserOptions: { ecmaVersion: 2022 },
-    },
-    {
-      code: '(class { static {} })',
-      options: ['never'],
-      parserOptions: { ecmaVersion: 2022 },
-    },
   ],
   invalid: [
     {
       code: 'if(a){}',
       output: 'if(a) {}',
-      errors: [{ messageId: 'missingSpace', line: 1, column: 6 }],
+      errors: [
+        { messageId: 'missingSpace', line: 1, column: 6 },
+      ],
     },
     {
       code: 'if(a){}',
@@ -232,13 +252,17 @@ run<RuleOptions, MessageIds>({
       code: 'if(a) { function a() {} }',
       output: 'if(a){ function a() {} }',
       options: functionsOnlyArgs,
-      errors: [{ messageId: 'unexpectedSpace', line: 1, column: 7 }],
+      errors: [
+        { messageId: 'unexpectedSpace', line: 1, column: 7 },
+      ],
     },
     {
       code: 'if(a) { function a() {} }',
       output: 'if(a) { function a(){} }',
       options: keywordOnlyArgs,
-      errors: [{ messageId: 'unexpectedSpace', line: 1, column: 22 }],
+      errors: [
+        { messageId: 'unexpectedSpace', line: 1, column: 22 },
+      ],
     },
     {
       code: 'if(a) {}',
@@ -267,13 +291,17 @@ run<RuleOptions, MessageIds>({
       code: 'function a(){ if (a){} }',
       output: 'function a() { if (a){} }',
       options: functionsOnlyArgs,
-      errors: [{ messageId: 'missingSpace', line: 1, column: 13 }],
+      errors: [
+        { messageId: 'missingSpace', line: 1, column: 13 },
+      ],
     },
     {
       code: 'function a() { if (a) {} }',
       output: 'function a(){ if (a) {} }',
       options: keywordOnlyArgs,
-      errors: [{ messageId: 'unexpectedSpace', line: 1, column: 14 }],
+      errors: [
+        { messageId: 'unexpectedSpace', line: 1, column: 14 },
+      ],
     },
     {
       code: 'function a(){}',
@@ -342,13 +370,17 @@ run<RuleOptions, MessageIds>({
       code: 'try { function b() {} } catch(a) {}',
       output: 'try { function b(){} } catch(a) {}',
       options: keywordOnlyArgs,
-      errors: [{ messageId: 'unexpectedSpace', line: 1, column: 20 }],
+      errors: [
+        { messageId: 'unexpectedSpace', line: 1, column: 20 },
+      ],
     },
     {
       code: 'try{ function b(){} }catch(a){}',
       output: 'try{ function b() {} }catch(a){}',
       options: functionsOnlyArgs,
-      errors: [{ messageId: 'missingSpace', line: 1, column: 18 }],
+      errors: [
+        { messageId: 'missingSpace', line: 1, column: 18 },
+      ],
     },
     {
       code: 'for(;;){}',
@@ -585,6 +617,28 @@ run<RuleOptions, MessageIds>({
       output: 'function foo(): null{}',
       options: neverArgs,
       parser: tsParser,
+      errors: [expectedNoSpacingError],
+    },
+
+    {
+      code: 'export default class{}',
+      output: 'export default class {}',
+      options: classesOnlyArgs,
+      parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+      errors: [expectedSpacingError],
+    },
+    {
+      code: '(class{ static{} })',
+      output: '(class { static{} })',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 2022 },
+      errors: [expectedSpacingError],
+    },
+    {
+      code: '(class { static {} })',
+      output: '(class{ static {} })',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 2022 },
       errors: [expectedNoSpacingError],
     },
 

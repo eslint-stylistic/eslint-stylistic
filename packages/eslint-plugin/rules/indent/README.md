@@ -1,7 +1,4 @@
 ---
-title: indent
-rule_type: layout
-outline: deep
 ---
 
 # indent
@@ -83,7 +80,7 @@ if (a) {
 This rule has an object option:
 
 - `"ignoredNodes"` can be used to disable indentation checking for any AST node. This accepts an array of [selectors](https://eslint.org/docs/latest/extend/selectors). If an AST node is matched by any of the selectors, the indentation of tokens which are direct children of that node will be ignored. This can be used as an escape hatch to relax the rule if you disagree with the indentation that it enforces for a particular syntactic pattern.
-- `"SwitchCase"` (default: 0) enforces indentation level for `case` clauses in `switch` statements
+- `"SwitchCase"` (default: 1) enforces indentation level for `case` clauses in `switch` statements
 - `"VariableDeclarator"` (default: 1) enforces indentation level for `var` declarators; can also take an object to define separate rules for `var`, `let` and `const` declarations. It can also be `"first"`, indicating all the declarators should be aligned with the first declarator.
 - `"outerIIFEBody"` (default: 1) enforces indentation level for file-level IIFEs. This can also be set to `"off"` to disable checking for file-level IIFEs.
 - `"MemberExpression"` (default: 1) enforces indentation level for multi-line property chains. This can also be set to `"off"` to disable checking for MemberExpression indentation.
@@ -103,11 +100,15 @@ This rule has an object option:
 - `"ObjectExpression"` (default: 1) enforces indentation level for properties in objects. It can be set to the string `"first"`, indicating that all properties in the object should be aligned with the first property. This can also be set to `"off"` to disable checking for object properties.
 - `"ImportDeclaration"` (default: 1) enforces indentation level for import statements. It can be set to the string `"first"`, indicating that all imported members from a module should be aligned with the first member in the list. This can also be set to `"off"` to disable checking for imported module members.
 - `"flatTernaryExpressions": true` (`false` by default) requires no indentation for ternary expressions which are nested in other ternary expressions.
-- `"offsetTernaryExpressions": true` (`false` by default) requires indentation for values of ternary expressions.
-- `"offsetTernaryExpressionsOffsetCallExpressions": true` (`true` by default), handles an edge case for call expressions nested in ternary. It's only effective when `offsetTernaryExpressions` is set to `true`.
+- `"offsetTernaryExpressions": true` (`false` by default) requires indentation for values of ternary expressions. An optional configuration object can be provided to handle specific edge cases:
+  - `CallExpression`: Aligns with `offsetTernaryExpressions` by default.
+  - `AwaitExpression`: Aligns with `offsetTernaryExpressions` by default.
+  - `NewExpression`: Aligns with `offsetTernaryExpressions` by default.
 - `"offsetMultilineExpressions": true` (`false` by default) requires indentation for multiline nodes in the "list" (e.g. ArrayExpression, ObjectExpression, CallExpression parameter, and more).
+- `"assignmentOperator"` (default: 1) enforces indentation level for the assignment operator and value in variable/type declarations and assignment expressions when they are on different lines than the left side of the assignment (e.g. variable name). This can also be set to `"off"` to disable the checking.
 - `"ignoreComments"` (default: false) can be used when comments do not need to be aligned with nodes on the previous or next line.
 - `"tabLength"` (default: 4) when using tabbed indentation, the indentation used to calculate the insertion value of the template string
+- `"jsx"` enforces the indentation size used for JSX structures (element children, attributes, closing tags, fragments, JSX text and expression containers). It can be set to an absolute size in indentation characters, or to `"half"` for half of the base indent size. Defaults to the base indent size.
 
 Level of indentation denotes the multiple of the indent specified. Example:
 
@@ -1110,10 +1111,6 @@ condition
 
 :::
 
-### offsetTernaryExpressionsOffsetCallExpressions
-
-> This option is only effective when `offsetTernaryExpressions` is set to `true`.
-
 Since v2.12.0, we [introduced a fix](https://github.com/eslint-stylistic/eslint-stylistic/pull/625) to call expressions handling inside ternary. With the new version, the rule now expect the following code to be correct:
 
 ::: correct
@@ -1135,12 +1132,12 @@ condition
 
 :::
 
-Due to the new fix introduced changes to some existing codebase, we introduced this `offsetTernaryExpressionsOffsetCallExpressions` option to toggle the behaviors. It's set to `true` by default, where you can set it to `false` to use the previous behavior.
+Due to the new fix introduced changes to some existing codebase, we introduced `offsetTernaryExpressions.CallExpression` option to toggle the behaviors. It's set to `true` by default, where you can set it to `false` to use the previous behavior.
 
 ::: correct
 
 ```js
-/* eslint @stylistic/indent: ["error", 2, { "offsetTernaryExpressions": true, "offsetTernaryExpressionsOffsetCallExpressions": false }] */
+/* eslint @stylistic/indent: ["error", 2, { "offsetTernaryExpressions": { "CallExpression": false }}] */
 
 condition
   ? gerUser({
@@ -1152,6 +1149,62 @@ condition
       id: 'bar',
     })
     : undefined
+```
+
+:::
+
+### assignmentOperator
+
+Examples of **incorrect** code for this rule with the `{ "assignmentOperator": 1 }` option:
+
+::: incorrect
+
+```ts
+/* eslint @stylistic/indent: ["error", 2, { "assignmentOperator": 1 }] */
+
+let foo
+= 'bar';
+
+foo
+= 'baz';
+
+type Foo<
+  T =
+  string
+>
+= T;
+
+enum Bar {
+  A
+  = 1,
+}
+```
+
+:::
+
+Examples of **correct** code for this rule with the `{ "assignmentOperator": 1 }` option:
+
+::: correct
+
+```ts
+/* eslint @stylistic/indent: ["error", 2, { "assignmentOperator": 1 }] */
+
+let foo =
+  'bar';
+
+foo
+  = 'baz';
+
+type Foo<
+  T =
+    string
+>
+  = T;
+
+enum Bar {
+  A
+    = 1,
+}
 ```
 
 :::
@@ -1232,6 +1285,46 @@ if (foo) {
 
 // comment intentionally de-indented
     doSomethingElse();
+}
+```
+
+:::
+
+### jsx
+
+Examples of additional **correct** code for this rule with the `4, { "jsx": 2 }` option:
+
+::: correct
+
+```jsx
+/* eslint @stylistic/indent: ["error", 4, { "jsx": 2 }] */
+
+function App() {
+    return (
+        <div
+          className="app"
+        >
+          <span>hello</span>
+        </div>
+    );
+}
+```
+
+:::
+
+Examples of **incorrect** code for this rule with the `4, { "jsx": 2 }` option:
+
+::: incorrect
+
+```jsx
+/* eslint @stylistic/indent: ["error", 4, { "jsx": 2 }] */
+
+function App() {
+    return (
+        <div>
+            <span>hello</span>
+        </div>
+    );
 }
 ```
 

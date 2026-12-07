@@ -23,12 +23,28 @@ const filterList = [
     rules: pkg.rules,
   },
   {
+    id: 'recommended',
+    name: 'Recommended',
+    rules: pkg.rules.filter(({ meta }) => meta?.docs?.recommended),
+  },
+  {
+    id: 'not-recommended',
+    name: 'Not Recommended',
+    rules: pkg.rules.filter(({ meta }) => !meta?.docs?.recommended),
+  },
+  {
+    id: 'experimental',
+    name: 'Experimental',
+    rules: pkg.rules.filter(({ meta }) => meta?.docs?.experimental),
+  },
+  {
     id: 'spacing',
     name: 'Spacing',
     rules: match([
       /\bspacing\b/,
       /\bspace[sd]?\b/,
       /\bwhitespaces?\b/,
+      /^list-style$/,
     ]),
   },
   {
@@ -42,6 +58,7 @@ const filterList = [
       /^padding-line-/,
       /^eol-last$/,
       /^lines-/,
+      /^list-style$/,
     ]),
   },
   {
@@ -53,6 +70,7 @@ const filterList = [
       /\bbracket\b/,
       /\bparens?\b/,
       /\bwrap\b/,
+      /^list-style$/,
     ]),
   },
   {
@@ -128,7 +146,11 @@ const filterList = [
   },
 ]
 
-const categorizedRules = new Set(filterList.slice(1).flatMap(i => i.rules))
+const categorizedRules = new Set(
+  filterList
+    .filter(i => !['', 'recommended', 'not-recommended'].includes(i.id))
+    .flatMap(i => i.rules),
+)
 filterList.find(i => i.id === 'misc')!.rules = pkg.rules.filter(i => !categorizedRules.has(i))
 
 onMounted(() => {
@@ -188,6 +210,12 @@ function clearFilter() {
         Some problems reported are fixable by the <code>--fix</code> command line option
       </div>
     </div>
+    <div flex="~ items-center gap-2">
+      <code w-1.9em h-1.9em>🧪</code>
+      <div flex="~ items-center gap-2 wrap" text-sm>
+        This is an experimental rule, should have <code>exp-</code> prefix when using.
+      </div>
+    </div>
   </div>
 
   <div
@@ -240,6 +268,7 @@ function clearFilter() {
       <tr>
         <td>Rule</td>
         <td>Description</td>
+        <td />
         <td />
         <td />
       </tr>

@@ -5,7 +5,7 @@
 
 import type { ASTNode } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { isNotSemicolonToken } from '#utils/ast'
+import { isClosingBraceToken, isNotSemicolonToken, isSemicolonToken } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 const listeningNodes = [
@@ -38,11 +38,10 @@ export default createRule<RuleOptions, MessageIds>({
   name: 'max-statements-per-line',
   meta: {
     type: 'layout',
-
     docs: {
       description: 'Enforce a maximum number of statements allowed per line',
     },
-
+    fixable: 'whitespace',
     schema: [
       {
         type: 'object',
@@ -50,7 +49,6 @@ export default createRule<RuleOptions, MessageIds>({
           max: {
             type: 'integer',
             minimum: 1,
-            default: 1,
           },
           ignoredNodes: {
             type: 'array',
@@ -63,16 +61,20 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
+    defaultOptions: [
+      { max: 1 },
+    ],
     messages: {
       exceed: 'This line has {{numberOfStatementsOnThisLine}} {{statements}}. Maximum allowed is {{maxStatementsPerLine}}.',
     },
   },
+  create(context, [options]) {
+    const {
+      max: maxStatementsPerLine = 1,
+      ignoredNodes = [],
+    } = options!
 
-  create(context) {
     const sourceCode = context.sourceCode
-    const options = context.options[0] || {}
-    const maxStatementsPerLine = typeof options.max !== 'undefined' ? options.max : 1
-    const ignoredNodes = options.ignoredNodes || []
 
     let lastStatementLine = 0
     let numberOfStatementsOnThisLine = 0
@@ -85,14 +87,34 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function reportFirstExtraStatementAndClear() {
       if (firstExtraStatement) {
+        const node = firstExtraStatement
+        const prevToken = sourceCode.getTokenBefore(node)!
+
+        /**
+         * Only split right after a previous statement (`;` or `}`), and not inside a block
+         * that starts on the same line (e.g. `if (a) { b; c; }`, `case a: b; break;`).
+         */
+        const canFix = (isSemicolonToken(prevToken) || isClosingBraceToken(prevToken))
+          && (node.parent!.type === 'Program' || node.parent!.loc.start.line < node.loc.start.line)
+
         context.report({
-          node: firstExtraStatement,
+          node,
           messageId: 'exceed',
           data: {
             numberOfStatementsOnThisLine,
             maxStatementsPerLine,
-            statements: numberOfStatementsOnThisLine === 1 ? 'statement' : 'statements',
+            statements: numberOfStatementsOnThisLine === 1
+              ? 'statement'
+              : 'statements',
           },
+          fix: canFix
+            ? (fixer) => {
+                const nextToken = sourceCode.getTokenAfter(prevToken, { includeComments: true })!
+                const indent = sourceCode.lines[node.loc.start.line - 1].match(/^\s*/u)![0]
+
+                return fixer.replaceTextRange([prevToken.range[1], nextToken.range[0]], `\n${indent}`)
+              }
+            : null,
         })
       }
       firstExtraStatement = null
@@ -122,8 +144,7 @@ export default createRule<RuleOptions, MessageIds>({
        */
       if (node.parent
         && SINGLE_CHILD_ALLOWED.test(node.parent.type)
-        && (!('alternate' in node.parent) || node.parent.alternate !== node)
-      ) {
+        && (!('alternate' in node.parent) || node.parent.alternate !== node)) {
         return
       }
 

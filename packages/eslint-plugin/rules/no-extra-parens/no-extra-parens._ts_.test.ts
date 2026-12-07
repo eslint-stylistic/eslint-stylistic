@@ -1,6 +1,3 @@
-// this rule tests extra parens, which prettier will want to fix and break the tests
-/* /plugin-test-formatting": ["error", { formatWithPrettier: false }] */
-
 import type { MessageIds, RuleOptions } from './types'
 import { $, run } from '#test'
 import rule from './no-extra-parens'
@@ -16,6 +13,8 @@ run<RuleOptions, MessageIds>({
 
   valid: [
     'async function f(arg: any) { await (arg as Promise<void>); }',
+    'async function f(arg: any) { await (arg satisfies Promise<void>); }',
+    'async function f(arg: any) { await (arg!); }',
     'async function f(arg: Promise<any>) { await arg; }',
     '(0).toString();',
     '(function(){}) ? a() : b();',
@@ -24,294 +23,544 @@ run<RuleOptions, MessageIds>({
     'a<A>(1);',
     {
       code: '(++(<A>a))(b); ((c as C)++)(d);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: 'const x = (1 as 1) | (1 as 1);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: 'const x = (<1>1) | (<1>1);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: 'const x = (1 as 1) | 2;',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: 'const x = (1 as 1) + 2 + 2;',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: 'const x = 1 + 1 + (2 as 2);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: 'const x = 1 | (2 as 2);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: 'const x = (<1>1) | 2;',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: 'const x = 1 | (<2>2);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: 't.true((me.get as SinonStub).calledWithExactly(\'/foo\', other));',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: 't.true((<SinonStub>me.get).calledWithExactly(\'/foo\', other));',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: '(requestInit.headers as Headers).get(\'Cookie\');',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: '(<Headers> requestInit.headers).get(\'Cookie\');',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
-    { code: 'class Foo {}', parserOptions: { ecmaFeatures: { jsx: false } } },
+    {
+      code: 'class Foo {}',
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+    },
     {
       code: 'class Foo extends (Bar as any) {}',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
     {
       code: 'const foo = class extends (Bar as any) {}',
-      parserOptions: { ecmaFeatures: { jsx: false } },
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
     },
 
-    { code: '[a as b];', options: ['all', { nestedBinaryExpressions: false }] },
+    {
+      code: '[a as b];',
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
+    },
     {
       code: '() => (1 as 1);',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'x = a as b;',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const x = (1 as 1) | 2;',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const x = 1 | (2 as 2);',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const x = await (foo as Promise<void>);',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const res2 = (fn as foo)();',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: '(x as boolean) ? 1 : 0;',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'x ? (1 as 1) : 2;',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'x ? 1 : (2 as 2);',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'while (foo as boolean) {};',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'do {} while (foo as boolean);',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'for (let i of ([] as Foo)) {}',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'for (let i in ({} as Foo)) {}',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'for ((1 as 1);;) {}',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'for (;(1 as 1);) {}',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'for (;;(1 as 1)) {}',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'if (1 as 1) {}',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const x = (1 as 1).toString();',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'new (1 as 1)();',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const x = { ...(1 as 1), ...{} };',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
+    '<A {...(b as B)} {...(c satisfies C)} />',
     {
       code: 'throw (1 as 1);',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
-    { code: 'throw 1;', options: ['all', { nestedBinaryExpressions: false }] },
+    {
+      code: 'throw 1;',
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
+    },
     {
       code: 'const x = !(1 as 1);',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'function *x() { yield (1 as 1); yield 1; }',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'switch (foo) { case 1: case (2 as 2): break; default: break; }',
-      options: ['all', { nestedBinaryExpressions: false }],
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
 
     {
       code: '[<b>a];',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: '() => (<1>1);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'x = <b>a;',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const x = (<1>1) | 2;',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const x = 1 | (<2>2);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const x = await (<Promise<void>>foo);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const res2 = (<foo>fn)();',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: '(<boolean>x) ? 1 : 0;',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'x ? (<1>1) : 2;',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'x ? 1 : (<2>2);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'while (<boolean>foo) {};',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'do {} while (<boolean>foo);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'for (let i of (<Foo>[])) {}',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'for (let i in (<Foo>{})) {}',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'for ((<1>1);;) {}',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'for (;(<1>1);) {}',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'for (;;(<1>1)) {}',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'if (<1>1) {}',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const x = (<1>1).toString();',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'new (<1>1)();',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const x = { ...(<1>1), ...{} };',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'throw (<1>1);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'throw 1;',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'const x = !(<1>1);',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'function *x() { yield (<1>1); yield 1; }',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
     {
       code: 'switch (foo) { case 1: case (<2>2): break; default: break; }',
-      parserOptions: { ecmaFeatures: { jsx: false } },
-      options: ['all', { nestedBinaryExpressions: false }],
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
     },
 
     {
@@ -334,26 +583,6 @@ run<RuleOptions, MessageIds>({
         },
       },
     },
-    {
-      code: $`
-        f<(number)>(1)
-      `,
-      parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
-    },
-    {
-      code: $`
-        f<(number) | string>(1)
-      `,
-      parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
-    },
     // https://github.com/eslint/eslint/issues/17173
     {
       code: 'const x = (1 satisfies number).toFixed();',
@@ -361,6 +590,54 @@ run<RuleOptions, MessageIds>({
 
     `type Foo = string & (number | 'bar')`,
     `type Foo = (a extends string ? 'bar' : number)[]`,
+    {
+      code: `type Foo = boolean | (Bar & Baz)`,
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
+    },
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/872
+    {
+      code: $`
+        type TBar = (
+            First
+            & Second
+            & Third
+        );
+      `,
+      options: [
+        'all',
+        {
+          ignoredNodes: ['TSTypeAliasDeclaration[typeAnnotation.type="TSIntersectionType"]'],
+        },
+      ],
+    },
+    `type Foo = (() => string)[]`,
+    `type Foo = (new () => string)[]`,
+    `type Foo = (keyof T)[]`,
+    `type Foo = (keyof T)[K]`,
+    `type Foo = (A | B)[K]`,
+    `type Foo = (() => void)[K]`,
+    `type Foo = typeof x[number]`,
+    `type Foo = T[A | B]`,
+    `type Foo = (A extends B ? 1 : 2) extends C ? D : E`,
+    `type Foo = T extends (A extends B ? 1 : 2) ? D : E`,
+    `type Foo = T extends U ? X | Y : V extends W ? 1 : 2`,
+    `function f<T extends A | B = A | B>() {}`,
+    `type Foo = Map<A, B | C>`,
+    'const f = (w: string) => ({ a: 1 })[w] as number',
+    'const f = (w: string) => ({ a: 1 })[w] satisfies number',
+    'const f = (w: string) => ({ a: 1 })[w]!',
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1334
+    'type Flatten<Type> = Type extends (infer Item)[] ? Item : Type',
+    'type Foo<T> = T extends readonly (infer U)[] ? U : never',
+    'type Foo<T> = T extends (infer U extends unknown[])[number] ? U : never',
+    'type Foo<T> = T extends (infer U extends string)[] ? U : never',
+    'type Foo<T> = T extends (infer U extends string) | null ? U : never',
+    // Intentionally conservative (matching TSFunctionType): keep parens around constrained `infer` in unions.
+    'type Foo<T> = T extends null | (infer U extends string) ? U : never',
+    'type Foo<T> = T extends (infer U extends string) & {} ? U : never',
   ],
 
   invalid: [
@@ -386,22 +663,18 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'a<(A)>((1));',
-      output: 'a<(A)>(1);',
+      output: 'a<A>(1);',
       errors: [
-        {
-          messageId: 'unexpected',
-          column: 8,
-        },
+        { messageId: 'unexpected', column: 3 },
+        { messageId: 'unexpected', column: 8 },
       ],
     },
     {
       code: 'a<(A) | number>((1));',
-      output: 'a<(A) | number>(1);',
+      output: 'a<A | number>(1);',
       errors: [
-        {
-          messageId: 'unexpected',
-          column: 17,
-        },
+        { messageId: 'unexpected', column: 3 },
+        { messageId: 'unexpected', column: 17 },
       ],
     },
     {
@@ -465,8 +738,35 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: 'const x = ({} satisfies X)',
+      output: 'const x = {} satisfies X',
+      errors: [
+        {
+          messageId: 'unexpected',
+        },
+      ],
+    },
+    {
+      code: 'const x = (foo!)',
+      output: 'const x = foo!',
+      errors: [
+        {
+          messageId: 'unexpected',
+        },
+      ],
+    },
+    {
       code: 'const x = [(b as string)]',
       output: 'const x = [b as string]',
+      errors: [
+        {
+          messageId: 'unexpected',
+        },
+      ],
+    },
+    {
+      code: '((foo as Bar)).baz',
+      output: '(foo as Bar).baz',
       errors: [
         {
           messageId: 'unexpected',
@@ -485,7 +785,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A{ accessor [((foo))] = 1 }',
       output: 'class A{ accessor [(foo)] = 1 }',
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: 'function foo(x: (number)): (boolean) {}',
@@ -506,7 +808,9 @@ run<RuleOptions, MessageIds>({
           a: <T>(x: T) => any
         }
       `,
-      errors: [{ messageId: 'unexpected' }],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
     },
     {
       code: $`
@@ -543,6 +847,152 @@ run<RuleOptions, MessageIds>({
       code: `type Foo = ((import('x')))[]`,
       output: `type Foo = import('x')[]`,
       recursive: Number.POSITIVE_INFINITY,
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/904
+    {
+      code: $`
+        type Foo = boolean | ((
+          & Bar
+          & Baz
+        ))
+      `,
+      output: $`
+        type Foo = boolean | (
+          & Bar
+          & Baz
+        )
+      `,
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: $`
+        type Foo = boolean | ((Bar & Baz))
+      `,
+      output: $`
+        type Foo = boolean | Bar & Baz
+      `,
+      recursive: Number.POSITIVE_INFINITY,
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'f<(number) | string>(1)',
+      output: 'f<number | string>(1)',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: '((a as A)) | ((b as B))',
+      output: '(a as A) | (b as B)',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1314
+    {
+      code: 'type Foo = (typeof x)[number]',
+      output: 'type Foo = typeof x[number]',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo = (T)[K]',
+      output: 'type Foo = T[K]',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo = ((A | B))[K]',
+      output: 'type Foo = (A | B)[K]',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo = T[(A | B)]',
+      output: 'type Foo = T[A | B]',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo = T extends U ? (X | Y) : (V extends W ? 1 : 2)',
+      output: 'type Foo = T extends U ? X | Y : V extends W ? 1 : 2',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'function f<T extends (A | B) = (A | B)>() {}',
+      output: 'function f<T extends A | B = A | B>() {}',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo = Map<(A), (B | C)>',
+      output: 'type Foo = Map<A, B | C>',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: $`
+        f<(number)>(1)
+      `,
+      output: $`
+        f<number>(1)
+      `,
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo<T> = T extends ((infer U))[] ? U : never',
+      output: 'type Foo<T> = T extends (infer U)[] ? U : never',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo<T> = T extends ((infer U))[never] ? U : never',
+      output: 'type Foo<T> = T extends (infer U)[never] ? U : never',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo<T> = T extends (infer U) | null ? U : never',
+      output: 'type Foo<T> = T extends infer U | null ? U : never',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo<T> = T extends Array<(infer U extends string)> ? U : never',
+      output: 'type Foo<T> = T extends Array<infer U extends string> ? U : never',
       errors: [
         { messageId: 'unexpected' },
       ],

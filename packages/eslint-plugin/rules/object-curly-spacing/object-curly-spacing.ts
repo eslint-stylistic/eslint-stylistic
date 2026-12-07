@@ -1,14 +1,30 @@
-import type { ASTNode, Token } from '#types'
+import type { ASTNode, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import {
   AST_NODE_TYPES,
-  AST_TOKEN_TYPES,
   isClosingBraceToken,
   isClosingBracketToken,
+  isCommentToken,
   isOpeningBraceToken,
   isTokenOnSameLine,
 } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+
+const SUPPORTED_NODES = [
+  'ObjectPattern',
+  'ObjectExpression',
+  'ImportDeclaration',
+  'ImportAttributes',
+  'ExportNamedDeclaration',
+  'ExportAllDeclaration',
+  'TSMappedType',
+  'TSTypeLiteral',
+  'TSInterfaceBody',
+  'TSEnumBody',
+] as const
+
+type SupportedNodeTypes = typeof SUPPORTED_NODES[number]
+type SupportedNodes = Extract<ASTNode, { type: SupportedNodeTypes }>
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'object-curly-spacing',
@@ -18,6 +34,16 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce consistent spacing inside braces',
     },
     fixable: 'whitespace',
+    deprecated: {
+      message: 'This rule is deprecated and replaced by list-style.',
+      replacedBy: [
+        {
+          plugin: { name: '@stylistic' },
+          rule: { name: 'list-style' },
+        },
+      ],
+      deprecatedSince: '6.0.0',
+    },
     schema: [
       {
         type: 'string',
@@ -32,20 +58,38 @@ export default createRule<RuleOptions, MessageIds>({
           objectsInObjects: {
             type: 'boolean',
           },
+          overrides: {
+            type: 'object',
+            properties: Object.fromEntries(
+              SUPPORTED_NODES.map(node => [
+                node,
+                {
+                  type: 'string',
+                  enum: ['always', 'never'],
+                },
+              ]),
+            ),
+            additionalProperties: false,
+          },
+          emptyObjects: {
+            type: 'string',
+            enum: ['ignore', 'always', 'never'],
+          },
         },
         additionalProperties: false,
       },
     ],
+    defaultOptions: ['never'],
     messages: {
       requireSpaceBefore: 'A space is required before \'{{token}}\'.',
       requireSpaceAfter: 'A space is required after \'{{token}}\'.',
       unexpectedSpaceBefore: 'There should be no space before \'{{token}}\'.',
       unexpectedSpaceAfter: 'There should be no space after \'{{token}}\'.',
+      requiredSpaceInEmptyObject: 'A space is required in empty \'{{node}}\'.',
+      unexpectedSpaceInEmptyObject: 'There should be no space in empty \'{{node}}\'.',
     },
   },
-  defaultOptions: ['never'],
-  create(context) {
-    const [firstOption, secondOption] = context.options
+  create(context, [firstOption, secondOption]) {
     const spaced = firstOption === 'always'
     const sourceCode = context.sourceCode
 
@@ -59,13 +103,17 @@ export default createRule<RuleOptions, MessageIds>({
     function isOptionSet(
       option: keyof NonNullable<RuleOptions[1]>,
     ): boolean {
-      return secondOption ? secondOption[option] === !spaced : false
+      return secondOption
+        ? secondOption[option] === !spaced
+        : false
     }
 
     const options = {
       spaced,
       arraysInObjectsException: isOptionSet('arraysInObjects'),
       objectsInObjectsException: isOptionSet('objectsInObjects'),
+      overrides: secondOption?.overrides ?? {},
+      emptyObjects: secondOption?.emptyObjects ?? 'ignore',
     }
 
     /**
@@ -167,11 +215,16 @@ export default createRule<RuleOptions, MessageIds>({
      * @param closingToken The last token to check (should be closing brace)
      */
     function validateBraceSpacing(
-      node: ASTNode,
+      node: SupportedNodes,
       openingToken: Token,
       closingToken: Token,
+      nodeType: SupportedNodeTypes = node.type,
     ): void {
       const tokenAfterOpening = sourceCode.getTokenAfter(openingToken, { includeComments: true })!
+
+      const spaced = options.overrides[nodeType]
+        ? options.overrides[nodeType] === 'always'
+        : options.spaced
 
       if (isTokenOnSameLine(openingToken, tokenAfterOpening)) {
         const firstSpaced = sourceCode.isSpaceBetween!(openingToken, tokenAfterOpening)
@@ -185,8 +238,8 @@ export default createRule<RuleOptions, MessageIds>({
               AST_NODE_TYPES.TSMappedType,
               AST_NODE_TYPES.TSIndexSignature,
             ].includes(secondType)
-            ? !options.spaced
-            : options.spaced
+            ? !spaced
+            : spaced
 
         if (openingCurlyBraceMustBeSpaced && !firstSpaced)
           reportRequiredBeginningSpace(node, openingToken)
@@ -194,7 +247,7 @@ export default createRule<RuleOptions, MessageIds>({
         if (
           !openingCurlyBraceMustBeSpaced
           && firstSpaced
-          && tokenAfterOpening.type !== AST_TOKEN_TYPES.Line
+          && !(isCommentToken(tokenAfterOpening) && !isTokenOnSameLine(openingToken, closingToken))
         ) {
           reportNoBeginningSpace(node, openingToken)
         }
@@ -230,8 +283,8 @@ export default createRule<RuleOptions, MessageIds>({
               AST_NODE_TYPES.TSTypeLiteral,
             ].includes(penultimateType)
           )
-            ? !options.spaced
-            : options.spaced
+            ? !spaced
+            : spaced
 
         const lastSpaced = sourceCode.isSpaceBetween!(tokenBeforeClosing, closingToken)
 
@@ -243,19 +296,109 @@ export default createRule<RuleOptions, MessageIds>({
       }
     }
 
+    function checkSpaceInEmptyObjectLike(node: SupportedNodes, openingToken: Token, closingToken: Token, nodeType: SupportedNodeTypes = node.type) {
+      if (
+        options.emptyObjects === 'ignore'
+        || !isTokenOnSameLine(openingToken, closingToken)
+        || sourceCode.commentsExistBetween(openingToken, closingToken)
+      ) {
+        return
+      }
+
+      const sourceBetween = sourceCode.getText().slice(openingToken.range[0] + 1, closingToken.range[1] - 1)
+      if (sourceBetween.trim() !== '')
+        return
+
+      if (options.emptyObjects === 'always') {
+        if (sourceBetween === ' ')
+          return
+
+        context.report({
+          node,
+          loc: { start: openingToken.loc.end, end: closingToken.loc.start },
+          messageId: 'requiredSpaceInEmptyObject',
+          data: {
+            node: nodeType,
+          },
+          fix(fixer) {
+            return fixer.replaceTextRange([openingToken.range[1], closingToken.range[0]], ' ')
+          },
+        })
+      }
+      else if (options.emptyObjects === 'never') {
+        if (sourceBetween === '')
+          return
+
+        context.report({
+          node,
+          loc: { start: openingToken.loc.end, end: closingToken.loc.start },
+          messageId: 'unexpectedSpaceInEmptyObject',
+          data: {
+            node: nodeType,
+          },
+          fix(fixer) {
+            return fixer.removeRange([openingToken.range[1], closingToken.range[0]])
+          },
+        })
+      }
+    }
+
+    function getBraceToken(node: SupportedNodes, nodeType: SupportedNodeTypes = node.type): [Token, Token] | [null, null] {
+      switch (nodeType) {
+        case 'ImportDeclaration':
+        case 'ExportNamedDeclaration':
+        case 'ExportAllDeclaration':{
+          const attrTokens = sourceCode.getTokens(node)
+          const openingAttrToken = attrTokens.find(token => isOpeningBraceToken(token))!
+          const closingAttrToken = attrTokens.find(token => isClosingBraceToken(token))!
+          return [openingAttrToken, closingAttrToken]
+        }
+        case 'ImportAttributes':{
+          const attrTokens = sourceCode.getTokens(node)
+          const openingAttrToken = attrTokens.findLast(token => isOpeningBraceToken(token))
+          const closingAttrToken = attrTokens.findLast(token => isClosingBraceToken(token))
+          if (
+            !openingAttrToken || !closingAttrToken
+            || !(node as Tree.ImportDeclaration).source
+            || openingAttrToken.range[0] < (node as Tree.ImportDeclaration).source.range[0]
+          ) {
+            return [null, null]
+          }
+          return [openingAttrToken, closingAttrToken]
+        }
+        case 'ObjectPattern':
+        case 'ObjectExpression':
+        case 'TSMappedType':
+        case 'TSTypeLiteral':
+        case 'TSInterfaceBody':
+        case 'TSEnumBody': {
+          const allTokens = sourceCode.getTokens(node)
+          const openingToken = allTokens.find(token => isOpeningBraceToken(token))!
+          const closingToken = (node.type === 'ObjectPattern' && node.typeAnnotation)
+            ? sourceCode.getTokenBefore(node.typeAnnotation, isClosingBraceToken)!
+            : allTokens.findLast(token => isClosingBraceToken(token))!
+          return [openingToken, closingToken]
+        }
+        default:
+          throw new Error(`Unsupported node type: ${nodeType}`)
+      }
+    }
+
     /**
      * Reports a given object-like node if spacing in curly braces is invalid.
      * @param node An object-like node to check.
      * @param properties The properties of the object-like node
      */
-    function checkForObjectLike(node: ASTNode, properties: ASTNode[]) {
-      if (properties.length === 0)
+    function checkForObjectLike(node: SupportedNodes, properties: ASTNode[], nodeType: SupportedNodeTypes = node.type) {
+      const [openingToken, closingToken] = getBraceToken(node, nodeType)
+      if (!openingToken || !closingToken)
         return
+      if (properties.length === 0) {
+        checkSpaceInEmptyObjectLike(node, openingToken, closingToken, nodeType)
+        return
+      }
 
-      const openingToken = sourceCode.getTokenBefore(properties[0], isOpeningBraceToken)!
-      const closeToken = sourceCode.getTokenAfter(properties.at(-1)!, isClosingBraceToken)!
-
-      validateBraceSpacing(node, openingToken, closeToken)
+      validateBraceSpacing(node, openingToken, closingToken, nodeType)
     }
 
     return {
@@ -270,27 +413,27 @@ export default createRule<RuleOptions, MessageIds>({
       // import {y} from 'x';
       ImportDeclaration(node) {
         if (node.attributes)
-          checkForObjectLike(node, node.attributes)
+          checkForObjectLike(node, node.attributes, 'ImportAttributes')
 
-        if (node.specifiers.length === 0)
+        const firstSpecifierIndex = node.specifiers.findIndex(specifier => specifier.type === 'ImportSpecifier')
+
+        if (firstSpecifierIndex === -1) {
+          checkForObjectLike(node, [])
           return
+        }
 
-        const specifiers = node.specifiers[0].type !== 'ImportSpecifier'
-          ? node.specifiers.slice(1)
-          : node.specifiers
-
-        checkForObjectLike(node, specifiers)
+        checkForObjectLike(node, node.specifiers.slice(firstSpecifierIndex))
       },
       // export {name} from 'yo';
       ExportNamedDeclaration(node) {
         checkForObjectLike(node, node.specifiers)
 
         if (node.attributes)
-          checkForObjectLike(node, node.attributes)
+          checkForObjectLike(node, node.attributes, 'ImportAttributes')
       },
       ExportAllDeclaration(node) {
         if (node.attributes)
-          checkForObjectLike(node, node.attributes)
+          checkForObjectLike(node, node.attributes, 'ImportAttributes')
       },
       TSMappedType(node) {
         const openingToken = sourceCode.getFirstToken(node)!

@@ -1,9 +1,3 @@
-/**
- * @fileoverview Enforce or disallow spaces inside of curly braces in JSX attributes.
- * @author Yannick Croissant
- * @author Erik Wendel
- */
-
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
 import { invalids, valids } from '#test/parsers-jsx'
@@ -67,7 +61,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<App foo={bar} />;',
-      options: [{ attributes: true }],
+      options: [
+        { attributes: true },
+      ],
     },
     {
       code: `
@@ -75,11 +71,15 @@ run<RuleOptions, MessageIds>({
         bar
         } />;
       `,
-      options: [{ attributes: true }],
+      options: [
+        { attributes: true },
+      ],
     },
     {
       code: '<App foo={{ bar: true, baz: true }} />;',
-      options: [{ attributes: true }],
+      options: [
+        { attributes: true },
+      ],
     },
     {
       code: `
@@ -87,11 +87,15 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         } />;
       `,
-      options: [{ attributes: true }],
+      options: [
+        { attributes: true },
+      ],
     },
     {
       code: '<App foo={bar} />;',
-      options: [{ attributes: false }],
+      options: [
+        { attributes: false },
+      ],
     },
     {
       code: `
@@ -99,11 +103,15 @@ run<RuleOptions, MessageIds>({
         bar
         } />;
       `,
-      options: [{ attributes: false }],
+      options: [
+        { attributes: false },
+      ],
     },
     {
       code: '<App foo={{ bar: true, baz: true }} />;',
-      options: [{ attributes: false }],
+      options: [
+        { attributes: false },
+      ],
     },
     {
       code: `
@@ -111,19 +119,27 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         } />;
       `,
-      options: [{ attributes: false }],
+      options: [
+        { attributes: false },
+      ],
     },
     {
       code: '<App foo={ bar } />;',
-      options: [{ attributes: false }],
+      options: [
+        { attributes: false },
+      ],
     },
     {
       code: '<App foo={ { bar: true, baz: true } } />;',
-      options: [{ attributes: false }],
+      options: [
+        { attributes: false },
+      ],
     },
     {
       code: '<App>{bar}</App>;',
-      options: [{ children: true }],
+      options: [
+        { children: true },
+      ],
     },
     {
       code: `
@@ -131,11 +147,15 @@ run<RuleOptions, MessageIds>({
         bar
         }</App>;
       `,
-      options: [{ children: true }],
+      options: [
+        { children: true },
+      ],
     },
     {
       code: '<App>{{ bar: true, baz: true }}</App>;',
-      options: [{ children: true }],
+      options: [
+        { children: true },
+      ],
     },
     {
       code: `
@@ -143,11 +163,15 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         }</App>;
       `,
-      options: [{ children: true }],
+      options: [
+        { children: true },
+      ],
     },
     {
       code: '<App>{bar}</App>;',
-      options: [{ children: false }],
+      options: [
+        { children: false },
+      ],
     },
     {
       code: `
@@ -155,11 +179,15 @@ run<RuleOptions, MessageIds>({
         bar
         }</App>;
       `,
-      options: [{ children: false }],
+      options: [
+        { children: false },
+      ],
     },
     {
       code: '<App>{{ bar: true, baz: true }}</App>;',
-      options: [{ children: false }],
+      options: [
+        { children: false },
+      ],
     },
     {
       code: `
@@ -167,27 +195,39 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         }</App>;
       `,
-      options: [{ children: false }],
+      options: [
+        { children: false },
+      ],
     },
     {
       code: '<App>{ bar }</App>;',
-      options: [{ children: false }],
+      options: [
+        { children: false },
+      ],
     },
     {
       code: '<App>{ { bar: true, baz: true } }</App>;',
-      options: [{ children: false }],
+      options: [
+        { children: false },
+      ],
     },
     {
       code: '<App foo={bar} />;',
-      options: [{ when: 'never' }],
+      options: [
+        { when: 'never' },
+      ],
     },
     {
       code: '<App foo={bar} />;',
-      options: [{ when: 'never', allowMultiline: false }],
+      options: [
+        { when: 'never', allowMultiline: false },
+      ],
     },
     {
       code: '<App foo={bar} />;',
-      options: [{ when: 'never', allowMultiline: true }],
+      options: [
+        { when: 'never', allowMultiline: true },
+      ],
     },
     {
       code: `
@@ -195,11 +235,18 @@ run<RuleOptions, MessageIds>({
         bar
         } />;
       `,
-      options: [{ when: 'never', allowMultiline: true }],
+      options: [
+        { when: 'never', allowMultiline: true },
+      ],
     },
     {
       code: '<App foo={{ bar: true, baz: true }} />;',
-      options: [{ when: 'never', spacing: { objectLiterals: 'never' } }],
+      options: [
+        {
+          when: 'never',
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
     },
     {
       code: `
@@ -207,19 +254,30 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         } />;
       `,
-      options: [{ when: 'never', spacing: { objectLiterals: 'never' } }],
+      options: [
+        {
+          when: 'never',
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
     },
     {
       code: '<App foo={ bar } />;',
-      options: [{ when: 'always' }],
+      options: [
+        { when: 'always' },
+      ],
     },
     {
       code: '<App foo={ bar } />;',
-      options: [{ when: 'always', allowMultiline: false }],
+      options: [
+        { when: 'always', allowMultiline: false },
+      ],
     },
     {
       code: '<App foo={ bar } />;',
-      options: [{ when: 'always', allowMultiline: true }],
+      options: [
+        { when: 'always', allowMultiline: true },
+      ],
     },
     {
       code: `
@@ -227,11 +285,18 @@ run<RuleOptions, MessageIds>({
         bar
         } />;
       `,
-      options: [{ when: 'always', allowMultiline: true }],
+      options: [
+        { when: 'always', allowMultiline: true },
+      ],
     },
     {
       code: '<App foo={{ bar: true, baz: true }} />;',
-      options: [{ when: 'always', spacing: { objectLiterals: 'never' } }],
+      options: [
+        {
+          when: 'always',
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
     },
     {
       code: `
@@ -239,23 +304,44 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         } />;
       `,
-      options: [{ when: 'always', spacing: { objectLiterals: 'never' } }],
+      options: [
+        {
+          when: 'always',
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
     },
     {
       code: '<App foo={bar} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App foo={ bar } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
     },
     {
       code: '<App foo={ bar } />;',
-      options: [{ attributes: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'always', allowMultiline: false },
+        },
+      ],
     },
     {
       code: '<App foo={{ bar:baz }} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
     },
     {
       code: `
@@ -263,11 +349,19 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         } />;
       `,
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App foo={ {bar:baz} } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
     },
     {
       code: `
@@ -275,7 +369,11 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         } />;
       `,
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
     },
     {
       code: `
@@ -283,7 +381,11 @@ run<RuleOptions, MessageIds>({
         bar
         } />;
       `,
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
     },
     {
       code: `
@@ -291,7 +393,11 @@ run<RuleOptions, MessageIds>({
         bar
         } />;
       `,
-      options: [{ attributes: { when: 'always', allowMultiline: true } }],
+      options: [
+        {
+          attributes: { when: 'always', allowMultiline: true },
+        },
+      ],
     },
     {
       code: `
@@ -299,7 +405,11 @@ run<RuleOptions, MessageIds>({
         bar
         } />;
       `,
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
     },
     {
       code: `
@@ -307,15 +417,27 @@ run<RuleOptions, MessageIds>({
         bar
         } />;
       `,
-      options: [{ attributes: { when: 'never', allowMultiline: true } }],
+      options: [
+        {
+          attributes: { when: 'never', allowMultiline: true },
+        },
+      ],
     },
     {
       code: '<App foo={bar/* comment 2 */} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App foo={ bar } />;',
-      options: [{ attributes: { when: 'always', spacing: {} } }],
+      options: [
+        {
+          attributes: { when: 'always', spacing: {} },
+        },
+      ],
     },
     {
       code: `
@@ -323,11 +445,22 @@ run<RuleOptions, MessageIds>({
         bar
         } />;
       `,
-      options: [{ attributes: { when: 'always', spacing: {} } }],
+      options: [
+        {
+          attributes: { when: 'always', spacing: {} },
+        },
+      ],
     },
     {
       code: '<App foo={{ bar: true, baz: true }} />;',
-      options: [{ attributes: { when: 'always', spacing: { objectLiterals: 'never' } } }],
+      options: [
+        {
+          attributes: {
+            when: 'always',
+            spacing: { objectLiterals: 'never' },
+          },
+        },
+      ],
     },
     {
       code: `
@@ -335,23 +468,46 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         } />;
       `,
-      options: [{ attributes: { when: 'always', spacing: { objectLiterals: 'never' } } }],
+      options: [
+        {
+          attributes: {
+            when: 'always',
+            spacing: { objectLiterals: 'never' },
+          },
+        },
+      ],
     },
     {
       code: '<App>{bar}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App>{ bar }</App>;',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
     },
     {
       code: '<App>{ bar }</App>;',
-      options: [{ children: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'always', allowMultiline: false },
+        },
+      ],
     },
     {
       code: '<App>{{ bar:baz }}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
     },
     {
       code: `
@@ -359,11 +515,19 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         }</App>;
       `,
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App>{ {bar:baz} }</App>;',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
     },
     {
       code: `
@@ -371,7 +535,11 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         }</App>;
       `,
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
     },
     {
       code: `
@@ -379,7 +547,11 @@ run<RuleOptions, MessageIds>({
         bar
         }</App>;
       `,
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
     },
     {
       code: `
@@ -387,7 +559,11 @@ run<RuleOptions, MessageIds>({
         bar
         }</App>;
       `,
-      options: [{ children: { when: 'always', allowMultiline: true } }],
+      options: [
+        {
+          children: { when: 'always', allowMultiline: true },
+        },
+      ],
     },
     {
       code: `
@@ -395,7 +571,11 @@ run<RuleOptions, MessageIds>({
         bar
         }</App>;
       `,
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
     },
     {
       code: `
@@ -403,21 +583,37 @@ run<RuleOptions, MessageIds>({
         bar
         }</App>;
       `,
-      options: [{ children: { when: 'never', allowMultiline: true } }],
+      options: [
+        {
+          children: { when: 'never', allowMultiline: true },
+        },
+      ],
     },
     {
       code: `
         <App>{/* comment 3 */}</App>;
       `,
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App>{bar/* comment 4 */}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App>{ bar }</App>;',
-      options: [{ children: { when: 'always', spacing: {} } }],
+      options: [
+        {
+          children: { when: 'always', spacing: {} },
+        },
+      ],
     },
     {
       code: `
@@ -425,11 +621,22 @@ run<RuleOptions, MessageIds>({
         bar
         }</App>;
       `,
-      options: [{ children: { when: 'always', spacing: {} } }],
+      options: [
+        {
+          children: { when: 'always', spacing: {} },
+        },
+      ],
     },
     {
       code: '<App>{{ bar: true, baz: true }}</App>;',
-      options: [{ children: { when: 'always', spacing: { objectLiterals: 'never' } } }],
+      options: [
+        {
+          children: {
+            when: 'always',
+            spacing: { objectLiterals: 'never' },
+          },
+        },
+      ],
     },
     {
       code: `
@@ -437,22 +644,41 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         }</App>;
       `,
-      options: [{ children: { when: 'always', spacing: { objectLiterals: 'never' } } }],
+      options: [
+        {
+          children: {
+            when: 'always',
+            spacing: { objectLiterals: 'never' },
+          },
+        },
+      ],
     },
     {
       code: '<App {...bar} />;',
     },
     {
       code: '<App {...bar} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App { ...bar } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
     },
     {
       code: '<App { ...bar } />;',
-      options: [{ attributes: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'always', allowMultiline: false },
+        },
+      ],
     },
     {
       code: `
@@ -460,7 +686,11 @@ run<RuleOptions, MessageIds>({
         ...bar
         } />;
       `,
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
     },
     {
       code: `
@@ -468,7 +698,11 @@ run<RuleOptions, MessageIds>({
         ...bar
         } />;
       `,
-      options: [{ attributes: { when: 'always', allowMultiline: true } }],
+      options: [
+        {
+          attributes: { when: 'always', allowMultiline: true },
+        },
+      ],
     },
     {
       code: `
@@ -476,7 +710,11 @@ run<RuleOptions, MessageIds>({
         ...bar
         } />;
       `,
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
     },
     {
       code: `
@@ -484,34 +722,62 @@ run<RuleOptions, MessageIds>({
         ...bar
         } />;
       `,
-      options: [{ attributes: { when: 'never', allowMultiline: true } }],
+      options: [
+        {
+          attributes: { when: 'never', allowMultiline: true },
+        },
+      ],
     },
     {
       code: '<App {...bar/* comment 5 */} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App foo={bar} {...baz} />;',
     },
     {
       code: '<App foo={bar} {...baz} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App foo={ bar } { ...baz } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
     },
     {
       code: '<App foo={ bar } { ...baz } />;',
-      options: [{ attributes: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'always', allowMultiline: false },
+        },
+      ],
     },
     {
       code: '<App foo={{ bar:baz }} {...baz} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App foo={ {bar:baz} } { ...baz } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
     },
     {
       code: `
@@ -521,42 +787,81 @@ run<RuleOptions, MessageIds>({
         ...bar
         } />;
       `,
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
     },
     {
       code: '<App foo={bar/* comment 6 */} {...baz/* comment 7 */} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App foo={3} bar={ {a: 2} } />',
-      options: [{ attributes: { when: 'never', spacing: { objectLiterals: 'always' } } }],
+      options: [
+        {
+          attributes: {
+            when: 'never',
+            spacing: { objectLiterals: 'always' },
+          },
+        },
+      ],
     },
     {
       code: '<App>{bar/* comment 8 */}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App>{bar} {baz}</App>;',
     },
     {
       code: '<App>{bar} {baz}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App>{ bar } { baz }</App>;',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
     },
     {
       code: '<App>{ bar } { baz }</App>;',
-      options: [{ children: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'always', allowMultiline: false },
+        },
+      ],
     },
     {
       code: '<App>{{ bar:baz }} {baz}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App>{ {bar:baz} } { baz }</App>;',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
     },
     {
       code: `
@@ -566,19 +871,38 @@ run<RuleOptions, MessageIds>({
         bar
         }</App>;
       `,
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
     },
     {
       code: '<App>{bar/* comment 9 */} {baz/* comment 10 */}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
     },
     {
       code: '<App>{3} { {a: 2} }</App>',
-      options: [{ children: { when: 'never', spacing: { objectLiterals: 'always' } } }],
+      options: [
+        {
+          children: {
+            when: 'never',
+            spacing: { objectLiterals: 'always' },
+          },
+        },
+      ],
     },
     {
       code: '<App foo={ bar }>{bar}</App>',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
     },
     {
       code: `
@@ -589,7 +913,10 @@ run<RuleOptions, MessageIds>({
       options: [
         {
           when: 'never',
-          attributes: { when: 'always', spacing: { objectLiterals: 'never' } },
+          attributes: {
+            when: 'always',
+            spacing: { objectLiterals: 'never' },
+          },
           children: true,
         },
       ],
@@ -618,7 +945,10 @@ run<RuleOptions, MessageIds>({
       options: [
         {
           spacing: { objectLiterals: 'always' },
-          attributes: { when: 'never', spacing: { objectLiterals: 'always' } },
+          attributes: {
+            when: 'never',
+            spacing: { objectLiterals: 'always' },
+          },
           children: { when: 'never' },
         },
       ],
@@ -633,7 +963,12 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         } />;
       `,
-      options: ['never', { spacing: { objectLiterals: 'never' } }],
+      options: [
+        'never',
+        {
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
     },
     {
       code: '<App foo={ bar } />;',
@@ -641,7 +976,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<App foo={ bar } />;',
-      options: ['always', { allowMultiline: false }],
+      options: [
+        'always',
+        { allowMultiline: false },
+      ],
     },
     {
       code: '<App foo={{ bar:baz }} />;',
@@ -695,7 +1033,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<App foo={ bar } />;',
-      options: ['always', { spacing: {} }],
+      options: [
+        'always',
+        { spacing: {} },
+      ],
     },
     {
       code: `
@@ -703,11 +1044,19 @@ run<RuleOptions, MessageIds>({
         bar
         } />;
       `,
-      options: ['always', { spacing: {} }],
+      options: [
+        'always',
+        { spacing: {} },
+      ],
     },
     {
       code: '<App foo={{ bar: true, baz: true }} />;',
-      options: ['always', { spacing: { objectLiterals: 'never' } }],
+      options: [
+        'always',
+        {
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
     },
     {
       code: `
@@ -715,7 +1064,10 @@ run<RuleOptions, MessageIds>({
         bar
         } />;
       `,
-      options: ['always', { allowMultiline: true }],
+      options: [
+        'always',
+        { allowMultiline: true },
+      ],
     },
     {
       code: `
@@ -723,7 +1075,12 @@ run<RuleOptions, MessageIds>({
         { bar: true, baz: true }
         } />;
       `,
-      options: ['always', { spacing: { objectLiterals: 'never' } }],
+      options: [
+        'always',
+        {
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
     },
     {
       code: '<App {...bar} />;',
@@ -735,7 +1092,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<App { ...bar } />;',
-      options: ['always', { allowMultiline: false }],
+      options: [
+        'always',
+        { allowMultiline: false },
+      ],
     },
     {
       code: `
@@ -767,7 +1127,10 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<App foo={ bar } { ...baz } />;',
-      options: ['always', { allowMultiline: false }],
+      options: [
+        'always',
+        { allowMultiline: false },
+      ],
     },
     {
       code: '<App foo={{ bar:baz }} {...baz} />;',
@@ -793,7 +1156,12 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '<App foo={3} bar={ {a: 2} } />',
-      options: ['never', { spacing: { objectLiterals: 'always' } }],
+      options: [
+        'never',
+        {
+          spacing: { objectLiterals: 'always' },
+        },
+      ],
     },
     {
       code: '<App foo={ bar }>{bar}</App>',
@@ -805,7 +1173,11 @@ run<RuleOptions, MessageIds>({
         text
         \`}</App>
       `,
-      options: [{ children: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'never', allowMultiline: false },
+        },
+      ],
     },
     {
       code: '<>{bar} {baz}</>;',
@@ -876,7 +1248,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar } />;',
       output: '<App foo={bar} />;',
-      options: [{ attributes: true }],
+      options: [
+        { attributes: true },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -891,7 +1265,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ { bar: true, baz: true } } />;',
       output: '<App foo={{ bar: true, baz: true }} />;',
-      options: [{ attributes: true }],
+      options: [
+        { attributes: true },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -906,7 +1282,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ bar }</App>;',
       output: '<App>{bar}</App>;',
-      options: [{ children: true }],
+      options: [
+        { children: true },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -922,7 +1300,9 @@ run<RuleOptions, MessageIds>({
       code: '<>{ bar }</>;',
       output: '<>{bar}</>;',
       features: ['fragment'],
-      options: [{ children: true }],
+      options: [
+        { children: true },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -937,7 +1317,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ { bar: true, baz: true } }</App>;',
       output: '<App>{{ bar: true, baz: true }}</App>;',
-      options: [{ children: true }],
+      options: [
+        { children: true },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -952,7 +1334,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar } />;',
       output: '<App foo={bar} />;',
-      options: [{ when: 'never' }],
+      options: [
+        { when: 'never' },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -973,7 +1357,9 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={bar} />;
       `,
-      options: [{ when: 'never', allowMultiline: false }],
+      options: [
+        { when: 'never', allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -988,7 +1374,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ { bar: true, baz: true } } />;',
       output: '<App foo={{ bar: true, baz: true }} />;',
-      options: [{ when: 'never', spacing: { objectLiterals: 'never' } }],
+      options: [
+        {
+          when: 'never',
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1009,7 +1400,13 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={{ bar: true, baz: true }} />;
       `,
-      options: [{ when: 'never', allowMultiline: false, spacing: { objectLiterals: 'never' } }],
+      options: [
+        {
+          when: 'never',
+          allowMultiline: false,
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1024,7 +1421,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={{ bar: true, baz: true }} />;',
       output: '<App foo={ { bar: true, baz: true } } />;',
-      options: [{ when: 'never', spacing: { objectLiterals: 'always' } }],
+      options: [
+        {
+          when: 'never',
+          spacing: { objectLiterals: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1045,7 +1447,13 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={ { bar: true, baz: true } } />;
       `,
-      options: [{ when: 'never', allowMultiline: false, spacing: { objectLiterals: 'always' } }],
+      options: [
+        {
+          when: 'never',
+          allowMultiline: false,
+          spacing: { objectLiterals: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1060,7 +1468,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar} />;',
       output: '<App foo={ bar } />;',
-      options: [{ when: 'always' }],
+      options: [
+        { when: 'always' },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1081,7 +1491,9 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={ bar } />;
       `,
-      options: [{ when: 'always', allowMultiline: false }],
+      options: [
+        { when: 'always', allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1096,7 +1508,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ { bar: true, baz: true } } />;',
       output: '<App foo={{ bar: true, baz: true }} />;',
-      options: [{ when: 'always', spacing: { objectLiterals: 'never' } }],
+      options: [
+        {
+          when: 'always',
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1117,7 +1534,13 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={{ bar: true, baz: true }} />;
       `,
-      options: [{ when: 'always', allowMultiline: false, spacing: { objectLiterals: 'never' } }],
+      options: [
+        {
+          when: 'always',
+          allowMultiline: false,
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1132,7 +1555,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={{ bar: true, baz: true }} />;',
       output: '<App foo={ { bar: true, baz: true } } />;',
-      options: [{ when: 'always', spacing: { objectLiterals: 'always' } }],
+      options: [
+        {
+          when: 'always',
+          spacing: { objectLiterals: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1153,7 +1581,13 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={ { bar: true, baz: true } } />;
       `,
-      options: [{ when: 'always', allowMultiline: false, spacing: { objectLiterals: 'always' } }],
+      options: [
+        {
+          when: 'always',
+          allowMultiline: false,
+          spacing: { objectLiterals: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1168,7 +1602,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar } />;',
       output: '<App foo={bar} />;',
-      options: [{ attributes: true, when: 'never' }],
+      options: [
+        { attributes: true, when: 'never' },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1189,7 +1625,9 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={bar} />;
       `,
-      options: [{ attributes: true, when: 'never', allowMultiline: false }],
+      options: [
+        { attributes: true, when: 'never', allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1204,7 +1642,13 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ { bar: true, baz: true } } />;',
       output: '<App foo={{ bar: true, baz: true }} />;',
-      options: [{ attributes: true, when: 'never', spacing: { objectLiterals: 'never' } }],
+      options: [
+        {
+          attributes: true,
+          when: 'never',
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1219,7 +1663,13 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={{ bar: true, baz: true }} />;',
       output: '<App foo={ { bar: true, baz: true } } />;',
-      options: [{ attributes: true, when: 'never', spacing: { objectLiterals: 'always' } }],
+      options: [
+        {
+          attributes: true,
+          when: 'never',
+          spacing: { objectLiterals: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1234,7 +1684,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar} />;',
       output: '<App foo={ bar } />;',
-      options: [{ attributes: true, when: 'always' }],
+      options: [
+        { attributes: true, when: 'always' },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1255,7 +1707,9 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={ bar } />;
       `,
-      options: [{ attributes: true, when: 'always', allowMultiline: false }],
+      options: [
+        { attributes: true, when: 'always', allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1270,7 +1724,13 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ { bar: true, baz: true } } />;',
       output: '<App foo={{ bar: true, baz: true }} />;',
-      options: [{ attributes: true, when: 'always', spacing: { objectLiterals: 'never' } }],
+      options: [
+        {
+          attributes: true,
+          when: 'always',
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1285,7 +1745,13 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={{ bar: true, baz: true }} />;',
       output: '<App foo={ { bar: true, baz: true } } />;',
-      options: [{ attributes: true, when: 'always', spacing: { objectLiterals: 'always' } }],
+      options: [
+        {
+          attributes: true,
+          when: 'always',
+          spacing: { objectLiterals: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1300,7 +1766,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar } />;',
       output: '<App foo={bar} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1315,7 +1785,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar } />;',
       output: '<App foo={bar} />;',
-      options: [{ attributes: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'never', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1330,7 +1804,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar} />;',
       output: '<App foo={ bar } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1345,7 +1823,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar} />;',
       output: '<App foo={ bar } />;',
-      options: [{ attributes: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'always', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1360,7 +1842,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar} />;',
       output: '<App foo={ bar } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededBefore',
@@ -1371,7 +1857,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar } />;',
       output: '<App foo={ bar } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1382,7 +1872,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar} />;',
       output: '<App foo={bar} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1393,7 +1887,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar } />;',
       output: '<App foo={bar} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceBefore',
@@ -1410,7 +1908,11 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={bar} />;
       `,
-      options: [{ attributes: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'never', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1431,7 +1933,11 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={ bar } />;
       `,
-      options: [{ attributes: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'always', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1446,7 +1952,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar} />;',
       output: '<App foo={ bar } />;',
-      options: [{ attributes: { when: 'always', spacing: {} } }],
+      options: [
+        {
+          attributes: { when: 'always', spacing: {} },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1461,7 +1971,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar} />;',
       output: '<App foo={ bar } />;',
-      options: [{ attributes: { when: 'always', spacing: {} } }],
+      options: [
+        {
+          attributes: { when: 'always', spacing: {} },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededBefore',
@@ -1472,7 +1986,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar } />;',
       output: '<App foo={ bar } />;',
-      options: [{ attributes: { when: 'always', spacing: {} } }],
+      options: [
+        {
+          attributes: { when: 'always', spacing: {} },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1483,7 +2001,14 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ {bar: true, baz: true} } />;',
       output: '<App foo={{bar: true, baz: true}} />;',
-      options: [{ attributes: { when: 'always', spacing: { objectLiterals: 'never' } } }],
+      options: [
+        {
+          attributes: {
+            when: 'always',
+            spacing: { objectLiterals: 'never' },
+          },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1498,7 +2023,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ bar }</App>;',
       output: '<App>{bar}</App>;',
-      options: [{ children: true, when: 'never' }],
+      options: [
+        { children: true, when: 'never' },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1519,7 +2046,9 @@ run<RuleOptions, MessageIds>({
       output: `
         <App>{bar}</App>;
       `,
-      options: [{ children: true, when: 'never', allowMultiline: false }],
+      options: [
+        { children: true, when: 'never', allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1534,7 +2063,13 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ { bar: true, baz: true } }</App>;',
       output: '<App>{{ bar: true, baz: true }}</App>;',
-      options: [{ children: true, when: 'never', spacing: { objectLiterals: 'never' } }],
+      options: [
+        {
+          children: true,
+          when: 'never',
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1549,7 +2084,13 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{{ bar: true, baz: true }}</App>;',
       output: '<App>{ { bar: true, baz: true } }</App>;',
-      options: [{ children: true, when: 'never', spacing: { objectLiterals: 'always' } }],
+      options: [
+        {
+          children: true,
+          when: 'never',
+          spacing: { objectLiterals: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1564,7 +2105,9 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{bar}</App>;',
       output: '<App>{ bar }</App>;',
-      options: [{ children: true, when: 'always' }],
+      options: [
+        { children: true, when: 'always' },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1585,7 +2128,9 @@ run<RuleOptions, MessageIds>({
       output: `
         <App>{ bar }</App>;
       `,
-      options: [{ children: true, when: 'always', allowMultiline: false }],
+      options: [
+        { children: true, when: 'always', allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1600,7 +2145,13 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ { bar: true, baz: true } }</App>;',
       output: '<App>{{ bar: true, baz: true }}</App>;',
-      options: [{ children: true, when: 'always', spacing: { objectLiterals: 'never' } }],
+      options: [
+        {
+          children: true,
+          when: 'always',
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1615,7 +2166,13 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{{ bar: true, baz: true }}</App>;',
       output: '<App>{ { bar: true, baz: true } }</App>;',
-      options: [{ children: true, when: 'always', spacing: { objectLiterals: 'always' } }],
+      options: [
+        {
+          children: true,
+          when: 'always',
+          spacing: { objectLiterals: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1630,7 +2187,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ bar }</App>;',
       output: '<App>{bar}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1645,7 +2206,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ bar }</App>;',
       output: '<App>{bar}</App>;',
-      options: [{ children: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'never', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1660,7 +2225,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{bar}</App>;',
       output: '<App>{ bar }</App>;',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1675,7 +2244,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{bar}</App>;',
       output: '<App>{ bar }</App>;',
-      options: [{ children: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'always', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1690,7 +2263,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ bar}</App>;',
       output: '<App>{ bar }</App>;',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededBefore',
@@ -1701,7 +2278,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{bar }</App>;',
       output: '<App>{ bar }</App>;',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1712,7 +2293,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ bar}</App>;',
       output: '<App>{bar}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1723,7 +2308,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{bar }</App>;',
       output: '<App>{bar}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceBefore',
@@ -1740,7 +2329,11 @@ run<RuleOptions, MessageIds>({
       output: `
         <App>{bar}</App>;
       `,
-      options: [{ children: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'never', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1761,7 +2354,11 @@ run<RuleOptions, MessageIds>({
       output: `
         <App>{ bar }</App>;
       `,
-      options: [{ children: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'always', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1776,7 +2373,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{bar}</App>;',
       output: '<App>{ bar }</App>;',
-      options: [{ children: { when: 'always', spacing: {} } }],
+      options: [
+        {
+          children: { when: 'always', spacing: {} },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1791,7 +2392,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ bar}</App>;',
       output: '<App>{ bar }</App>;',
-      options: [{ children: { when: 'always', spacing: {} } }],
+      options: [
+        {
+          children: { when: 'always', spacing: {} },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededBefore',
@@ -1802,7 +2407,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{bar }</App>;',
       output: '<App>{ bar }</App>;',
-      options: [{ children: { when: 'always', spacing: {} } }],
+      options: [
+        {
+          children: { when: 'always', spacing: {} },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1813,7 +2422,14 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ {bar: true, baz: true} }</App>;',
       output: '<App>{{bar: true, baz: true}}</App>;',
-      options: [{ children: { when: 'always', spacing: { objectLiterals: 'never' } } }],
+      options: [
+        {
+          children: {
+            when: 'always',
+            spacing: { objectLiterals: 'never' },
+          },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1828,7 +2444,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App { ...bar } />;',
       output: '<App {...bar} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1843,7 +2463,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App { ...bar } />;',
       output: '<App {...bar} />;',
-      options: [{ attributes: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'never', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1858,7 +2482,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App {...bar} />;',
       output: '<App { ...bar } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1873,7 +2501,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App {...bar} />;',
       output: '<App { ...bar } />;',
-      options: [{ attributes: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'always', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1888,7 +2520,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App { ...bar} />;',
       output: '<App { ...bar } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededBefore',
@@ -1899,7 +2535,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App {...bar } />;',
       output: '<App { ...bar } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -1910,7 +2550,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App { ...bar} />;',
       output: '<App {...bar} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1921,7 +2565,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App {...bar } />;',
       output: '<App {...bar} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceBefore',
@@ -1938,7 +2586,11 @@ run<RuleOptions, MessageIds>({
       output: `
         <App {...bar} />;
       `,
-      options: [{ attributes: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'never', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1959,7 +2611,11 @@ run<RuleOptions, MessageIds>({
       output: `
         <App { ...bar } />;
       `,
-      options: [{ attributes: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'always', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -1974,7 +2630,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar } { ...baz } />;',
       output: '<App foo={bar} {...baz} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -1997,7 +2657,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar } { ...baz } />;',
       output: '<App foo={bar} {...baz} />;',
-      options: [{ attributes: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'never', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -2020,7 +2684,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar} {...baz} />;',
       output: '<App foo={ bar } { ...baz } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2043,7 +2711,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar} {...baz} />;',
       output: '<App foo={ bar } { ...baz } />;',
-      options: [{ attributes: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'always', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2066,7 +2738,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar} { ...baz} />;',
       output: '<App foo={ bar } { ...baz } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededBefore',
@@ -2081,7 +2757,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar } {...baz } />;',
       output: '<App foo={ bar } { ...baz } />;',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2096,7 +2776,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar} { ...baz} />;',
       output: '<App foo={bar} {...baz} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -2111,7 +2795,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar } {...baz } />;',
       output: '<App foo={bar} {...baz} />;',
-      options: [{ attributes: { when: 'never' } }],
+      options: [
+        {
+          attributes: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceBefore',
@@ -2134,7 +2822,11 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={bar} {...baz} />;
       `,
-      options: [{ attributes: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'never', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -2165,7 +2857,11 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={ bar } { ...baz } />;
       `,
-      options: [{ attributes: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          attributes: { when: 'always', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -2188,7 +2884,14 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ 3 } bar={{a: 2}} />',
       output: '<App foo={3} bar={ {a: 2} } />',
-      options: [{ attributes: { when: 'never', spacing: { objectLiterals: 'always' } } }],
+      options: [
+        {
+          attributes: {
+            when: 'never',
+            spacing: { objectLiterals: 'always' },
+          },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -2225,7 +2928,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={foo /* comment 17 */} />',
       output: '<App foo={ foo /* comment 17 */ } />',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2254,7 +2961,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={/* comment 19 */ foo} />',
       output: '<App foo={ /* comment 19 */ foo } />',
-      options: [{ attributes: { when: 'always' } }],
+      options: [
+        {
+          attributes: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2269,7 +2980,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ bar } { baz }</App>;',
       output: '<App>{bar} {baz}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -2292,7 +3007,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ bar } { baz }</App>;',
       output: '<App>{bar} {baz}</App>;',
-      options: [{ children: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'never', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -2315,7 +3034,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{bar} {baz}</App>;',
       output: '<App>{ bar } { baz }</App>;',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2338,7 +3061,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{bar} {baz}</App>;',
       output: '<App>{ bar } { baz }</App>;',
-      options: [{ children: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'always', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2361,7 +3088,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ bar} { baz}</App>;',
       output: '<App>{ bar } { baz }</App>;',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededBefore',
@@ -2376,7 +3107,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{bar } {baz }</App>;',
       output: '<App>{ bar } { baz }</App>;',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2391,7 +3126,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ bar} { baz}</App>;',
       output: '<App>{bar} {baz}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -2406,7 +3145,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{bar } {baz }</App>;',
       output: '<App>{bar} {baz}</App>;',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceBefore',
@@ -2429,7 +3172,11 @@ run<RuleOptions, MessageIds>({
       output: `
         <App>{bar} {baz}</App>;
       `,
-      options: [{ children: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'never', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -2460,7 +3207,11 @@ run<RuleOptions, MessageIds>({
       output: `
         <App>{ bar } { baz }</App>;
       `,
-      options: [{ children: { when: 'always', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'always', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -2483,7 +3234,14 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ 3 } bar={{a: 2}}</App>',
       output: '<App>{3} bar={ {a: 2} }</App>',
-      options: [{ children: { when: 'never', spacing: { objectLiterals: 'always' } } }],
+      options: [
+        {
+          children: {
+            when: 'never',
+            spacing: { objectLiterals: 'always' },
+          },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -2506,7 +3264,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{foo /* comment 20 */}</App>',
       output: '<App>{ foo /* comment 20 */ }</App>',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2521,7 +3283,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{/* comment 21 */ foo}</App>',
       output: '<App>{ /* comment 21 */ foo }</App>',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2551,7 +3317,10 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar } />;',
       output: '<App foo={bar} />;',
-      options: ['never', { allowMultiline: false }],
+      options: [
+        'never',
+        { allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -2572,7 +3341,13 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={{ bar: true, baz: true }} />;
       `,
-      options: ['never', { allowMultiline: false, spacing: { objectLiterals: 'never' } }],
+      options: [
+        'never',
+        {
+          allowMultiline: false,
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -2593,7 +3368,13 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={ { bar: true, baz: true } } />;
       `,
-      options: ['never', { allowMultiline: false, spacing: { objectLiterals: 'always' } }],
+      options: [
+        'never',
+        {
+          allowMultiline: false,
+          spacing: { objectLiterals: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -2614,7 +3395,13 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={{ bar: true, baz: true }} />;
       `,
-      options: ['always', { allowMultiline: false, spacing: { objectLiterals: 'never' } }],
+      options: [
+        'always',
+        {
+          allowMultiline: false,
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -2635,7 +3422,13 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={ { bar: true, baz: true } } />;
       `,
-      options: ['always', { allowMultiline: false, spacing: { objectLiterals: 'always' } }],
+      options: [
+        'always',
+        {
+          allowMultiline: false,
+          spacing: { objectLiterals: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -2665,7 +3458,10 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar} />;',
       output: '<App foo={ bar } />;',
-      options: ['always', { allowMultiline: false }],
+      options: [
+        'always',
+        { allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2730,7 +3526,10 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={bar} />;
       `,
-      options: ['never', { allowMultiline: false }],
+      options: [
+        'never',
+        { allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -2751,7 +3550,10 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={ bar } />;
       `,
-      options: ['always', { allowMultiline: false }],
+      options: [
+        'always',
+        { allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -2766,7 +3568,10 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar} />;',
       output: '<App foo={ bar } />;',
-      options: ['always', { spacing: {} }],
+      options: [
+        'always',
+        { spacing: {} },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2781,7 +3586,10 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar} />;',
       output: '<App foo={ bar } />;',
-      options: ['always', { spacing: {} }],
+      options: [
+        'always',
+        { spacing: {} },
+      ],
       errors: [
         {
           messageId: 'spaceNeededBefore',
@@ -2792,7 +3600,10 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar } />;',
       output: '<App foo={ bar } />;',
-      options: ['always', { spacing: {} }],
+      options: [
+        'always',
+        { spacing: {} },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2803,7 +3614,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ {bar: true, baz: true} } />;',
       output: '<App foo={{bar: true, baz: true}} />;',
-      options: ['always', { spacing: { objectLiterals: 'never' } }],
+      options: [
+        'always',
+        {
+          spacing: { objectLiterals: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -2833,7 +3649,10 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App { ...bar } />;',
       output: '<App {...bar} />;',
-      options: ['never', { allowMultiline: false }],
+      options: [
+        'never',
+        { allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -2863,7 +3682,10 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App {...bar} />;',
       output: '<App { ...bar } />;',
-      options: ['always', { allowMultiline: false }],
+      options: [
+        'always',
+        { allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -2928,7 +3750,10 @@ run<RuleOptions, MessageIds>({
       output: `
         <App {...bar} />;
       `,
-      options: ['never', { allowMultiline: false }],
+      options: [
+        'never',
+        { allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -2949,7 +3774,10 @@ run<RuleOptions, MessageIds>({
       output: `
         <App { ...bar } />;
       `,
-      options: ['always', { allowMultiline: false }],
+      options: [
+        'always',
+        { allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -2987,7 +3815,10 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ bar } { ...baz } />;',
       output: '<App foo={bar} {...baz} />;',
-      options: ['never', { allowMultiline: false }],
+      options: [
+        'never',
+        { allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -3033,7 +3864,10 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={bar} {...baz} />;',
       output: '<App foo={ bar } { ...baz } />;',
-      options: ['always', { allowMultiline: false }],
+      options: [
+        'always',
+        { allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -3124,7 +3958,10 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={bar} {...baz} />;
       `,
-      options: ['never', { allowMultiline: false }],
+      options: [
+        'never',
+        { allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -3155,7 +3992,10 @@ run<RuleOptions, MessageIds>({
       output: `
         <App foo={ bar } { ...baz } />;
       `,
-      options: ['always', { allowMultiline: false }],
+      options: [
+        'always',
+        { allowMultiline: false },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -3178,7 +4018,12 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App foo={ 3 } bar={{a: 2}} />',
       output: '<App foo={3} bar={ {a: 2} } />',
-      options: ['never', { spacing: { objectLiterals: 'always' } }],
+      options: [
+        'never',
+        {
+          spacing: { objectLiterals: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -3231,7 +4076,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{/*comment24*/ }</App>',
       output: '<App>{/*comment24*/}</App>',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceBefore',
@@ -3242,7 +4091,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{ /*comment25*/}</App>',
       output: '<App>{/*comment25*/}</App>',
-      options: [{ children: { when: 'never' } }],
+      options: [
+        {
+          children: { when: 'never' },
+        },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -3253,7 +4106,11 @@ run<RuleOptions, MessageIds>({
     {
       code: '<App>{/*comment26*/}</App>',
       output: '<App>{ /*comment26*/ }</App>',
-      options: [{ children: { when: 'always' } }],
+      options: [
+        {
+          children: { when: 'always' },
+        },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -3276,7 +4133,9 @@ run<RuleOptions, MessageIds>({
         {/* comment 27 */}
         </App>;
       `,
-      options: [{ when: 'never', children: true }],
+      options: [
+        { when: 'never', children: true },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -3299,7 +4158,9 @@ run<RuleOptions, MessageIds>({
         { /* comment 28 */ }
         </App>;
       `,
-      options: [{ when: 'always', children: true }],
+      options: [
+        { when: 'always', children: true },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -3323,7 +4184,11 @@ run<RuleOptions, MessageIds>({
         {/*comment29*/}
         </App>
       `,
-      options: [{ children: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'never', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineBefore',
@@ -3343,7 +4208,11 @@ run<RuleOptions, MessageIds>({
         {/*comment30*/}
         </App>
       `,
-      options: [{ children: { when: 'never', allowMultiline: false } }],
+      options: [
+        {
+          children: { when: 'never', allowMultiline: false },
+        },
+      ],
       errors: [
         {
           messageId: 'noNewlineAfter',
@@ -3366,7 +4235,9 @@ run<RuleOptions, MessageIds>({
         baz
         /* comment 32 */}</App>;
       `,
-      options: [{ when: 'never', children: true }],
+      options: [
+        { when: 'never', children: true },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',
@@ -3393,7 +4264,9 @@ run<RuleOptions, MessageIds>({
         baz
         /* comment 33 */ }</App>;
       `,
-      options: [{ when: 'always', children: true }],
+      options: [
+        { when: 'always', children: true },
+      ],
       errors: [
         {
           messageId: 'spaceNeededAfter',
@@ -3412,7 +4285,10 @@ run<RuleOptions, MessageIds>({
       output: `
         <div className={this.state.renderInfo ? "infoPanel col-xs-12" : "unToggled col-xs-12"} />
       `,
-      options: ['never', { allowMultiline: true }],
+      options: [
+        'never',
+        { allowMultiline: true },
+      ],
       errors: [
         {
           messageId: 'noSpaceAfter',

@@ -8,10 +8,10 @@ import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
 import rule from './yield-star-spacing'
 
-const missingBeforeError: TestCaseError<MessageIds> = { messageId: 'missingBefore', type: 'Punctuator' }
-const missingAfterError: TestCaseError<MessageIds> = { messageId: 'missingAfter', type: 'Punctuator' }
-const unexpectedBeforeError: TestCaseError<MessageIds> = { messageId: 'unexpectedBefore', type: 'Punctuator' }
-const unexpectedAfterError: TestCaseError<MessageIds> = { messageId: 'unexpectedAfter', type: 'Punctuator' }
+const missingBeforeError: TestCaseError<MessageIds> = { messageId: 'missingBefore' }
+const missingAfterError: TestCaseError<MessageIds> = { messageId: 'missingAfter' }
+const unexpectedBeforeError: TestCaseError<MessageIds> = { messageId: 'unexpectedBefore' }
+const unexpectedAfterError: TestCaseError<MessageIds> = { messageId: 'unexpectedAfter' }
 
 run<RuleOptions, MessageIds>({
   name: 'yield-star-spacing',
@@ -134,19 +134,27 @@ run<RuleOptions, MessageIds>({
     // object option
     {
       code: 'function *foo(){ yield* foo; }',
-      options: [{ before: false, after: true }],
+      options: [
+        { before: false, after: true },
+      ],
     },
     {
       code: 'function *foo(){ yield *foo; }',
-      options: [{ before: true, after: false }],
+      options: [
+        { before: true, after: false },
+      ],
     },
     {
       code: 'function *foo(){ yield * foo; }',
-      options: [{ before: true, after: true }],
+      options: [
+        { before: true, after: true },
+      ],
     },
     {
       code: 'function *foo(){ yield*foo; }',
-      options: [{ before: false, after: false }],
+      options: [
+        { before: false, after: false },
+      ],
     },
   ],
 
@@ -243,25 +251,33 @@ run<RuleOptions, MessageIds>({
     {
       code: 'function *foo(){ yield*foo; }',
       output: 'function *foo(){ yield* foo; }',
-      options: [{ before: false, after: true }],
+      options: [
+        { before: false, after: true },
+      ],
       errors: [missingAfterError],
     },
     {
       code: 'function *foo(){ yield * foo; }',
       output: 'function *foo(){ yield *foo; }',
-      options: [{ before: true, after: false }],
+      options: [
+        { before: true, after: false },
+      ],
       errors: [unexpectedAfterError],
     },
     {
       code: 'function *foo(){ yield*foo; }',
       output: 'function *foo(){ yield * foo; }',
-      options: [{ before: true, after: true }],
+      options: [
+        { before: true, after: true },
+      ],
       errors: [missingBeforeError, missingAfterError],
     },
     {
       code: 'function *foo(){ yield * foo; }',
       output: 'function *foo(){ yield*foo; }',
-      options: [{ before: false, after: false }],
+      options: [
+        { before: false, after: false },
+      ],
       errors: [unexpectedBeforeError, unexpectedAfterError],
     },
   ],

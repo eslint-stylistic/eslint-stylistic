@@ -3,16 +3,16 @@ import fs from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { pascalCase } from 'change-case'
-import fg from 'fast-glob'
 import { compile } from 'json-schema-to-typescript-lite'
 import { hash } from 'ohash'
-import { format } from 'prettier'
+import { format } from 'oxfmt'
+import { glob } from 'tinyglobby'
 import { GEN_HEADER } from './meta'
 
 const VERSION = 'v1'
 
 export async function generateDtsFromSchema() {
-  const dirs = await fg('packages/eslint-plugin/rules/*', {
+  const dirs = await glob('packages/eslint-plugin/rules/*', {
     onlyDirectories: true,
     absolute: true,
   })
@@ -74,12 +74,12 @@ async function getDts(ruleFile: string, name: string) {
     '',
   ]
 
-  const formatted = await format(lines.join('\n'), {
+  const formatted = await format('temp.ts', lines.join('\n'), {
     parser: 'typescript',
     printWidth: 60,
     singleQuote: true,
     semi: false,
   })
 
-  return formatted
+  return formatted.code
 }
