@@ -244,6 +244,24 @@ run<RuleOptions, MessageIds>({
     },
   ],
   invalid: [
+    // wrapping replaces the whitespace between the tokens, so no trailing spaces are left behind (#1355)
+    {
+      code: 'import {\n    alpha, beta, gamma,\n    type Foo\n} from \'pkg\'',
+      output: 'import {\n    alpha,\nbeta,\ngamma,\n    type Foo\n} from \'pkg\'',
+      errors: [
+        { messageId: 'shouldWrap', line: 2, column: 11 },
+        { messageId: 'shouldWrap', line: 2, column: 17 },
+      ],
+    },
+    // opening parens before a wrapped item are kept
+    {
+      code: 'someFunction(\na, (b))',
+      output: 'someFunction(\na,\n(b)\n)',
+      errors: [
+        { messageId: 'shouldWrap', line: 2, column: 3 },
+        { messageId: 'shouldWrap', line: 2, column: 7 },
+      ],
+    },
     {
       code: 'const foo = { kind: \'Foo\', bar: [{ a: 1 }] }',
       output: 'const foo = {kind: \'Foo\', bar: [{a: 1}]}',
@@ -460,8 +478,8 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         const a = {
-        foo: "bar", 
-        bar: 2 
+        foo: "bar",
+        bar: 2
         }
       `,
       errors: [
@@ -490,8 +508,8 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         const a = [
-        1, 
-        2, 
+        1,
+        2,
         3
         ]
       `,
@@ -522,8 +540,8 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         import {
-        foo, 
-        bar 
+        foo,
+        bar
         } from "foo"
       `,
       errors: [
@@ -550,7 +568,7 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         log(
-        a, 
+        a,
         b
         )
       `,
@@ -576,7 +594,7 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         function foo(
-        a, 
+        a,
         b
         ) {}
       `,
@@ -592,7 +610,7 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         const foo = (
-        a, 
+        a,
         b
         ) => {}
       `,
@@ -609,7 +627,7 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         const foo = (
-        a, 
+        a,
         b
         ): {
         a:b
@@ -628,7 +646,7 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         const foo = (
-        a, 
+        a,
         b
         ): {a:b} => {}
       `,
@@ -845,7 +863,7 @@ run<RuleOptions, MessageIds>({
         X,
         Y
         >(
-        1, 
+        1,
         2
         )
       `,
@@ -1016,10 +1034,10 @@ run<RuleOptions, MessageIds>({
       output: $`
         interface Foo {
           bar: (
-            foo: string, 
+            foo: string,
         bar: {
-              bar: string, 
-        baz: string 
+              bar: string,
+        baz: string
         }
         ) => void
         }
@@ -1147,12 +1165,12 @@ run<RuleOptions, MessageIds>({
       `,
       output: $`
         const foo = [
-        1, 
+        1,
         2
         ];
-        const bar = { 
-        a: 1, 
-        b: 2 
+        const bar = {
+        a: 1,
+        b: 2
         };
       `,
       options: [{ singleLine: { maxItems: 1 } }],
