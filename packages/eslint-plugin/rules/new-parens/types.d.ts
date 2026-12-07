@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: dEaj2u84WS84sVjxCNK3dc-5HwjPCcpg34jm8RxoFgI */
+/* @checksum: cewy90l4sV-TIoaJbrMlRMDuqqm5FEZj5Z_pkWwofJI */
 
 export type NewParensSchema0 = 'always' | 'never'
 

@@ -89,45 +89,85 @@ run<RuleOptions, MessageIds>({
     // anonymous classes
     {
       code: 'var a = new class extends Base {}();',
-      options: ['always', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
     },
     {
       code: 'var a = new class extends Base {}();',
-      options: ['never', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
     },
     {
       code: 'var a = new class extends Base {}();',
     },
     {
       code: 'var a = new class {}();',
-      options: ['always', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
     },
     {
       code: 'var a = new class {}();',
-      options: ['never', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
     },
     {
       code: 'var a = new class {}();',
     },
     {
       code: 'var a = new class Derived extends Base {}();',
-      options: ['always', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
     },
     {
       code: 'var a = new class Derived extends Base {}();',
-      options: ['never', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
     },
     {
       code: 'var a = new class Derived extends Base {}();',
     },
     {
       code: 'var a = new class Derived extends Base implements IFoo {}() as OtherType;',
-      options: ['always', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
       parser: tsParser,
     },
     {
       code: 'var a = new class Derived extends Base implements IFoo {}() as OtherType;',
-      options: ['never', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
       parser: tsParser,
     },
     {
@@ -136,11 +176,21 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var a = new class extends Base {};',
-      options: ['always', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
     },
     {
       code: 'var a = new class extends Base {};',
-      options: ['never', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
     },
     {
       code: 'var a = new class extends Base {};',
@@ -148,11 +198,21 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var a = new class {};',
-      options: ['always', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
     },
     {
       code: 'var a = new class {};',
-      options: ['never', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
     },
     {
       code: 'var a = new class {};',
@@ -160,11 +220,21 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var a = new class Derived extends Base {};',
-      options: ['always', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
     },
     {
       code: 'var a = new class Derived extends Base {};',
-      options: ['never', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
     },
     {
       code: 'var a = new class Derived extends Base {};',
@@ -172,12 +242,22 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'var a = new class Derived extends Base implements IFoo {} as OtherType;',
-      options: ['always', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
       parser: tsParser,
     },
     {
       code: 'var a = new class Derived extends Base implements IFoo {} as OtherType;',
-      options: ['never', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
       parser: tsParser,
     },
     {
@@ -318,13 +398,23 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a = new class extends Base {}();',
       output: 'var a = (new class extends Base {});',
-      options: ['always', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
       errors: [neverError],
     },
     {
       code: 'var a = new class extends Base {}();',
       output: 'var a = (new class extends Base {});',
-      options: ['never', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
       errors: [neverError],
     },
     {
@@ -336,13 +426,23 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a = new class {}();',
       output: 'var a = (new class {});',
-      options: ['always', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
       errors: [neverError],
     },
     {
       code: 'var a = new class {}();',
       output: 'var a = (new class {});',
-      options: ['never', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
       errors: [neverError],
     },
     {
@@ -354,13 +454,23 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a = new class Derived extends Base {}();',
       output: 'var a = (new class Derived extends Base {});',
-      options: ['always', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
       errors: [neverError],
     },
     {
       code: 'var a = new class Derived extends Base {}();',
       output: 'var a = (new class Derived extends Base {});',
-      options: ['never', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
       errors: [neverError],
     },
     {
@@ -372,14 +482,24 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a = new class Derived extends Base implements IFoo {}() as OtherType;',
       output: 'var a = (new class Derived extends Base implements IFoo {}) as OtherType;',
-      options: ['always', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
       parser: tsParser,
       errors: [neverError],
     },
     {
       code: 'var a = new class Derived extends Base implements IFoo {}() as OtherType;',
       output: 'var a = (new class Derived extends Base implements IFoo {}) as OtherType;',
-      options: ['never', { overrides: { anonymousClasses: 'never' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'never' },
+        },
+      ],
       parser: tsParser,
       errors: [neverError],
     },
@@ -393,13 +513,23 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a = new class extends Base {};',
       output: 'var a = new class extends Base {}();',
-      options: ['always', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
       errors: [error],
     },
     {
       code: 'var a = new class extends Base {};',
       output: 'var a = new class extends Base {}();',
-      options: ['never', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
       errors: [error],
     },
     {
@@ -410,13 +540,23 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a = new class {};',
       output: 'var a = new class {}();',
-      options: ['always', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
       errors: [error],
     },
     {
       code: 'var a = new class {};',
       output: 'var a = new class {}();',
-      options: ['never', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
       errors: [error],
     },
     {
@@ -427,13 +567,23 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a = new class Derived extends Base {};',
       output: 'var a = new class Derived extends Base {}();',
-      options: ['always', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
       errors: [error],
     },
     {
       code: 'var a = new class Derived extends Base {};',
       output: 'var a = new class Derived extends Base {}();',
-      options: ['never', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
       errors: [error],
     },
     {
@@ -444,14 +594,24 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var a = new class Derived extends Base implements IFoo {} as OtherType;',
       output: 'var a = new class Derived extends Base implements IFoo {}() as OtherType;',
-      options: ['always', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'always',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
       parser: tsParser,
       errors: [error],
     },
     {
       code: 'var a = new class Derived extends Base implements IFoo {} as OtherType;',
       output: 'var a = new class Derived extends Base implements IFoo {}() as OtherType;',
-      options: ['never', { overrides: { anonymousClasses: 'always' } }],
+      options: [
+        'never',
+        {
+          overrides: { anonymousClasses: 'always' },
+        },
+      ],
       parser: tsParser,
       errors: [error],
     },

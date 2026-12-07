@@ -47,7 +47,9 @@ export default createRule<RuleOptions, MessageIds>({
     const always = style !== 'never' // Default is always
     const anonymousClasses = extra?.overrides?.anonymousClasses
     const ignoreAnonClasses = anonymousClasses === 'ignore'
-    const alwaysIfAnon = anonymousClasses == null ? always : anonymousClasses !== 'never'
+    const alwaysIfAnon = anonymousClasses == null
+      ? always
+      : anonymousClasses !== 'never'
 
     const sourceCode = context.sourceCode
 
