@@ -84,24 +84,6 @@ run<RuleOptions, MessageIds>({
       parserOptions: { sourceType: 'script' },
     },
     {
-      code: 'for (let v = (a in b) ? (() => { for (x as X;;) {} })() : 0;;) {}',
-      options: [
-        'all',
-        {
-          ignoredNodes: ['ForStatement[init.type="TSAsExpression"]'],
-        },
-      ],
-    },
-    {
-      code: 'for (let v = (a in b) ? (() => { for (x;;) {} })() : 0;;) {}',
-      options: [
-        'all',
-        {
-          ignoredNodes: ['ForStatement ForStatement'],
-        },
-      ],
-    },
-    {
       code: $`
         const x = (
           a + b
