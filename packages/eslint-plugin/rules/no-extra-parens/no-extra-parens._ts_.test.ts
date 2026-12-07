@@ -60,6 +60,14 @@ run<RuleOptions, MessageIds>({
     'for ((a in b) as boolean;;) {}',
     'for ((a in b) satisfies boolean;;) {}',
     {
+      code: 'for ((let) as T;;) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: 'for ((let) satisfies T;;) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
       code: $`
         const x = (
           a + b

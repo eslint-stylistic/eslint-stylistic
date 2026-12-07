@@ -1129,11 +1129,9 @@ export default createRule<RuleOptions, MessageIds>({
 
             if (
               firstToken.value === 'let'
-              && isOpeningBracketToken(
-                sourceCode.getTokenAfter(firstToken, isNotClosingParenToken)!,
-              )
+              && ['[', 'as', 'satisfies'].includes(sourceCode.getTokenAfter(firstToken, isNotClosingParenToken)!.value)
             ) {
-              // ForStatement#init expression cannot start with `let[`.
+              // ForStatement#init expression cannot start with `let[`, `let as` or `let satisfies`.
               tokensToIgnore.add(firstToken)
             }
           }
