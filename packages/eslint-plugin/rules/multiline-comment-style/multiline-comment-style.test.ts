@@ -37,6 +37,20 @@ run<RuleOptions, MessageIds>({
             ] */
         `,
     `
+            /* oxlint-disable
+              no-console,
+              no-debugger
+            */
+        `,
+    {
+      code: $`
+        // why oxlint is disabled here
+        // oxlint-disable-next-line no-console
+        console.log(1);
+      `,
+      options: ['starred-block'],
+    },
+    `
             // this is a single-line comment
         `,
     `
@@ -185,6 +199,31 @@ run<RuleOptions, MessageIds>({
                    a comment */ foo;
             `,
       options: ['separate-lines'],
+    },
+    // a JSDoc comment only needs the `/**` opener, whatever the indentation of its other lines
+    {
+      code: '/**\n* @type {number}\n */\nconst a = 1',
+      options: ['separate-lines'],
+    },
+    {
+      code: '/**\n* @type {number}\n */\nconst a = 1',
+      options: ['bare-block'],
+    },
+    {
+      code: '/**\n@type {number}\n*/\nconst a = 1',
+      options: ['separate-lines'],
+    },
+    {
+      code: '/**\n@type {number}\n*/\nconst a = 1',
+      options: ['bare-block'],
+    },
+    {
+      code: '/**\n\t* @type {number}\n\t*/\nconst a = 1',
+      options: ['separate-lines'],
+    },
+    {
+      code: '/**\n\t* @type {number}\n\t*/\nconst a = 1',
+      options: ['bare-block'],
     },
     {
       code: `
@@ -482,6 +521,18 @@ run<RuleOptions, MessageIds>({
       `,
       options: ['starred-block'],
     },
+    {
+      code: $`
+        // keep this matrix laid out by hand
+        // oxfmt-ignore
+        const m = [
+          1,0,0,
+          0,1,0,
+          0,0,1,
+        ];
+      `,
+      options: ['starred-block'],
+    },
     ...[
       'v8 ignore next',
       'v8 ignore if -- @preserve',
@@ -598,7 +649,7 @@ run<RuleOptions, MessageIds>({
       output: `
                 /*
                  *  foo
-                 *${' '}
+                 *
                  *    baz
                  * qux
                  */
@@ -909,7 +960,7 @@ run<RuleOptions, MessageIds>({
             `,
       output: `
                 /* foo
-                ${' '.repeat(3)}
+
                    bar */
             `,
       options: ['bare-block'],
@@ -1217,12 +1268,12 @@ run<RuleOptions, MessageIds>({
                  */
             `,
       output: `
-                //${' '}
+                //
                 // {
                 //     "foo": 1,
                 //     "bar": 2
                 // }
-                //${' '}
+                //
             `,
       options: ['separate-lines'],
       errors: [
@@ -1241,7 +1292,7 @@ run<RuleOptions, MessageIds>({
                  */
             `,
       output: `
-                /*${' '}
+                /*
                    {
                        "foo": 1,
                        "bar": 2
@@ -1265,7 +1316,7 @@ run<RuleOptions, MessageIds>({
                  */
             `,
       output: `
-                /*${' '}
+                /*
                    {
                        "foo": 1,
                        "bar": 2
@@ -1367,12 +1418,12 @@ run<RuleOptions, MessageIds>({
                 */
             `,
       output: `
-                //${' '}
+                //
                 // {
                 //     "foo": 1,
                 //     "bar": 2
                 // }
-                //${' '}
+                //
             `,
       options: ['separate-lines'],
       errors: [
@@ -1390,7 +1441,7 @@ run<RuleOptions, MessageIds>({
                 // {
                 //     "foo": 1,
                 //     "bar": 2
-                // }${' '}
+                // }
             `,
       options: ['separate-lines'],
       errors: [
@@ -1407,7 +1458,7 @@ run<RuleOptions, MessageIds>({
             `,
       output: `
                 // foo
-                //${' '}
+                //
                 // bar
             `,
       options: ['separate-lines'],
@@ -1423,7 +1474,7 @@ run<RuleOptions, MessageIds>({
             `,
       output: `
                 // foo
-                //${' '}
+                //
                 // bar
             `,
       options: ['separate-lines'],
@@ -1439,7 +1490,7 @@ run<RuleOptions, MessageIds>({
             `,
       output: `
                 /* foo
-${'                   '}
+
                    bar */
             `,
       options: ['bare-block'],
@@ -1455,7 +1506,7 @@ ${'                   '}
             `,
       output: `
                 /* foo
-${'                   '}
+
                    bar */
             `,
       options: ['bare-block'],
@@ -1470,7 +1521,7 @@ ${'                   '}
       output: `
                 /*
                  * foo
-                 *${' '}
+                 *
                  * bar
                  */
             `,
@@ -1486,7 +1537,7 @@ ${'                   '}
       output: `
                 /*
                  * foo
-                 *${' '}
+                 *
                  * bar
                  */
             `,
@@ -1501,7 +1552,7 @@ ${'                   '}
             `,
       output: `
                 /* foo
-${'                   '}
+
                    bar */
             `,
       options: ['bare-block'],
@@ -1515,8 +1566,8 @@ ${'                   '}
             `,
       output: `
                 // foo
-                //${' '}
-                // bar${' '}
+                //
+                // bar
             `,
       options: ['separate-lines'],
       errors: [{ messageId: 'expectedLines', line: 2 }],
@@ -1529,8 +1580,8 @@ ${'                   '}
             `,
       output: `
                 // foo
-                //${' '}
-                // bar${' '}
+                //
+                // bar
             `,
       options: ['separate-lines'],
       errors: [{ messageId: 'expectedLines', line: 2 }],
@@ -1544,8 +1595,8 @@ ${'                   '}
       output: $`
         /*
          * foo
-         * 
-         * bar 
+         *
+         * bar
          */
       `,
       options: ['starred-block'],
@@ -1565,8 +1616,8 @@ ${'                   '}
       output: `
                 /*
                  * foo
-                 *${' '}
-                 * bar${' '}
+                 *
+                 * bar
                  */
             `,
       options: ['starred-block'],
@@ -1587,7 +1638,7 @@ ${'                   '}
         /*
          * foo
          *
-         * bar 
+         * bar
          */
       `,
       options: ['starred-block'],
@@ -1607,8 +1658,8 @@ ${'                   '}
       output: $`
         /*
          * foo
-         * 
-         * bar 
+         *
+         * bar
          */
       `,
       options: ['starred-block'],
@@ -1796,10 +1847,75 @@ ${'                   '}
       `,
       options: ['starred-block'],
       errors: [{ messageId: 'expectedBlock', line: 1 }, { messageId: 'expectedBlock', line: 4 }],
-    }, // Prefix lookalikes are ordinary prose and must still be converted.
+    },
+    // A blank line that holds only whitespace is emitted without padding in every target style.
+    {
+      code: `
+                // foo
+                //${' '.repeat(3)}
+                // bar
+            `,
+      output: `
+                /*
+                 * foo
+                 *
+                 * bar
+                 */
+            `,
+      options: ['starred-block'],
+      errors: [{ messageId: 'expectedBlock', line: 2 }],
+    },
+    {
+      code: `
+                // foo
+                //${' '.repeat(3)}
+                // bar
+            `,
+      output: `
+                /* foo
+
+                   bar */
+            `,
+      options: ['bare-block'],
+      errors: [{ messageId: 'expectedBlock', line: 2 }],
+    },
+    {
+      code: `
+                /*
+                 * foo
+                 *${' '.repeat(3)}
+                 * bar
+                 */
+            `,
+      output: `
+                // foo
+                //
+                // bar
+            `,
+      options: ['separate-lines'],
+      errors: [{ messageId: 'expectedLines', line: 2 }],
+    },
+    {
+      code: `
+                /*
+                 * foo
+                 *${' '.repeat(3)}
+                 * bar
+                 */
+            `,
+      output: `
+                /* foo
+
+                   bar */
+            `,
+      options: ['bare-block'],
+      errors: [{ messageId: 'expectedBareBlock', line: 2 }],
+    },
+    // Prefix lookalikes are ordinary prose and must still be converted.
     {
       code: $`
         // prettier-ignorement
+        // oxfmt-ignorement
         // v8 ignored next
         // node:coverage ignored next
         // webpackChunkNameExtra: "chunk"
@@ -1807,6 +1923,7 @@ ${'                   '}
       output: $`
         /*
          * prettier-ignorement
+         * oxfmt-ignorement
          * v8 ignored next
          * node:coverage ignored next
          * webpackChunkNameExtra: "chunk"
