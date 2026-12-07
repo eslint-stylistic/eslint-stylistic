@@ -1177,7 +1177,10 @@ run<RuleOptions, MessageIds>({
           <Foo />
         </App>
       `,
-      options: [4, { jsx: 2 }],
+      options: [
+        4,
+        { jsx: 2 },
+      ],
     },
     {
       code: `
@@ -1187,7 +1190,10 @@ run<RuleOptions, MessageIds>({
           </B>
         </A>
       `,
-      options: [4, { jsx: 2 }],
+      options: [
+        4,
+        { jsx: 2 },
+      ],
     },
     {
       code: `
@@ -1198,7 +1204,10 @@ run<RuleOptions, MessageIds>({
           <Foo />
         </App>
       `,
-      options: [4, { jsx: 2 }],
+      options: [
+        4,
+        { jsx: 2 },
+      ],
     },
     {
       code: `
@@ -1206,7 +1215,10 @@ run<RuleOptions, MessageIds>({
           <Foo />
         </>
       `,
-      options: [4, { jsx: 2 }],
+      options: [
+        4,
+        { jsx: 2 },
+      ],
     },
     {
       code: `
@@ -1214,7 +1226,10 @@ run<RuleOptions, MessageIds>({
           hello
         </App>
       `,
-      options: [4, { jsx: 2 }],
+      options: [
+        4,
+        { jsx: 2 },
+      ],
     },
     {
       code: `
@@ -1222,7 +1237,10 @@ run<RuleOptions, MessageIds>({
           {foo}
         </App>
       `,
-      options: [4, { jsx: 2 }],
+      options: [
+        4,
+        { jsx: 2 },
+      ],
     },
     {
       code: `
@@ -1230,7 +1248,10 @@ run<RuleOptions, MessageIds>({
           <Foo />
         </App>
       `,
-      options: [4, { jsx: 'half' }],
+      options: [
+        4,
+        { jsx: 'half' },
+      ],
     },
     {
       code: `
@@ -1238,7 +1259,10 @@ run<RuleOptions, MessageIds>({
             <Foo />
         </App>
       `,
-      options: [4, { jsx: 4 }],
+      options: [
+        4,
+        { jsx: 4 },
+      ],
     },
     {
       code: `
@@ -1250,7 +1274,10 @@ run<RuleOptions, MessageIds>({
             )
         }
       `,
-      options: [4, { jsx: 2 }],
+      options: [
+        4,
+        { jsx: 2 },
+      ],
     },
   ),
 
@@ -2274,7 +2301,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [2],
-      errors: [{ message: 'Expected indentation of 2 spaces but found 4.' }],
+      errors: [
+        { message: 'Expected indentation of 2 spaces but found 4.' },
+      ],
     },
     {
       code: `
@@ -2292,7 +2321,9 @@ run<RuleOptions, MessageIds>({
         }
       `,
       options: [2],
-      errors: [{ message: 'Expected indentation of 2 spaces but found 0.' }],
+      errors: [
+        { message: 'Expected indentation of 2 spaces but found 0.' },
+      ],
     },
     {
       code: `
@@ -2476,7 +2507,10 @@ run<RuleOptions, MessageIds>({
           <Foo />
         </App>
       `,
-      options: [4, { jsx: 2 }],
+      options: [
+        4,
+        { jsx: 2 },
+      ],
       errors: expectedErrors([
         [2, 2, 4],
       ]),

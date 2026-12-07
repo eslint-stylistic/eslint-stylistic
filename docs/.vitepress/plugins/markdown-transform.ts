@@ -65,7 +65,9 @@ export function MarkdownTransform(): Plugin {
       `.split('\n').map(l => l.trim()).join('\n')
 
       content = [
-        `# <samp>${rule.name}${sup ? ` <sup>${sup}</sup>` : ''}</samp>`,
+        `# <samp>${rule.name}${sup
+          ? ` <sup>${sup}</sup>`
+          : ''}</samp>`,
         experimental ? experimentalTip : '',
         content.trimStart().replace(/^# .*\n/, ''),
         extraLinks('Related Rules', data.related_rules),

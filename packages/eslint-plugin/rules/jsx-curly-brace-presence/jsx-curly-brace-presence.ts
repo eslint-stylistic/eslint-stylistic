@@ -37,7 +37,9 @@ export default createRule<RuleOptions, MessageIds>({
         ],
       },
     ],
-    defaultOptions: [{ props: 'never', children: 'never', propElementValues: 'ignore' }],
+    defaultOptions: [
+      { props: 'never', children: 'never', propElementValues: 'ignore' },
+    ],
     messages: {
       unnecessaryCurly: 'Curly braces are unnecessary here.',
       missingCurly: 'Need to wrap this literal in a JSX expression.',
@@ -106,7 +108,9 @@ export default createRule<RuleOptions, MessageIds>({
     function containsWhitespaceExpression(child: Tree.JSXExpressionContainer) {
       if (child.type === 'JSXExpressionContainer') {
         const value = (child.expression as Tree.StringLiteral).value
-        return value ? isWhiteSpaces(value) : false
+        return value
+          ? isWhiteSpaces(value)
+          : false
       }
       return false
     }
@@ -118,7 +122,9 @@ export default createRule<RuleOptions, MessageIds>({
     function wrapNonHTMLEntities(text: string) {
       const HTML_ENTITY = '<HTML_ENTITY>'
       const withCurlyBraces = text.split(HTML_ENTITY_REGEX()).map(word => (
-        word === '' ? '' : `{${JSON.stringify(word)}}`
+        word === ''
+          ? ''
+          : `{${JSON.stringify(word)}}`
       )).join(HTML_ENTITY)
 
       const htmlEntities = text.match(HTML_ENTITY_REGEX())!
@@ -177,7 +183,8 @@ export default createRule<RuleOptions, MessageIds>({
             }
             else {
               textToReplace = expression.type === 'TemplateLiteral'
-                ? expression.quasis[0].value.cooked! : expression.value
+                ? expression.quasis[0].value.cooked!
+                : expression.value
             }
           }
 

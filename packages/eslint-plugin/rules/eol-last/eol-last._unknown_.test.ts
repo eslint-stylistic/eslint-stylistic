@@ -29,7 +29,9 @@ run<RuleOptions, MessageIds>({
             },
             createSourceCode(file, ast): BinarySourceCode {
               const encoder = new TextEncoder()
-              const body = typeof file.body === 'string' ? encoder.encode(file.body) : file.body
+              const body = typeof file.body === 'string'
+                ? encoder.encode(file.body)
+                : file.body
               return {
                 ast,
                 body,

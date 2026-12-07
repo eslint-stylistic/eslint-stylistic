@@ -445,8 +445,12 @@ export default createRule<RuleOptions, MessageIds>({
       return {}
     }
 
-    const indentType: IndentContext['indentType'] = indentOption === 'tab' ? 'tab' : 'space'
-    const indentSize = indentOption === 'tab' ? 1 : indentOption!
+    const indentType: IndentContext['indentType'] = indentOption === 'tab'
+      ? 'tab'
+      : 'space'
+    const indentSize = indentOption === 'tab'
+      ? 1
+      : indentOption!
     const jsxOption = userOptions?.jsx
     const jsxIndentSize = jsxOption === 'half'
       ? Math.max(1, Math.round(indentSize / 2))
@@ -469,7 +473,9 @@ export default createRule<RuleOptions, MessageIds>({
 
     const sourceCode = context.sourceCode
     const tokenInfo = new TokenInfo(sourceCode)
-    const offsets = new OffsetStorage(tokenInfo, indentSize, indentType === 'space' ? ' ' : '\t', sourceCode.text.length)
+    const offsets = new OffsetStorage(tokenInfo, indentSize, indentType === 'space'
+      ? ' '
+      : '\t', sourceCode.text.length)
     const parameterParens = new WeakSet()
 
     const ctx: IndentContext = {
@@ -490,9 +496,15 @@ export default createRule<RuleOptions, MessageIds>({
      * @returns An error message for this line
      */
     function createErrorMessageData(expectedAmount: number, actualSpaces: number, actualTabs: number) {
-      const expectedStatement = `${expectedAmount} ${indentType}${expectedAmount === 1 ? '' : 's'}` // e.g. "2 tabs"
-      const foundSpacesWord = `space${actualSpaces === 1 ? '' : 's'}` // e.g. "space"
-      const foundTabsWord = `tab${actualTabs === 1 ? '' : 's'}` // e.g. "tabs"
+      const expectedStatement = `${expectedAmount} ${indentType}${expectedAmount === 1
+        ? ''
+        : 's'}` // e.g. "2 tabs"
+      const foundSpacesWord = `space${actualSpaces === 1
+        ? ''
+        : 's'}` // e.g. "space"
+      const foundTabsWord = `tab${actualTabs === 1
+        ? ''
+        : 's'}` // e.g. "tabs"
       let foundStatement
 
       if (actualSpaces > 0) {
@@ -500,10 +512,14 @@ export default createRule<RuleOptions, MessageIds>({
          * Abbreviate the message if the expected indentation is also spaces.
          * e.g. 'Expected 4 spaces but found 2' rather than 'Expected 4 spaces but found 2 spaces'
          */
-        foundStatement = indentType === 'space' ? actualSpaces : `${actualSpaces} ${foundSpacesWord}`
+        foundStatement = indentType === 'space'
+          ? actualSpaces
+          : `${actualSpaces} ${foundSpacesWord}`
       }
       else if (actualTabs > 0) {
-        foundStatement = indentType === 'tab' ? actualTabs : `${actualTabs} ${foundTabsWord}`
+        foundStatement = indentType === 'tab'
+          ? actualTabs
+          : `${actualTabs} ${foundTabsWord}`
       }
       else {
         foundStatement = '0'
@@ -553,7 +569,9 @@ export default createRule<RuleOptions, MessageIds>({
       'ObjectPattern': node => checkObjectLikeNode(ctx, node, node.properties),
 
       ArrowFunctionExpression(node) {
-        const maybeOpeningParen = sourceCode.getFirstToken(node, { skip: node.async ? 1 : 0 })!
+        const maybeOpeningParen = sourceCode.getFirstToken(node, {
+          skip: node.async ? 1 : 0,
+        })!
 
         if (isOpeningParenToken(maybeOpeningParen)) {
           const openingParen = maybeOpeningParen
@@ -890,7 +908,9 @@ export default createRule<RuleOptions, MessageIds>({
 
           const numSpaces = tokenBeforeText.slice(0, numIndentation).filter(char => char === ' ').length
           const numTabs = numIndentation - numSpaces
-          const indentOffset = numTabs + Math.ceil(numSpaces / (indentType === 'tab' ? options.tabLength : indentSize))
+          const indentOffset = numTabs + Math.ceil(numSpaces / (indentType === 'tab'
+            ? options.tabLength
+            : indentSize))
           const innerIndentation = endsOnSameLine
             ? indentOffset
             : indentOffset + 1
@@ -904,10 +924,14 @@ export default createRule<RuleOptions, MessageIds>({
         if (node.declarations.length === 0)
           return
 
-        const kind = node.kind === 'await using' ? 'using' : node.kind
+        const kind = node.kind === 'await using'
+          ? 'using'
+          : node.kind
         const variableIndent = options.VariableDeclarator[kind] ?? 1
         const alignFirstVariable = variableIndent === 'first'
-        let numericVariableIndent = typeof variableIndent === 'number' ? variableIndent : 1
+        let numericVariableIndent = typeof variableIndent === 'number'
+          ? variableIndent
+          : 1
 
         const firstToken = sourceCode.getFirstToken(node)!
         const lastToken = sourceCode.getLastToken(node)!
@@ -928,7 +952,9 @@ export default createRule<RuleOptions, MessageIds>({
             const firstTokenOfFirstTokenLine = tokenInfo.getFirstTokenOfLine(firstToken)!
             const firstVariableIndentWidth = tokenInfo.getTokenIndent(firstTokenOfFirstElement).length - tokenInfo.getTokenIndent(firstTokenOfFirstTokenLine).length
 
-            numericVariableIndent = indentSize === 0 ? 0 : firstVariableIndentWidth / indentSize
+            numericVariableIndent = indentSize === 0
+              ? 0
+              : firstVariableIndentWidth / indentSize
           }
 
           /**
@@ -1074,7 +1100,9 @@ export default createRule<RuleOptions, MessageIds>({
 
         const slashToken = sourceCode.getLastToken(node, token => token.value === '/')
         if (slashToken) {
-          const tokenToMatch = isTokenOnSameLine(slashToken, closingToken) ? slashToken : closingToken
+          const tokenToMatch = isTokenOnSameLine(slashToken, closingToken)
+            ? slashToken
+            : closingToken
 
           offsets.matchOffsetOf(firstToken, tokenToMatch)
         }
@@ -1338,7 +1366,9 @@ export default createRule<RuleOptions, MessageIds>({
 
           if (isCommentToken(firstTokenOfLine)) {
             const tokenBefore = precedingTokens.get(firstTokenOfLine)
-            const tokenAfter = tokenBefore ? sourceCode.getTokenAfter(tokenBefore) : sourceCode.ast.tokens[0]
+            const tokenAfter = tokenBefore
+              ? sourceCode.getTokenAfter(tokenBefore)
+              : sourceCode.ast.tokens[0]
             const mayAlignWithBefore = tokenBefore && !hasBlankLinesBetween(tokenInfo, tokenBefore, firstTokenOfLine)
             const mayAlignWithAfter = tokenAfter && !hasBlankLinesBetween(tokenInfo, firstTokenOfLine, tokenAfter)
 

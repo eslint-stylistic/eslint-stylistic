@@ -61,7 +61,9 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{ max: 1 }],
+    defaultOptions: [
+      { max: 1 },
+    ],
     messages: {
       exceed: 'This line has {{numberOfStatementsOnThisLine}} {{statements}}. Maximum allowed is {{maxStatementsPerLine}}.',
     },
@@ -101,7 +103,9 @@ export default createRule<RuleOptions, MessageIds>({
           data: {
             numberOfStatementsOnThisLine,
             maxStatementsPerLine,
-            statements: numberOfStatementsOnThisLine === 1 ? 'statement' : 'statements',
+            statements: numberOfStatementsOnThisLine === 1
+              ? 'statement'
+              : 'statements',
           },
           fix: canFix
             ? (fixer) => {

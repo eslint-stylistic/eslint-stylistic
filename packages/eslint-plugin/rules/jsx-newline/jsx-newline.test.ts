@@ -58,7 +58,9 @@ run<RuleOptions, MessageIds>({
           )}
         </div>
       `,
-      options: [{ prevent: true }],
+      options: [
+        { prevent: true },
+      ],
     },
     {
       code: `
@@ -79,7 +81,9 @@ run<RuleOptions, MessageIds>({
           <span>Should be in new line</span>
         </>
       `,
-      options: [{ prevent: true }],
+      options: [
+        { prevent: true },
+      ],
       features: ['fragment'],
     },
     {
@@ -143,7 +147,9 @@ run<RuleOptions, MessageIds>({
         </>
       `,
       features: ['fragment'],
-      options: [{ prevent: true, allowMultilines: true }],
+      options: [
+        { prevent: true, allowMultilines: true },
+      ],
     },
     {
       code: `
@@ -161,7 +167,9 @@ run<RuleOptions, MessageIds>({
           </Button>
         </div>
       `,
-      options: [{ prevent: true, allowMultilines: true }],
+      options: [
+        { prevent: true, allowMultilines: true },
+      ],
     },
     {
       code: `
@@ -186,7 +194,9 @@ run<RuleOptions, MessageIds>({
 
         </div>
       `,
-      options: [{ prevent: true, allowMultilines: true }],
+      options: [
+        { prevent: true, allowMultilines: true },
+      ],
     },
   ),
   invalid: invalids<RuleOptions, MessageIds>(
@@ -204,9 +214,11 @@ run<RuleOptions, MessageIds>({
           <List />
         </div>
       `,
-      errors: [{
-        messageId: 'require',
-      }],
+      errors: [
+        {
+          messageId: 'require',
+        },
+      ],
     },
     {
       code: `
@@ -222,7 +234,9 @@ run<RuleOptions, MessageIds>({
           {showSomething === true && <Something />}
         </div>
       `,
-      errors: [{ messageId: 'require' }],
+      errors: [
+        { messageId: 'require' },
+      ],
     },
     {
       code: `
@@ -238,7 +252,9 @@ run<RuleOptions, MessageIds>({
           <Button>{data.label}</Button>
         </div>
       `,
-      errors: [{ messageId: 'require' }],
+      errors: [
+        { messageId: 'require' },
+      ],
     },
     {
       code: `
@@ -262,7 +278,9 @@ run<RuleOptions, MessageIds>({
           )}
         </div>
       `,
-      errors: [{ messageId: 'require' }],
+      errors: [
+        { messageId: 'require' },
+      ],
     },
     {
       code: `
@@ -286,7 +304,9 @@ run<RuleOptions, MessageIds>({
           <OneLineComponent />
         </div>
       `,
-      errors: [{ messageId: 'require' }],
+      errors: [
+        { messageId: 'require' },
+      ],
     },
     {
       code: `
@@ -318,8 +338,12 @@ run<RuleOptions, MessageIds>({
           </Button>
         </div>
       `,
-      options: [{ prevent: true, allowMultilines: true }],
-      errors: [{ messageId: 'allowMultilines' }],
+      options: [
+        { prevent: true, allowMultilines: true },
+      ],
+      errors: [
+        { messageId: 'allowMultilines' },
+      ],
     },
     {
       code: `
@@ -355,8 +379,12 @@ run<RuleOptions, MessageIds>({
           </Button>
         </div>
       `,
-      options: [{ prevent: true, allowMultilines: true }],
-      errors: [{ messageId: 'allowMultilines' }],
+      options: [
+        { prevent: true, allowMultilines: true },
+      ],
+      errors: [
+        { messageId: 'allowMultilines' },
+      ],
     },
     {
       code: `
@@ -406,8 +434,12 @@ run<RuleOptions, MessageIds>({
           <List />
         </div>
       `,
-      errors: [{ messageId: 'prevent' }],
-      options: [{ prevent: true }],
+      errors: [
+        { messageId: 'prevent' },
+      ],
+      options: [
+        { prevent: true },
+      ],
     },
     {
       output: `
@@ -423,8 +455,12 @@ run<RuleOptions, MessageIds>({
           {showSomething === true && <Something />}
         </div>
       `,
-      errors: [{ messageId: 'prevent' }],
-      options: [{ prevent: true }],
+      errors: [
+        { messageId: 'prevent' },
+      ],
+      options: [
+        { prevent: true },
+      ],
     },
     {
       output: `
@@ -440,8 +476,12 @@ run<RuleOptions, MessageIds>({
           <Button>{data.label}</Button>
         </div>
       `,
-      errors: [{ messageId: 'prevent' }],
-      options: [{ prevent: true }],
+      errors: [
+        { messageId: 'prevent' },
+      ],
+      options: [
+        { prevent: true },
+      ],
     },
     {
       output: `
@@ -465,8 +505,12 @@ run<RuleOptions, MessageIds>({
           )}
         </div>
       `,
-      errors: [{ messageId: 'prevent' }],
-      options: [{ prevent: true }],
+      errors: [
+        { messageId: 'prevent' },
+      ],
+      options: [
+        { prevent: true },
+      ],
     },
     {
       output: `
@@ -501,7 +545,9 @@ run<RuleOptions, MessageIds>({
         { messageId: 'prevent' },
         { messageId: 'prevent' },
       ],
-      options: [{ prevent: true }],
+      options: [
+        { prevent: true },
+      ],
     },
     {
       code: `
@@ -519,7 +565,9 @@ run<RuleOptions, MessageIds>({
           <span>Should be in new line</span>
         </>
       `,
-      errors: [{ messageId: 'require' }],
+      errors: [
+        { messageId: 'require' },
+      ],
       features: ['fragment'],
     },
     {
@@ -538,8 +586,12 @@ run<RuleOptions, MessageIds>({
           <span>Should be in new line</span>
         </>
       `,
-      errors: [{ messageId: 'prevent' }],
-      options: [{ prevent: true }],
+      errors: [
+        { messageId: 'prevent' },
+      ],
+      options: [
+        { prevent: true },
+      ],
       features: ['fragment'],
     },
     {
@@ -572,7 +624,9 @@ run<RuleOptions, MessageIds>({
         { messageId: 'allowMultilines' },
         { messageId: 'allowMultilines' },
       ],
-      options: [{ prevent: true, allowMultilines: true }],
+      options: [
+        { prevent: true, allowMultilines: true },
+      ],
     },
     {
       code: `
@@ -596,8 +650,12 @@ run<RuleOptions, MessageIds>({
           )}
         </div>
       `,
-      errors: [{ messageId: 'allowMultilines' }],
-      options: [{ prevent: true, allowMultilines: true }],
+      errors: [
+        { messageId: 'allowMultilines' },
+      ],
+      options: [
+        { prevent: true, allowMultilines: true },
+      ],
     },
     {
       output: `
@@ -632,7 +690,9 @@ run<RuleOptions, MessageIds>({
         { messageId: 'allowMultilines' },
         { messageId: 'prevent' },
       ],
-      options: [{ prevent: true, allowMultilines: true }],
+      options: [
+        { prevent: true, allowMultilines: true },
+      ],
     },
     {
       code: `
@@ -699,7 +759,9 @@ ${'    '}
         )
       `,
       features: ['types'],
-      options: [{ prevent: true, allowMultilines: true }],
+      options: [
+        { prevent: true, allowMultilines: true },
+      ],
       errors: [
         { messageId: 'allowMultilines', line: 10 },
         { messageId: 'prevent', line: 26 },

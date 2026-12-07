@@ -12,42 +12,49 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce maximum of props on a single line in JSX',
     },
     fixable: 'code',
-    schema: [{
-      anyOf: [{
-        type: 'object',
-        properties: {
-          maximum: {
+    schema: [
+      {
+        anyOf: [
+          {
             type: 'object',
             properties: {
-              single: {
-                type: 'integer',
-                minimum: 1,
-              },
-              multi: {
-                type: 'integer',
-                minimum: 1,
+              maximum: {
+                type: 'object',
+                properties: {
+                  single: {
+                    type: 'integer',
+                    minimum: 1,
+                  },
+                  multi: {
+                    type: 'integer',
+                    minimum: 1,
+                  },
+                },
+                additionalProperties: false,
               },
             },
             additionalProperties: false,
           },
-        },
-        additionalProperties: false,
-      }, {
-        type: 'object',
-        properties: {
-          maximum: {
-            type: 'number',
-            minimum: 1,
+          {
+            type: 'object',
+            properties: {
+              maximum: {
+                type: 'number',
+                minimum: 1,
+              },
+              when: {
+                type: 'string',
+                enum: ['always', 'multiline'],
+              },
+            },
+            additionalProperties: false,
           },
-          when: {
-            type: 'string',
-            enum: ['always', 'multiline'],
-          },
-        },
-        additionalProperties: false,
-      }],
-    }],
-    defaultOptions: [{ maximum: 1 }],
+        ],
+      },
+    ],
+    defaultOptions: [
+      { maximum: 1 },
+    ],
     messages: {
       newLine: 'Prop `{{prop}}` must be placed on a new line',
     },
@@ -65,7 +72,9 @@ export default createRule<RuleOptions, MessageIds>({
       multi = Infinity,
     } = typeof maximum === 'number'
       ? {
-          single: (configuration as InferSchemaByKey<'when'>).when === 'multiline' ? Infinity : maximum,
+          single: (configuration as InferSchemaByKey<'when'>).when === 'multiline'
+            ? Infinity
+            : maximum,
           multi: maximum,
         }
       : maximum!
@@ -103,7 +112,9 @@ export default createRule<RuleOptions, MessageIds>({
           return
 
         const firstProp = node.attributes[0]
-        const linePartitionedProps = [[firstProp]]
+        const linePartitionedProps = [
+          [firstProp],
+        ]
 
         node.attributes.reduce((last, decl) => {
           if (isTokenOnSameLine(last, decl))

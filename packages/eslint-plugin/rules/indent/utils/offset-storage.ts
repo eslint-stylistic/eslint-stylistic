@@ -159,7 +159,9 @@ export class OffsetStorage {
     const descriptorAfterRange = this._indexMap.findLastNotAfter(range[1])
 
     const fromTokenIsInRange = fromToken && fromToken.range[0] >= range[0] && fromToken.range[1] <= range[1]
-    const fromTokenDescriptor = fromTokenIsInRange ? this._getOffsetDescriptorIndex(fromToken) : 0
+    const fromTokenDescriptor = fromTokenIsInRange
+      ? this._getOffsetDescriptorIndex(fromToken)
+      : 0
 
     // First, remove any existing nodes in the range from the map.
     this._indexMap.deleteRange(range[0] + 1, range[1])
@@ -224,13 +226,17 @@ export class OffsetStorage {
           && offsetInfo.from.loc.start.line === token.loc.start.line
           && !/^\s*?\n/u.test(token.value)
           && !offsetInfo.force
-        ) ? 0 : offsetInfo.offset * this._indentSize
+        )
+          ? 0
+          : offsetInfo.offset * this._indentSize
 
         this._desiredIndentCache.set(
           token,
           // `offset` can be fractional when a custom JSX indent size is used;
           // round it to a whole number of indentation characters.
-          (offsetInfo.from ? this.getDesiredIndent(offsetInfo.from) : '') + this._indentType.repeat(Math.round(offset)),
+          (offsetInfo.from
+            ? this.getDesiredIndent(offsetInfo.from)
+            : '') + this._indentType.repeat(Math.round(offset)),
         )
       }
     }

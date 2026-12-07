@@ -7,7 +7,12 @@ import { latestEcmaVersion, tokenize } from 'espree'
 export const LINEBREAKS = /* @__PURE__ */ new Set(['\r\n', '\r', '\n', '\u2028', '\u2029'])
 
 // A set of node types that can contain a list of statements
-export const STATEMENT_LIST_PARENTS = /* @__PURE__ */ new Set(['Program', 'BlockStatement', 'StaticBlock', 'SwitchCase'])
+export const STATEMENT_LIST_PARENTS = /* @__PURE__ */ new Set([
+  'Program',
+  'BlockStatement',
+  'StaticBlock',
+  'SwitchCase',
+])
 
 export const DECIMAL_INTEGER_PATTERN = /^(?:0|0[0-7]*[89]\d*|[1-9](?:_?\d)*)$/u
 
@@ -19,7 +24,24 @@ export const OCTAL_OR_NON_OCTAL_DECIMAL_ESCAPE_PATTERN = /^(?:[^\\]|\\.)*\\(?:[1
  * @see https://github.com/estree/estree/blob/master/es2016.md#assignmentoperator
  * @see https://github.com/estree/estree/blob/master/es2021.md#assignmentoperator
  */
-export const ASSIGNMENT_OPERATOR = ['=', '+=', '-=', '*=', '/=', '%=', '<<=', '>>=', '>>>=', '|=', '^=', '&=', '**=', '||=', '&&=', '??=']
+export const ASSIGNMENT_OPERATOR = [
+  '=',
+  '+=',
+  '-=',
+  '*=',
+  '/=',
+  '%=',
+  '<<=',
+  '>>=',
+  '>>>=',
+  '|=',
+  '^=',
+  '&=',
+  '**=',
+  '||=',
+  '&&=',
+  '??=',
+]
 
 /**
  * A shared list of ES3 keywords.
@@ -260,7 +282,9 @@ export function getStaticPropertyName(node: ASTNode) {
  * @returns The `ChainExpression#expression` value if the node is a `ChainExpression` node. Otherwise, the node.
  */
 export function skipChainExpression(node: ASTNode) {
-  return node && node.type === 'ChainExpression' ? node.expression : node
+  return node && node.type === 'ChainExpression'
+    ? node.expression
+    : node
 }
 
 /**
@@ -790,7 +814,9 @@ export const WHITE_SPACES_PATTERN = /^\s*$/u
  * @param value
  */
 export function isWhiteSpaces(value: string): boolean {
-  return typeof value === 'string' ? WHITE_SPACES_PATTERN.test(value) : false
+  return typeof value === 'string'
+    ? WHITE_SPACES_PATTERN.test(value)
+    : false
 }
 
 /**

@@ -31,7 +31,9 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{ before: false, after: true }],
+    defaultOptions: [
+      { before: false, after: true },
+    ],
     messages: {
       unexpectedWhitespaceBefore: 'Unexpected whitespace before semicolon.',
       unexpectedWhitespaceAfter: 'Unexpected whitespace after semicolon.',

@@ -105,7 +105,9 @@ function normalizeOptions(options: any): {
   return Object.fromEntries(
     Object.entries(Specialization).map(([k]) => [
       k,
-      typeof options === 'object' && options != null && k in options ? normalizeOptionValue(options[k]) : value,
+      typeof options === 'object' && options != null && k in options
+        ? normalizeOptionValue(options[k])
+        : value,
     ]),
   ) as any
 }

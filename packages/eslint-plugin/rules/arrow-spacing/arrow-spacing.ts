@@ -27,7 +27,9 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{ before: true, after: true }],
+    defaultOptions: [
+      { before: true, after: true },
+    ],
     messages: {
       expectedBefore: 'Missing space before =>.',
       unexpectedBefore: 'Unexpected space before =>.',

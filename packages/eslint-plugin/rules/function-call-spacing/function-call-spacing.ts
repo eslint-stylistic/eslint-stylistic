@@ -117,8 +117,12 @@ export default createRule<RuleOptions, MessageIds>({
 
         const hasPrefixSpace = /^\s/u.test(textBetweenTokens)
         const hasSuffixSpace = /\s$/u.test(textBetweenTokens)
-        const hasCorrectPrefixSpace = beforeOptionChain ? hasPrefixSpace : !hasPrefixSpace
-        const hasCorrectSuffixSpace = afterOptionChain ? hasSuffixSpace : !hasSuffixSpace
+        const hasCorrectPrefixSpace = beforeOptionChain
+          ? hasPrefixSpace
+          : !hasPrefixSpace
+        const hasCorrectSuffixSpace = afterOptionChain
+          ? hasSuffixSpace
+          : !hasSuffixSpace
         const hasCorrectNewline = allowNewlines || !hasNewline
 
         if (!hasCorrectPrefixSpace || !hasCorrectSuffixSpace || !hasCorrectNewline) {
@@ -141,10 +145,16 @@ export default createRule<RuleOptions, MessageIds>({
                 const GLOBAL_LINEBREAK_MATCHER = new RegExp(LINEBREAK_MATCHER.source, 'g')
                 text = text.replaceAll(GLOBAL_LINEBREAK_MATCHER, ' ')
               }
-              if (!hasCorrectPrefixSpace)
-                text = beforeOptionChain ? ` ${text}` : text.trimStart()
-              if (!hasCorrectSuffixSpace)
-                text = afterOptionChain ? `${text} ` : text.trimEnd()
+              if (!hasCorrectPrefixSpace) {
+                text = beforeOptionChain
+                  ? ` ${text}`
+                  : text.trimStart()
+              }
+              if (!hasCorrectSuffixSpace) {
+                text = afterOptionChain
+                  ? `${text} `
+                  : text.trimEnd()
+              }
 
               return text
             }),

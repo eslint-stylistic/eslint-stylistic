@@ -649,7 +649,10 @@ run<RuleOptions, MessageIds>({
                 : T extends number ? readonly T[]
                 : T);
       `,
-      options: [4, { VariableDeclarator: 1, MemberExpression: 1 }],
+      options: [
+        4,
+        { VariableDeclarator: 1, MemberExpression: 1 },
+      ],
     },
     $`
       @Component({
@@ -710,7 +713,12 @@ run<RuleOptions, MessageIds>({
                     },
                     bar = 1;
       `,
-      options: [4, { VariableDeclarator: { const: 3 } }],
+      options: [
+        4,
+        {
+          VariableDeclarator: { const: 3 },
+        },
+      ],
     },
     {
       code: $`
@@ -720,7 +728,12 @@ run<RuleOptions, MessageIds>({
                     },
                     bar = 1;
       `,
-      options: [4, { VariableDeclarator: { const: 3 } }],
+      options: [
+        4,
+        {
+          VariableDeclarator: { const: 3 },
+        },
+      ],
     },
     {
       code: $`
@@ -732,7 +745,12 @@ run<RuleOptions, MessageIds>({
                 .toUpperCase()
                 .trim();
       `,
-      options: [2, { VariableDeclarator: { const: 3 } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { const: 3 },
+        },
+      ],
     },
     {
       code: $`
@@ -744,7 +762,12 @@ run<RuleOptions, MessageIds>({
                 .text('Cancel')
                 .appendTo(div);
       `,
-      options: [2, { VariableDeclarator: { const: 3 } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { const: 3 },
+        },
+      ],
     },
 
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/229
@@ -840,7 +863,10 @@ run<RuleOptions, MessageIds>({
         await using c = baz(),
           d = qux();
       `,
-      options: [2, { VariableDeclarator: 1 }],
+      options: [
+        2,
+        { VariableDeclarator: 1 },
+      ],
     },
     {
       code: $`
@@ -849,7 +875,12 @@ run<RuleOptions, MessageIds>({
         await using c = baz(),
                     d = qux();
       `,
-      options: [2, { VariableDeclarator: { using: 'first' } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { using: 'first' },
+        },
+      ],
     },
     {
       code: $`
@@ -917,7 +948,10 @@ run<RuleOptions, MessageIds>({
             } satisfies Options)
           : undefined
       `,
-      options: [2, { offsetTernaryExpressions: true }],
+      options: [
+        2,
+        { offsetTernaryExpressions: true },
+      ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/1326
     {
@@ -1014,9 +1048,21 @@ run<RuleOptions, MessageIds>({
       `,
       options: [2],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 0 }, line: 2 },
-        { messageId: 'wrongIndentation', data: { expected: '4 spaces', actual: 2 }, line: 3 },
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 0 }, line: 4 },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 0 },
+          line: 2,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '4 spaces', actual: 2 },
+          line: 3,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 0 },
+          line: 4,
+        },
       ],
     },
     {
@@ -1032,8 +1078,16 @@ run<RuleOptions, MessageIds>({
       `,
       options: [2],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 0 }, line: 2 },
-        { messageId: 'wrongIndentation', data: { expected: '0 spaces', actual: 2 }, line: 3 },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 0 },
+          line: 2,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '0 spaces', actual: 2 },
+          line: 3,
+        },
       ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/1216
@@ -1050,7 +1104,10 @@ run<RuleOptions, MessageIds>({
                 : T extends number ? readonly T[]
                 : T);
       `,
-      options: [4, { VariableDeclarator: 1, MemberExpression: 1 }],
+      options: [
+        4,
+        { VariableDeclarator: 1, MemberExpression: 1 },
+      ],
       errors: [
         {
           messageId: 'wrongIndentation',
@@ -2355,8 +2412,14 @@ declare function h(x: number): number;
       `,
       options: [2],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 0 } },
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 4 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 0 },
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 4 },
+        },
       ],
     },
     {
@@ -2374,8 +2437,14 @@ declare function h(x: number): number;
       `,
       options: [2],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 0 } },
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 4 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 0 },
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 4 },
+        },
       ],
     },
     {
@@ -2394,9 +2463,24 @@ declare function h(x: number): number;
         }
       `,
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '0 spaces', actual: 1 }, line: 1, column: 1 },
-        { messageId: 'wrongIndentation', data: { expected: '0 spaces', actual: 2 }, line: 2, column: 1 },
-        { messageId: 'wrongIndentation', data: { expected: '4 spaces', actual: 6 }, line: 4, column: 1 },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '0 spaces', actual: 1 },
+          line: 1,
+          column: 1,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '0 spaces', actual: 2 },
+          line: 2,
+          column: 1,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '4 spaces', actual: 6 },
+          line: 4,
+          column: 1,
+        },
       ],
     },
     {
@@ -2412,10 +2496,19 @@ declare function h(x: number): number;
         await using c = baz(),
                     d = qux();
       `,
-      options: [2, { VariableDeclarator: 'first' }],
+      options: [
+        2,
+        { VariableDeclarator: 'first' },
+      ],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '6 spaces', actual: 2 } },
-        { messageId: 'wrongIndentation', data: { expected: '12 spaces', actual: 2 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '6 spaces', actual: 2 },
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '12 spaces', actual: 2 },
+        },
       ],
     },
     {
@@ -2431,10 +2524,21 @@ declare function h(x: number): number;
         await using c = baz(),
           d = qux();
       `,
-      options: [2, { VariableDeclarator: { using: 1 } }],
+      options: [
+        2,
+        {
+          VariableDeclarator: { using: 1 },
+        },
+      ],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 6 } },
-        { messageId: 'wrongIndentation', data: { expected: '2 spaces', actual: 12 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 6 },
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '2 spaces', actual: 12 },
+        },
       ],
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/875
@@ -2451,9 +2555,17 @@ declare function h(x: number): number;
           return !! authResult && authResult.isAuthenticated();
         }
       `,
-      options: [2, { FunctionDeclaration: { returnType: 2 } }],
+      options: [
+        2,
+        {
+          FunctionDeclaration: { returnType: 2 },
+        },
+      ],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '4 spaces', actual: 0 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '4 spaces', actual: 0 },
+        },
       ],
     },
     {
@@ -2467,9 +2579,17 @@ declare function h(x: number): number;
         : a is 'a' {
         }
       `,
-      options: [2, { FunctionExpression: { returnType: 0 } }],
+      options: [
+        2,
+        {
+          FunctionExpression: { returnType: 0 },
+        },
+      ],
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '0 spaces', actual: 2 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '0 spaces', actual: 2 },
+        },
       ],
     },
     {
@@ -2488,8 +2608,14 @@ declare function h(x: number): number;
         >() {}
       `,
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '8 spaces', actual: 4 } },
-        { messageId: 'wrongIndentation', data: { expected: '12 spaces', actual: 4 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '8 spaces', actual: 4 },
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '12 spaces', actual: 4 },
+        },
       ],
     },
     {
@@ -2504,8 +2630,14 @@ declare function h(x: number): number;
                 require('source')
       `,
       errors: [
-        { messageId: 'wrongIndentation', data: { expected: '4 spaces', actual: 0 } },
-        { messageId: 'wrongIndentation', data: { expected: '8 spaces', actual: 0 } },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '4 spaces', actual: 0 },
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '8 spaces', actual: 0 },
+        },
       ],
     },
   ],

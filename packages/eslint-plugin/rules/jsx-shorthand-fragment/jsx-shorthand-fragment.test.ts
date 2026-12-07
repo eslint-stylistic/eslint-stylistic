@@ -24,29 +24,39 @@ run({
     {
       code: '<Fragment><div /></Fragment>',
       output: '<><div /></>',
-      errors: [{ messageId: 'preferShorthandFragment' as const }],
+      errors: [
+        { messageId: 'preferShorthandFragment' as const },
+      ],
     },
 
     // Missing closing
     {
       code: '<Fragment />',
-      errors: [{ messageId: 'preferShorthandFragment' as const }],
+      errors: [
+        { messageId: 'preferShorthandFragment' as const },
+      ],
     },
 
     {
       code: '<React.Fragment><div /></React.Fragment>',
       output: '<><div /></>',
-      errors: [{ messageId: 'preferShorthandFragment' as const }],
+      errors: [
+        { messageId: 'preferShorthandFragment' as const },
+      ],
     },
     {
       code: '<Fragment><span /><span /></Fragment>',
       output: '<><span /><span /></>',
-      errors: [{ messageId: 'preferShorthandFragment' as const }],
+      errors: [
+        { messageId: 'preferShorthandFragment' as const },
+      ],
     },
     {
       code: '<React.Fragment><span /><span /></React.Fragment>',
       output: '<><span /><span /></>',
-      errors: [{ messageId: 'preferShorthandFragment' as const }],
+      errors: [
+        { messageId: 'preferShorthandFragment' as const },
+      ],
     },
   ],
 })

@@ -78,7 +78,15 @@ export default createRule<RuleOptions, MessageIds>({
                 ternaryOperandBinaryExpressions: { type: 'boolean' },
                 nestedBinaryExpressions: { type: 'boolean' },
                 returnAssign: { type: 'boolean' },
-                ignoreJSX: { type: 'string', enum: ['none', 'all', 'single-line', 'multi-line'] },
+                ignoreJSX: {
+                  type: 'string',
+                  enum: [
+                    'none',
+                    'all',
+                    'single-line',
+                    'multi-line',
+                  ],
+                },
                 /** @deprecated */
                 enforceForArrowConditionals: { type: 'boolean' },
                 enforceForSequenceExpressions: { type: 'boolean' },
@@ -712,8 +720,12 @@ export default createRule<RuleOptions, MessageIds>({
           fix: isFixable(node)
             ? (fixer) => {
                 return [
-                  fixer.replaceText(leftParenToken, requiresLeadingSpace(node) ? ' ' : ''),
-                  fixer.replaceText(rightParenToken, requiresTrailingSpace(node) ? ' ' : ''),
+                  fixer.replaceText(leftParenToken, requiresLeadingSpace(node)
+                    ? ' '
+                    : ''),
+                  fixer.replaceText(rightParenToken, requiresTrailingSpace(node)
+                    ? ' '
+                    : ''),
                 ]
               }
             : null,
@@ -855,10 +867,16 @@ export default createRule<RuleOptions, MessageIds>({
      * @param node The ExpressionStatement.expression or ExportDefaultDeclaration.declaration node
      */
     function checkExpressionOrExportStatement(node: Tree.ExportDefaultDeclaration | Tree.ExpressionStatement | Tree.DefaultExportDeclarations) {
-      const firstToken = isParenthesised(node) ? sourceCode.getTokenBefore(node)! : sourceCode.getFirstToken(node)!
+      const firstToken = isParenthesised(node)
+        ? sourceCode.getTokenBefore(node)!
+        : sourceCode.getFirstToken(node)!
       const secondToken = sourceCode.getTokenAfter(firstToken, isNotOpeningParenToken)!
-      const thirdToken = secondToken ? sourceCode.getTokenAfter(secondToken) : null
-      const tokenAfterClosingParens = secondToken ? sourceCode.getTokenAfter(secondToken, isNotClosingParenToken) : null
+      const thirdToken = secondToken
+        ? sourceCode.getTokenAfter(secondToken)
+        : null
+      const tokenAfterClosingParens = secondToken
+        ? sourceCode.getTokenAfter(secondToken, isNotClosingParenToken)
+        : null
 
       if (
         isOpeningParenToken(firstToken)
