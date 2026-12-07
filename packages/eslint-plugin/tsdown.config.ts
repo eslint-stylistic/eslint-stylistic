@@ -1,22 +1,24 @@
-import { basename, dirname } from 'node:path'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { env } from 'node:process'
 import { codecovRollupPlugin } from '@codecov/rollup-plugin'
-import { globSync } from 'tinyglobby'
 import { defineConfig } from 'tsdown'
 import pkg from './package.json' with { type: 'json' }
 
-const rulesEntry = globSync(
-  'rules/**/*.ts',
-  {
-    onlyFiles: true,
-    ignore: [
-      'rules/index.ts',
-      '**/*._*_.ts',
-      '**/*.d.ts',
-      '**/*.test.ts',
-    ],
-  },
-)
+function getRuleSubpathEntries(): Array<{ fileName: string, ruleKey: string }> {
+  const rulesIndex = readFileSync(join(import.meta.dirname, 'rules/index.ts'), 'utf8')
+  const importMap = new Map<string, string>()
+  for (const match of rulesIndex.matchAll(/^import\s+(\w+)\s+from\s+'\.\/([^/]+)\//gm))
+    importMap.set(match[1], match[2])
+
+  const entries: Array<{ fileName: string, ruleKey: string }> = []
+  for (const match of rulesIndex.matchAll(/^\s+'([^']+)':\s+(\w+),/gm)) {
+    const fileName = importMap.get(match[2])
+    if (fileName)
+      entries.push({ fileName, ruleKey: match[1] })
+  }
+  return entries
+}
 
 export default defineConfig([
   {
@@ -44,33 +46,11 @@ export default defineConfig([
     },
     deps: {
       onlyBundle: [
-        // https://github.com/eslint-stylistic/eslint-stylistic/pull/838
-        '@typescript-eslint/utils',
         'escape-string-regexp',
       ],
     },
     outputOptions: {
       comments: false,
-      codeSplitting: {
-        groups: [
-          {
-            name: 'vendor',
-            test: /node_modules/,
-          },
-          {
-            name: 'utils',
-            test: /shared\/utils/,
-          },
-          ...rulesEntry.map(file => ({
-            name: `rules/${basename(dirname(file))}`,
-            test: new RegExp(`rules[\\/]${basename(dirname(file))}[\\/]`),
-          })),
-          {
-            name: 'configs',
-            test: /configs/,
-          },
-        ],
-      },
     },
     plugins: [
       codecovRollupPlugin({
@@ -79,6 +59,28 @@ export default defineConfig([
         uploadToken: env.CODECOV_TOKEN,
         gitService: 'github',
       }),
+      {
+        name: 'emit-deprecated-rule-subpaths',
+        closeBundle() {
+          const rulesDir = join(import.meta.dirname, 'dist/rules')
+          mkdirSync(rulesDir, { recursive: true })
+          for (const { fileName, ruleKey } of getRuleSubpathEntries()) {
+            const code = [
+              `import { env } from 'node:process'`,
+              `import plugin from '../index.js'`,
+              ``,
+              `if (!env.TEST)`,
+              `  console.warn('[@stylistic/eslint-plugin]: Importing from "@stylistic/eslint-plugin/rules/${fileName}.js" is deprecated. Please import from "@stylistic/eslint-plugin" and access \`plugin.rules["${ruleKey}"]\` instead.')`,
+              ``,
+              `/** @deprecated Import from \`@stylistic/eslint-plugin\` and access \`plugin.rules['${ruleKey}']\` instead. */`,
+              `const rule = plugin.rules['${ruleKey}']`,
+              `export { rule as default, rule as t }`,
+              ``,
+            ].join('\n')
+            writeFileSync(join(rulesDir, `${fileName}.js`), code)
+          }
+        },
+      },
     ],
   },
   {

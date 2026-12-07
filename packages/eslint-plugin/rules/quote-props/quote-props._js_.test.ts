@@ -1018,6 +1018,32 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
+    {
+      code: '({ "1e-7": 1, "1e+21": 2 })',
+      output: '({ 1e-7: 1, 1e+21: 2 })',
+      options: ['as-needed'],
+      errors: [
+        {
+          messageId: 'unnecessarilyQuotedProperty',
+          data: { property: '1e-7' },
+        },
+        {
+          messageId: 'unnecessarilyQuotedProperty',
+          data: { property: '1e+21' },
+        },
+      ],
+    },
+    {
+      code: '({ "π": 1, "": 2 })',
+      output: '({ π: 1, "": 2 })',
+      options: ['as-needed'],
+      errors: [
+        {
+          messageId: 'unnecessarilyQuotedProperty',
+          data: { property: 'π' },
+        },
+      ],
+    },
   ],
 
 })

@@ -10,6 +10,7 @@ import type { IndentContext } from './utils/handlers'
 import { AST_NODE_TYPES, getCommentsBetween, isClosingBraceToken, isClosingParenToken, isColonToken, isCommentToken, isEqToken, isNotOpeningParenToken, isNotSemicolonToken, isOpeningBraceToken, isOpeningParenToken, isSemicolonToken, isSingleLine, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 import { isESTreeSourceCode } from '#utils/eslint-core'
+import { getTokenIndex, lowerBoundToken } from '#utils/token-index'
 import {
   addBlocklessNodeIndent,
   addElementListIndent,
@@ -472,14 +473,16 @@ export default createRule<RuleOptions, MessageIds>({
     } as IndentContext['options']
 
     const sourceCode = context.sourceCode
+    const tokenIndex = getTokenIndex(sourceCode)
     const tokenInfo = new TokenInfo(sourceCode)
     const offsets = new OffsetStorage(tokenInfo, indentSize, indentType === 'space'
       ? ' '
       : '\t', sourceCode.text.length)
-    const parameterParens = new WeakSet()
+    const parameterParens = new Set<Token>()
 
     const ctx: IndentContext = {
       sourceCode,
+      tokenIndex,
       offsets,
       tokenInfo,
       parameterParens,
@@ -569,15 +572,13 @@ export default createRule<RuleOptions, MessageIds>({
       'ObjectPattern': node => checkObjectLikeNode(ctx, node, node.properties),
 
       ArrowFunctionExpression(node) {
-        const maybeOpeningParen = sourceCode.getFirstToken(node, {
-          skip: node.async ? 1 : 0,
-        })!
+        const maybeOpeningParen = tokenIndex.getFirstToken(node, node.async ? 1 : 0)!
 
         if (isOpeningParenToken(maybeOpeningParen)) {
           const openingParen = maybeOpeningParen
-          const closingParen = sourceCode.getTokenBefore(
+          const closingParen = tokenIndex.getTokenBeforeMatching(
             node.returnType ?? node.body,
-            { filter: isClosingParenToken },
+            isClosingParenToken,
           )!
 
           parameterParens.add(openingParen)
@@ -589,13 +590,13 @@ export default createRule<RuleOptions, MessageIds>({
       },
 
       AssignmentExpression(node) {
-        const operator = sourceCode.getFirstTokenBetween(node.left, node.right, token => token.value === node.operator)!
+        const operator = tokenIndex.getFirstTokenBetweenMatching(node.left, node.right, token => token.value === node.operator)!
 
         checkAssignmentOperator(ctx, operator)
       },
 
       AssignmentPattern(node) {
-        const operator = sourceCode.getFirstTokenBetween(node.left, node.right, isEqToken)!
+        const operator = tokenIndex.getFirstTokenBetweenMatching(node.left, node.right, isEqToken)!
 
         checkAssignmentOperator(ctx, operator)
       },
@@ -831,8 +832,8 @@ export default createRule<RuleOptions, MessageIds>({
 
       Property(node) {
         if (!node.shorthand && !node.method && node.kind === 'init') {
-          const colon = sourceCode.getFirstTokenBetween(node.key, node.value, isColonToken)!
-          const valueToken = sourceCode.getTokenAfter(colon)!
+          const colon = tokenIndex.getFirstTokenBetweenMatching(node.key, node.value, isColonToken)!
+          const valueToken = tokenIndex.getTokenAfter(colon)!
 
           offsets.setDesiredOffset(valueToken, colon, 1)
         }
@@ -933,10 +934,10 @@ export default createRule<RuleOptions, MessageIds>({
           ? variableIndent
           : 1
 
-        const firstToken = sourceCode.getFirstToken(node)!
-        const lastToken = sourceCode.getLastToken(node)!
+        const firstToken = tokenIndex.getFirstToken(node)!
+        const lastToken = tokenIndex.getLastToken(node)!
 
-        const hasDeclaratorOnNewLine = node.declarations.at(-1)!.loc.start.line > node.loc.start.line
+        const hasDeclaratorOnNewLine = node.declarations[node.declarations.length - 1].loc.start.line > node.loc.start.line
 
         if (hasDeclaratorOnNewLine) {
           if (alignFirstVariable) {
@@ -948,7 +949,7 @@ export default createRule<RuleOptions, MessageIds>({
               variableIndent,
             )
 
-            const firstTokenOfFirstElement = sourceCode.getFirstToken(node.declarations[0])!
+            const firstTokenOfFirstElement = tokenIndex.getFirstToken(node.declarations[0])!
             const firstTokenOfFirstTokenLine = tokenInfo.getFirstTokenOfLine(firstToken)!
             const firstVariableIndentWidth = tokenInfo.getTokenIndent(firstTokenOfFirstElement).length - tokenInfo.getTokenIndent(firstTokenOfFirstTokenLine).length
 
@@ -988,11 +989,11 @@ export default createRule<RuleOptions, MessageIds>({
 
       VariableDeclarator(node) {
         if (node.init) {
-          const operator = sourceCode.getTokenBefore(node.init, isNotOpeningParenToken)!
+          const operator = tokenIndex.getTokenBeforeMatching(node.init, isNotOpeningParenToken)!
           checkAssignmentOperator(ctx, operator)
         }
 
-        const lastToken = sourceCode.getLastToken(node)!
+        const lastToken = tokenIndex.getLastToken(node)!
         if (isSemicolonToken(lastToken))
           offsets.ignoreToken(lastToken)
       },
@@ -1137,20 +1138,20 @@ export default createRule<RuleOptions, MessageIds>({
         if (node.parent.type === 'FunctionDeclaration' || node.parent.type === 'FunctionExpression')
           return
 
-        const colon = sourceCode.getFirstToken(node)!
+        const colon = tokenIndex.getFirstToken(node)!
         // type predicates (`x is T`, `asserts x is T`) have no colon before their type annotation
         if (!isColonToken(colon))
           return
 
-        const right = sourceCode.getTokenAfter(colon)!
+        const right = tokenIndex.getTokenAfter(colon)!
         offsets.setDesiredOffset(right, colon, 1)
       },
 
       TSTypeAliasDeclaration(node) {
-        const operator = sourceCode.getTokenBefore(node.typeAnnotation, isNotOpeningParenToken)!
+        const operator = tokenIndex.getTokenBeforeMatching(node.typeAnnotation, isNotOpeningParenToken)!
         checkAssignmentOperator(ctx, operator)
 
-        const lastToken = sourceCode.getLastToken(node)!
+        const lastToken = tokenIndex.getLastToken(node)!
         if (isSemicolonToken(lastToken))
           offsets.ignoreToken(lastToken)
       },
@@ -1245,15 +1246,16 @@ export default createRule<RuleOptions, MessageIds>({
       'TSModuleBlock': node => checkBlockLikeNode(ctx, node),
 
       '*': function (node: ASTNode) {
-        const firstToken = sourceCode.getFirstToken(node)
+        const firstToken = tokenIndex.getFirstToken(node)
 
         // Ensure that the children of every node are indented at least as much as the first token.
-        if (firstToken && !ignoredNodeFirstTokens.has(firstToken) && !isSingleLine(node))
+        if (firstToken && !ignoredNodeFirstTokens.has(firstToken))
           offsets.setDesiredOffsets(node.range, firstToken, 0)
       },
     }
 
-    const listenerCallQueue: { listener?: RuleFunction<any>, node: ASTNode }[] = []
+    const queuedListeners: RuleFunction<any>[] = []
+    const queuedNodes: ASTNode[] = []
 
     /**
      * To ignore the indentation of a node:
@@ -1264,23 +1266,21 @@ export default createRule<RuleOptions, MessageIds>({
     const offsetListeners: Record<string, (node: ASTNode) => void> = {}
 
     for (const [selector, listener] of Object.entries(baseOffsetListeners)) {
-      /**
-       * Offset listener calls are deferred until traversal is finished, and are called as
-       * part of the final `Program:exit` listener. This is necessary because a node might
-       * be matched by multiple selectors.
-       *
-       * Example: Suppose there is an offset listener for `Identifier`, and the user has
-       * specified in configuration that `MemberExpression > Identifier` should be ignored.
-       * Due to selector specificity rules, the `Identifier` listener will get called first. However,
-       * if a given Identifier node is supposed to be ignored, then the `Identifier` offset listener
-       * should not have been called at all. Without doing extra selector matching, we don't know
-       * whether the Identifier matches the `MemberExpression > Identifier` selector until the
-       * `MemberExpression > Identifier` listener is called.
-       *
-       * To avoid this, the `Identifier` listener isn't called until traversal finishes and all
-       * ignored nodes are known.
-       */
-      offsetListeners[selector] = node => listenerCallQueue.push({ listener: listener as RuleFunction<any>, node })
+      if (selector === '*') {
+        // Skip single-line nodes up front so we don't enqueue ~85% of all AST nodes.
+        offsetListeners[selector] = (node) => {
+          if (node.loc.start.line !== node.loc.end.line) {
+            queuedListeners.push(listener as RuleFunction<any>)
+            queuedNodes.push(node)
+          }
+        }
+      }
+      else {
+        offsetListeners[selector] = (node) => {
+          queuedListeners.push(listener as RuleFunction<any>)
+          queuedNodes.push(node)
+        }
+      }
     }
 
     // For each ignored node selector, set up a listener to collect it into the `ignoredNodes` set.
@@ -1292,7 +1292,7 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function addToIgnoredNodes(node: ASTNode): void {
       ignoredNodes.add(node)
-      ignoredNodeFirstTokens.add(sourceCode.getFirstToken(node)!)
+      ignoredNodeFirstTokens.add(tokenIndex.getFirstToken(node)!)
     }
 
     const ignoredNodeListeners = options.ignoredNodes.reduce(
@@ -1317,47 +1317,36 @@ export default createRule<RuleOptions, MessageIds>({
       'Program:exit': function () {
         // If ignoreComments option is enabled, ignore all comment tokens.
         if (options.ignoreComments) {
-          sourceCode.getAllComments()
-            .forEach(comment => offsets.ignoreToken(comment))
+          const comments = tokenIndex.comments
+          for (let i = 0; i < comments.length; i++)
+            offsets.ignoreToken(comments[i])
         }
 
         // Invoke the queued offset listeners for the nodes that aren't ignored.
-        for (let i = 0; i < listenerCallQueue.length; i++) {
-          const nodeInfo = listenerCallQueue[i]
+        const hasIgnored = ignoredNodes.size > 0
+        for (let i = 0, len = queuedNodes.length; i < len; i++) {
+          const node = queuedNodes[i]
 
-          if (!ignoredNodes.has(nodeInfo.node))
-            nodeInfo.listener?.(nodeInfo.node)
+          if (!hasIgnored || !ignoredNodes.has(node))
+            queuedListeners[i](node)
         }
 
         // Update the offsets for ignored nodes to prevent their child tokens from being reported.
-        ignoredNodes.forEach(node => ignoreNode(ctx, node))
+        if (hasIgnored)
+          ignoredNodes.forEach(node => ignoreNode(ctx, node))
 
-        addParensIndent(ctx, sourceCode.ast.tokens)
+        const nonCommentTokens = tokenIndex.tokens
+        addParensIndent(ctx, nonCommentTokens)
 
-        /**
-         * Create a Map from (tokenOrComment) => (precedingToken).
-         * This is necessary because sourceCode.getTokenBefore does not handle a comment as an argument correctly.
-         */
-        const precedingTokens = new WeakMap()
+        const firstTokensByLine = tokenInfo.firstTokensByLine
+        const lineCount = sourceCode.lines.length
 
-        for (let i = 0; i < sourceCode.ast.comments.length; i++) {
-          const comment = sourceCode.ast.comments[i]
-
-          const tokenOrCommentBefore = sourceCode.getTokenBefore(comment, { includeComments: true })!
-          const hasToken = precedingTokens.has(tokenOrCommentBefore)
-            ? precedingTokens.get(tokenOrCommentBefore)
-            : tokenOrCommentBefore
-
-          precedingTokens.set(comment, hasToken)
-        }
-
-        for (let i = 1; i < sourceCode.lines.length + 1; i++) {
-          if (!tokenInfo.firstTokensByLineNumber.has(i)) {
+        for (let i = 1; i <= lineCount; i++) {
+          const firstTokenOfLine = firstTokensByLine[i]
+          if (firstTokenOfLine === undefined) {
             // Don't check indentation on blank lines
             continue
           }
-
-          const firstTokenOfLine = tokenInfo.firstTokensByLineNumber.get(i)!
 
           if (firstTokenOfLine.loc.start.line !== i) {
             // Don't check the indentation of multi-line tokens (e.g. template literals or block comments) twice.
@@ -1365,10 +1354,13 @@ export default createRule<RuleOptions, MessageIds>({
           }
 
           if (isCommentToken(firstTokenOfLine)) {
-            const tokenBefore = precedingTokens.get(firstTokenOfLine)
-            const tokenAfter = tokenBefore
-              ? sourceCode.getTokenAfter(tokenBefore)
-              : sourceCode.ast.tokens[0]
+            const nextNonCommentIdx = lowerBoundToken(nonCommentTokens, firstTokenOfLine.range[0])
+            const tokenBefore = nextNonCommentIdx > 0
+              ? nonCommentTokens[nextNonCommentIdx - 1]
+              : null
+            const tokenAfter = nextNonCommentIdx < nonCommentTokens.length
+              ? nonCommentTokens[nextNonCommentIdx]
+              : null
             const mayAlignWithBefore = tokenBefore && !hasBlankLinesBetween(tokenInfo, tokenBefore, firstTokenOfLine)
             const mayAlignWithAfter = tokenAfter && !hasBlankLinesBetween(tokenInfo, firstTokenOfLine, tokenAfter)
 
@@ -1391,12 +1383,14 @@ export default createRule<RuleOptions, MessageIds>({
             }
           }
 
+          const desiredIndent = offsets.getDesiredIndent(firstTokenOfLine)!
+
           // If the token matches the expected indentation, don't report it.
-          if (validateTokenIndent(tokenInfo, firstTokenOfLine, offsets.getDesiredIndent(firstTokenOfLine)!))
+          if (validateTokenIndent(tokenInfo, firstTokenOfLine, desiredIndent))
             continue
 
           // Otherwise, report the token/comment.
-          report(firstTokenOfLine, offsets.getDesiredIndent(firstTokenOfLine)!)
+          report(firstTokenOfLine, desiredIndent)
         }
       },
     }

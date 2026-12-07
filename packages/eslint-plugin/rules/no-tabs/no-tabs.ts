@@ -36,6 +36,8 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create(context, [options]) {
     const sourceCode = context.sourceCode
+    if (!sourceCode.text.includes('\t'))
+      return {}
 
     const {
       allowIndentationTabs,
@@ -43,7 +45,13 @@ export default createRule<RuleOptions, MessageIds>({
 
     return {
       Program(node) {
-        sourceCode.getLines().forEach((line, index) => {
+        const lines = sourceCode.getLines()
+        for (let index = 0; index < lines.length; index++) {
+          const line = lines[index]
+          if (!line.includes('\t'))
+            continue
+
+          tabRegex.lastIndex = 0
           let match
 
           while ((match = tabRegex.exec(line)) !== null) {
@@ -65,7 +73,7 @@ export default createRule<RuleOptions, MessageIds>({
               messageId: 'unexpectedTab',
             })
           }
-        })
+        }
       },
     }
   },

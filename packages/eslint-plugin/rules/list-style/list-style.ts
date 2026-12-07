@@ -6,7 +6,6 @@ import {
   isClosingBracketToken,
   isClosingParenToken,
   isNotCommaToken,
-  isNotOpeningParenToken,
   isOpeningBraceToken,
   isOpeningBracketToken,
   isOpeningParenToken,
@@ -15,6 +14,7 @@ import {
 } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 import { safeReplaceTextBetween } from '#utils/fix'
+import { getTokenIndex, lowerBoundToken } from '#utils/token-index'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'list-style',
@@ -143,6 +143,7 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create: (context, [options]) => {
     const { sourceCode } = context
+    const tokenIndex = getTokenIndex(sourceCode)
     const {
       empty = 'ignore',
       singleLine,
@@ -206,57 +207,60 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     function checkSpacing(node: ASTNode, left: Token, right: Token, shouldSpace: boolean) {
-      const firstToken = sourceCode.getTokenAfter(left, { includeComments: true })!
-      const lastToken = sourceCode.getTokenBefore(right, { includeComments: true })!
+      const all = tokenIndex.tokensAndComments
+      const leftIdx = lowerBoundToken(all, left.range[0])
+      const firstToken = all[leftIdx + 1]
 
-      function doCheck(prev: Token, next: Token) {
-        const spaced = sourceCode.isSpaceBetween(prev, next)
+      const firstSpaced = left.range[1] !== firstToken.range[0]
+      if (firstSpaced !== shouldSpace) {
+        context.report({
+          node,
+          messageId: shouldSpace ? 'shouldSpacing' : 'shouldNotSpacing',
+          loc: {
+            start: left.loc.end,
+            end: firstToken.loc.start,
+          },
+          data: {
+            prev: left.value,
+            next: firstToken.value,
+          },
+          fix(fixer) {
+            return shouldSpace
+              ? fixer.insertTextAfter(left, ' ')
+              : fixer.removeRange([left.range[1], firstToken.range[0]])
+          },
+        })
+      }
 
-        if (!spaced && shouldSpace) {
+      if (firstToken !== right) {
+        const rightIdx = lowerBoundToken(all, right.range[0])
+        const lastToken = all[rightIdx - 1]
+        const lastSpaced = lastToken.range[1] !== right.range[0]
+        if (lastSpaced !== shouldSpace) {
           context.report({
             node,
-            messageId: 'shouldSpacing',
+            messageId: shouldSpace ? 'shouldSpacing' : 'shouldNotSpacing',
             loc: {
-              start: prev.loc.end,
-              end: next.loc.start,
+              start: lastToken.loc.end,
+              end: right.loc.start,
             },
             data: {
-              prev: prev.value,
-              next: next.value,
+              prev: lastToken.value,
+              next: right.value,
             },
             fix(fixer) {
-              return fixer.insertTextAfter(prev, ' ')
-            },
-          })
-        }
-        else if (spaced && !shouldSpace) {
-          context.report({
-            node,
-            messageId: 'shouldNotSpacing',
-            loc: {
-              start: prev.loc.end,
-              end: next.loc.start,
-            },
-            data: {
-              prev: prev.value,
-              next: next.value,
-            },
-            fix(fixer) {
-              return fixer.removeRange([prev.range[1], next.range[0]])
+              return shouldSpace
+                ? fixer.insertTextAfter(lastToken, ' ')
+                : fixer.removeRange([lastToken.range[1], right.range[0]])
             },
           })
         }
       }
-
-      doCheck(left, firstToken)
-
-      if (firstToken !== right)
-        doCheck(lastToken, right)
     }
 
     function checkEmptyWrap(node: ASTNode, left: Token, right: Token, config: BaseConfig) {
-      const firstToken = sourceCode.getTokenAfter(left, { includeComments: true })!
-      const lastToken = sourceCode.getTokenBefore(right, { includeComments: true })!
+      const firstToken = tokenIndex.getTokenAfterWithComments(left)!
+      const lastToken = tokenIndex.getTokenBeforeWithComments(right)!
 
       if (firstToken !== right) {
         for (const [prev, next] of [
@@ -301,7 +305,7 @@ export default createRule<RuleOptions, MessageIds>({
       const needWrap = (
         isSingleLine(node)
           ? len > config.singleLine!.maxItems!
-          : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? sourceCode.getTokenAfter(left)!)
+          : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? tokenIndex.getTokenAfter(left)!)
       )
 
       function doCheck(prev: Token, next: Token) {
@@ -321,12 +325,12 @@ export default createRule<RuleOptions, MessageIds>({
               next: next.value,
             },
             fix(fixer) {
-              if (sourceCode.commentsExistBetween(prev, next))
+              if (tokenIndex.commentsExistBetween(prev, next))
                 return null
 
               // `next` may be preceded by opening parens (e.g. `a, (b)`), so only
               // replace the whitespace right after `prev`.
-              const tokenAfterPrev = sourceCode.getTokenAfter(prev)!
+              const tokenAfterPrev = tokenIndex.getTokenAfter(prev)!
               return fixer.replaceTextRange([prev.range[1], tokenAfterPrev.range[0]], '\n')
             },
           })
@@ -353,30 +357,32 @@ export default createRule<RuleOptions, MessageIds>({
         }
       }
 
-      const tokenAfterLeft = sourceCode.getTokenAfter(left, { includeComments: false })!
+      const tokenAfterLeft = tokenIndex.getTokenAfter(left)!
 
       doCheck(left, tokenAfterLeft)
 
+      const tokens = tokenIndex.tokens
       for (let i = 0; i < len; i++) {
         const currentItem = items[i]
         if (!currentItem)
           continue
 
-        const currentFirstToken = sourceCode.getFirstToken(currentItem)!
+        const itemIdx = lowerBoundToken(tokens, currentItem.range[0])
+        const currentFirstToken = tokens[itemIdx]
 
         if (i === 0 && tokenAfterLeft === currentFirstToken)
           continue
 
-        const tokenBeforeItem = sourceCode.getTokenBefore(currentItem, {
-          filter: token => isNotOpeningParenToken(token) || token === left,
-          includeComments: false,
-        })!
+        let prevIdx = itemIdx - 1
+        while (prevIdx >= 0 && tokens[prevIdx] !== left && isOpeningParenToken(tokens[prevIdx]))
+          prevIdx--
+        const tokenBeforeItem = tokens[prevIdx]
 
         doCheck(tokenBeforeItem, currentFirstToken)
       }
 
       doCheck(
-        sourceCode.getTokenBefore(right, { includeComments: false })!,
+        tokenIndex.getTokenBefore(right)!,
         right,
       )
     }
@@ -409,32 +415,37 @@ export default createRule<RuleOptions, MessageIds>({
         // new Foo<T>()
         case AST_NODE_TYPES.CallExpression:
         case AST_NODE_TYPES.NewExpression:
-          return sourceCode.getTokenAfter(node.typeArguments ?? node.callee, isOpeningParenToken)
+          return tokenIndex.getTokenAfterMatching(node.typeArguments ?? node.callee, isOpeningParenToken)
 
         // const foo = [, a]
         // const [, a] = foo
         case AST_NODE_TYPES.ArrayExpression:
         case AST_NODE_TYPES.ArrayPattern:
-          return sourceCode.getFirstToken(node)
+          return tokenIndex.getFirstToken(node)
 
         default: {
           if (items.length === 0) {
             if (nodeType === 'ImportAttributes') {
               return 'source' in node && node.source
-                ? sourceCode.getTokenAfter(node.source, isOpeningBraceToken)
+                ? tokenIndex.getTokenAfterMatching(node.source, isOpeningBraceToken)
                 : null
             }
 
-            const tokens = sourceCode.getTokens(node)
+            const tokens = tokenIndex.tokens
             const { left, right } = parenMatchers[type]
-            const pairs = tokens
-              .map((token, index) => [token, tokens[index + 1]] as const)
-              .filter(([current, next]) => left(current) && next && right(next))
-
-            return pairs[0]?.[0] ?? null
+            const nodeEnd = node.range[1]
+            let i = lowerBoundToken(tokens, node.range[0])
+            const tLen = tokens.length
+            for (; i < tLen && tokens[i].range[1] <= nodeEnd; i++) {
+              const current = tokens[i]
+              const next = tokens[i + 1]
+              if (next && next.range[1] <= nodeEnd && left(current) && right(next))
+                return current
+            }
+            return null
           }
 
-          const maybeLeft = sourceCode.getTokenBefore(items[0]!)
+          const maybeLeft = tokenIndex.getTokenBefore(items[0]!)
           // foo => bar
           const { left: matcher } = parenMatchers[type]
           return maybeLeft && matcher(maybeLeft)
@@ -446,7 +457,7 @@ export default createRule<RuleOptions, MessageIds>({
 
     function getRightParen(node: ASTNode, items: (ASTNode | null)[], type: ParenType, left: Token) {
       if (items.length === 0) {
-        const maybeRight = sourceCode.getTokenAfter(left)
+        const maybeRight = tokenIndex.getTokenAfter(left)
         return maybeRight && parenMatchers[type].right(maybeRight)
           ? maybeRight
           : null
@@ -457,7 +468,7 @@ export default createRule<RuleOptions, MessageIds>({
         // fun(/** @type {T} */ (b))
         case AST_NODE_TYPES.CallExpression:
         case AST_NODE_TYPES.NewExpression: {
-          const maybeRight = sourceCode.getLastToken(node)
+          const maybeRight = tokenIndex.getLastToken(node)
           return maybeRight && isClosingParenToken(maybeRight)
             ? maybeRight
             : null
@@ -465,17 +476,17 @@ export default createRule<RuleOptions, MessageIds>({
 
         // const foo = [a, ]
         case AST_NODE_TYPES.ArrayExpression:
-          return sourceCode.getLastToken(node)
+          return tokenIndex.getLastToken(node)
 
         case AST_NODE_TYPES.ArrayPattern:
           return node.typeAnnotation
             // const [a, b]: string[] = foo
-            ? sourceCode.getTokenBefore(node.typeAnnotation)!
+            ? tokenIndex.getTokenBefore(node.typeAnnotation)!
             // const [a, ] = foo
-            : sourceCode.getLastToken(node)!
+            : tokenIndex.getLastToken(node)!
 
         default: {
-          const maybeRight = sourceCode.getTokenAfter(items.at(-1)!, isNotCommaToken)
+          const maybeRight = tokenIndex.getTokenAfterMatching(items[items.length - 1]!, isNotCommaToken)
           // foo => bar
           const { right: matcher } = parenMatchers[type]
           return maybeRight && matcher(maybeRight)

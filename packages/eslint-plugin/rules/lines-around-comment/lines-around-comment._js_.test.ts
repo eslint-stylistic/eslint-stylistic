@@ -13,6 +13,7 @@ run<RuleOptions, MessageIds>({
   lang: 'js',
 
   valid: [
+    'var a = 1;',
 
     // default rules
     'bar()\n\n/** block block block\n * block \n */\n\nvar a = 1;',

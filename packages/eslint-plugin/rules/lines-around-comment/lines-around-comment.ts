@@ -165,6 +165,8 @@ export default createRule<RuleOptions, MessageIds>({
 
     const sourceCode = context.sourceCode
     const comments = sourceCode.getAllComments()
+    if (comments.length === 0)
+      return {}
 
     const lines = sourceCode.lines
     const numLines = lines.length + 1

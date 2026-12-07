@@ -7,6 +7,7 @@ run<RuleOptions, MessageIds>({
   rule,
   lang: 'js',
   valid: [
+    'var a = 1;',
     'myfunc(404, true/* bla bla bla */, \'hello\');',
     'myfunc(404, true /* bla bla bla */, \'hello\');',
     'myfunc(404, true/* bla bla bla *//* hi */, \'hello\');',

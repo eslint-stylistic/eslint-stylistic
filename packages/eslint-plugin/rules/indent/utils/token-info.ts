@@ -1,29 +1,19 @@
 import type { ASTNode, SourceCode, Token } from '#types'
+import { getTokenIndex } from '#utils/token-index'
 
 /**
  * A helper class to get token-based info related to indentation
  */
 export class TokenInfo {
   sourceCode: SourceCode
-  firstTokensByLineNumber: Map<number, Token>
+  firstTokensByLine: (Token | undefined)[]
 
   /**
    * @param sourceCode A SourceCode object
    */
   constructor(sourceCode: SourceCode) {
     this.sourceCode = sourceCode
-    this.firstTokensByLineNumber = new Map()
-    const tokens = sourceCode.tokensAndComments
-
-    for (let i = 0; i < tokens.length; i++) {
-      const token = tokens[i]
-
-      if (!this.firstTokensByLineNumber.has(token.loc.start.line))
-        this.firstTokensByLineNumber.set(token.loc.start.line, token)
-
-      if (!this.firstTokensByLineNumber.has(token.loc.end.line) && sourceCode.text.slice(token.range[1] - token.loc.end.column, token.range[1]).trim())
-        this.firstTokensByLineNumber.set(token.loc.end.line, token)
-    }
+    this.firstTokensByLine = getTokenIndex(sourceCode).getFirstTokensByLine()
   }
 
   /**
@@ -32,7 +22,7 @@ export class TokenInfo {
    * @returns The first token on the given line
    */
   getFirstTokenOfLine(token: Token | ASTNode) {
-    return this.firstTokensByLineNumber.get(token.loc.start.line)
+    return this.firstTokensByLine[token.loc.start.line]
   }
 
   /**
@@ -41,7 +31,7 @@ export class TokenInfo {
    * @returns `true` if the token is the first on its line
    */
   isFirstTokenOfLine(token: Token | ASTNode) {
-    return this.getFirstTokenOfLine(token) === token
+    return this.firstTokensByLine[token.loc.start.line] === token
   }
 
   /**

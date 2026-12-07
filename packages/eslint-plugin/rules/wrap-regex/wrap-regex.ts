@@ -5,6 +5,7 @@
 
 import type { MessageIds, RuleOptions } from './types'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex } from '#utils/token-index'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'wrap-regex',
@@ -21,26 +22,29 @@ export default createRule<RuleOptions, MessageIds>({
   },
   create(context) {
     const sourceCode = context.sourceCode
+    if (!sourceCode.text.includes('/'))
+      return {}
+
+    const tokenIndex = getTokenIndex(sourceCode)
 
     return {
-
       Literal(node) {
-        const token = sourceCode.getFirstToken(node)!
-        const nodeType = token.type
+        if (!('regex' in node))
+          return
 
-        if (nodeType === 'RegularExpression') {
-          const beforeToken = sourceCode.getTokenBefore(node)
-          const afterToken = sourceCode.getTokenAfter(node)
-          const { parent } = node
+        const { parent } = node
+        if (parent.type !== 'MemberExpression' || parent.object !== node)
+          return
 
-          if (parent.type === 'MemberExpression' && parent.object === node
-            && !(beforeToken && beforeToken.value === '(' && afterToken && afterToken.value === ')')) {
-            context.report({
-              node,
-              messageId: 'requireParens',
-              fix: fixer => fixer.replaceText(node, `(${sourceCode.getText(node)})`),
-            })
-          }
+        const beforeToken = tokenIndex.getTokenBefore(node)
+        const afterToken = tokenIndex.getTokenAfter(node)
+
+        if (!(beforeToken && beforeToken.value === '(' && afterToken && afterToken.value === ')')) {
+          context.report({
+            node,
+            messageId: 'requireParens',
+            fix: fixer => fixer.replaceText(node, `(${sourceCode.getText(node)})`),
+          })
         }
       },
     }

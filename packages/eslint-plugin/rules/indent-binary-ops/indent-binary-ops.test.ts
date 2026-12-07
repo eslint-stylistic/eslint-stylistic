@@ -154,6 +154,13 @@ run<RuleOptions, MessageIds>({
         console.log('test');
       }
     `,
+    $`
+      function f() {
+        /* comment
+        */ return a
+          + b
+      }
+    `,
   ],
   invalid: [
     {

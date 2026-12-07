@@ -7,6 +7,7 @@ import type { Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { isDirectiveComment, isHashbangComment, isSingleLine, isTokenOnSameLine, isWhiteSpaces, LINEBREAK_MATCHER, WHITE_SPACES_PATTERN } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { getTokenIndex } from '#utils/token-index'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'multiline-comment-style',
@@ -70,6 +71,11 @@ export default createRule<RuleOptions, MessageIds>({
     } = options!
 
     const sourceCode = context.sourceCode
+    const comments = sourceCode.getAllComments()
+    if (comments.length === 0)
+      return {}
+
+    const tokenIndex = getTokenIndex(sourceCode)
 
     // ----------------------------------------------------------------------
     // Helpers
@@ -496,42 +502,41 @@ export default createRule<RuleOptions, MessageIds>({
 
     return {
       Program() {
-        return sourceCode.getAllComments()
-          .filter((comment) => {
-            if (isHashbangComment(comment) || isDirectiveComment(comment))
-              return false
+        const commentGroups: Tree.Comment[][] = []
+        let prevStandalone: Tree.Comment | null = null
 
-            const tokenBefore = sourceCode.getTokenBefore(comment, { includeComments: true })
+        for (let i = 0; i < comments.length; i++) {
+          const comment = comments[i]
+          if (isHashbangComment(comment) || isDirectiveComment(comment))
+            continue
 
-            return !tokenBefore || tokenBefore.loc.end.line < comment.loc.start.line
-          })
-          .reduce((commentGroups: Tree.Comment[][], comment, index, commentList) => {
-            const tokenBefore = sourceCode.getTokenBefore(comment, { includeComments: true })
+          const tokenBefore = tokenIndex.getTokenBeforeWithComments(comment)
+          if (tokenBefore && tokenBefore.loc.end.line >= comment.loc.start.line)
+            continue
 
-            if (
-              comment.type === 'Line'
-              && index
-              && commentList[index - 1].type === 'Line'
-              && tokenBefore
-              && tokenBefore.loc.end.line === comment.loc.start.line - 1
-              && tokenBefore === commentList[index - 1]
-            ) {
-              commentGroups.at(-1)!.push(comment)
-            }
-            else {
-              commentGroups.push([comment])
-            }
+          if (
+            comment.type === 'Line'
+            && prevStandalone !== null
+            && prevStandalone.type === 'Line'
+            && tokenBefore === prevStandalone
+            && tokenBefore.loc.end.line === comment.loc.start.line - 1
+          ) {
+            commentGroups[commentGroups.length - 1].push(comment)
+          }
+          else {
+            commentGroups.push([comment])
+          }
+          prevStandalone = comment
+        }
 
-            return commentGroups
-          }, [])
-          .forEach((commentGroup) => {
-            if (commentGroup.length === 1 && isSingleLine(commentGroup[0]))
-              return
+        const check = commentGroupCheckers[style!]
+        for (let i = 0; i < commentGroups.length; i++) {
+          const commentGroup = commentGroups[i]
+          if (commentGroup.length === 1 && isSingleLine(commentGroup[0]))
+            continue
 
-            const check = commentGroupCheckers[style!]
-
-            check(commentGroup)
-          })
+          check(commentGroup)
+        }
       },
     }
   },
