@@ -646,7 +646,7 @@ export default createRule<RuleOptions, MessageIds>({
      * Almost all nodes are fixable, except if all of the following conditions are met:
      * The node is a string Literal
      * It has a single pair of parentheses
-     * It is the only child of an ExpressionStatement
+     * It is the only child of an ExpressionStatement, apart from type assertions, which compile away
      * @param node The node to evaluate.
      * @returns Whether or not the node is fixable.
      * @private
@@ -659,7 +659,11 @@ export default createRule<RuleOptions, MessageIds>({
       if (isParenthesisedTwice(node))
         return true
 
-      return !isTopLevelExpressionStatement(node.parent)
+      let parent = node.parent!
+      while (isTypeAssertion(parent))
+        parent = parent.parent!
+
+      return !isTopLevelExpressionStatement(parent)
     }
 
     /**

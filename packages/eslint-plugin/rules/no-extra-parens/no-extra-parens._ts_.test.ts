@@ -1040,5 +1040,13 @@ run<RuleOptions, MessageIds>({
         { messageId: 'unexpected' },
       ],
     },
+    {
+      code: 'function f() { (\'use strict\') as string; (\'abc\') satisfies string; }',
+      output: null,
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
   ],
 })
