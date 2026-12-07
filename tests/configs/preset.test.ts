@@ -103,12 +103,12 @@ export default [
             throwOnError: true,
           })
         }
-        catch (error) {
-          const output = error?.output ?? error
+        catch (error: unknown) {
+          const output = error as { output?: { stdout?: string, stderr?: string }, stdout?: string, stderr?: string }
           console.error('ESLINT_DEBUG_STDOUT')
-          console.error(output?.stdout ?? '')
+          console.error(output.output?.stdout ?? output.stdout ?? '')
           console.error('ESLINT_DEBUG_STDERR')
-          console.error(output?.stderr ?? error)
+          console.error(output.output?.stderr ?? output.stderr ?? error)
           throw error
         }
       },
