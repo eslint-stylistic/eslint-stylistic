@@ -10,7 +10,18 @@ import {
 } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
-const SUPPORTED_NODES = ['ObjectPattern', 'ObjectExpression', 'ImportDeclaration', 'ImportAttributes', 'ExportNamedDeclaration', 'ExportAllDeclaration', 'TSMappedType', 'TSTypeLiteral', 'TSInterfaceBody', 'TSEnumBody'] as const
+const SUPPORTED_NODES = [
+  'ObjectPattern',
+  'ObjectExpression',
+  'ImportDeclaration',
+  'ImportAttributes',
+  'ExportNamedDeclaration',
+  'ExportAllDeclaration',
+  'TSMappedType',
+  'TSTypeLiteral',
+  'TSInterfaceBody',
+  'TSEnumBody',
+] as const
 
 type SupportedNodeTypes = typeof SUPPORTED_NODES[number]
 type SupportedNodes = Extract<ASTNode, { type: SupportedNodeTypes }>
@@ -23,6 +34,16 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce consistent spacing inside braces',
     },
     fixable: 'whitespace',
+    deprecated: {
+      message: 'This rule is deprecated and replaced by list-style.',
+      replacedBy: [
+        {
+          plugin: { name: '@stylistic' },
+          rule: { name: 'list-style' },
+        },
+      ],
+      deprecatedSince: '6.0.0',
+    },
     schema: [
       {
         type: 'string',
@@ -82,7 +103,9 @@ export default createRule<RuleOptions, MessageIds>({
     function isOptionSet(
       option: keyof NonNullable<RuleOptions[1]>,
     ): boolean {
-      return secondOption ? secondOption[option] === !spaced : false
+      return secondOption
+        ? secondOption[option] === !spaced
+        : false
     }
 
     const options = {
@@ -351,7 +374,9 @@ export default createRule<RuleOptions, MessageIds>({
         case 'TSEnumBody': {
           const allTokens = sourceCode.getTokens(node)
           const openingToken = allTokens.find(token => isOpeningBraceToken(token))!
-          const closingToken = allTokens.findLast(token => isClosingBraceToken(token))!
+          const closingToken = (node.type === 'ObjectPattern' && node.typeAnnotation)
+            ? sourceCode.getTokenBefore(node.typeAnnotation, isClosingBraceToken)!
+            : allTokens.findLast(token => isClosingBraceToken(token))!
           return [openingToken, closingToken]
         }
         default:

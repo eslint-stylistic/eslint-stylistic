@@ -36,7 +36,9 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{ max: 2 }],
+    defaultOptions: [
+      { max: 2 },
+    ],
     messages: {
       blankBeginningOfFile: 'Too many blank lines at the beginning of file. Max of {{max}} allowed.',
       blankEndOfFile: 'Too many blank lines at the end of file. Max of {{max}} allowed.',
@@ -53,7 +55,9 @@ export default createRule<RuleOptions, MessageIds>({
     const sourceCode = context.sourceCode
 
     // Swallow the final newline, as some editors add it automatically and we don't want it to cause an issue
-    const allLines = sourceCode.lines[sourceCode.lines.length - 1] === '' ? sourceCode.lines.slice(0, -1) : sourceCode.lines
+    const allLines = sourceCode.lines[sourceCode.lines.length - 1] === ''
+      ? sourceCode.lines.slice(0, -1)
+      : sourceCode.lines
     const templateLiteralLines = new Set()
 
     return {
@@ -105,7 +109,9 @@ export default createRule<RuleOptions, MessageIds>({
                 messageId,
                 data: {
                   max: maxAllowed,
-                  pluralizedLines: maxAllowed === 1 ? 'line' : 'lines',
+                  pluralizedLines: maxAllowed === 1
+                    ? 'line'
+                    : 'lines',
                 },
                 fix(fixer) {
                   const rangeStart = sourceCode.getIndexFromLoc({ line: lastLineNumber + 1, column: 0 })

@@ -8,13 +8,20 @@ const invalid: InvalidTestCase<RuleOptions, MessageIds>[] = []
 
 function test(options: RuleOptions[0], code: string, output?: null | string, ...errors: TestCaseError<MessageIds>[]) {
   if (output === undefined) {
-    valid.push({ code, options: options !== undefined ? [options] : [] })
+    valid.push({
+      code,
+      options: options !== undefined
+        ? [options]
+        : [],
+    })
   }
   else {
     invalid.push({
       code,
       output,
-      options: options !== undefined ? [options] : [],
+      options: options !== undefined
+        ? [options]
+        : [],
       errors,
     })
   }
@@ -38,7 +45,19 @@ test('always', '{\nvoid {foo};void {foo}\n}')
 test('always', '{\nvoid {foo}\nvoid {foo}\n}')
 
 test('always', '{}', '{\n}', { line: 1, column: 1, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 1, column: 2, messageId: 'expectedLinebreakBeforeClosingBrace' })
-test('always', '{void {foo}}', '{\nvoid {foo}\n}', { line: 1, column: 1, endLine: 1, endColumn: 2, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 1, column: 12, endLine: 1, endColumn: 13, messageId: 'expectedLinebreakBeforeClosingBrace' })
+test('always', '{void {foo}}', '{\nvoid {foo}\n}', {
+  line: 1,
+  column: 1,
+  endLine: 1,
+  endColumn: 2,
+  messageId: 'expectedLinebreakAfterOpeningBrace',
+}, {
+  line: 1,
+  column: 12,
+  endLine: 1,
+  endColumn: 13,
+  messageId: 'expectedLinebreakBeforeClosingBrace',
+})
 test('always', '{void {foo};void {foo}}', '{\nvoid {foo};void {foo}\n}', { line: 1, column: 1, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 1, column: 23, messageId: 'expectedLinebreakBeforeClosingBrace' })
 test('always', '{void {foo};\n  void {foo}}', '{\nvoid {foo};\n  void {foo}\n}', { line: 1, column: 1, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 2, column: 13, messageId: 'expectedLinebreakBeforeClosingBrace' })
 test('always', '{void {\n}}', '{\nvoid {\n}\n}', { line: 1, column: 1, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 2, column: 2, messageId: 'expectedLinebreakBeforeClosingBrace' })
@@ -144,7 +163,9 @@ function specializationTest(specialization: SpecializationOption, code: string, 
   invalid.push({
     code: `{\n${code}\n}`,
     output: `{${output ?? code}}`,
-    options: [{ [specialization]: 'always' }],
+    options: [
+      { [specialization]: 'always' },
+    ],
     errors: [
       { line: 1, column: 1, messageId: 'unexpectedLinebreakAfterOpeningBrace' },
       ...output != null

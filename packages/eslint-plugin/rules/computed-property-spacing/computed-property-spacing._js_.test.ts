@@ -10,55 +10,174 @@ run<RuleOptions, MessageIds>({
     // default - never
     'obj[foo]',
     'obj[\'foo\']',
-    { code: 'var x = {[b]: a}', parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var x = {[b]: a}',
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // always
-    { code: 'obj[ foo ]', options: ['always'] },
-    { code: 'obj[\nfoo\n]', options: ['always'] },
-    { code: 'obj[ \'foo\' ]', options: ['always'] },
-    { code: 'obj[ \'foo\' + \'bar\' ]', options: ['always'] },
-    { code: 'obj[ obj2[ foo ] ]', options: ['always'] },
-    { code: 'obj.map(function(item) { return [\n1,\n2,\n3,\n4\n]; })', options: ['always'] },
-    { code: 'obj[ \'map\' ](function(item) { return [\n1,\n2,\n3,\n4\n]; })', options: ['always'] },
-    { code: 'obj[ \'for\' + \'Each\' ](function(item) { return [\n1,\n2,\n3,\n4\n]; })', options: ['always'] },
-    { code: 'var foo = obj[ 1 ]', options: ['always'] },
-    { code: 'var foo = obj[ \'foo\' ];', options: ['always'] },
-    { code: 'var foo = obj[ [1, 1] ];', options: ['always'] },
+    {
+      code: 'obj[ foo ]',
+      options: ['always'],
+    },
+    {
+      code: 'obj[\nfoo\n]',
+      options: ['always'],
+    },
+    {
+      code: 'obj[ \'foo\' ]',
+      options: ['always'],
+    },
+    {
+      code: 'obj[ \'foo\' + \'bar\' ]',
+      options: ['always'],
+    },
+    {
+      code: 'obj[ obj2[ foo ] ]',
+      options: ['always'],
+    },
+    {
+      code: 'obj.map(function(item) { return [\n1,\n2,\n3,\n4\n]; })',
+      options: ['always'],
+    },
+    {
+      code: 'obj[ \'map\' ](function(item) { return [\n1,\n2,\n3,\n4\n]; })',
+      options: ['always'],
+    },
+    {
+      code: 'obj[ \'for\' + \'Each\' ](function(item) { return [\n1,\n2,\n3,\n4\n]; })',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = obj[ 1 ]',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = obj[ \'foo\' ];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = obj[ [1, 1] ];',
+      options: ['always'],
+    },
 
     // always - objectLiteralComputedProperties
-    { code: 'var x = {[ "a" ]: a}', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var y = {[ x ]: a}', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var x = {[ "a" ]() {}}', options: ['always'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var y = {[ x ]() {}}', options: ['always'], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var x = {[ "a" ]: a}',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var y = {[ x ]: a}',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var x = {[ "a" ]() {}}',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var y = {[ x ]() {}}',
+      options: ['always'],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // always - unrelated cases
-    { code: 'var foo = {};', options: ['always'] },
-    { code: 'var foo = [];', options: ['always'] },
+    {
+      code: 'var foo = {};',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [];',
+      options: ['always'],
+    },
 
     // never
-    { code: 'obj[foo]', options: ['never'] },
-    { code: 'obj[\'foo\']', options: ['never'] },
-    { code: 'obj[\'foo\' + \'bar\']', options: ['never'] },
-    { code: 'obj[\'foo\'+\'bar\']', options: ['never'] },
-    { code: 'obj[obj2[foo]]', options: ['never'] },
-    { code: 'obj.map(function(item) { return [\n1,\n2,\n3,\n4\n]; })', options: ['never'] },
-    { code: 'obj[\'map\'](function(item) { return [\n1,\n2,\n3,\n4\n]; })', options: ['never'] },
-    { code: 'obj[\'for\' + \'Each\'](function(item) { return [\n1,\n2,\n3,\n4\n]; })', options: ['never'] },
-    { code: 'obj[\nfoo]', options: ['never'] },
-    { code: 'obj[foo\n]', options: ['never'] },
-    { code: 'var foo = obj[1]', options: ['never'] },
-    { code: 'var foo = obj[\'foo\'];', options: ['never'] },
-    { code: 'var foo = obj[[ 1, 1 ]];', options: ['never'] },
+    {
+      code: 'obj[foo]',
+      options: ['never'],
+    },
+    {
+      code: 'obj[\'foo\']',
+      options: ['never'],
+    },
+    {
+      code: 'obj[\'foo\' + \'bar\']',
+      options: ['never'],
+    },
+    {
+      code: 'obj[\'foo\'+\'bar\']',
+      options: ['never'],
+    },
+    {
+      code: 'obj[obj2[foo]]',
+      options: ['never'],
+    },
+    {
+      code: 'obj.map(function(item) { return [\n1,\n2,\n3,\n4\n]; })',
+      options: ['never'],
+    },
+    {
+      code: 'obj[\'map\'](function(item) { return [\n1,\n2,\n3,\n4\n]; })',
+      options: ['never'],
+    },
+    {
+      code: 'obj[\'for\' + \'Each\'](function(item) { return [\n1,\n2,\n3,\n4\n]; })',
+      options: ['never'],
+    },
+    {
+      code: 'obj[\nfoo]',
+      options: ['never'],
+    },
+    {
+      code: 'obj[foo\n]',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = obj[1]',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = obj[\'foo\'];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = obj[[ 1, 1 ]];',
+      options: ['never'],
+    },
 
     // never - objectLiteralComputedProperties
-    { code: 'var x = {["a"]: a}', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var y = {[x]: a}', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var x = {["a"]() {}}', options: ['never'], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var y = {[x]() {}}', options: ['never'], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var x = {["a"]: a}',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var y = {[x]: a}',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var x = {["a"]() {}}',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var y = {[x]() {}}',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // never - unrelated cases
-    { code: 'var foo = {};', options: ['never'] },
-    { code: 'var foo = [];', options: ['never'] },
+    {
+      code: 'var foo = {};',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [];',
+      options: ['never'],
+    },
 
     // ------------------------------------------------------------------------------
     // Classes
@@ -67,106 +186,166 @@ run<RuleOptions, MessageIds>({
     // explicitly disabled option
     {
       code: 'class A { [ a ](){} }',
-      options: ['never', { enforceForClassMembers: false }],
+      options: [
+        'never',
+        { enforceForClassMembers: false },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'A = class { [ a ](){} get [ b ](){} set [ c ](foo){} static [ d ](){} static get [ e ](){} static set [ f ](bar){} }',
-      options: ['never', { enforceForClassMembers: false }],
+      options: [
+        'never',
+        { enforceForClassMembers: false },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'A = class { [a](){} }',
-      options: ['always', { enforceForClassMembers: false }],
+      options: [
+        'always',
+        { enforceForClassMembers: false },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class A { [a](){} get [b](){} set [b](foo){} static [c](){} static get [d](){} static set [d](bar){} }',
-      options: ['always', { enforceForClassMembers: false }],
+      options: [
+        'always',
+        { enforceForClassMembers: false },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class A { [ a ]; }',
-      options: ['never', { enforceForClassMembers: false }],
+      options: [
+        'never',
+        { enforceForClassMembers: false },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
       code: 'class A { [a]; }',
-      options: ['always', { enforceForClassMembers: false }],
+      options: [
+        'always',
+        { enforceForClassMembers: false },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
 
     // valid spacing
     {
       code: 'A = class { [a](){} }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class A { [a] ( ) { } }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'A = class { [ \n a \n ](){} }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class A { [a](){} get [b](){} set [b](foo){} static [c](){} static get [d](){} static set [d](bar){} }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class A { [ a ](){} }',
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'class A { [ a ](){}[ b ](){} }',
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'A = class { [\na\n](){} }',
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'A = class { [ a ](){} get [ b ](){} set [ c ](foo){} static [ d ](){} static get [ e ](){} static set [ f ](bar){} }',
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'A = class { [a]; static [a]; [a] = 0; static [a] = 0; }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
       code: 'A = class { [ a ]; static [ a ]; [ a ] = 0; static [ a ] = 0; }',
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
 
     // non-computed
     {
       code: 'class A { a ( ) { } get b(){} set b ( foo ){} static c (){} static get d() {} static set d( bar ) {} }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'A = class {a(){}get b(){}set b(foo){}static c(){}static get d(){}static set d(bar){} }',
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'A = class { foo; #a; static #b; #c = 0; static #d = 0; }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
     {
       code: 'A = class { foo; #a; static #b; #c = 0; static #d = 0; }',
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 2022 },
     },
 
@@ -1123,7 +1302,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A { [ a](){} }',
       output: 'class A { [a](){} }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1139,7 +1321,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'A = class { [a](){} b(){} static [c ](){} static [d](){}}',
       output: 'A = class { [a](){} b(){} static [c](){} static [d](){}}',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1155,7 +1340,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A { get [a ](){} set [ a](foo){} get b(){} static set b(bar){} static get [ a](){} static set [a ](baz){} }',
       output: 'class A { get [a](){} set [a](foo){} get b(){} static set b(bar){} static get [a](){} static set [a](baz){} }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1195,7 +1383,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'A = class { [ a ](){} get [ b ](){} set [ c ](foo){} static [ d ](){} static get [ e ](){} static set [ f ](bar){} }',
       output: 'A = class { [a](){} get [b](){} set [c](foo){} static [d](){} static get [e](){} static set [f](bar){} }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1299,7 +1490,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A { [ a]; [b ]; [ c ]; [ a] = 0; [b ] = 0; [ c ] = 0; }',
       output: 'class A { [a]; [b]; [c]; [a] = 0; [b] = 0; [c] = 0; }',
-      options: ['never', { enforceForClassMembers: true }],
+      options: [
+        'never',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
@@ -1357,7 +1551,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A { [ a](){} }',
       output: 'class A { [ a ](){} }',
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1373,7 +1570,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'A = class { [ a ](){} b(){} static [c ](){} static [ d ](){}}',
       output: 'A = class { [ a ](){} b(){} static [ c ](){} static [ d ](){}}',
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1389,7 +1589,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A { get [a ](){} set [ a](foo){} get b(){} static set b(bar){} static get [ a](){} static set [a ](baz){} }',
       output: 'class A { get [ a ](){} set [ a ](foo){} get b(){} static set b(bar){} static get [ a ](){} static set [ a ](baz){} }',
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1429,7 +1632,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'A = class { [a](){} get [b](){} set [c](foo){} static [d](){} static get [e](){} static set [f](bar){} }',
       output: 'A = class { [ a ](){} get [ b ](){} set [ c ](foo){} static [ d ](){} static get [ e ](){} static set [ f ](bar){} }',
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1533,7 +1739,10 @@ run<RuleOptions, MessageIds>({
     {
       code: 'class A { [ a]; [b ]; [c]; [ a] = 0; [b ] = 0; [c] = 0; }',
       output: 'class A { [ a ]; [ b ]; [ c ]; [ a ] = 0; [ b ] = 0; [ c ] = 0; }',
-      options: ['always', { enforceForClassMembers: true }],
+      options: [
+        'always',
+        { enforceForClassMembers: true },
+      ],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
         {
@@ -1924,8 +2133,14 @@ run<RuleOptions, MessageIds>({
       options: ['always'],
       parserOptions: { ecmaVersion: 2020 },
       errors: [
-        { messageId: 'missingSpaceAfter', data: { tokenValue: '[' } },
-        { messageId: 'missingSpaceBefore', data: { tokenValue: ']' } },
+        {
+          messageId: 'missingSpaceAfter',
+          data: { tokenValue: '[' },
+        },
+        {
+          messageId: 'missingSpaceBefore',
+          data: { tokenValue: ']' },
+        },
       ],
     },
     {
@@ -1934,8 +2149,14 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       parserOptions: { ecmaVersion: 2020 },
       errors: [
-        { messageId: 'unexpectedSpaceAfter', data: { tokenValue: '[' } },
-        { messageId: 'unexpectedSpaceBefore', data: { tokenValue: ']' } },
+        {
+          messageId: 'unexpectedSpaceAfter',
+          data: { tokenValue: '[' },
+        },
+        {
+          messageId: 'unexpectedSpaceBefore',
+          data: { tokenValue: ']' },
+        },
       ],
     },
 
@@ -1946,7 +2167,10 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'unexpectedSpaceAfter', data: { tokenValue: '[' } },
+        {
+          messageId: 'unexpectedSpaceAfter',
+          data: { tokenValue: '[' },
+        },
       ],
     },
     {
@@ -1955,7 +2179,10 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'unexpectedSpaceBefore', data: { tokenValue: ']' } },
+        {
+          messageId: 'unexpectedSpaceBefore',
+          data: { tokenValue: ']' },
+        },
       ],
     },
     {
@@ -1964,8 +2191,14 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'unexpectedSpaceAfter', data: { tokenValue: '[' } },
-        { messageId: 'unexpectedSpaceBefore', data: { tokenValue: ']' } },
+        {
+          messageId: 'unexpectedSpaceAfter',
+          data: { tokenValue: '[' },
+        },
+        {
+          messageId: 'unexpectedSpaceBefore',
+          data: { tokenValue: ']' },
+        },
       ],
     },
     {
@@ -1974,8 +2207,14 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'unexpectedSpaceAfter', data: { tokenValue: '[' } },
-        { messageId: 'unexpectedSpaceBefore', data: { tokenValue: ']' } },
+        {
+          messageId: 'unexpectedSpaceAfter',
+          data: { tokenValue: '[' },
+        },
+        {
+          messageId: 'unexpectedSpaceBefore',
+          data: { tokenValue: ']' },
+        },
       ],
     },
     {
@@ -1984,8 +2223,14 @@ run<RuleOptions, MessageIds>({
       options: ['always'],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'missingSpaceAfter', data: { tokenValue: '[' } },
-        { messageId: 'missingSpaceBefore', data: { tokenValue: ']' } },
+        {
+          messageId: 'missingSpaceAfter',
+          data: { tokenValue: '[' },
+        },
+        {
+          messageId: 'missingSpaceBefore',
+          data: { tokenValue: ']' },
+        },
       ],
     },
     {
@@ -1994,8 +2239,14 @@ run<RuleOptions, MessageIds>({
       options: ['always'],
       parserOptions: { ecmaVersion: 2022 },
       errors: [
-        { messageId: 'missingSpaceAfter', data: { tokenValue: '[' } },
-        { messageId: 'missingSpaceBefore', data: { tokenValue: ']' } },
+        {
+          messageId: 'missingSpaceAfter',
+          data: { tokenValue: '[' },
+        },
+        {
+          messageId: 'missingSpaceBefore',
+          data: { tokenValue: ']' },
+        },
       ],
     },
   ],

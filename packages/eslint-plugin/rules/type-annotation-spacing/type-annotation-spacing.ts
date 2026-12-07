@@ -1,4 +1,4 @@
-import type { ASTNode, Tree } from '#types'
+import type { Tree } from '#types'
 import type { MessageIds, RuleOptions, TypeAnnotationSpacingSchema0 } from './types'
 import {
   isClassOrTypeElement,
@@ -6,19 +6,20 @@ import {
   isFunctionOrFunctionType,
   isIdentifier,
   isNotOpeningParenToken,
-  isTSConstructorType,
-  isTSFunctionType,
   isVariableDeclarator,
 } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
-import { warnDeprecation } from '#utils/index'
 
 type OverrideOptions = Required<Required<TypeAnnotationSpacingSchema0>['overrides']>
 
 function createRules(options: TypeAnnotationSpacingSchema0 | undefined): OverrideOptions {
   const globals = {
-    ...(options?.before !== undefined ? { before: options.before } : {}),
-    ...(options?.after !== undefined ? { after: options.after } : {}),
+    ...(options?.before !== undefined
+      ? { before: options.before }
+      : {}),
+    ...(options?.after !== undefined
+      ? { after: options.after }
+      : {}),
   }
   const override = options?.overrides ?? {}
   const colon = {
@@ -26,28 +27,49 @@ function createRules(options: TypeAnnotationSpacingSchema0 | undefined): Overrid
     ...globals,
     ...override?.colon,
   }
-  const arrow = typeof override.arrow === 'string' ? override.arrow : {
-    ...{ before: true, after: true },
-    ...globals,
-    ...override?.arrow,
-  }
-
-  if (Object.hasOwn(override, 'arrow') && override.arrow !== 'ignore')
-    warnDeprecation('options("overrides.arrow")', '"arrow-spacing"', 'type-annotation-spacing')
+  // questionMark governs spacing around the `?` in optional type annotations:
+  // `before` is space before `?`, `after` is space between `?` and `:`. Defaults preserve current behavior.
+  const questionMark = override?.questionMark === 'ignore'
+    ? 'ignore'
+    : {
+        before: colon.before,
+        after: false,
+        ...override.questionMark,
+      }
 
   return {
     colon,
-    arrow,
-    variable: { ...colon, ...override?.variable },
-    property: { ...colon, ...override?.property },
-    parameter: { ...colon, ...override?.parameter },
-    returnType: { ...colon, ...override?.returnType },
+    variable: override?.variable === 'ignore'
+      ? 'ignore'
+      : {
+          ...colon,
+          ...override.variable,
+        },
+    property: override?.property === 'ignore'
+      ? 'ignore'
+      : {
+          ...colon,
+          ...override.property,
+        },
+    parameter: override?.parameter === 'ignore'
+      ? 'ignore'
+      : {
+          ...colon,
+          ...override.parameter,
+        },
+    returnType: override?.returnType === 'ignore'
+      ? 'ignore'
+      : {
+          ...colon,
+          ...override.returnType,
+        },
+    questionMark,
   }
 }
 
 function getIdentifierRules(
   rules: OverrideOptions,
-  node: ASTNode | undefined,
+  node: Tree.Identifier,
 ) {
   const scope = node?.parent
 
@@ -65,9 +87,7 @@ function getRules(
 ) {
   const scope = node?.parent?.parent
 
-  if (isTSFunctionType(scope) || isTSConstructorType(scope))
-    return rules.arrow
-  else if (isIdentifier(scope))
+  if (isIdentifier(scope))
     return getIdentifierRules(rules, scope)
   else if (isClassOrTypeElement(scope))
     return rules.property
@@ -96,6 +116,15 @@ export default createRule<RuleOptions, MessageIds>({
             },
             additionalProperties: false,
           },
+          spacingConfigWithIgnore: {
+            oneOf: [
+              {
+                type: 'string',
+                enum: ['ignore'],
+              },
+              { $ref: '#/items/0/$defs/spacingConfig' },
+            ],
+          },
         },
         type: 'object',
         properties: {
@@ -105,19 +134,11 @@ export default createRule<RuleOptions, MessageIds>({
             type: 'object',
             properties: {
               colon: { $ref: '#/items/0/$defs/spacingConfig' },
-              arrow: {
-                oneOf: [
-                  {
-                    type: 'string',
-                    enum: ['ignore'],
-                  },
-                  { $ref: '#/items/0/$defs/spacingConfig' },
-                ],
-              },
-              variable: { $ref: '#/items/0/$defs/spacingConfig' },
-              parameter: { $ref: '#/items/0/$defs/spacingConfig' },
-              property: { $ref: '#/items/0/$defs/spacingConfig' },
-              returnType: { $ref: '#/items/0/$defs/spacingConfig' },
+              variable: { $ref: '#/items/0/$defs/spacingConfigWithIgnore' },
+              parameter: { $ref: '#/items/0/$defs/spacingConfigWithIgnore' },
+              property: { $ref: '#/items/0/$defs/spacingConfigWithIgnore' },
+              returnType: { $ref: '#/items/0/$defs/spacingConfigWithIgnore' },
+              questionMark: { $ref: '#/items/0/$defs/spacingConfigWithIgnore' },
             },
             additionalProperties: false,
           },
@@ -135,12 +156,13 @@ export default createRule<RuleOptions, MessageIds>({
       expectedSpaceBefore: 'Expected a space before the \'{{type}}\'.',
       unexpectedSpaceAfter: 'Unexpected space after the \'{{type}}\'.',
       unexpectedSpaceBefore: 'Unexpected space before the \'{{type}}\'.',
+      expectedSpaceBetween:
+        'Expected a space between the \'{{previousToken}}\' and the \'{{type}}\'.',
       unexpectedSpaceBetween:
         'Unexpected space between the \'{{previousToken}}\' and the \'{{type}}\'.',
     },
   },
   create(context, [options]) {
-    const punctuators = [':', '=>']
     const sourceCode = context.sourceCode
 
     const ruleSet = createRules(options)
@@ -152,26 +174,42 @@ export default createRule<RuleOptions, MessageIds>({
     function checkTypeAnnotationSpacing(
       typeAnnotation: Tree.TypeNode,
     ): void {
-      /** :, => */
+      /** : */
       const punctuatorTokenEnd = sourceCode.getTokenBefore(typeAnnotation, isNotOpeningParenToken)!
-      /** :, =>, ?() */
-      let punctuatorTokenStart = punctuatorTokenEnd
-      let previousToken = sourceCode.getTokenBefore(punctuatorTokenEnd)!
       let type = punctuatorTokenEnd.value
 
-      if (!punctuators.includes(type))
+      if (type !== ':')
         return
 
-      const config = getRules(ruleSet, typeAnnotation)
+      /** :, ?() */
+      let punctuatorTokenStart = punctuatorTokenEnd
+      let previousToken = sourceCode.getTokenBefore(punctuatorTokenEnd)!
 
-      if (config === 'ignore')
-        return
+      const rule = getRules(ruleSet, typeAnnotation)
+      if (rule === 'ignore') {
+        /** ignore means do not report or fix the problem */
+        return void 0
+      }
+      let { before, after } = rule
 
-      const { before, after } = config
-
-      if (type === ':' && previousToken.value === '?') {
+      if (previousToken.value === '?' && ruleSet.questionMark !== 'ignore') {
+        const questionMark = ruleSet.questionMark
+        const hasInnerSpace = sourceCode.isSpaceBetween(previousToken, punctuatorTokenStart)
         // space between ? and :
-        if (sourceCode.isSpaceBetween(previousToken, punctuatorTokenStart)) {
+        if (questionMark.after && !hasInnerSpace) {
+          context.report({
+            node: punctuatorTokenStart,
+            messageId: 'expectedSpaceBetween',
+            data: {
+              type,
+              previousToken: previousToken.value,
+            },
+            fix(fixer) {
+              return fixer.insertTextAfter(previousToken, ' ')
+            },
+          })
+        }
+        else if (!questionMark.after && hasInnerSpace) {
           context.report({
             node: punctuatorTokenStart,
             messageId: 'unexpectedSpaceBetween',
@@ -192,6 +230,8 @@ export default createRule<RuleOptions, MessageIds>({
         type = '?:'
         punctuatorTokenStart = previousToken
         previousToken = sourceCode.getTokenBefore(previousToken)!
+        // outer space (before `?`) follows the questionMark override
+        before = questionMark.before
 
         // handle the +/- modifiers for optional modification operators
         if (previousToken.value === '+' || previousToken.value === '-') {

@@ -1,17 +1,21 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: TehsjS4cvQZ7gBl6yKT0BxJ-fxVCkwZyPanqqW95MCo */
+/* @checksum: pgv4yhnlgKghpHQCSxCVsAfXGeiptdo98NqHwAmDgMI */
+
+export type SpacingConfigWithIgnore =
+  | 'ignore'
+  | SpacingConfig
 
 export interface TypeAnnotationSpacingSchema0 {
   before?: boolean
   after?: boolean
   overrides?: {
     colon?: SpacingConfig
-    arrow?: 'ignore' | SpacingConfig
-    variable?: SpacingConfig
-    parameter?: SpacingConfig
-    property?: SpacingConfig
-    returnType?: SpacingConfig
+    variable?: SpacingConfigWithIgnore
+    parameter?: SpacingConfigWithIgnore
+    property?: SpacingConfigWithIgnore
+    returnType?: SpacingConfigWithIgnore
+    questionMark?: SpacingConfigWithIgnore
   }
 }
 export interface SpacingConfig {
@@ -24,9 +28,10 @@ export type TypeAnnotationSpacingRuleOptions = [
 ]
 
 export type RuleOptions = TypeAnnotationSpacingRuleOptions
-export type MessageIds
-  = | 'expectedSpaceAfter'
-    | 'expectedSpaceBefore'
-    | 'unexpectedSpaceAfter'
-    | 'unexpectedSpaceBefore'
-    | 'unexpectedSpaceBetween'
+export type MessageIds =
+  | 'expectedSpaceAfter'
+  | 'expectedSpaceBefore'
+  | 'unexpectedSpaceAfter'
+  | 'unexpectedSpaceBefore'
+  | 'expectedSpaceBetween'
+  | 'unexpectedSpaceBetween'

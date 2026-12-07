@@ -4,9 +4,9 @@
  */
 import type { Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { isHashbangComment, LINEBREAKS } from '#utils/ast'
-import { createRule } from '#utils/create-rule'
 import escapeRegExp from 'escape-string-regexp'
+import { isHashbangComment, isTripleSlashReference, LINEBREAKS } from '#utils/ast'
+import { createRule } from '#utils/create-rule'
 
 /**
  * Escapes the control characters of a given string.
@@ -245,8 +245,12 @@ export default createRule<RuleOptions, MessageIds>({
 
       // Create RegExp object for valid patterns.
       rule[nodeType] = {
-        beginRegex: requireSpace ? createAlwaysStylePattern(markers, exceptions) : createNeverStylePattern(markers),
-        endRegex: balanced && requireSpace ? new RegExp(`${createExceptionsPattern(exceptions)}$`, 'u') : new RegExp(endNeverPattern, 'u'),
+        beginRegex: requireSpace
+          ? createAlwaysStylePattern(markers, exceptions)
+          : createNeverStylePattern(markers),
+        endRegex: balanced && requireSpace
+          ? new RegExp(`${createExceptionsPattern(exceptions)}$`, 'u')
+          : new RegExp(endNeverPattern, 'u'),
         hasExceptions: exceptions.length > 0,
         captureMarker: new RegExp(`^(${markers.map(escape).join('|')})`, 'u'),
         markers: new Set(markers),
@@ -264,7 +268,9 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function reportBegin(node: Tree.Comment, messageId: MessageIds, match: RegExpExecArray | null, refChar: string) {
       const type = node.type.toLowerCase()
-      const commentIdentifier = type === 'block' ? '/*' : '//'
+      const commentIdentifier = type === 'block'
+        ? '/*'
+        : '//'
 
       context.report({
         node,
@@ -281,7 +287,9 @@ export default createRule<RuleOptions, MessageIds>({
           if (match)
             end += match[0].length
 
-          return fixer.replaceTextRange([start, end], commentIdentifier + (match && match[1] ? match[1] : ''))
+          return fixer.replaceTextRange([start, end], commentIdentifier + (match && match[1]
+            ? match[1]
+            : ''))
         },
         messageId,
         data: { refChar },
@@ -319,14 +327,14 @@ export default createRule<RuleOptions, MessageIds>({
     function checkCommentForSpace(node: Tree.Comment) {
       const type = node.type.toLowerCase() as Style
       const rule = styleRules[type]
-      const commentIdentifier = type === 'block' ? '/*' : '//'
+      const commentIdentifier = type === 'block'
+        ? '/*'
+        : '//'
 
       // Ignores empty comments and comments that consist only of a marker.
       if (node.value.length === 0 || rule.markers.has(node.value))
         return
-
-      // Ignores typescript triple-slash directive.
-      if (type === 'line' && (node.value.startsWith('/ <reference') || node.value.startsWith('/ <amd')))
+      if (isTripleSlashReference(node))
         return
 
       const beginMatch = rule.beginRegex.exec(node.value)
@@ -336,7 +344,9 @@ export default createRule<RuleOptions, MessageIds>({
       if (requireSpace) {
         if (!beginMatch) {
           const hasMarker = rule.captureMarker.exec(node.value)
-          const marker = hasMarker ? commentIdentifier + hasMarker[0] : commentIdentifier
+          const marker = hasMarker
+            ? commentIdentifier + hasMarker[0]
+            : commentIdentifier
 
           if (rule.hasExceptions)
             reportBegin(node, 'expectedExceptionAfter', hasMarker, marker)

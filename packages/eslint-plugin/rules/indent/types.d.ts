@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: e_Tq3QVVQwNdPrkTyhkQVImiE3uWd7VASeVDF44dAYw */
+/* @checksum: d1ILFfRVYuHFYeadDamFYBWeX2L5zK3mjfWu10bMpww */
 
 export type IndentSchema0 = 'tab' | number
 
@@ -44,10 +44,10 @@ export interface IndentSchema1 {
       AwaitExpression?: boolean
       NewExpression?: boolean
     }
-  offsetTernaryExpressionsOffsetCallExpressions?: boolean
   ignoredNodes?: string[]
   ignoreComments?: boolean
   tabLength?: number
+  jsx?: number | 'half'
 }
 
 export type IndentRuleOptions = [

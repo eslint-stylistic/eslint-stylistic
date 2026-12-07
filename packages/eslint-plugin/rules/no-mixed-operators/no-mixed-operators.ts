@@ -10,7 +10,16 @@ import { createRule } from '#utils/create-rule'
 
 const ARITHMETIC_OPERATORS = ['+', '-', '*', '/', '%', '**']
 const BITWISE_OPERATORS = ['&', '|', '^', '~', '<<', '>>', '>>>']
-const COMPARISON_OPERATORS = ['==', '!=', '===', '!==', '>', '>=', '<', '<=']
+const COMPARISON_OPERATORS = [
+  '==',
+  '!=',
+  '===',
+  '!==',
+  '>',
+  '>=',
+  '<',
+  '<=',
+]
 const LOGICAL_OPERATORS = ['&&', '||']
 const RELATIONAL_OPERATORS = ['in', 'instanceof']
 const TERNARY_OPERATOR = ['?:']
@@ -52,7 +61,9 @@ function includesBothInAGroup(groups: string[][], left: string, right: string): 
  * @returns node the appropriate node(left or test).
  */
 function getChildNode(node: NodeType | Tree.ConditionalExpression): ASTNode {
-  return node.type === 'ConditionalExpression' ? node.test : node.left
+  return node.type === 'ConditionalExpression'
+    ? node.test
+    : node.left
 }
 
 type NodeType = Tree.BinaryExpression | Tree.LogicalExpression
@@ -88,7 +99,9 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{ groups: DEFAULT_GROUPS, allowSamePrecedence: true }],
+    defaultOptions: [
+      { groups: DEFAULT_GROUPS, allowSamePrecedence: true },
+    ],
     messages: {
       unexpectedMixedOperator: 'Unexpected mix of \'{{leftOperator}}\' and \'{{rightOperator}}\'. Use parentheses to clarify the intended order of operations.',
     },
@@ -116,7 +129,9 @@ export default createRule<RuleOptions, MessageIds>({
         !includesBothInAGroup(
           groups!,
           a.operator,
-          b.type === 'ConditionalExpression' ? '?:' : b.operator,
+          b.type === 'ConditionalExpression'
+            ? '?:'
+            : b.operator,
         )
         || (
           allowSamePrecedence!
@@ -159,8 +174,12 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function reportBothOperators(node: NodeType) {
       const parent = node.parent as NodeType
-      const left = (getChildNode(parent) === node) ? node : parent
-      const right = (getChildNode(parent) !== node) ? node : parent
+      const left = (getChildNode(parent) === node)
+        ? node
+        : parent
+      const right = (getChildNode(parent) !== node)
+        ? node
+        : parent
       const data = {
         leftOperator: left.operator || '?:',
         rightOperator: right.operator || '?:',

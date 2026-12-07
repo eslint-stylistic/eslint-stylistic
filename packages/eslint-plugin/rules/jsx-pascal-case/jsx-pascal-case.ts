@@ -1,7 +1,7 @@
 import type { MessageIds, RuleOptions } from './types'
+import picomatch from 'picomatch'
 import { getElementType, isDOMComponent } from '#utils/ast/jsx'
 import { createRule } from '#utils/create-rule'
-import picomatch from 'picomatch'
 
 function testDigit(char: string) {
   const charCode = char.charCodeAt(0)
@@ -59,29 +59,33 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce PascalCase for user-defined JSX components',
     },
-    schema: [{
-      type: 'object',
-      properties: {
-        allowAllCaps: {
-          type: 'boolean',
-        },
-        allowLeadingUnderscore: {
-          type: 'boolean',
-        },
-        allowNamespace: {
-          type: 'boolean',
-        },
-        ignore: {
-          items: {
-            type: 'string',
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          allowAllCaps: {
+            type: 'boolean',
           },
-          type: 'array',
-          uniqueItems: true,
+          allowLeadingUnderscore: {
+            type: 'boolean',
+          },
+          allowNamespace: {
+            type: 'boolean',
+          },
+          ignore: {
+            items: {
+              type: 'string',
+            },
+            type: 'array',
+            uniqueItems: true,
+          },
         },
+        additionalProperties: false,
       },
-      additionalProperties: false,
-    }],
-    defaultOptions: [{ allowAllCaps: false, allowLeadingUnderscore: false, allowNamespace: false }],
+    ],
+    defaultOptions: [
+      { allowAllCaps: false, allowLeadingUnderscore: false, allowNamespace: false },
+    ],
     messages: {
       usePascalCase: 'Imported JSX component {{name}} must be in PascalCase',
       usePascalOrSnakeCase: 'Imported JSX component {{name}} must be in PascalCase or SCREAMING_SNAKE_CASE',
@@ -124,7 +128,9 @@ export default createRule<RuleOptions, MessageIds>({
 
           const isIgnored = ignoreCheck(splitName)
 
-          const checkName = allowLeadingUnderscore && splitName.startsWith('_') ? splitName.slice(1) : splitName
+          const checkName = allowLeadingUnderscore && splitName.startsWith('_')
+            ? splitName.slice(1)
+            : splitName
           const isPascalCase = testPascalCase(checkName)
           const isAllowedAllCaps = allowAllCaps && testAllCaps(checkName)
 

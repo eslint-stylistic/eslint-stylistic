@@ -62,7 +62,9 @@ export default createRule<RuleOptions, MessageIds>({
      * @returns `true` if there should be newlines inside the function curlys
      */
     function shouldHaveNewlines(expression: ASTNode, hasLeftNewline: boolean) {
-      switch (!isSingleLine(expression) ? multiline : singleline) {
+      switch (!isSingleLine(expression)
+        ? multiline
+        : singleline) {
         case 'forbid': return false
         case 'require': return true
         case 'consistent':

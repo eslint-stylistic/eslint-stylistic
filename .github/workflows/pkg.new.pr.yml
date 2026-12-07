@@ -11,16 +11,14 @@ on:
 
 jobs:
   publish:
+    if: github.event.repository.fork == false
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v6
-        with:
-          node-version: lts/*
-          cache: pnpm
-      - run: pnpm install
-      - run: pnpm build
+      - name: Setup JS
+        uses: sxzz/workflows/setup-js@e10bbede8ba835eaee8df633bb472d303aba8509
+      - name: Build
+        run: pnpm build
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-      - run: pnpx pkg-pr-new publish --compact --pnpm './packages/*'
+      - name: Publish
+        run: pnpx pkg-pr-new publish --compact --pnpm './packages/*'

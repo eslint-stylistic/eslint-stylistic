@@ -24,6 +24,7 @@ const GUIDES: DefaultTheme.NavItemWithLink[] = [
   { text: 'Shared Configs', link: '/guide/config-presets' },
   { text: 'Rules', link: '/rules' },
   { text: 'Migration', link: '/guide/migration' },
+  { text: 'Upgrade', link: '/guide/upgrade' },
   { text: 'FAQ', link: '/guide/faq' },
 ]
 
@@ -36,7 +37,6 @@ const VERSIONS: DefaultTheme.NavItemWithLink[] = [
   { text: `v${version} (current)`, link: '/' },
   { text: `v4.x`, link: 'https://v4.eslint.style/', target: '_blank' },
   { text: `Release Notes`, link: 'https://github.com/eslint-stylistic/eslint-stylistic/releases' },
-  { text: 'Changelog', link: 'https://github.com/eslint-stylistic/eslint-stylistic/blob/main/CHANGELOG.md' },
   { text: `Contributing`, link: '/contribute/guide' },
 ]
 
@@ -198,14 +198,41 @@ export default defineConfig({
   },
 
   head: [
-    ['meta', { name: 'theme-color', content: '#ffffff' }],
-    ['link', { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' }],
-    ['meta', { name: 'author', content: 'ESLint Stylistic Team' }],
-    ['meta', { property: 'og:title', content: 'ESLint Stylistic' }],
-    ['meta', { property: 'og:image', content: 'https://eslint.style/og.png' }],
-    ['meta', { property: 'og:description', content: 'Stylistic Formatting for ESLint' }],
-    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://eslint.style/og.png' }],
-    ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' }],
+    [
+      'meta',
+      { name: 'theme-color', content: '#ffffff' },
+    ],
+    [
+      'link',
+      { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' },
+    ],
+    [
+      'meta',
+      { name: 'author', content: 'ESLint Stylistic Team' },
+    ],
+    [
+      'meta',
+      { property: 'og:title', content: 'ESLint Stylistic' },
+    ],
+    [
+      'meta',
+      { property: 'og:image', content: 'https://eslint.style/og.png' },
+    ],
+    [
+      'meta',
+      { property: 'og:description', content: 'Stylistic Formatting for ESLint' },
+    ],
+    [
+      'meta',
+      { name: 'twitter:card', content: 'summary_large_image' },
+    ],
+    [
+      'meta',
+      { name: 'twitter:image', content: 'https://eslint.style/og.png' },
+    ],
+    [
+      'meta',
+      { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' },
+    ],
   ],
 })

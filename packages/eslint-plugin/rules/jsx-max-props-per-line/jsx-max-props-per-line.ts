@@ -1,14 +1,8 @@
-import type { ReportDescriptor, RuleContext, Tree } from '#types'
+import type { ReportDescriptor, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { isSingleLine, isTokenOnSameLine } from '#utils/ast'
+import { getPropName } from '#utils/ast/jsx'
 import { createRule } from '#utils/create-rule'
-
-function getPropName(context: RuleContext<MessageIds, RuleOptions>, propNode: Tree.JSXAttribute | Tree.JSXSpreadAttribute) {
-  if (propNode.type === 'JSXSpreadAttribute')
-    return context.sourceCode.getText(propNode.argument)
-
-  return propNode.name.name
-}
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'jsx-max-props-per-line',
@@ -18,47 +12,55 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce maximum of props on a single line in JSX',
     },
     fixable: 'code',
-    schema: [{
-      anyOf: [{
-        type: 'object',
-        properties: {
-          maximum: {
+    schema: [
+      {
+        anyOf: [
+          {
             type: 'object',
             properties: {
-              single: {
-                type: 'integer',
-                minimum: 1,
-              },
-              multi: {
-                type: 'integer',
-                minimum: 1,
+              maximum: {
+                type: 'object',
+                properties: {
+                  single: {
+                    type: 'integer',
+                    minimum: 1,
+                  },
+                  multi: {
+                    type: 'integer',
+                    minimum: 1,
+                  },
+                },
+                additionalProperties: false,
               },
             },
             additionalProperties: false,
           },
-        },
-        additionalProperties: false,
-      }, {
-        type: 'object',
-        properties: {
-          maximum: {
-            type: 'number',
-            minimum: 1,
+          {
+            type: 'object',
+            properties: {
+              maximum: {
+                type: 'number',
+                minimum: 1,
+              },
+              when: {
+                type: 'string',
+                enum: ['always', 'multiline'],
+              },
+            },
+            additionalProperties: false,
           },
-          when: {
-            type: 'string',
-            enum: ['always', 'multiline'],
-          },
-        },
-        additionalProperties: false,
-      }],
-    }],
-    defaultOptions: [{ maximum: 1 }],
+        ],
+      },
+    ],
+    defaultOptions: [
+      { maximum: 1 },
+    ],
     messages: {
       newLine: 'Prop `{{prop}}` must be placed on a new line',
     },
   },
   create(context, [configuration]) {
+    const sourceCode = context.sourceCode
     const {
       maximum,
     } = configuration!
@@ -70,13 +72,14 @@ export default createRule<RuleOptions, MessageIds>({
       multi = Infinity,
     } = typeof maximum === 'number'
       ? {
-          single: (configuration as InferSchemaByKey<'when'>).when === 'multiline' ? Infinity : maximum,
+          single: (configuration as InferSchemaByKey<'when'>).when === 'multiline'
+            ? Infinity
+            : maximum,
           multi: maximum,
         }
       : maximum!
 
     function generateFixFunction(line: (Tree.JSXAttribute | Tree.JSXSpreadAttribute)[], max: number): ReportDescriptor<MessageIds>['fix'] {
-      const sourceCode = context.sourceCode
       const output = []
       const front = line[0].range[0]
       const back = line[line.length - 1].range[1]
@@ -109,7 +112,9 @@ export default createRule<RuleOptions, MessageIds>({
           return
 
         const firstProp = node.attributes[0]
-        const linePartitionedProps = [[firstProp]]
+        const linePartitionedProps = [
+          [firstProp],
+        ]
 
         node.attributes.reduce((last, decl) => {
           if (isTokenOnSameLine(last, decl))
@@ -126,7 +131,7 @@ export default createRule<RuleOptions, MessageIds>({
             : multi
 
           if (propsInLine.length > maxPropsCountPerLine) {
-            const name = getPropName(context, propsInLine[maxPropsCountPerLine])
+            const name = getPropName(sourceCode, propsInLine[maxPropsCountPerLine])
 
             context.report({
               messageId: 'newLine',

@@ -3,6 +3,7 @@ import type { Plugin } from 'vite'
 import { basename, dirname } from 'node:path'
 import { packages } from '@eslint-stylistic/metadata'
 import graymatter from 'gray-matter'
+import { changelogData } from './changelog'
 
 export function MarkdownTransform(): Plugin {
   return {
@@ -64,11 +65,16 @@ export function MarkdownTransform(): Plugin {
       `.split('\n').map(l => l.trim()).join('\n')
 
       content = [
-        `# <samp>${rule.name}${sup ? ` <sup>${sup}</sup>` : ''}</samp>`,
+        `# <samp>${rule.name}${sup
+          ? ` <sup>${sup}</sup>`
+          : ''}</samp>`,
         experimental ? experimentalTip : '',
         content.trimStart().replace(/^# .*\n/, ''),
         extraLinks('Related Rules', data.related_rules),
         extraLinks('Further Reading', data.further_reading),
+        ...(changelogData[rule.name]
+          ? [`## Changelog\n\n<Changelog rule-name="${rule.name}" />`]
+          : []),
       ].join('\n')
 
       return graymatter.stringify(content, { data })

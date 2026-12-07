@@ -45,7 +45,10 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: ['outside', { functionPrototypeMethods: false }],
+    defaultOptions: [
+      'outside',
+      { functionPrototypeMethods: false },
+    ],
     messages: {
       wrapInvocation: 'Wrap an immediate function invocation in parentheses.',
       wrapExpression: 'Wrap only the function expression in parens.',
@@ -91,8 +94,7 @@ export default createRule<RuleOptions, MessageIds>({
       if (includeFunctionPrototypeMethods
         && callee.type === 'MemberExpression'
         && callee.object.type === 'FunctionExpression'
-        && (getStaticPropertyName(callee) === 'call' || getStaticPropertyName(callee) === 'apply')
-      ) {
+        && (getStaticPropertyName(callee) === 'call' || getStaticPropertyName(callee) === 'apply')) {
         return callee.object
       }
 
@@ -114,7 +116,9 @@ export default createRule<RuleOptions, MessageIds>({
             node,
             messageId: 'wrapInvocation',
             fix(fixer) {
-              const nodeToSurround = style === 'inside' ? innerNode : node
+              const nodeToSurround = style === 'inside'
+                ? innerNode
+                : node
 
               return fixer.replaceText(nodeToSurround, `(${sourceCode.getText(nodeToSurround)})`)
             },

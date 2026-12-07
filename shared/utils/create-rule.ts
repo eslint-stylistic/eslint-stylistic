@@ -1,5 +1,5 @@
-import type { RuleContext, RuleListener, RuleWithMetaAndName } from '#types'
 import type { Rule } from 'eslint'
+import type { RuleContext, RuleListener, RuleWithMetaAndName } from '#types'
 import { warnDeprecation } from '.'
 import { deepMerge, isObjectNotArray } from './merge'
 
@@ -25,7 +25,9 @@ export function createRule<
 
           if (replacedBy) {
             insted = replacedBy
-              .map(({ rule, plugin }) => `"${rule?.name}"${plugin?.name ? ` in "${plugin.name}"` : ''}`)
+              .map(({ rule, plugin }) => `"${rule?.name}"${plugin?.name
+                ? ` in "${plugin.name}"`
+                : ''}`)
               .join(', ')
           }
         }

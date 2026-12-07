@@ -134,19 +134,27 @@ run<RuleOptions, MessageIds>({
     // object option
     {
       code: 'function *foo(){ yield* foo; }',
-      options: [{ before: false, after: true }],
+      options: [
+        { before: false, after: true },
+      ],
     },
     {
       code: 'function *foo(){ yield *foo; }',
-      options: [{ before: true, after: false }],
+      options: [
+        { before: true, after: false },
+      ],
     },
     {
       code: 'function *foo(){ yield * foo; }',
-      options: [{ before: true, after: true }],
+      options: [
+        { before: true, after: true },
+      ],
     },
     {
       code: 'function *foo(){ yield*foo; }',
-      options: [{ before: false, after: false }],
+      options: [
+        { before: false, after: false },
+      ],
     },
   ],
 
@@ -243,25 +251,33 @@ run<RuleOptions, MessageIds>({
     {
       code: 'function *foo(){ yield*foo; }',
       output: 'function *foo(){ yield* foo; }',
-      options: [{ before: false, after: true }],
+      options: [
+        { before: false, after: true },
+      ],
       errors: [missingAfterError],
     },
     {
       code: 'function *foo(){ yield * foo; }',
       output: 'function *foo(){ yield *foo; }',
-      options: [{ before: true, after: false }],
+      options: [
+        { before: true, after: false },
+      ],
       errors: [unexpectedAfterError],
     },
     {
       code: 'function *foo(){ yield*foo; }',
       output: 'function *foo(){ yield * foo; }',
-      options: [{ before: true, after: true }],
+      options: [
+        { before: true, after: true },
+      ],
       errors: [missingBeforeError, missingAfterError],
     },
     {
       code: 'function *foo(){ yield * foo; }',
       output: 'function *foo(){ yield*foo; }',
-      options: [{ before: false, after: false }],
+      options: [
+        { before: false, after: false },
+      ],
       errors: [unexpectedBeforeError, unexpectedAfterError],
     },
   ],

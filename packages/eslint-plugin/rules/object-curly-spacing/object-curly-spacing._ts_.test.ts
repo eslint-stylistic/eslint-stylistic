@@ -1,6 +1,3 @@
-// this rule tests the position of braces, which prettier will want to fix and break the tests
-/* /plugin-test-formatting": ["error", { formatWithPrettier: false }] */
-
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
 import rule from './object-curly-spacing'
@@ -73,81 +70,138 @@ run<RuleOptions, MessageIds>({
     // never - mapped types
     {
       code: 'const x:{[k in \'union\']: {[k in \'union\']: number} }',
-      options: ['never', { objectsInObjects: true }],
+      options: [
+        'never',
+        { objectsInObjects: true },
+      ],
     },
     {
       code: 'const x:{[k in \'union\']: {[k in \'union\']: number}}',
-      options: ['never', { objectsInObjects: false }],
+      options: [
+        'never',
+        { objectsInObjects: false },
+      ],
     },
     {
       code: 'const x:{[k in \'union\']: () => {[k in \'union\']: number} }',
-      options: ['never', { objectsInObjects: true }],
+      options: [
+        'never',
+        { objectsInObjects: true },
+      ],
     },
     {
       code: 'const x:{[k in \'union\']: () => {[k in \'union\']: number}}',
-      options: ['never', { objectsInObjects: false }],
+      options: [
+        'never',
+        { objectsInObjects: false },
+      ],
     },
     {
       code: 'const x:{[k in \'union\']: [ number ]}',
-      options: ['never', { arraysInObjects: false }],
+      options: [
+        'never',
+        { arraysInObjects: false },
+      ],
     },
     {
       code: 'const x:{ [k in \'union\']: value}',
-      options: ['never', { arraysInObjects: true }],
+      options: [
+        'never',
+        { arraysInObjects: true },
+      ],
     },
     {
       code: 'const x:{[k in \'union\']: value}',
-      options: ['never', { arraysInObjects: false }],
+      options: [
+        'never',
+        { arraysInObjects: false },
+      ],
     },
     {
       code: 'const x:{ [k in \'union\']: [number] }',
-      options: ['never', { arraysInObjects: true }],
+      options: [
+        'never',
+        { arraysInObjects: true },
+      ],
     },
     {
       code: 'const x:{[k in \'union\']: [number]}',
-      options: ['never', { arraysInObjects: false }],
+      options: [
+        'never',
+        { arraysInObjects: false },
+      ],
     },
 
     // never - object literal types
     {
       code: 'const x:{f: {g: number} }',
-      options: ['never', { objectsInObjects: true }],
+      options: [
+        'never',
+        { objectsInObjects: true },
+      ],
     },
     {
       code: 'const x:{f: {g: number}}',
-      options: ['never', { objectsInObjects: false }],
+      options: [
+        'never',
+        { objectsInObjects: false },
+      ],
     },
     {
       code: 'const x:{f: () => {g: number} }',
-      options: ['never', { objectsInObjects: true }],
+      options: [
+        'never',
+        { objectsInObjects: true },
+      ],
     },
     {
       code: 'const x:{f: () => {g: number}}',
-      options: ['never', { objectsInObjects: false }],
+      options: [
+        'never',
+        { objectsInObjects: false },
+      ],
     },
     {
       code: 'const x:{f: [number] }',
-      options: ['never', { arraysInObjects: true }],
+      options: [
+        'never',
+        { arraysInObjects: true },
+      ],
     },
     {
       code: 'const x:{f: [ number ]}',
-      options: ['never', { arraysInObjects: false }],
+      options: [
+        'never',
+        { arraysInObjects: false },
+      ],
     },
     {
       code: 'const x:{ [key: string]: value}',
-      options: ['never', { arraysInObjects: true }],
+      options: [
+        'never',
+        { arraysInObjects: true },
+      ],
     },
     {
       code: 'const x:{[key: string]: value}',
-      options: ['never', { arraysInObjects: false }],
+      options: [
+        'never',
+        { arraysInObjects: false },
+      ],
     },
     {
       code: 'const x:{ [key: string]: [number] }',
-      options: ['never', { arraysInObjects: true }],
+      options: [
+        'never',
+        { arraysInObjects: true },
+      ],
     },
     {
       code: 'const x:{[key: string]: [number]}',
-      options: ['never', { arraysInObjects: false }],
+      options: [
+        'never',
+        { arraysInObjects: false },
+      ],
     },
 
     // always - mapped types
@@ -175,19 +229,31 @@ run<RuleOptions, MessageIds>({
     // always - mapped types - objectsInObjects
     {
       code: 'const x:{ [k in \'union\']: { [k in \'union\']: number } }',
-      options: ['always', { objectsInObjects: true }],
+      options: [
+        'always',
+        { objectsInObjects: true },
+      ],
     },
     {
       code: 'const x:{ [k in \'union\']: { [k in \'union\']: number }}',
-      options: ['always', { objectsInObjects: false }],
+      options: [
+        'always',
+        { objectsInObjects: false },
+      ],
     },
     {
       code: 'const x:{ [k in \'union\']: () => { [k in \'union\']: number } }',
-      options: ['always', { objectsInObjects: true }],
+      options: [
+        'always',
+        { objectsInObjects: true },
+      ],
     },
     {
       code: 'const x:{ [k in \'union\']: () => { [k in \'union\']: number }}',
-      options: ['always', { objectsInObjects: false }],
+      options: [
+        'always',
+        { objectsInObjects: false },
+      ],
     },
 
     // always - mapped types - arraysInObjects
@@ -197,19 +263,31 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'const x:{ [k in \'union\']: [number] }',
-      options: ['always', { arraysInObjects: true }],
+      options: [
+        'always',
+        { arraysInObjects: true },
+      ],
     },
     {
       code: 'const x:{ [k in \'union\']: value }',
-      options: ['always', { arraysInObjects: true }],
+      options: [
+        'always',
+        { arraysInObjects: true },
+      ],
     },
     {
       code: 'const x:{[k in \'union\']: value }',
-      options: ['always', { arraysInObjects: false }],
+      options: [
+        'always',
+        { arraysInObjects: false },
+      ],
     },
     {
       code: 'const x:{[k in \'union\']: [number]}',
-      options: ['always', { arraysInObjects: false }],
+      options: [
+        'always',
+        { arraysInObjects: false },
+      ],
     },
 
     // always - object literal types
@@ -245,45 +323,75 @@ run<RuleOptions, MessageIds>({
     // always - literal types - objectsInObjects
     {
       code: 'const x:{ f: { g: number } }',
-      options: ['always', { objectsInObjects: true }],
+      options: [
+        'always',
+        { objectsInObjects: true },
+      ],
     },
     {
       code: 'const x:{ f: { g: number }}',
-      options: ['always', { objectsInObjects: false }],
+      options: [
+        'always',
+        { objectsInObjects: false },
+      ],
     },
     {
       code: 'const x:{ f: () => { g: number } }',
-      options: ['always', { objectsInObjects: true }],
+      options: [
+        'always',
+        { objectsInObjects: true },
+      ],
     },
     {
       code: 'const x:{ f: () => { g: number }}',
-      options: ['always', { objectsInObjects: false }],
+      options: [
+        'always',
+        { objectsInObjects: false },
+      ],
     },
 
     // always - literal types - arraysInObjects
     {
       code: 'const x:{ f: [number] }',
-      options: ['always', { arraysInObjects: true }],
+      options: [
+        'always',
+        { arraysInObjects: true },
+      ],
     },
     {
       code: 'const x:{ f: [ number ]}',
-      options: ['always', { arraysInObjects: false }],
+      options: [
+        'always',
+        { arraysInObjects: false },
+      ],
     },
     {
       code: 'const x:{ [key: string]: value }',
-      options: ['always', { arraysInObjects: true }],
+      options: [
+        'always',
+        { arraysInObjects: true },
+      ],
     },
     {
       code: 'const x:{[key: string]: value }',
-      options: ['always', { arraysInObjects: false }],
+      options: [
+        'always',
+        { arraysInObjects: false },
+      ],
     },
     {
       code: 'const x:{ [key: string]: [number] }',
-      options: ['always', { arraysInObjects: true }],
+      options: [
+        'always',
+        { arraysInObjects: true },
+      ],
     },
     {
       code: 'const x:{[key: string]: [number]}',
-      options: ['always', { arraysInObjects: false }],
+      options: [
+        'always',
+        { arraysInObjects: false },
+      ],
     },
 
     // default - TSInterfaceBody
@@ -327,64 +435,110 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: `import {name, version} from 'package.json' with { type: 'json' }`,
-      options: ['never', {
-        overrides: {
-          ImportAttributes: 'always',
+      options: [
+        'never',
+        {
+          overrides: {
+            ImportAttributes: 'always',
+          },
         },
-      }],
+      ],
     },
 
     {
       code: 'const x:{/* comment */}',
-      options: ['never', { emptyObjects: 'always' }],
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
     },
     {
       code: 'const x:{  /* comment */  }',
-      options: ['never', { emptyObjects: 'never' }],
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
     },
     {
       code: 'const x:{}',
-      options: ['never', { emptyObjects: 'never' }],
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
     },
     {
       code: 'const x:{ }',
-      options: ['never', { emptyObjects: 'always' }],
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
     },
     {
       code: 'const x:{f: {}}',
-      options: ['never', { emptyObjects: 'never' }],
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
     },
     {
       code: 'const x:{f: { }}',
-      options: ['never', { emptyObjects: 'always' }],
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
     },
     {
       code: 'interface x {}',
-      options: ['never', { emptyObjects: 'never' }],
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
     },
     {
       code: 'interface x { }',
-      options: ['never', { emptyObjects: 'always' }],
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
     },
     {
       code: 'interface x { /* comment */ \n foo: string \n}',
-      options: ['never', { emptyObjects: 'never' }],
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
     },
     {
       code: 'import {} from "package.json" with {}',
-      options: ['never', { emptyObjects: 'never' }],
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
     },
     {
       code: 'import { } from "package.json" with { }',
-      options: ['never', { emptyObjects: 'always' }],
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
     },
     {
       code: 'enum Foo {}',
-      options: ['never', { emptyObjects: 'never' }],
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
     },
     {
       code: 'enum Foo { }',
-      options: ['never', { emptyObjects: 'always' }],
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
+    },
+    {
+      code: `type Foo = ({ changes }?: { changes?: unknown }) => void`,
+      options: ['always'],
     },
   ],
 
@@ -419,12 +573,16 @@ run<RuleOptions, MessageIds>({
     {
       code: 'type x = { f: number}',
       output: 'type x = {f: number}',
-      errors: [{ messageId: 'unexpectedSpaceAfter' }],
+      errors: [
+        { messageId: 'unexpectedSpaceAfter' },
+      ],
     },
     {
       code: 'type x = {f: number }',
       output: 'type x = {f: number}',
-      errors: [{ messageId: 'unexpectedSpaceBefore' }],
+      errors: [
+        { messageId: 'unexpectedSpaceBefore' },
+      ],
     },
     // always - literal types
     {
@@ -440,13 +598,17 @@ run<RuleOptions, MessageIds>({
       code: 'type x = {f: number }',
       output: 'type x = { f: number }',
       options: ['always'],
-      errors: [{ messageId: 'requireSpaceAfter' }],
+      errors: [
+        { messageId: 'requireSpaceAfter' },
+      ],
     },
     {
       code: 'type x = { f: number}',
       output: 'type x = { f: number }',
       options: ['always'],
-      errors: [{ messageId: 'requireSpaceBefore' }],
+      errors: [
+        { messageId: 'requireSpaceBefore' },
+      ],
     },
 
     // never - mapped types
@@ -461,12 +623,16 @@ run<RuleOptions, MessageIds>({
     {
       code: 'type x = { [k in \'union\']: number}',
       output: 'type x = {[k in \'union\']: number}',
-      errors: [{ messageId: 'unexpectedSpaceAfter' }],
+      errors: [
+        { messageId: 'unexpectedSpaceAfter' },
+      ],
     },
     {
       code: 'type x = {[k in \'union\']: number }',
       output: 'type x = {[k in \'union\']: number}',
-      errors: [{ messageId: 'unexpectedSpaceBefore' }],
+      errors: [
+        { messageId: 'unexpectedSpaceBefore' },
+      ],
     },
     // always - mapped types
     {
@@ -482,13 +648,17 @@ run<RuleOptions, MessageIds>({
       code: 'type x = {[k in \'union\']: number }',
       output: 'type x = { [k in \'union\']: number }',
       options: ['always'],
-      errors: [{ messageId: 'requireSpaceAfter' }],
+      errors: [
+        { messageId: 'requireSpaceAfter' },
+      ],
     },
     {
       code: 'type x = { [k in \'union\']: number}',
       output: 'type x = { [k in \'union\']: number }',
       options: ['always'],
-      errors: [{ messageId: 'requireSpaceBefore' }],
+      errors: [
+        { messageId: 'requireSpaceBefore' },
+      ],
     },
     // Mapped and literal types mix
     {
@@ -566,11 +736,14 @@ run<RuleOptions, MessageIds>({
     {
       code: `import {name, version} from 'package.json' with { type: 'json' }`,
       output: `import { name, version } from 'package.json' with {type: 'json'}`,
-      options: ['always', {
-        overrides: {
-          ImportAttributes: 'never',
+      options: [
+        'always',
+        {
+          overrides: {
+            ImportAttributes: 'never',
+          },
         },
-      }],
+      ],
       errors: [
         { messageId: 'requireSpaceAfter' },
         { messageId: 'requireSpaceBefore' },
@@ -581,12 +754,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'import { } from "package.json" with { }',
       output: 'import {} from "package.json" with {}',
-      options: ['never', { emptyObjects: 'never' }],
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
       errors: [
         {
           messageId: 'unexpectedSpaceInEmptyObject',
           data: { node: 'ImportDeclaration' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 9,
           endLine: 1,
@@ -595,7 +770,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceInEmptyObject',
           data: { node: 'ImportAttributes' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 38,
           endLine: 1,
@@ -606,12 +780,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'enum Foo {}',
       output: 'enum Foo { }',
-      options: ['never', { emptyObjects: 'always' }],
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
       errors: [
         {
           messageId: 'requiredSpaceInEmptyObject',
           data: { node: 'TSEnumBody' },
-          type: 'TSEnumBody',
           line: 1,
           column: 11,
           endLine: 1,
@@ -622,12 +798,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'const x:{f: {}}',
       output: 'const x:{f: { }}',
-      options: ['never', { emptyObjects: 'always' }],
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
       errors: [
         {
           messageId: 'requiredSpaceInEmptyObject',
           data: { node: 'TSTypeLiteral' },
-          type: 'TSTypeLiteral',
           line: 1,
           column: 14,
           endLine: 1,
@@ -638,12 +816,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'interface x {    }',
       output: 'interface x {}',
-      options: ['never', { emptyObjects: 'never' }],
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
       errors: [
         {
           messageId: 'unexpectedSpaceInEmptyObject',
           data: { node: 'TSInterfaceBody' },
-          type: 'TSInterfaceBody',
           line: 1,
           column: 14,
           endLine: 1,
@@ -654,12 +834,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'export {   } from "package.json" with {   }',
       output: 'export {} from "package.json" with {}',
-      options: ['never', { emptyObjects: 'never' }],
+      options: [
+        'never',
+        { emptyObjects: 'never' },
+      ],
       errors: [
         {
           messageId: 'unexpectedSpaceInEmptyObject',
           data: { node: 'ExportNamedDeclaration' },
-          type: 'ExportNamedDeclaration',
           line: 1,
           column: 9,
           endLine: 1,
@@ -668,7 +850,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceInEmptyObject',
           data: { node: 'ImportAttributes' },
-          type: 'ExportNamedDeclaration',
           line: 1,
           column: 40,
           endLine: 1,
@@ -679,12 +860,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'import {   } from "package.json" with {   }',
       output: 'import { } from "package.json" with { }',
-      options: ['never', { emptyObjects: 'always' }],
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
       errors: [
         {
           messageId: 'requiredSpaceInEmptyObject',
           data: { node: 'ImportDeclaration' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 9,
           endLine: 1,
@@ -693,7 +876,6 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'requiredSpaceInEmptyObject',
           data: { node: 'ImportAttributes' },
-          type: 'ImportDeclaration',
           line: 1,
           column: 40,
           endLine: 1,
@@ -704,12 +886,14 @@ run<RuleOptions, MessageIds>({
     {
       code: 'enum Foo {   }',
       output: 'enum Foo { }',
-      options: ['never', { emptyObjects: 'always' }],
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
       errors: [
         {
           messageId: 'requiredSpaceInEmptyObject',
           data: { node: 'TSEnumBody' },
-          type: 'TSEnumBody',
           line: 1,
           column: 11,
           endLine: 1,
@@ -720,17 +904,28 @@ run<RuleOptions, MessageIds>({
     {
       code: 'const x:{f: {   }}',
       output: 'const x:{f: { }}',
-      options: ['never', { emptyObjects: 'always' }],
+      options: [
+        'never',
+        { emptyObjects: 'always' },
+      ],
       errors: [
         {
           messageId: 'requiredSpaceInEmptyObject',
           data: { node: 'TSTypeLiteral' },
-          type: 'TSTypeLiteral',
           line: 1,
           column: 14,
           endLine: 1,
           endColumn: 17,
         },
+      ],
+    },
+    {
+      code: 'const foo = ({str}: { str: string }) => null',
+      output: 'const foo = ({ str }: { str: string }) => null',
+      options: ['always'],
+      errors: [
+        { messageId: 'requireSpaceAfter' },
+        { messageId: 'requireSpaceBefore' },
       ],
     },
   ],

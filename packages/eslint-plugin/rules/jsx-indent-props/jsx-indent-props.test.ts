@@ -286,7 +286,9 @@ run<RuleOptions, MessageIds>({
           <span aria-hidden={'true'}/>
         </a>
       `,
-      options: [{ indentMode: 2 }],
+      options: [
+        { indentMode: 2 },
+      ],
     },
     {
       code: `

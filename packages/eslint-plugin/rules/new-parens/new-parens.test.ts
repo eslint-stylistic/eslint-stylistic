@@ -5,8 +5,8 @@
 
 import type { TestCaseError } from '#test'
 import type { MessageIds, RuleOptions } from './types'
-import { run } from '#test'
 import tsParser from '@typescript-eslint/parser'
+import { run } from '#test'
 import rule from './new-parens'
 
 const error: TestCaseError<MessageIds> = { messageId: 'missing' }
@@ -32,21 +32,60 @@ run<RuleOptions, MessageIds>({
     },
 
     // Explicit Always
-    { code: 'var a = new Date();', options: ['always'] },
-    { code: 'var a = new foo.Bar();', options: ['always'] },
-    { code: 'var a = (new Foo()).bar;', options: ['always'] },
+    {
+      code: 'var a = new Date();',
+      options: ['always'],
+    },
+    {
+      code: 'var a = new foo.Bar();',
+      options: ['always'],
+    },
+    {
+      code: 'var a = (new Foo()).bar;',
+      options: ['always'],
+    },
 
     // Never
-    { code: 'var a = new Date;', options: ['never'] },
-    { code: 'var a = new Date(function() {});', options: ['never'] },
-    { code: 'var a = new (Date);', options: ['never'] },
-    { code: 'var a = new ((Date));', options: ['never'] },
-    { code: 'var a = (new Date);', options: ['never'] },
-    { code: 'var a = new foo.Bar;', options: ['never'] },
-    { code: 'var a = (new Foo).bar;', options: ['never'] },
-    { code: 'var a = new Person(\'Name\')', options: ['never'] },
-    { code: 'var a = new Person(\'Name\', 12)', options: ['never'] },
-    { code: 'var a = new ((Person))(\'Name\');', options: ['never'] },
+    {
+      code: 'var a = new Date;',
+      options: ['never'],
+    },
+    {
+      code: 'var a = new Date(function() {});',
+      options: ['never'],
+    },
+    {
+      code: 'var a = new (Date);',
+      options: ['never'],
+    },
+    {
+      code: 'var a = new ((Date));',
+      options: ['never'],
+    },
+    {
+      code: 'var a = (new Date);',
+      options: ['never'],
+    },
+    {
+      code: 'var a = new foo.Bar;',
+      options: ['never'],
+    },
+    {
+      code: 'var a = (new Foo).bar;',
+      options: ['never'],
+    },
+    {
+      code: 'var a = new Person(\'Name\')',
+      options: ['never'],
+    },
+    {
+      code: 'var a = new Person(\'Name\', 12)',
+      options: ['never'],
+    },
+    {
+      code: 'var a = new ((Person))(\'Name\');',
+      options: ['never'],
+    },
   ],
   invalid: [
 

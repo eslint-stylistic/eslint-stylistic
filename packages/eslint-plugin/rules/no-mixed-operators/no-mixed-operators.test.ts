@@ -23,41 +23,87 @@ run<RuleOptions, MessageIds>({
     'a == 0 || b == 1',
     {
       code: '(a == 0) && (b == 1)',
-      options: [{ groups: [['&&', '==']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '=='],
+          ],
+        },
+      ],
     },
     {
       code: 'a + b - c * d / e',
-      options: [{ groups: [['&&', '||']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||'],
+          ],
+        },
+      ],
     },
     'a + b - c',
     'a * b / c',
     {
       code: 'a + b - c',
-      options: [{ allowSamePrecedence: true }],
+      options: [
+        { allowSamePrecedence: true },
+      ],
     },
     {
       code: 'a * b / c',
-      options: [{ allowSamePrecedence: true }],
+      options: [
+        { allowSamePrecedence: true },
+      ],
     },
     {
       code: '(a || b) ? c : d',
-      options: [{ groups: [['&&', '||', '?:']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||', '?:'],
+          ],
+        },
+      ],
     },
     {
       code: 'a ? (b || c) : d',
-      options: [{ groups: [['&&', '||', '?:']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||', '?:'],
+          ],
+        },
+      ],
     },
     {
       code: 'a ? b : (c || d)',
-      options: [{ groups: [['&&', '||', '?:']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||', '?:'],
+          ],
+        },
+      ],
     },
     {
       code: 'a || (b ? c : d)',
-      options: [{ groups: [['&&', '||', '?:']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||', '?:'],
+          ],
+        },
+      ],
     },
     {
       code: '(a ? b : c) || d',
-      options: [{ groups: [['&&', '||', '?:']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||', '?:'],
+          ],
+        },
+      ],
     },
     'a || (b ? c : d)',
     '(a || b) ? c : d',
@@ -93,7 +139,13 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'a && b > 0 || c',
-      options: [{ groups: [['&&', '||', '>']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||', '>'],
+          ],
+        },
+      ],
       errors: [
         {
           column: 3,
@@ -131,7 +183,13 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'a && b > 0 || c',
-      options: [{ groups: [['&&', '||']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||'],
+          ],
+        },
+      ],
       errors: [
         {
           column: 3,
@@ -153,7 +211,14 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'a && b + c - d / e || f',
-      options: [{ groups: [['&&', '||'], ['+', '-', '*', '/']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||'],
+            ['+', '-', '*', '/'],
+          ],
+        },
+      ],
       errors: [
         {
           column: 3,
@@ -191,7 +256,15 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'a && b + c - d / e || f',
-      options: [{ groups: [['&&', '||'], ['+', '-', '*', '/']], allowSamePrecedence: true }],
+      options: [
+        {
+          groups: [
+            ['&&', '||'],
+            ['+', '-', '*', '/'],
+          ],
+          allowSamePrecedence: true,
+        },
+      ],
       errors: [
         {
           column: 3,
@@ -229,7 +302,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'a + b - c',
-      options: [{ allowSamePrecedence: false }],
+      options: [
+        { allowSamePrecedence: false },
+      ],
       errors: [
         {
           column: 3,
@@ -253,7 +328,9 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'a * b / c',
-      options: [{ allowSamePrecedence: false }],
+      options: [
+        { allowSamePrecedence: false },
+      ],
       errors: [
         {
           column: 3,
@@ -277,7 +354,13 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'a || b ? c : d',
-      options: [{ groups: [['&&', '||', '?:']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||', '?:'],
+          ],
+        },
+      ],
       errors: [
         {
           column: 3,
@@ -301,7 +384,13 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'a && b ? 1 : 2',
-      options: [{ groups: [['&&', '||', '?:']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||', '?:'],
+          ],
+        },
+      ],
       errors: [
         {
           column: 3,
@@ -325,7 +414,13 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'x ? a && b : 0',
-      options: [{ groups: [['&&', '||', '?:']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||', '?:'],
+          ],
+        },
+      ],
       errors: [
         {
           column: 3,
@@ -349,7 +444,13 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'x ? 0 : a && b',
-      options: [{ groups: [['&&', '||', '?:']] }],
+      options: [
+        {
+          groups: [
+            ['&&', '||', '?:'],
+          ],
+        },
+      ],
       errors: [
         {
           column: 3,
@@ -373,7 +474,13 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'a + b ?? c',
-      options: [{ groups: [['+', '??']] }],
+      options: [
+        {
+          groups: [
+            ['+', '??'],
+          ],
+        },
+      ],
       parserOptions: { ecmaVersion: 2020 },
       errors: [
         {

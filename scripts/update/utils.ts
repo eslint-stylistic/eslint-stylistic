@@ -3,7 +3,7 @@ import fs from 'node:fs/promises'
 import { basename, join, posix, win32 } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { camelCase, pascalCase } from 'change-case'
-import fg from 'fast-glob'
+import { glob } from 'tinyglobby'
 import { customize } from '../../packages/eslint-plugin/configs/customize'
 import { GEN_HEADER, ROOT } from './meta'
 
@@ -12,7 +12,7 @@ const rulesInSharedConfig = new Set<string>(Object.keys(customize().rules!))
 export async function readPackages() {
   const RULES_DIR = './packages/eslint-plugin/rules/'
 
-  const ruleDirs = await fg('*', {
+  const ruleDirs = await glob('*', {
     cwd: RULES_DIR,
     onlyDirectories: true,
     absolute: true,
@@ -162,33 +162,6 @@ export {}
 `,
     'utf-8',
   )
-}
-
-export async function updateExports(pkg: PackageInfo) {
-  if (!pkg.rules.length)
-    return
-
-  const pkgJson = JSON.parse(await fs.readFile(join(pkg.path, 'package.json'), 'utf-8'))
-  pkgJson.exports = {
-    '.': {
-      types: './dist/dts/index.d.ts',
-      import: './dist/index.js',
-      default: './dist/index.js',
-    },
-    './define-config-support': {
-      types: './dist/dts/define-config-support.d.ts',
-    },
-    './rule-options': {
-      types: './dist/dts/rule-options.d.ts',
-    },
-    ...Object.fromEntries(
-      pkg.rules.map(i => [`./rules/${i.name}`, `./dist/rules/${i.name}.js`]),
-    ),
-  }
-  pkgJson.types = './dist/dts/index.d.ts'
-  pkgJson.main = './dist/index.js'
-  pkgJson.files = ['dist']
-  await fs.writeFile(join(pkg.path, 'package.json'), `${JSON.stringify(pkgJson, null, 2)}\n`, 'utf-8')
 }
 
 export async function writeREADME(pkg: PackageInfo) {

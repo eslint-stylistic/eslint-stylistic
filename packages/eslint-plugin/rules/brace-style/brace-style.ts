@@ -27,7 +27,10 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: ['1tbs', { allowSingleLine: false }],
+    defaultOptions: [
+      '1tbs',
+      { allowSingleLine: false },
+    ],
     messages: {
       nextLineOpen: 'Opening curly brace does not appear on the same line as controlling statement.',
       sameLineOpen: 'Opening curly brace appears on the same line as controlling statement.',

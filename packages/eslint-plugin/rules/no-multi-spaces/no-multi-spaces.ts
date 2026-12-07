@@ -39,11 +39,12 @@ export default createRule<RuleOptions, MessageIds>({
         additionalProperties: false,
       },
     ],
-    defaultOptions: [{
-      exceptions: { Property: true, ImportAttribute: true },
-      ignoreEOLComments: false,
-      includeTabs: true,
-    }],
+    defaultOptions: [
+      {
+        ignoreEOLComments: false,
+        includeTabs: true,
+      },
+    ],
     messages: {
       multipleSpaces: 'Multiple spaces found before \'{{displayValue}}\'.',
     },
@@ -56,7 +57,7 @@ export default createRule<RuleOptions, MessageIds>({
     } = options!
 
     const sourceCode = context.sourceCode
-    const hasExceptions = Object.keys(exceptions!).some(key => exceptions![key])
+    const hasExceptions = exceptions && Object.keys(exceptions).some(key => exceptions[key])
 
     const spacesRe = includeTabs ? /[ \t]{2}/ : / {2}/
 
@@ -71,7 +72,9 @@ export default createRule<RuleOptions, MessageIds>({
       const value = valueLines[0]
       const formattedValue = `${value.slice(0, 12)}...`
 
-      return valueLines.length === 1 && value.length <= 12 ? value : formattedValue
+      return valueLines.length === 1 && value.length <= 12
+        ? value
+        : formattedValue
     }
 
     return {
@@ -106,7 +109,7 @@ export default createRule<RuleOptions, MessageIds>({
           if (hasExceptions) {
             const parentNode = sourceCode.getNodeByRangeIndex(rightToken.range[0] - 1)
 
-            if (parentNode && exceptions![parentNode.type])
+            if (parentNode && exceptions[parentNode.type])
               return
           }
 

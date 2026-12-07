@@ -36,127 +36,490 @@ run<RuleOptions, MessageIds>({
     'var foo = [1,\n[2,\n3],\n4]',
     'var foo = [[],\n[\n[]]]',
 
-    { code: 'var foo = [];', options: ['always'] },
-    { code: 'var foo = [1];', options: ['always'] },
-    { code: 'var foo = [1,\n2];', options: ['always'] },
-    { code: 'var foo = [1,\n(2)];', options: ['always'] },
-    { code: 'var foo = [1\n, (2)];', options: ['always'] },
-    { code: 'var foo = [1, // any comment\n2];', options: ['always'] },
-    { code: 'var foo = [// any comment \n1,\n2];', options: ['always'] },
-    { code: 'var foo = [1,\n2 // any comment\n];', options: ['always'] },
-    { code: 'var foo = [1,\n2,\n3];', options: ['always'] },
-    { code: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];', options: ['always'] },
-    { code: 'var foo = [\n[1,\n2],\n3,\n[\n4]]', options: ['always'] },
+    {
+      code: 'var foo = [];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [1];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [1,\n2];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [1,\n(2)];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [1\n, (2)];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [1, // any comment\n2];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [// any comment \n1,\n2];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [1,\n2 // any comment\n];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [1,\n2,\n3];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [\n[1,\n2],\n3,\n[\n4]]',
+      options: ['always'],
+    },
 
     // "never"
-    { code: 'var foo = [];', options: ['never'] },
-    { code: 'var foo = [1];', options: ['never'] },
-    { code: 'var foo = [1, 2];', options: ['never'] },
-    { code: 'var foo = [1, /* any comment */ 2];', options: ['never'] },
-    { code: 'var foo = [/* any comment */ 1, 2];', options: ['never'] },
-    { code: 'var foo = /* any comment */ [1, 2];', options: ['never'] },
-    { code: 'var foo = [1, 2, 3];', options: ['never'] },
-    { code: 'var foo = [1, (\n2\n), 3];', options: ['never'] },
-    { code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];', options: ['never'] },
-    { code: 'var foo = [\n[1,2],3,[4]\n]', options: ['never'] },
-    { code: 'var foo = [[1,2\n],3,[4\n]\n]', options: ['never'] },
+    {
+      code: 'var foo = [];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [1];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [1, 2];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [1, /* any comment */ 2];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [/* any comment */ 1, 2];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = /* any comment */ [1, 2];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [1, 2, 3];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [1, (\n2\n), 3];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [\n[1,2],3,[4]\n]',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [[1,2\n],3,[4\n]\n]',
+      options: ['never'],
+    },
 
     // "consistent"
-    { code: 'var foo = [];', options: ['consistent'] },
-    { code: 'var foo = [1];', options: ['consistent'] },
-    { code: 'var foo = [1, 2];', options: ['consistent'] },
-    { code: 'var foo = [1,\n2];', options: ['consistent'] },
-    { code: 'var foo = [1, 2, 3];', options: ['consistent'] },
-    { code: 'var foo = [1,\n2,\n3];', options: ['consistent'] },
-    { code: 'var foo = [1,\n2,\n,\n3];', options: ['consistent'] },
-    { code: 'var foo = [1, // any comment\n2];', options: ['consistent'] },
-    { code: 'var foo = [/* any comment */ 1, 2];', options: ['consistent'] },
-    { code: 'var foo = [1, (\n2\n), 3];', options: ['consistent'] },
-    { code: 'var foo = [1,\n(2)\n, 3];', options: ['consistent'] },
-    { code: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];', options: ['consistent'] },
-    { code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];', options: ['consistent'] },
-    { code: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}];', options: ['consistent'] },
-    { code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}, function bar() {\ndosomething();\n}];', options: ['consistent'] },
-    { code: 'var foo = [1,\n[\n2,3,\n]\n];', options: ['consistent'] },
-    { code: 'var foo = [\n1,\n[2\n,3\n,]\n];', options: ['consistent'] },
-    { code: 'var foo = [\n1,[2,\n3]];', options: ['consistent'] },
+    {
+      code: 'var foo = [];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [1];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [1, 2];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [1,\n2];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [1, 2, 3];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [1,\n2,\n3];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [1,\n2,\n,\n3];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [1, // any comment\n2];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [/* any comment */ 1, 2];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [1, (\n2\n), 3];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [1,\n(2)\n, 3];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}, function bar() {\ndosomething();\n}];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [1,\n[\n2,3,\n]\n];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [\n1,\n[2\n,3\n,]\n];',
+      options: ['consistent'],
+    },
+    {
+      code: 'var foo = [\n1,[2,\n3]];',
+      options: ['consistent'],
+    },
 
     // { multiline: true }
-    { code: 'var foo = [];', options: [{ multiline: true }] },
-    { code: 'var foo = [1];', options: [{ multiline: true }] },
-    { code: 'var foo = [1, 2];', options: [{ multiline: true }] },
-    { code: 'var foo = [1, 2, 3];', options: [{ multiline: true }] },
-    { code: 'var f = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];', options: [{ multiline: true }] },
-    { code: 'var foo = [\n1,\n2,\n3,\n[\n]\n];', options: [{ multiline: true }] },
+    {
+      code: 'var foo = [];',
+      options: [
+        { multiline: true },
+      ],
+    },
+    {
+      code: 'var foo = [1];',
+      options: [
+        { multiline: true },
+      ],
+    },
+    {
+      code: 'var foo = [1, 2];',
+      options: [
+        { multiline: true },
+      ],
+    },
+    {
+      code: 'var foo = [1, 2, 3];',
+      options: [
+        { multiline: true },
+      ],
+    },
+    {
+      code: 'var f = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];',
+      options: [
+        { multiline: true },
+      ],
+    },
+    {
+      code: 'var foo = [\n1,\n2,\n3,\n[\n]\n];',
+      options: [
+        { multiline: true },
+      ],
+    },
 
     // { consistent: true, multiline: true }
-    { code: 'var foo = [];', options: [{ consistent: true, multiline: true }] },
-    { code: 'var foo = [1];', options: [{ consistent: true, multiline: true }] },
-    { code: 'var foo = [1, 2];', options: [{ consistent: true, multiline: true }] },
-    { code: 'var foo = [1, 2, 3];', options: [{ consistent: true, multiline: true }] },
-    { code: 'var foo = [1,\n2,\n3];', options: [{ consistent: true, multiline: true }] },
-    { code: 'var f = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];', options: [{ consistent: true, multiline: true }] },
-    { code: 'var foo = [\n1,\n2,\n3,\n[\n]\n];', options: [{ consistent: true, multiline: true }] },
+    {
+      code: 'var foo = [];',
+      options: [
+        { consistent: true, multiline: true },
+      ],
+    },
+    {
+      code: 'var foo = [1];',
+      options: [
+        { consistent: true, multiline: true },
+      ],
+    },
+    {
+      code: 'var foo = [1, 2];',
+      options: [
+        { consistent: true, multiline: true },
+      ],
+    },
+    {
+      code: 'var foo = [1, 2, 3];',
+      options: [
+        { consistent: true, multiline: true },
+      ],
+    },
+    {
+      code: 'var foo = [1,\n2,\n3];',
+      options: [
+        { consistent: true, multiline: true },
+      ],
+    },
+    {
+      code: 'var f = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];',
+      options: [
+        { consistent: true, multiline: true },
+      ],
+    },
+    {
+      code: 'var foo = [\n1,\n2,\n3,\n[\n]\n];',
+      options: [
+        { consistent: true, multiline: true },
+      ],
+    },
 
     // { minItems: null }
-    { code: 'var foo = [];', options: [{ minItems: null }] },
-    { code: 'var foo = [1];', options: [{ minItems: null }] },
-    { code: 'var foo = [1, 2];', options: [{ minItems: null }] },
-    { code: 'var foo = [1, 2, 3];', options: [{ minItems: null }] },
-    { code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];', options: [{ minItems: null }] },
-    { code: 'var foo = [1, 2, 3, [[],1,[[]]]];', options: [{ minItems: null }] },
+    {
+      code: 'var foo = [];',
+      options: [
+        { minItems: null },
+      ],
+    },
+    {
+      code: 'var foo = [1];',
+      options: [
+        { minItems: null },
+      ],
+    },
+    {
+      code: 'var foo = [1, 2];',
+      options: [
+        { minItems: null },
+      ],
+    },
+    {
+      code: 'var foo = [1, 2, 3];',
+      options: [
+        { minItems: null },
+      ],
+    },
+    {
+      code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];',
+      options: [
+        { minItems: null },
+      ],
+    },
+    {
+      code: 'var foo = [1, 2, 3, [[],1,[[]]]];',
+      options: [
+        { minItems: null },
+      ],
+    },
 
     // { minItems: 0 }
-    { code: 'var foo = [];', options: [{ minItems: 0 }] },
-    { code: 'var foo = [1];', options: [{ minItems: 0 }] },
-    { code: 'var foo = [1,\n2];', options: [{ minItems: 0 }] },
-    { code: 'var foo = [1,\n2,\n3];', options: [{ minItems: 0 }] },
-    { code: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];', options: [{ minItems: 0 }] },
-    { code: 'var foo = [\n1, \n2, \n3,\n[\n[],\n[]],\n[]];', options: [{ minItems: 0 }] },
+    {
+      code: 'var foo = [];',
+      options: [
+        { minItems: 0 },
+      ],
+    },
+    {
+      code: 'var foo = [1];',
+      options: [
+        { minItems: 0 },
+      ],
+    },
+    {
+      code: 'var foo = [1,\n2];',
+      options: [
+        { minItems: 0 },
+      ],
+    },
+    {
+      code: 'var foo = [1,\n2,\n3];',
+      options: [
+        { minItems: 0 },
+      ],
+    },
+    {
+      code: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];',
+      options: [
+        { minItems: 0 },
+      ],
+    },
+    {
+      code: 'var foo = [\n1, \n2, \n3,\n[\n[],\n[]],\n[]];',
+      options: [
+        { minItems: 0 },
+      ],
+    },
 
     // { minItems: 3 }
-    { code: 'var foo = [];', options: [{ minItems: 3 }] },
-    { code: 'var foo = [1];', options: [{ minItems: 3 }] },
-    { code: 'var foo = [1, 2];', options: [{ minItems: 3 }] },
-    { code: 'var foo = [1,\n2,\n3];', options: [{ minItems: 3 }] },
-    { code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];', options: [{ minItems: 3 }] },
-    { code: 'var foo = [[1,2],[[\n1,\n2,\n3]]];', options: [{ minItems: 3 }] },
+    {
+      code: 'var foo = [];',
+      options: [
+        { minItems: 3 },
+      ],
+    },
+    {
+      code: 'var foo = [1];',
+      options: [
+        { minItems: 3 },
+      ],
+    },
+    {
+      code: 'var foo = [1, 2];',
+      options: [
+        { minItems: 3 },
+      ],
+    },
+    {
+      code: 'var foo = [1,\n2,\n3];',
+      options: [
+        { minItems: 3 },
+      ],
+    },
+    {
+      code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];',
+      options: [
+        { minItems: 3 },
+      ],
+    },
+    {
+      code: 'var foo = [[1,2],[[\n1,\n2,\n3]]];',
+      options: [
+        { minItems: 3 },
+      ],
+    },
 
     // { multiline: true, minItems: 3 }
-    { code: 'var foo = [];', options: [{ multiline: true, minItems: 3 }] },
-    { code: 'var foo = [1];', options: [{ multiline: true, minItems: 3 }] },
-    { code: 'var foo = [1, 2];', options: [{ multiline: true, minItems: 3 }] },
-    { code: 'var foo = [1, // any comment\n2,\n, 3];', options: [{ multiline: true, minItems: 3 }] },
-    { code: 'var foo = [1,\n2,\n// any comment\n, 3];', options: [{ multiline: true, minItems: 3 }] },
-    { code: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];', options: [{ multiline: true, minItems: 3 }] },
+    {
+      code: 'var foo = [];',
+      options: [
+        { multiline: true, minItems: 3 },
+      ],
+    },
+    {
+      code: 'var foo = [1];',
+      options: [
+        { multiline: true, minItems: 3 },
+      ],
+    },
+    {
+      code: 'var foo = [1, 2];',
+      options: [
+        { multiline: true, minItems: 3 },
+      ],
+    },
+    {
+      code: 'var foo = [1, // any comment\n2,\n, 3];',
+      options: [
+        { multiline: true, minItems: 3 },
+      ],
+    },
+    {
+      code: 'var foo = [1,\n2,\n// any comment\n, 3];',
+      options: [
+        { multiline: true, minItems: 3 },
+      ],
+    },
+    {
+      code: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];',
+      options: [
+        { multiline: true, minItems: 3 },
+      ],
+    },
 
     /**
      * ArrayPattern
      * "always"
      */
-    { code: 'var [] = foo;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [a] = foo;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [a,\nb] = foo;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [a, // any comment\nb] = foo;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [// any comment \na,\nb] = foo;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [a,\nb // any comment\n] = foo;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [a,\nb,\nb] = foo;', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [\na,\n[\nb,\nc]] = foo;', parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var [] = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [a] = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [a,\nb] = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [a, // any comment\nb] = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [// any comment \na,\nb] = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [a,\nb // any comment\n] = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [a,\nb,\nb] = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [\na,\n[\nb,\nc]] = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // "never"
-    { code: 'var [a,[b,c]] = foo;', options: ['never'], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var [a,[b,c]] = foo;',
+      options: ['never'],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // { minItems: 3 }
-    { code: 'var [] = foo;', options: [{ minItems: 3 }], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [a] = foo;', options: [{ minItems: 3 }], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [a, b] = foo;', options: [{ minItems: 3 }], parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [a,\nb,\nc] = foo;', options: [{ minItems: 3 }], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var [] = foo;',
+      options: [
+        { minItems: 3 },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [a] = foo;',
+      options: [
+        { minItems: 3 },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [a, b] = foo;',
+      options: [
+        { minItems: 3 },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [a,\nb,\nc] = foo;',
+      options: [
+        { minItems: 3 },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     /**
      * ArrayExpression & ArrayPattern
      * { ArrayExpression: "always", ArrayPattern: "never" }
      */
-    { code: 'var [a, b] = [1,\n2]', options: [{ ArrayExpression: 'always', ArrayPattern: 'never' }], parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var [a, b] = [1,\n2]',
+      options: [
+        { ArrayExpression: 'always', ArrayPattern: 'never' },
+      ],
+      parserOptions: { ecmaVersion: 6 },
+    },
   ],
 
   invalid: [
@@ -628,7 +991,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,\n2,\n3];',
       output: 'var foo = [1, 2, 3];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         {
           messageId: 'unexpectedLineBreak',
@@ -645,7 +1010,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,\n2, 3];',
       output: 'var foo = [1, 2, 3];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         {
           messageId: 'unexpectedLineBreak',
@@ -657,7 +1024,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];',
       output: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         {
           messageId: 'missingLineBreak',
@@ -669,7 +1038,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n}, /* any comment */ function bar() {\ndosomething();\n}\n];',
       output: 'var foo = [\nfunction foo() {\ndosomething();\n}, /* any comment */\nfunction bar() {\ndosomething();\n}\n];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         {
           messageId: 'missingLineBreak',
@@ -681,7 +1052,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1,2,3,\n[\n]\n];',
       output: 'var foo = [\n1,\n2,\n3,\n[\n]\n];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         {
           line: 2,
@@ -700,7 +1073,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,\n2, 3];',
       output: 'var foo = [1,\n2,\n3];',
-      options: [{ consistent: true, multiline: true }],
+      options: [
+        { consistent: true, multiline: true },
+      ],
       errors: [
         {
           messageId: 'missingLineBreak',
@@ -712,7 +1087,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];',
       output: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];',
-      options: [{ consistent: true, multiline: true }],
+      options: [
+        { consistent: true, multiline: true },
+      ],
       errors: [
         {
           messageId: 'missingLineBreak',
@@ -724,7 +1101,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n}, /* any comment */ function bar() {\ndosomething();\n}\n];',
       output: 'var foo = [\nfunction foo() {\ndosomething();\n}, /* any comment */\nfunction bar() {\ndosomething();\n}\n];',
-      options: [{ consistent: true, multiline: true }],
+      options: [
+        { consistent: true, multiline: true },
+      ],
       errors: [
         {
           messageId: 'missingLineBreak',
@@ -736,7 +1115,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1,2,3,\n[\n]\n];',
       output: 'var foo = [\n1,\n2,\n3,\n[\n]\n];',
-      options: [{ consistent: true, multiline: true }],
+      options: [
+        { consistent: true, multiline: true },
+      ],
       errors: [
         {
           line: 2,
@@ -755,7 +1136,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,\n2];',
       output: 'var foo = [1, 2];',
-      options: [{ minItems: null }],
+      options: [
+        { minItems: null },
+      ],
       errors: [
         {
           messageId: 'unexpectedLineBreak',
@@ -767,7 +1150,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,\n2,\n3];',
       output: 'var foo = [1, 2, 3];',
-      options: [{ minItems: null }],
+      options: [
+        { minItems: null },
+      ],
       errors: [
         {
           messageId: 'unexpectedLineBreak',
@@ -784,7 +1169,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];',
       output: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];',
-      options: [{ minItems: null }],
+      options: [
+        { minItems: null },
+      ],
       errors: [
         {
           messageId: 'unexpectedLineBreak',
@@ -798,7 +1185,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1, 2];',
       output: 'var foo = [1,\n2];',
-      options: [{ minItems: 0 }],
+      options: [
+        { minItems: 0 },
+      ],
       errors: [
         {
           messageId: 'missingLineBreak',
@@ -810,7 +1199,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1, 2, 3];',
       output: 'var foo = [1,\n2,\n3];',
-      options: [{ minItems: 0 }],
+      options: [
+        { minItems: 0 },
+      ],
       errors: [
         {
           messageId: 'missingLineBreak',
@@ -827,7 +1218,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];',
       output: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];',
-      options: [{ minItems: 0 }],
+      options: [
+        { minItems: 0 },
+      ],
       errors: [
         {
           messageId: 'missingLineBreak',
@@ -841,7 +1234,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,\n2];',
       output: 'var foo = [1, 2];',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       errors: [
         {
           messageId: 'unexpectedLineBreak',
@@ -853,7 +1248,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1, 2, 3];',
       output: 'var foo = [1,\n2,\n3];',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       errors: [
         {
           messageId: 'missingLineBreak',
@@ -870,7 +1267,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];',
       output: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       errors: [
         {
           messageId: 'unexpectedLineBreak',
@@ -884,7 +1283,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1, 2, 3];',
       output: 'var foo = [1,\n2,\n3];',
-      options: [{ multiline: true, minItems: 3 }],
+      options: [
+        { multiline: true, minItems: 3 },
+      ],
       errors: [
         {
           messageId: 'missingLineBreak',
@@ -901,7 +1302,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,\n2];',
       output: 'var foo = [1, 2];',
-      options: [{ multiline: true, minItems: 3 }],
+      options: [
+        { multiline: true, minItems: 3 },
+      ],
       errors: [
         {
           messageId: 'unexpectedLineBreak',
@@ -913,7 +1316,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n}, function bar() {\ndosomething();\n}\n];',
       output: 'var foo = [\nfunction foo() {\ndosomething();\n},\nfunction bar() {\ndosomething();\n}\n];',
-      options: [{ multiline: true, minItems: 3 }],
+      options: [
+        { multiline: true, minItems: 3 },
+      ],
       errors: [
         {
           messageId: 'missingLineBreak',
@@ -963,7 +1368,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var [a,\nb] = foo;',
       output: 'var [a, b] = foo;',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -976,7 +1383,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var [a, b, c] = foo;',
       output: 'var [a,\nb,\nc] = foo;',
-      options: [{ minItems: 3 }],
+      options: [
+        { minItems: 3 },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -999,7 +1408,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var [a,\nb] = [1, 2]',
       output: 'var [a, b] = [1,\n2]',
-      options: [{ ArrayExpression: 'always', ArrayPattern: 'never' }],
+      options: [
+        { ArrayExpression: 'always', ArrayPattern: 'never' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1017,7 +1428,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var [a, b] = [1, 2]',
       output: 'var [a, b] = [1,\n2]',
-      options: [{ ArrayExpression: 'always', ArrayPattern: 'never' }],
+      options: [
+        { ArrayExpression: 'always', ArrayPattern: 'never' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1030,7 +1443,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var [a,\nb] = [1,\n2]',
       output: 'var [a, b] = [1,\n2]',
-      options: [{ ArrayExpression: 'always', ArrayPattern: 'never' }],
+      options: [
+        { ArrayExpression: 'always', ArrayPattern: 'never' },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {

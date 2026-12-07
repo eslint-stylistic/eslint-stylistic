@@ -64,9 +64,14 @@ export default createRule<RuleOptions, MessageIds>({
         const hasComments = !!sourceCode.getCommentsInside(node).length
 
         if (ignoreJSX) {
-          if (node.parent.type === 'JSXElement'
-            || node.parent.type === 'JSXFragment'
-            || node.parent.type === 'JSXExpressionContainer') {
+          let parent = node.parent
+
+          while (parent.type === 'ConditionalExpression')
+            parent = parent.parent
+
+          if (parent.type === 'JSXElement'
+            || parent.type === 'JSXFragment'
+            || parent.type === 'JSXExpressionContainer') {
             return null
           }
         }
@@ -138,15 +143,17 @@ export default createRule<RuleOptions, MessageIds>({
                 end: lastTokenOfTest.loc.end,
               },
               messageId: 'expectedTestCons',
-              fix: fixer => (hasComments ? null : (
-                fixer.replaceTextRange(
-                  [
-                    lastTokenOfTest.range[1],
-                    questionToken.range[0],
-                  ],
-                  '\n',
-                )
-              )),
+              fix: fixer => (hasComments
+                ? null
+                : (
+                    fixer.replaceTextRange(
+                      [
+                        lastTokenOfTest.range[1],
+                        questionToken.range[0],
+                      ],
+                      '\n',
+                    )
+                  )),
             })
           }
 
@@ -158,15 +165,17 @@ export default createRule<RuleOptions, MessageIds>({
                 end: lastTokenOfConsequent.loc.end,
               },
               messageId: 'expectedConsAlt',
-              fix: fixer => (hasComments ? null : (
-                fixer.replaceTextRange(
-                  [
-                    lastTokenOfConsequent.range[1],
-                    colonToken.range[0],
-                  ],
-                  '\n',
-                )
-              )),
+              fix: fixer => (hasComments
+                ? null
+                : (
+                    fixer.replaceTextRange(
+                      [
+                        lastTokenOfConsequent.range[1],
+                        colonToken.range[0],
+                      ],
+                      '\n',
+                    )
+                  )),
             })
           }
         }

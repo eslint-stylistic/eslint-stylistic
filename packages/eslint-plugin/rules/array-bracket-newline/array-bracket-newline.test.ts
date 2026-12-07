@@ -30,17 +30,38 @@ run<RuleOptions, MessageIds>({
     'var foo = [[1,2]]',
 
     // "always"
-    { code: 'var foo = [\n];', options: ['always'] },
-    { code: 'var foo = [\n1\n];', options: ['always'] },
-    { code: 'var foo = [\n// any\n1\n];', options: ['always'] },
-    { code: 'var foo = [\n/* any */\n1\n];', options: ['always'] },
-    { code: 'var foo = [\n1, 2\n];', options: ['always'] },
-    { code: 'var foo = [\n1, 2 // any comment\n];', options: ['always'] },
+    {
+      code: 'var foo = [\n];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [\n1\n];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [\n// any\n1\n];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [\n/* any */\n1\n];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [\n1, 2\n];',
+      options: ['always'],
+    },
+    {
+      code: 'var foo = [\n1, 2 // any comment\n];',
+      options: ['always'],
+    },
     {
       code: 'var foo = [\n1, 2 /* any comment */\n];',
       options: ['always'],
     },
-    { code: 'var foo = [\n1,\n2\n];', options: ['always'] },
+    {
+      code: 'var foo = [\n1,\n2\n];',
+      options: ['always'],
+    },
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n}\n];',
       options: ['always'],
@@ -69,12 +90,30 @@ run<RuleOptions, MessageIds>({
     },
 
     // "never"
-    { code: 'var foo = [];', options: ['never'] },
-    { code: 'var foo = [1];', options: ['never'] },
-    { code: 'var foo = [/* any comment */1];', options: ['never'] },
-    { code: 'var foo = [1, 2];', options: ['never'] },
-    { code: 'var foo = [1,\n2];', options: ['never'] },
-    { code: 'var foo = [1,\n/* any comment */\n2];', options: ['never'] },
+    {
+      code: 'var foo = [];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [1];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [/* any comment */1];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [1, 2];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [1,\n2];',
+      options: ['never'],
+    },
+    {
+      code: 'var foo = [1,\n/* any comment */\n2];',
+      options: ['never'],
+    },
     {
       code: 'var foo = [function foo() {\ndosomething();\n}];',
       options: ['never'],
@@ -85,14 +124,38 @@ run<RuleOptions, MessageIds>({
     },
 
     // "consistent"
-    { code: 'var a = []', options: ['consistent'] },
-    { code: 'var a = [\n]', options: ['consistent'] },
-    { code: 'var a = [1]', options: ['consistent'] },
-    { code: 'var a = [\n1\n]', options: ['consistent'] },
-    { code: 'var a = [//\n1\n]', options: ['consistent'] },
-    { code: 'var a = [/**/\n1\n]', options: ['consistent'] },
-    { code: 'var a = [/*\n*/1\n]', options: ['consistent'] },
-    { code: 'var a = [//\n]', options: ['consistent'] },
+    {
+      code: 'var a = []',
+      options: ['consistent'],
+    },
+    {
+      code: 'var a = [\n]',
+      options: ['consistent'],
+    },
+    {
+      code: 'var a = [1]',
+      options: ['consistent'],
+    },
+    {
+      code: 'var a = [\n1\n]',
+      options: ['consistent'],
+    },
+    {
+      code: 'var a = [//\n1\n]',
+      options: ['consistent'],
+    },
+    {
+      code: 'var a = [/**/\n1\n]',
+      options: ['consistent'],
+    },
+    {
+      code: 'var a = [/*\n*/1\n]',
+      options: ['consistent'],
+    },
+    {
+      code: 'var a = [//\n]',
+      options: ['consistent'],
+    },
     {
       code: $`
         var a = [
@@ -111,74 +174,165 @@ run<RuleOptions, MessageIds>({
     },
 
     // { multiline: true }
-    { code: 'var foo = [];', options: [{ multiline: true }] },
-    { code: 'var foo = [1];', options: [{ multiline: true }] },
+    {
+      code: 'var foo = [];',
+      options: [
+        { multiline: true },
+      ],
+    },
+    {
+      code: 'var foo = [1];',
+      options: [
+        { multiline: true },
+      ],
+    },
     {
       code: 'var foo = /* any comment */[1];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: 'var foo = /* any comment */\n[1];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
-    { code: 'var foo = [1, 2];', options: [{ multiline: true }] },
+    {
+      code: 'var foo = [1, 2];',
+      options: [
+        { multiline: true },
+      ],
+    },
     {
       code: 'var foo = [ // any comment\n1, 2\n];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: 'var foo = [\n// any comment\n1, 2\n];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: 'var foo = [\n1, 2\n// any comment\n];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
-    { code: 'var foo = [\n1,\n2\n];', options: [{ multiline: true }] },
+    {
+      code: 'var foo = [\n1,\n2\n];',
+      options: [
+        { multiline: true },
+      ],
+    },
     {
       code: 'var foo = [\nfunction foo() {\nreturn dosomething();\n}\n];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: 'var foo = [/* \nany comment\n */];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: 'var foo = [\n1,\n2,\n[3,4],\n];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
     {
       code: 'var foo = [\n1,\n2,\n[\n3,\n4\n],\n];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
     },
 
     // { multiline: false }
-    { code: 'var foo = [];', options: [{ multiline: false }] },
-    { code: 'var foo = [1];', options: [{ multiline: false }] },
+    {
+      code: 'var foo = [];',
+      options: [
+        { multiline: false },
+      ],
+    },
+    {
+      code: 'var foo = [1];',
+      options: [
+        { multiline: false },
+      ],
+    },
     {
       code: 'var foo = [1]/* any comment*/;',
-      options: [{ multiline: false }],
+      options: [
+        { multiline: false },
+      ],
     },
     {
       code: 'var foo = [1]\n/* any comment*/\n;',
-      options: [{ multiline: false }],
+      options: [
+        { multiline: false },
+      ],
     },
-    { code: 'var foo = [1, 2];', options: [{ multiline: false }] },
-    { code: 'var foo = [1,\n2];', options: [{ multiline: false }] },
+    {
+      code: 'var foo = [1, 2];',
+      options: [
+        { multiline: false },
+      ],
+    },
+    {
+      code: 'var foo = [1,\n2];',
+      options: [
+        { multiline: false },
+      ],
+    },
     {
       code: 'var foo = [function foo() {\nreturn dosomething();\n}];',
-      options: [{ multiline: false }],
+      options: [
+        { multiline: false },
+      ],
     },
-    { code: 'var foo = [1,\n2,[3,\n4]];', options: [{ multiline: false }] },
+    {
+      code: 'var foo = [1,\n2,[3,\n4]];',
+      options: [
+        { multiline: false },
+      ],
+    },
 
     // { minItems: 2 }
-    { code: 'var foo = [];', options: [{ minItems: 2 }] },
-    { code: 'var foo = [1];', options: [{ minItems: 2 }] },
-    { code: 'var foo = [\n1, 2\n];', options: [{ minItems: 2 }] },
-    { code: 'var foo = [\n1,\n2\n];', options: [{ minItems: 2 }] },
+    {
+      code: 'var foo = [];',
+      options: [
+        { minItems: 2 },
+      ],
+    },
+    {
+      code: 'var foo = [1];',
+      options: [
+        { minItems: 2 },
+      ],
+    },
+    {
+      code: 'var foo = [\n1, 2\n];',
+      options: [
+        { minItems: 2 },
+      ],
+    },
+    {
+      code: 'var foo = [\n1,\n2\n];',
+      options: [
+        { minItems: 2 },
+      ],
+    },
     {
       code: 'var foo = [function foo() {\ndosomething();\n}];',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
     },
     {
       code: $`
@@ -188,7 +342,9 @@ run<RuleOptions, MessageIds>({
                         ]
                     ];
       `,
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
     },
     {
       code: $`
@@ -196,89 +352,175 @@ run<RuleOptions, MessageIds>({
                         1,2
                     ]]
       `,
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
     },
 
     // { minItems: 0 }
-    { code: 'var foo = [\n];', options: [{ minItems: 0 }] },
-    { code: 'var foo = [\n1\n];', options: [{ minItems: 0 }] },
-    { code: 'var foo = [\n1, 2\n];', options: [{ minItems: 0 }] },
-    { code: 'var foo = [\n1,\n2\n];', options: [{ minItems: 0 }] },
+    {
+      code: 'var foo = [\n];',
+      options: [
+        { minItems: 0 },
+      ],
+    },
+    {
+      code: 'var foo = [\n1\n];',
+      options: [
+        { minItems: 0 },
+      ],
+    },
+    {
+      code: 'var foo = [\n1, 2\n];',
+      options: [
+        { minItems: 0 },
+      ],
+    },
+    {
+      code: 'var foo = [\n1,\n2\n];',
+      options: [
+        { minItems: 0 },
+      ],
+    },
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n}\n];',
-      options: [{ minItems: 0 }],
+      options: [
+        { minItems: 0 },
+      ],
     },
 
     // { minItems: null }
-    { code: 'var foo = [];', options: [{ minItems: null }] },
-    { code: 'var foo = [1];', options: [{ minItems: null }] },
-    { code: 'var foo = [1, 2];', options: [{ minItems: null }] },
-    { code: 'var foo = [1,\n2];', options: [{ minItems: null }] },
+    {
+      code: 'var foo = [];',
+      options: [
+        { minItems: null },
+      ],
+    },
+    {
+      code: 'var foo = [1];',
+      options: [
+        { minItems: null },
+      ],
+    },
+    {
+      code: 'var foo = [1, 2];',
+      options: [
+        { minItems: null },
+      ],
+    },
+    {
+      code: 'var foo = [1,\n2];',
+      options: [
+        { minItems: null },
+      ],
+    },
     {
       code: 'var foo = [function foo() {\ndosomething();\n}];',
-      options: [{ minItems: null }],
+      options: [
+        { minItems: null },
+      ],
     },
 
     // { multiline: true, minItems: null }
     {
       code: 'var foo = [];',
-      options: [{ multiline: true, minItems: null }],
+      options: [
+        { multiline: true, minItems: null },
+      ],
     },
     {
       code: 'var foo = [1];',
-      options: [{ multiline: true, minItems: null }],
+      options: [
+        { multiline: true, minItems: null },
+      ],
     },
     {
       code: 'var foo = [1, 2];',
-      options: [{ multiline: true, minItems: null }],
+      options: [
+        { multiline: true, minItems: null },
+      ],
     },
     {
       code: 'var foo = [\n1,\n2\n];',
-      options: [{ multiline: true, minItems: null }],
+      options: [
+        { multiline: true, minItems: null },
+      ],
     },
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n}\n];',
-      options: [{ multiline: true, minItems: null }],
+      options: [
+        { multiline: true, minItems: null },
+      ],
     },
 
     // { multiline: true, minItems: 2 }
-    { code: 'var a = [];', options: [{ multiline: true, minItems: 2 }] },
-    { code: 'var b = [1];', options: [{ multiline: true, minItems: 2 }] },
+    {
+      code: 'var a = [];',
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
+    },
+    {
+      code: 'var b = [1];',
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
+    },
     {
       code: 'var b = [ // any comment\n1\n];',
-      options: [{ multiline: true, minItems: 2 }],
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
     },
     {
       code: 'var b = [ /* any comment */ 1];',
-      options: [{ multiline: true, minItems: 2 }],
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
     },
     {
       code: 'var c = [\n1, 2\n];',
-      options: [{ multiline: true, minItems: 2 }],
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
     },
     {
       code: 'var c = [\n/* any comment */1, 2\n];',
-      options: [{ multiline: true, minItems: 2 }],
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
     },
     {
       code: 'var c = [\n1, /* any comment */ 2\n];',
-      options: [{ multiline: true, minItems: 2 }],
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
     },
     {
       code: 'var d = [\n1,\n2\n];',
-      options: [{ multiline: true, minItems: 2 }],
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
     },
     {
       code: 'var e = [\nfunction foo() {\ndosomething();\n}\n];',
-      options: [{ multiline: true, minItems: 2 }],
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
     },
 
     /**
      * ArrayPattern
      * default { multiline: true }
      */
-    { code: 'var [] = foo', parserOptions: { ecmaVersion: 6 } },
-    { code: 'var [a] = foo;', parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var [] = foo',
+      parserOptions: { ecmaVersion: 6 },
+    },
+    {
+      code: 'var [a] = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
     {
       code: 'var /* any comment */[a] = foo;',
       parserOptions: { ecmaVersion: 6 },
@@ -287,7 +529,10 @@ run<RuleOptions, MessageIds>({
       code: 'var /* any comment */\n[a] = foo;',
       parserOptions: { ecmaVersion: 6 },
     },
-    { code: 'var [a, b] = foo;', parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var [a, b] = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
     {
       code: 'var [ // any comment\na, b\n] = foo;',
       parserOptions: { ecmaVersion: 6 },
@@ -300,7 +545,10 @@ run<RuleOptions, MessageIds>({
       code: 'var [\na, b\n// any comment\n] = foo;',
       parserOptions: { ecmaVersion: 6 },
     },
-    { code: 'var [\na,\nb\n] = foo;', parserOptions: { ecmaVersion: 6 } },
+    {
+      code: 'var [\na,\nb\n] = foo;',
+      parserOptions: { ecmaVersion: 6 },
+    },
 
     // "always"
     {
@@ -386,50 +634,94 @@ run<RuleOptions, MessageIds>({
       parserOptions: { ecmaVersion: 6 },
     },
 
+    // TypeScript: ArrayPattern with type annotation
+    {
+      code: $`
+        const [a, b]: string[] = foo
+      `,
+      options: ['consistent'],
+    },
+    {
+      code: $`
+        const [
+          a,
+          b,
+        ]: string[] = foo
+      `,
+      options: ['consistent'],
+    },
+    {
+      code: $`
+        const [a, b]: {
+          foo: string
+          bar: number
+        } = foo
+      `,
+      options: ['consistent'],
+    },
+
     // { multiline: true }
     {
       code: 'var [] = foo;',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'var [a] = foo;',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'var /* any comment */[a] = foo;',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'var /* any comment */\n[a] = foo;',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'var [a, b] = foo;',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'var [ // any comment\na, b\n] = foo;',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'var [\n// any comment\na, b\n] = foo;',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'var [\na, b\n// any comment\n] = foo;',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
     {
       code: 'var [\na,\nb\n] = foo;',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       parserOptions: { ecmaVersion: 6 },
     },
   ],
@@ -922,7 +1214,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n];',
       output: 'var foo = [];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -939,7 +1233,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n// any comment\n];',
       output: null,
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -956,7 +1252,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1\n];',
       output: 'var foo = [1];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -973,7 +1271,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1, 2\n];',
       output: 'var foo = [1, 2];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -990,7 +1290,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,\n2];',
       output: 'var foo = [\n1,\n2\n];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1007,7 +1309,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [function foo() {\ndosomething();\n}];',
       output: 'var foo = [\nfunction foo() {\ndosomething();\n}\n];',
-      options: [{ multiline: true }],
+      options: [
+        { multiline: true },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1026,7 +1330,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,[\n2,3\n]\n];',
       output: 'var foo = [\n1,[\n2,3\n]\n];',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
       errors: [
         {
           line: 1,
@@ -1040,7 +1346,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [[1,2\n]]',
       output: 'var foo = [[\n1,2\n]]',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
       errors: [
         {
           line: 1,
@@ -1054,7 +1362,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n];',
       output: 'var foo = [];',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1071,7 +1381,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1\n];',
       output: 'var foo = [1];',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1088,7 +1400,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1, 2];',
       output: 'var foo = [\n1, 2\n];',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1105,7 +1419,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,\n2];',
       output: 'var foo = [\n1,\n2\n];',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1122,7 +1438,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n}\n];',
       output: 'var foo = [function foo() {\ndosomething();\n}];',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1141,7 +1459,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [];',
       output: 'var foo = [\n];',
-      options: [{ minItems: 0 }],
+      options: [
+        { minItems: 0 },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1158,7 +1478,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1];',
       output: 'var foo = [\n1\n];',
-      options: [{ minItems: 0 }],
+      options: [
+        { minItems: 0 },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1175,7 +1497,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1, 2];',
       output: 'var foo = [\n1, 2\n];',
-      options: [{ minItems: 0 }],
+      options: [
+        { minItems: 0 },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1192,7 +1516,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,\n2];',
       output: 'var foo = [\n1,\n2\n];',
-      options: [{ minItems: 0 }],
+      options: [
+        { minItems: 0 },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1209,7 +1535,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [function foo() {\ndosomething();\n}];',
       output: 'var foo = [\nfunction foo() {\ndosomething();\n}\n];',
-      options: [{ minItems: 0 }],
+      options: [
+        { minItems: 0 },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1228,7 +1556,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n];',
       output: 'var foo = [];',
-      options: [{ minItems: null }],
+      options: [
+        { minItems: null },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1245,7 +1575,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1\n];',
       output: 'var foo = [1];',
-      options: [{ minItems: null }],
+      options: [
+        { minItems: null },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1262,7 +1594,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1, 2\n];',
       output: 'var foo = [1, 2];',
-      options: [{ minItems: null }],
+      options: [
+        { minItems: null },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1279,7 +1613,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1,\n2\n];',
       output: 'var foo = [1,\n2];',
-      options: [{ minItems: null }],
+      options: [
+        { minItems: null },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1296,7 +1632,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n}\n];',
       output: 'var foo = [function foo() {\ndosomething();\n}];',
-      options: [{ minItems: null }],
+      options: [
+        { minItems: null },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1315,7 +1653,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n];',
       output: 'var foo = [];',
-      options: [{ multiline: true, minItems: null }],
+      options: [
+        { multiline: true, minItems: null },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1332,7 +1672,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1\n];',
       output: 'var foo = [1];',
-      options: [{ multiline: true, minItems: null }],
+      options: [
+        { multiline: true, minItems: null },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1349,7 +1691,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1, 2\n];',
       output: 'var foo = [1, 2];',
-      options: [{ multiline: true, minItems: null }],
+      options: [
+        { multiline: true, minItems: null },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1366,7 +1710,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,\n2];',
       output: 'var foo = [\n1,\n2\n];',
-      options: [{ multiline: true, minItems: null }],
+      options: [
+        { multiline: true, minItems: null },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1383,7 +1729,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [function foo() {\ndosomething();\n}];',
       output: 'var foo = [\nfunction foo() {\ndosomething();\n}\n];',
-      options: [{ multiline: true, minItems: null }],
+      options: [
+        { multiline: true, minItems: null },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1402,7 +1750,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n];',
       output: 'var foo = [];',
-      options: [{ multiline: true, minItems: 2 }],
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1419,7 +1769,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1\n];',
       output: 'var foo = [1];',
-      options: [{ multiline: true, minItems: 2 }],
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1436,7 +1788,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1, 2];',
       output: 'var foo = [\n1, 2\n];',
-      options: [{ multiline: true, minItems: 2 }],
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1453,7 +1807,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [1,\n2];',
       output: 'var foo = [\n1,\n2\n];',
-      options: [{ multiline: true, minItems: 2 }],
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1470,7 +1826,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [function foo() {\ndosomething();\n}];',
       output: 'var foo = [\nfunction foo() {\ndosomething();\n}\n];',
-      options: [{ multiline: true, minItems: 2 }],
+      options: [
+        { multiline: true, minItems: 2 },
+      ],
       errors: [
         {
           messageId: 'missingOpeningLinebreak',
@@ -1535,7 +1893,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n];',
       output: 'var foo = [];',
-      options: [{ multiline: false }],
+      options: [
+        { multiline: false },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1552,7 +1912,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1\n];',
       output: 'var foo = [1];',
-      options: [{ multiline: false }],
+      options: [
+        { multiline: false },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1569,7 +1931,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1, 2\n];',
       output: 'var foo = [1, 2];',
-      options: [{ multiline: false }],
+      options: [
+        { multiline: false },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1586,7 +1950,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\n1,\n2\n];',
       output: 'var foo = [1,\n2];',
-      options: [{ multiline: false }],
+      options: [
+        { multiline: false },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1603,7 +1969,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var foo = [\nfunction foo() {\ndosomething();\n}\n];',
       output: 'var foo = [function foo() {\ndosomething();\n}];',
-      options: [{ multiline: false }],
+      options: [
+        { multiline: false },
+      ],
       errors: [
         {
           messageId: 'unexpectedOpeningLinebreak',
@@ -1803,7 +2171,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var [\n] = foo;',
       output: 'var [] = foo;',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1821,7 +2191,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var [\na\n] = foo;',
       output: 'var [a] = foo;',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1839,7 +2211,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var [a, b] = foo;',
       output: 'var [\na, b\n] = foo;',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {
@@ -1857,7 +2231,9 @@ run<RuleOptions, MessageIds>({
     {
       code: 'var [a,\nb] = foo;',
       output: 'var [\na,\nb\n] = foo;',
-      options: [{ minItems: 2 }],
+      options: [
+        { minItems: 2 },
+      ],
       parserOptions: { ecmaVersion: 6 },
       errors: [
         {

@@ -1,6 +1,3 @@
-// this rule tests the new lines, which prettier will want to fix and break the tests
-/* /plugin-test-formatting": ["error", { formatWithPrettier: false }] */
-
 import type { MessageIds, RuleOptions } from './types'
 import { $, run } from '#test'
 import rule from './lines-between-class-members'
@@ -43,7 +40,10 @@ run<RuleOptions, MessageIds>({
         qux() { }
         };
       `,
-      options: ['always', { exceptAfterOverload: true }],
+      options: [
+        'always',
+        { exceptAfterOverload: true },
+      ],
     },
     {
       code: $`
@@ -143,7 +143,11 @@ run<RuleOptions, MessageIds>({
         };
       `,
       options: [
-        { enforce: [{ blankLine: 'always', prev: 'method', next: 'method' }] },
+        {
+          enforce: [
+            { blankLine: 'always', prev: 'method', next: 'method' },
+          ],
+        },
         { exceptAfterOverload: true },
       ],
     },
@@ -217,7 +221,10 @@ run<RuleOptions, MessageIds>({
         qux() { }
         }
       `,
-      options: ['always', { exceptAfterOverload: true }],
+      options: [
+        'always',
+        { exceptAfterOverload: true },
+      ],
       errors: [
         {
           messageId: 'always',

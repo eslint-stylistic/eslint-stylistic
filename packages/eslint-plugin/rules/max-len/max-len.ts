@@ -107,7 +107,9 @@ export default createRule<RuleOptions, MessageIds>({
 
       line.replace(/\t/gu, (_, offset) => {
         const totalOffset = offset + extraCharacterCount
-        const previousTabStopOffset = tabWidth ? totalOffset % tabWidth : 0
+        const previousTabStopOffset = tabWidth
+          ? totalOffset % tabWidth
+          : 0
         const spaceCount = tabWidth - previousTabStopOffset
 
         extraCharacterCount += spaceCount - 1 // -1 for the replaced tab
@@ -128,8 +130,12 @@ export default createRule<RuleOptions, MessageIds>({
     if (typeof context.options[1] === 'number')
       options.tabWidth = context.options[1]
 
-    const maxLength = typeof options.code === 'number' ? options.code : 80
-    const tabWidth = typeof options.tabWidth === 'number' ? options.tabWidth : 4
+    const maxLength = typeof options.code === 'number'
+      ? options.code
+      : 80
+    const tabWidth = typeof options.tabWidth === 'number'
+      ? options.tabWidth
+      : 4
     const ignoreComments = !!options.ignoreComments
     const ignoreStrings = !!options.ignoreStrings
     const ignoreTemplateLiterals = !!options.ignoreTemplateLiterals
@@ -292,7 +298,9 @@ export default createRule<RuleOptions, MessageIds>({
       const lines = sourceCode.lines
 
       // list of comments to ignore
-      const comments = ignoreComments || maxCommentLength || ignoreTrailingComments ? getAllComments() : []
+      const comments = ignoreComments || maxCommentLength || ignoreTrailingComments
+        ? getAllComments()
+        : []
 
       // we iterate over comments in parallel with the lines
       let commentsIndex = 0
@@ -356,8 +364,7 @@ export default createRule<RuleOptions, MessageIds>({
           || ignoreUrls && URL_REGEXP.test(textToMeasure)
           || ignoreStrings && stringsByLine[lineNumber]
           || ignoreTemplateLiterals && templateLiteralsByLine[lineNumber]
-          || ignoreRegExpLiterals && regExpLiteralsByLine[lineNumber]
-        ) {
+          || ignoreRegExpLiterals && regExpLiteralsByLine[lineNumber]) {
           // ignore this line
           return
         }

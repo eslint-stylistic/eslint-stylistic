@@ -58,12 +58,14 @@ export default createRule<RuleOptions, MessageIds>({
       anonymous = 'always',
       named = 'always',
       catch: catchOption = 'always',
-    } = typeof options === 'string' ? {
-      asyncArrow: options,
-      anonymous: options,
-      named: options,
-      catch: options,
-    } : options!
+    } = typeof options === 'string'
+      ? {
+          asyncArrow: options,
+          anonymous: options,
+          named: options,
+          catch: options,
+        }
+      : options!
 
     /**
      * Determines whether a function has a name.
@@ -143,7 +145,11 @@ export default createRule<RuleOptions, MessageIds>({
       if (functionConfig === 'ignore')
         return
 
-      if (functionConfig === 'always' && node.typeParameters && !node.id)
+      // For anonymous function expressions and arrow functions with type parameters, don't enforce
+      // a space between the type parameters' `>` and the `(` — `always` would otherwise demand one
+      // in a stylistically unusual location. Methods are named via their parent (MethodDefinition
+      // etc.), which `isNamedFunction` already accounts for.
+      if (functionConfig === 'always' && node.typeParameters && !isNamedFunction(node))
         return
 
       let leftToken: Token

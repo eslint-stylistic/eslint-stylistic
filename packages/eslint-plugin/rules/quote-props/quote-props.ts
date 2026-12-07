@@ -1,9 +1,8 @@
 import type { Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
+import { tokenize } from 'espree'
 import { ES3_KEYWORDS, isNumericLiteral, isStringLiteral } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
-// @ts-expect-error missing types
-import { tokenize } from 'espree'
 
 export default createRule<RuleOptions, MessageIds>({
   name: 'quote-props',
@@ -20,7 +19,12 @@ export default createRule<RuleOptions, MessageIds>({
           items: [
             {
               type: 'string',
-              enum: ['always', 'as-needed', 'consistent', 'consistent-as-needed'],
+              enum: [
+                'always',
+                'as-needed',
+                'consistent',
+                'consistent-as-needed',
+              ],
             },
           ],
           minItems: 0,
@@ -31,7 +35,12 @@ export default createRule<RuleOptions, MessageIds>({
           items: [
             {
               type: 'string',
-              enum: ['always', 'as-needed', 'consistent', 'consistent-as-needed'],
+              enum: [
+                'always',
+                'as-needed',
+                'consistent',
+                'consistent-as-needed',
+              ],
             },
             {
               type: 'object',
@@ -93,8 +102,13 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function areQuotesRedundant(rawKey: string, tokens: any, skipNumberLiterals: boolean = false): boolean {
       return tokens.length === 1 && tokens[0].start === 0 && tokens[0].end === rawKey.length
-        && (['Identifier', 'Keyword', 'Null', 'Boolean'].includes(tokens[0].type)
-          || (tokens[0].type === 'Numeric' && !skipNumberLiterals && String(+tokens[0].value) === tokens[0].value))
+        && ([
+          'Identifier',
+          'Keyword',
+          'Null',
+          'Boolean',
+        ].includes(tokens[0].type)
+        || (tokens[0].type === 'Numeric' && !skipNumberLiterals && String(+tokens[0].value) === tokens[0].value))
     }
 
     /**
@@ -103,7 +117,9 @@ export default createRule<RuleOptions, MessageIds>({
      * @returns A replacement string for this property
      */
     function getUnquotedKey(key: Tree.StringLiteral | Tree.Identifier): string {
-      return key.type === 'Identifier' ? key.name : key.value
+      return key.type === 'Identifier'
+        ? key.name
+        : key.value
     }
 
     /**
@@ -118,7 +134,9 @@ export default createRule<RuleOptions, MessageIds>({
       }
 
       // Otherwise, the key is either an identifier or a number literal.
-      return `"${key.type === 'Identifier' ? key.name : key.value}"`
+      return `"${key.type === 'Identifier'
+        ? key.name
+        : key.value}"`
     }
 
     /**
@@ -131,7 +149,9 @@ export default createRule<RuleOptions, MessageIds>({
       if (node.type !== 'ImportAttribute' && node.computed)
         return
 
-      const key = node.type === 'TSEnumMember' ? node.id : node.key
+      const key = node.type === 'TSEnumMember'
+        ? node.id
+        : node.key
       if (key.type === 'Literal' && typeof key.value === 'string') {
         let tokens
 
@@ -155,7 +175,7 @@ export default createRule<RuleOptions, MessageIds>({
             node,
             messageId: 'unnecessarilyQuotedProperty',
             data: { property: key.value },
-            fix: fixer => fixer.replaceText(key, getUnquotedKey(key)),
+            fix: fixer => fixer.replaceText(key, getUnquotedKey(key as Tree.StringLiteral)),
           })
         }
       }
@@ -187,7 +207,9 @@ export default createRule<RuleOptions, MessageIds>({
       if (node.type !== 'ImportAttribute' && node.computed)
         return
 
-      const key = node.type === 'TSEnumMember' ? node.id : node.key
+      const key = node.type === 'TSEnumMember'
+        ? node.id
+        : node.key
       if (key.type === 'Literal' && typeof key.value === 'string')
         return
 
@@ -207,7 +229,7 @@ export default createRule<RuleOptions, MessageIds>({
     function checkConsistencyForObject(properties: Tree.ObjectLiteralElement[], checkQuotesRedundancy: boolean): void {
       checkConsistency(
         properties.filter(
-          (property): property is Tree.PropertyNonComputedName =>
+          (property): property is Tree.ObjectExpressionPropertyNonComputedName | Tree.ObjectExpressionAccessorNonComputedName =>
             property.type !== 'SpreadElement'
             // When called from `quote-props._ts_.ts`, it may be a `TypeElement`.
             // Therefore, we need to check whether the `key` exists.

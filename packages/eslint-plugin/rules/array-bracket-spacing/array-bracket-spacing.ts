@@ -16,6 +16,16 @@ export default createRule<RuleOptions, MessageIds>({
       description: 'Enforce consistent spacing inside array brackets',
     },
     fixable: 'whitespace',
+    deprecated: {
+      message: 'This rule is deprecated and replaced by list-style.',
+      replacedBy: [
+        {
+          plugin: { name: '@stylistic' },
+          rule: { name: 'list-style' },
+        },
+      ],
+      deprecatedSince: '6.0.0',
+    },
     schema: [
       {
         type: 'string',
@@ -57,7 +67,9 @@ export default createRule<RuleOptions, MessageIds>({
      * @returns Whether or not the property is excluded.
      */
     function isOptionSet(option: keyof NonNullable<RuleOptions[1]>) {
-      return context.options[1] ? context.options[1][option] === !spaced : false
+      return context.options[1]
+        ? context.options[1][option] === !spaced
+        : false
     }
 
     const options = {
@@ -186,13 +198,15 @@ export default createRule<RuleOptions, MessageIds>({
         = firstElement && options.objectsInArraysException && isObjectType(firstElement)
           || firstElement && options.arraysInArraysException && isArrayType(firstElement)
           || options.singleElementException && node.elements.length === 1
-          ? !options.spaced : options.spaced
+          ? !options.spaced
+          : options.spaced
 
       const closingBracketMustBeSpaced
         = lastElement && options.objectsInArraysException && isObjectType(lastElement)
           || lastElement && options.arraysInArraysException && isArrayType(lastElement)
           || options.singleElementException && node.elements.length === 1
-          ? !options.spaced : options.spaced
+          ? !options.spaced
+          : options.spaced
 
       if (isTokenOnSameLine(first, second)) {
         if (openingBracketMustBeSpaced && !sourceCode.isSpaceBetween(first, second))

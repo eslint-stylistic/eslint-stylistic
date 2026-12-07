@@ -16,26 +16,26 @@ const OPTION_VALUE_SCHEME = [
   'only-multiline',
 ]
 
-type TargetASTNode
-  = | Tree.ArrayExpression
-    | Tree.ArrayPattern
-    | Tree.ObjectExpression
-    | Tree.ObjectPattern
-    | Tree.ImportDeclaration
-    | Tree.ExportNamedDeclaration
-    | Tree.FunctionDeclaration
-    | Tree.FunctionExpression
-    | Tree.ArrowFunctionExpression
-    | Tree.CallExpression
-    | Tree.NewExpression
-    | Tree.ImportExpression
-    | Tree.ExportAllDeclaration
-    | Tree.TSEnumDeclaration
-    | Tree.TSTypeParameterDeclaration
-    | Tree.TSTypeParameterInstantiation
-    | Tree.TSTupleType
-    | Tree.TSDeclareFunction
-    | Tree.TSFunctionType
+type TargetASTNode =
+  | Tree.ArrayExpression
+  | Tree.ArrayPattern
+  | Tree.ObjectExpression
+  | Tree.ObjectPattern
+  | Tree.ImportDeclaration
+  | Tree.ExportNamedDeclaration
+  | Tree.FunctionDeclaration
+  | Tree.FunctionExpression
+  | Tree.ArrowFunctionExpression
+  | Tree.CallExpression
+  | Tree.NewExpression
+  | Tree.ImportExpression
+  | Tree.ExportAllDeclaration
+  | Tree.TSEnumDeclaration
+  | Tree.TSTypeParameterDeclaration
+  | Tree.TSTypeParameterInstantiation
+  | Tree.TSTupleType
+  | Tree.TSDeclareFunction
+  | Tree.TSFunctionType
 
 type ItemASTNode = NonNullable<
   | Tree.ObjectLiteralElement
@@ -114,9 +114,17 @@ export default createRule<RuleOptions, MessageIds>({
           objects: options,
           imports: options,
           exports: options,
-          functions: !ecmaVersion || ecmaVersion === 'latest' ? options : ecmaVersion < 2017 ? 'ignore' : options,
+          functions: !ecmaVersion || ecmaVersion === 'latest'
+            ? options
+            : ecmaVersion < 2017
+              ? 'ignore'
+              : options,
           importAttributes: options,
-          dynamicImports: !ecmaVersion || ecmaVersion === 'latest' ? options : ecmaVersion < 2025 ? 'ignore' : options,
+          dynamicImports: !ecmaVersion || ecmaVersion === 'latest'
+            ? options
+            : ecmaVersion < 2025
+              ? 'ignore'
+              : options,
           enums: options,
           generics: options,
           tuples: options,
@@ -136,10 +144,10 @@ export default createRule<RuleOptions, MessageIds>({
       }
     }
 
-    const ecmaVersion = context?.languageOptions?.ecmaVersion ?? context.parserOptions.ecmaVersion as EcmaVersion | undefined
+    const ecmaVersion = context.languageOptions?.ecmaVersion ?? context.parserOptions?.ecmaVersion as EcmaVersion | undefined
     const normalizedOptions = normalizeOptions(options, ecmaVersion)
 
-    const isTSX = context.parserOptions?.ecmaFeatures?.jsx
+    const isTSX = (context.languageOptions?.parserOptions?.ecmaFeatures?.jsx ?? context.parserOptions?.ecmaFeatures?.jsx)
       && context.filename?.endsWith('.tsx')
 
     const sourceCode = context.sourceCode

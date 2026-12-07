@@ -31,15 +31,15 @@ import type { JsxEqualsSpacingRuleOptions } from '../rules/jsx-equals-spacing/ty
 import type { JsxFirstPropNewLineRuleOptions } from '../rules/jsx-first-prop-new-line/types'
 import type { JsxFunctionCallNewlineRuleOptions } from '../rules/jsx-function-call-newline/types'
 import type { JsxIndentPropsRuleOptions } from '../rules/jsx-indent-props/types'
-import type { JsxIndentRuleOptions } from '../rules/jsx-indent/types'
 import type { JsxMaxPropsPerLineRuleOptions } from '../rules/jsx-max-props-per-line/types'
 import type { JsxNewlineRuleOptions } from '../rules/jsx-newline/types'
 import type { JsxOneExpressionPerLineRuleOptions } from '../rules/jsx-one-expression-per-line/types'
 import type { JsxPascalCaseRuleOptions } from '../rules/jsx-pascal-case/types'
-import type { JsxPropsNoMultiSpacesRuleOptions } from '../rules/jsx-props-no-multi-spaces/types'
+import type { JsxPropsStyleRuleOptions } from '../rules/jsx-props-style/types'
 import type { JsxQuotesRuleOptions } from '../rules/jsx-quotes/types'
 import type { JsxSelfClosingCompRuleOptions } from '../rules/jsx-self-closing-comp/types'
-import type { JsxSortPropsRuleOptions } from '../rules/jsx-sort-props/types'
+import type { JsxShorthandBooleanRuleOptions } from '../rules/jsx-shorthand-boolean/types'
+import type { JsxShorthandFragmentRuleOptions } from '../rules/jsx-shorthand-fragment/types'
 import type { JsxTagSpacingRuleOptions } from '../rules/jsx-tag-spacing/types'
 import type { JsxWrapMultilinesRuleOptions } from '../rules/jsx-wrap-multilines/types'
 import type { KeySpacingRuleOptions } from '../rules/key-spacing/types'
@@ -249,11 +249,6 @@ export interface RuleOptions {
    */
   '@stylistic/jsx-function-call-newline': JsxFunctionCallNewlineRuleOptions
   /**
-   * Enforce JSX indentation. Deprecated, use `indent` rule instead.
-   * @see https://eslint.style/rules/jsx-indent
-   */
-  '@stylistic/jsx-indent': JsxIndentRuleOptions
-  /**
    * Enforce props indentation in JSX
    * @see https://eslint.style/rules/jsx-indent-props
    */
@@ -279,10 +274,10 @@ export interface RuleOptions {
    */
   '@stylistic/jsx-pascal-case': JsxPascalCaseRuleOptions
   /**
-   * Disallow multiple spaces between inline JSX props. Deprecated, use `no-multi-spaces` rule instead.
-   * @see https://eslint.style/rules/jsx-props-no-multi-spaces
+   * Enforce consistent line break styles for JSX props
+   * @see https://eslint.style/rules/jsx-props-style
    */
-  '@stylistic/jsx-props-no-multi-spaces': JsxPropsNoMultiSpacesRuleOptions
+  '@stylistic/exp-jsx-props-style': JsxPropsStyleRuleOptions
   /**
    * Enforce the consistent use of either double or single quotes in JSX attributes
    * @see https://eslint.style/rules/jsx-quotes
@@ -294,10 +289,15 @@ export interface RuleOptions {
    */
   '@stylistic/jsx-self-closing-comp': JsxSelfClosingCompRuleOptions
   /**
-   * Enforce props alphabetical sorting
-   * @see https://eslint.style/rules/jsx-sort-props
+   * Enforce shorthand for boolean JSX attributes.
+   * @see https://eslint.style/rules/jsx-shorthand-boolean
    */
-  '@stylistic/jsx-sort-props': JsxSortPropsRuleOptions
+  '@stylistic/jsx-shorthand-boolean': JsxShorthandBooleanRuleOptions
+  /**
+   * Enforce shorthand fragment syntax.
+   * @see https://eslint.style/rules/jsx-shorthand-fragment
+   */
+  '@stylistic/jsx-shorthand-fragment': JsxShorthandFragmentRuleOptions
   /**
    * Enforce whitespace in and around the JSX opening and closing brackets
    * @see https://eslint.style/rules/jsx-tag-spacing
@@ -342,7 +342,7 @@ export interface RuleOptions {
    * Enforce consistent spacing and line break styles inside brackets.
    * @see https://eslint.style/rules/list-style
    */
-  '@stylistic/exp-list-style': ListStyleRuleOptions
+  '@stylistic/list-style': ListStyleRuleOptions
   /**
    * Enforce a maximum line length
    * @see https://eslint.style/rules/max-len
@@ -732,11 +732,6 @@ export interface UnprefixedRuleOptions {
    */
   'jsx-function-call-newline': JsxFunctionCallNewlineRuleOptions
   /**
-   * Enforce JSX indentation. Deprecated, use `indent` rule instead.
-   * @see https://eslint.style/rules/jsx-indent
-   */
-  'jsx-indent': JsxIndentRuleOptions
-  /**
    * Enforce props indentation in JSX
    * @see https://eslint.style/rules/jsx-indent-props
    */
@@ -762,10 +757,10 @@ export interface UnprefixedRuleOptions {
    */
   'jsx-pascal-case': JsxPascalCaseRuleOptions
   /**
-   * Disallow multiple spaces between inline JSX props. Deprecated, use `no-multi-spaces` rule instead.
-   * @see https://eslint.style/rules/jsx-props-no-multi-spaces
+   * Enforce consistent line break styles for JSX props
+   * @see https://eslint.style/rules/jsx-props-style
    */
-  'jsx-props-no-multi-spaces': JsxPropsNoMultiSpacesRuleOptions
+  'exp-jsx-props-style': JsxPropsStyleRuleOptions
   /**
    * Enforce the consistent use of either double or single quotes in JSX attributes
    * @see https://eslint.style/rules/jsx-quotes
@@ -777,10 +772,15 @@ export interface UnprefixedRuleOptions {
    */
   'jsx-self-closing-comp': JsxSelfClosingCompRuleOptions
   /**
-   * Enforce props alphabetical sorting
-   * @see https://eslint.style/rules/jsx-sort-props
+   * Enforce shorthand for boolean JSX attributes.
+   * @see https://eslint.style/rules/jsx-shorthand-boolean
    */
-  'jsx-sort-props': JsxSortPropsRuleOptions
+  'jsx-shorthand-boolean': JsxShorthandBooleanRuleOptions
+  /**
+   * Enforce shorthand fragment syntax.
+   * @see https://eslint.style/rules/jsx-shorthand-fragment
+   */
+  'jsx-shorthand-fragment': JsxShorthandFragmentRuleOptions
   /**
    * Enforce whitespace in and around the JSX opening and closing brackets
    * @see https://eslint.style/rules/jsx-tag-spacing
@@ -825,7 +825,7 @@ export interface UnprefixedRuleOptions {
    * Enforce consistent spacing and line break styles inside brackets.
    * @see https://eslint.style/rules/list-style
    */
-  'exp-list-style': ListStyleRuleOptions
+  'list-style': ListStyleRuleOptions
   /**
    * Enforce a maximum line length
    * @see https://eslint.style/rules/max-len
