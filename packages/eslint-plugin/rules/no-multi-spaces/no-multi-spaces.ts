@@ -35,7 +35,10 @@ export default createRule<RuleOptions, MessageIds>({
           includeTabs: {
             oneOf: [
               { type: 'boolean' },
-              { type: 'string', enum: ['as-multiple-spaces'] },
+              {
+                type: 'string',
+                enum: ['as-multiple-spaces'],
+              },
             ],
           },
         },

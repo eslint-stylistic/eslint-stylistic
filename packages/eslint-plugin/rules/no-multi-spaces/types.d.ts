@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: w-cQC8WLDQV7ZHyRFgDZlAcqALcP9MozGIpOT2a7L_s */
+/* @checksum: r9bu9H-pklgToPSf7uaovucU7GZYvWeVswluPmOySWE */
 
 export interface NoMultiSpacesSchema0 {
   exceptions?: {
