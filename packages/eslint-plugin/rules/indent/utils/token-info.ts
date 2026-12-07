@@ -26,13 +26,6 @@ export class TokenInfo {
   }
 
   /**
-   * Gets the first token on a given 1-based line number
-   */
-  getFirstTokenOfLineNumber(line: number) {
-    return this.firstTokensByLine[line]
-  }
-
-  /**
    * Determines whether a token is the first token in its line
    * @param token The token
    * @returns `true` if the token is the first on its line

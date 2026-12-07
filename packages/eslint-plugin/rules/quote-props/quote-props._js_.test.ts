@@ -1033,6 +1033,17 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
+    {
+      code: '({ "π": 1, "": 2 })',
+      output: '({ π: 1, "": 2 })',
+      options: ['as-needed'],
+      errors: [
+        {
+          messageId: 'unnecessarilyQuotedProperty',
+          data: { property: 'π' },
+        },
+      ],
+    },
   ],
 
 })

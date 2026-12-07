@@ -1246,9 +1246,6 @@ export default createRule<RuleOptions, MessageIds>({
       'TSModuleBlock': node => checkBlockLikeNode(ctx, node),
 
       '*': function (node: ASTNode) {
-        if (node.loc.start.line === node.loc.end.line)
-          return
-
         const firstToken = tokenIndex.getFirstToken(node)
 
         // Ensure that the children of every node are indented at least as much as the first token.

@@ -78,11 +78,8 @@ const LINEBREAK_GLOBAL_RE = /\r\n|[\r\n\u2028\u2029]/gu
  * or the total number of linebreaks if the string is all whitespace.
  */
 export function countTrailingLinebreaks(string: string): number {
-  const len = string.length
-  if (len === 0)
-    return 0
   // Fast path: 99.9% of tokens do not end with whitespace or a line terminator
-  const lastCh = string.charCodeAt(len - 1)
+  const lastCh = string.charCodeAt(string.length - 1)
   if (lastCh > 32 && lastCh < 0xA0)
     return 0
 
@@ -194,8 +191,6 @@ export function addBlocklessNodeIndent(ctx: IndentContext, node: ASTNode) {
   const tokens = tokenIndex.tokens
   let firstIdx = lowerBoundToken(tokens, node.range[0])
   let lastIdx = lowerBoundToken(tokens, node.range[1]) - 1
-  while (lastIdx >= 0 && tokens[lastIdx].range[1] > node.range[1])
-    lastIdx--
 
   let parentIdx = firstIdx - 1
   while (parentIdx >= 0 && isOpeningParenToken(tokens[parentIdx]))

@@ -56,8 +56,6 @@ export default createRule<RuleOptions, MessageIds>({
     ): void {
       const elements = node.elements
       const len = elements.length
-      if (len === 0)
-        return
 
       // Fast path: 99.9% of arrays have no holes (null elements)
       let hasHole = false

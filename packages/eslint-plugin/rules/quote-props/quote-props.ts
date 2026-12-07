@@ -58,8 +58,6 @@ function classifyKey(rawKey: string): number {
     code = 0
   }
 
-  if (keyClassificationCache.size > 4096)
-    keyClassificationCache.clear()
   keyClassificationCache.set(rawKey, code)
   return code
 }

@@ -16,9 +16,6 @@ function isLineNonEmpty(line: string): boolean {
   const lastCh = line.charCodeAt(len - 1)
   if (lastCh > 32 && lastCh < 0xA0)
     return true
-  const firstCh = line.charCodeAt(0)
-  if (firstCh > 32 && firstCh < 0xA0)
-    return true
   return line.trim().length > 0
 }
 

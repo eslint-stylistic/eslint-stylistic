@@ -176,25 +176,14 @@ export default createRule<RuleOptions, MessageIds>({
         || t === 'NewExpression'
         || t === 'ImportExpression'
       ) {
-        let idx = lowerBoundToken(allTokens, node.range[1]) - 1
-        while (idx >= 0 && allTokens[idx].range[1] > node.range[1])
-          idx--
-        idx -= 1
-        return idx >= 0 && allTokens[idx].range[0] >= node.range[0]
-          ? idx
-          : -1
+        return lowerBoundToken(allTokens, node.range[1]) - 2
       }
 
       const nextIdx = lowerBoundToken(allTokens, lastItem.range[1])
       if (nextIdx < allTokens.length && isCommaToken(allTokens[nextIdx]))
         return nextIdx
 
-      let lastIdx = nextIdx - 1
-      while (lastIdx >= 0 && allTokens[lastIdx].range[1] > lastItem.range[1])
-        lastIdx--
-      return lastIdx >= 0 && allTokens[lastIdx].range[0] >= lastItem.range[0]
-        ? lastIdx
-        : -1
+      return nextIdx - 1
     }
 
     function reportUnexpected(lastItem: ItemASTNode, trailingToken: Token, trailingIdx: number): void {
@@ -261,9 +250,6 @@ export default createRule<RuleOptions, MessageIds>({
       }
 
       const trailingIdx = getTrailingTokenIndex(node, lastItem)
-      if (trailingIdx < 0)
-        return
-
       const trailingToken = allTokens[trailingIdx]
       if (trailingToken.value === ',')
         return
@@ -286,19 +272,12 @@ export default createRule<RuleOptions, MessageIds>({
       }
 
       const trailingIdx = getTrailingTokenIndex(node, lastItem)
-      if (trailingIdx < 0)
-        return
-
       const trailingToken = allTokens[trailingIdx]
       const nextToken = allTokens[trailingIdx + 1]
       if (nextToken && nextToken.loc.end.line !== trailingToken.loc.end.line)
         return
 
-      if (isTSX && node.type === AST_NODE_TYPES.TSTypeParameterDeclaration && node.params.length === 1)
-        return
-
-      if (isCommaToken(trailingToken))
-        reportUnexpected(lastItem, trailingToken, trailingIdx)
+      forbidTrailingComma(node, lastItem)
     }
 
     function forceTrailingCommaIfMultiline(node: TargetASTNode, lastItem: ItemASTNode | null): void {
@@ -312,27 +291,17 @@ export default createRule<RuleOptions, MessageIds>({
       }
 
       const trailingIdx = getTrailingTokenIndex(node, lastItem)
-      if (trailingIdx < 0)
-        return
-
       const trailingToken = allTokens[trailingIdx]
       const nextToken = allTokens[trailingIdx + 1]
-      const multiline = !!nextToken && nextToken.loc.end.line !== trailingToken.loc.end.line
 
-      if (multiline) {
-        if (lastItem.type === 'RestElement') {
-          if (isCommaToken(trailingToken))
-            reportUnexpected(lastItem, trailingToken, trailingIdx)
-          return
-        }
-        if (trailingToken.value !== ',' && nextToken && CLOSE_BRACES.has(nextToken.value))
+      if (nextToken && nextToken.loc.end.line !== trailingToken.loc.end.line) {
+        if (lastItem.type === 'RestElement')
+          forbidTrailingComma(node, lastItem)
+        else if (trailingToken.value !== ',' && CLOSE_BRACES.has(nextToken.value))
           reportMissing(lastItem, trailingToken, nextToken)
       }
       else {
-        if (isTSX && node.type === AST_NODE_TYPES.TSTypeParameterDeclaration && node.params.length === 1)
-          return
-        if (isCommaToken(trailingToken))
-          reportUnexpected(lastItem, trailingToken, trailingIdx)
+        forbidTrailingComma(node, lastItem)
       }
     }
 

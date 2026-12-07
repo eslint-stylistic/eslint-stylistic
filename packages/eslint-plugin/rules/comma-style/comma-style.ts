@@ -224,9 +224,7 @@ export default createRule<RuleOptions, MessageIds>({
             }
           }
 
-          let lastIdx = lowerBoundToken(allTokens, item.range[1]) - 1
-          while (lastIdx >= 0 && allTokens[lastIdx].range[1] > item.range[1])
-            lastIdx--
+          const lastIdx = lowerBoundToken(allTokens, item.range[1]) - 1
           if (lastIdx >= 0 && allTokens[lastIdx].range[0] >= item.range[0] && isCommaToken(allTokens[lastIdx])) {
             // TypeElement such as TSPropertySignature may have a comma at the end of the node.
             commaIndices.push(lastIdx)

@@ -436,10 +436,8 @@ export default createRule<RuleOptions, MessageIds>({
             const nodeEnd = node.range[1]
             let i = lowerBoundToken(tokens, node.range[0])
             const tLen = tokens.length
-            for (; i < tLen; i++) {
+            for (; i < tLen && tokens[i].range[1] <= nodeEnd; i++) {
               const current = tokens[i]
-              if (current.range[1] > nodeEnd)
-                break
               const next = tokens[i + 1]
               if (next && next.range[1] <= nodeEnd && left(current) && right(next))
                 return current

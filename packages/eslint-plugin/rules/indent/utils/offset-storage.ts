@@ -7,12 +7,10 @@ import { OffsetDescriptorStorage } from './offset-descriptor'
 const LEADING_NEWLINE_RE = /^\s*?\n/u
 
 function startsWithWhitespaceAndNewline(value: string): boolean {
-  if (value.length === 0)
-    return false
   const ch = value.charCodeAt(0)
   if (ch === 10)
     return true
-  if (ch !== 32 && ch !== 9 && ch !== 13 && ch !== 11 && ch !== 12 && ch < 0xA0)
+  if (ch > 32 && ch < 0xA0)
     return false
   return LEADING_NEWLINE_RE.test(value)
 }
@@ -94,8 +92,6 @@ export class OffsetStorage {
 
     const allStarts = this._allStarts
     const idx = lowerBoundInt32(allStarts, token.range[0])
-    if (idx >= allStarts.length)
-      return
 
     const fromIdx = fromToken
       ? lowerBoundInt32(allStarts, fromToken.range[0])

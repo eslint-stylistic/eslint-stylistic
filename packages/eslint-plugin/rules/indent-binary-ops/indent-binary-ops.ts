@@ -81,9 +81,7 @@ export default createRule<RuleOptions, MessageIds>({
 
     function isGreaterThanCloseBracketOfLine(line: number) {
       const tokensAndComments = tokenIndex.tokensAndComments
-      const firstOnLine = tokenIndex.getFirstTokensStartingOnLine()[line]
-      if (!firstOnLine)
-        return false
+      const firstOnLine = tokenIndex.getFirstTokensStartingOnLine()[line]!
 
       // Start at the first token on or before `line` and scan only tokens starting on `line`
       let idx = lowerBoundToken(tokensAndComments, firstOnLine.range[0])

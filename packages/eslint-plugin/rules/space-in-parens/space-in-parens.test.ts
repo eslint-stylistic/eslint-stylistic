@@ -12,6 +12,7 @@ run<RuleOptions, MessageIds>({
   rule,
 
   valid: [
+    'var a = 1;',
     {
       code: 'foo()',
       options: ['never'],

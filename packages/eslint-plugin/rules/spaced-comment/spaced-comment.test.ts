@@ -14,6 +14,7 @@ run<RuleOptions, MessageIds>({
   rule,
 
   valid: [
+    'var a = 1;',
     {
       code: '// A valid comment starting with space\nvar a = 1;',
       options: ['always'],
