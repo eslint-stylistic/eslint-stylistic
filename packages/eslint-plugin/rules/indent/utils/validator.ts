@@ -28,8 +28,9 @@ export function hasBlankLinesBetween(tokenInfo: TokenInfo, firstToken: Token, se
   if (firstTokenLine === secondTokenLine || firstTokenLine === secondTokenLine - 1)
     return false
 
+  const firstTokensByLine = tokenInfo.firstTokensByLine
   for (let line = firstTokenLine + 1; line < secondTokenLine; ++line) {
-    if (!tokenInfo.firstTokensByLineNumber.has(line))
+    if (firstTokensByLine[line] === undefined)
       return true
   }
 
