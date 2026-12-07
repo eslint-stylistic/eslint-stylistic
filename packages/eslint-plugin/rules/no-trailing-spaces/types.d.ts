@@ -1,10 +1,11 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: su4IROeDEIS4Y9ZRXQHAx_OLZcfH7DMU-qFYpsUT7cM */
+/* @checksum: _yej1_dltKFlLLR4oWVff-POw3Zb7QwZ6MMIBxsQUCM */
 
 export interface NoTrailingSpacesSchema0 {
   skipBlankLines?: boolean
   ignoreComments?: boolean
+  ignoreMarkdownLineBreaks?: 'never' | 'always' | 'comments'
 }
 
 export type NoTrailingSpacesRuleOptions = [

@@ -25,12 +25,16 @@ export default createRule<RuleOptions, MessageIds>({
           ignoreComments: {
             type: 'boolean',
           },
+          ignoreMarkdownLineBreaks: {
+            type: 'string',
+            enum: ['never', 'always', 'comments'],
+          },
         },
         additionalProperties: false,
       },
     ],
     defaultOptions: [
-      { skipBlankLines: false, ignoreComments: false },
+      { skipBlankLines: false, ignoreComments: false, ignoreMarkdownLineBreaks: 'never' },
     ],
     messages: {
       trailingSpace: 'Trailing spaces not allowed.',
@@ -48,6 +52,7 @@ export default createRule<RuleOptions, MessageIds>({
     const {
       skipBlankLines,
       ignoreComments,
+      ignoreMarkdownLineBreaks = 'never',
     } = options!
 
     /**
@@ -79,12 +84,35 @@ export default createRule<RuleOptions, MessageIds>({
      * @returns An array of line numbers containing comments.
      */
     function getCommentLineNumbers(comments: Tree.Comment[]) {
-      const lines = new Set()
+      const lines = new Set<number>()
 
       comments.forEach((comment) => {
         const endLine = comment.type === 'Block'
           ? comment.loc.end.line - 1
           : comment.loc.end.line
+
+        for (let i = comment.loc.start.line; i <= endLine; i++)
+          lines.add(i)
+      })
+
+      return lines
+    }
+
+    /**
+     * Given a list of comment nodes, return the line numbers for block comments only.
+     * Block comments are multiline comments (starting with /* or /**).
+     * @param comments An array of comment nodes.
+     * @returns A set of line numbers that are inside block comments.
+     */
+    function getBlockCommentLineNumbers(comments: Tree.Comment[]) {
+      const lines = new Set<number>()
+
+      comments.forEach((comment) => {
+        if (comment.type !== 'Block')
+          return
+
+        // Exclude the last line (closing */) as markdown line break before it doesn't make sense
+        const endLine = comment.loc.end.line - 1
 
         for (let i = comment.loc.start.line; i <= endLine; i++)
           lines.add(i)
@@ -109,6 +137,7 @@ export default createRule<RuleOptions, MessageIds>({
           ? sourceCode.getAllComments()
           : []
         const commentLineNumbers = getCommentLineNumbers(comments)
+        const blockCommentLineNumbers = getBlockCommentLineNumbers(comments)
 
         let totalLength = 0
 
@@ -159,6 +188,39 @@ export default createRule<RuleOptions, MessageIds>({
             if (skipBlankLines && skipMatch.test(lines[i])) {
               totalLength += lineLength
               continue
+            }
+
+            /**
+             * If ignoreMarkdownLineBreaks is set, allow exactly two trailing spaces
+             * when the next line is not empty (markdown line break syntax).
+             * - "never": no markdown line breaks allowed (default)
+             * - "always": allow everywhere (for .md files)
+             * - "comments": only allow in block/multiline comments (for JSDoc in .js/.ts files)
+             */
+            if (ignoreMarkdownLineBreaks !== 'never') {
+              const isInBlockComment = blockCommentLineNumbers.has(lineNumber)
+              const shouldCheck = ignoreMarkdownLineBreaks === 'always'
+                || (ignoreMarkdownLineBreaks === 'comments' && isInBlockComment)
+
+              if (shouldCheck) {
+                const trailingWhitespace = matches[0]
+                const nextLine = lines[i + 1]
+                const isExactlyTwoSpaces = trailingWhitespace === '  '
+
+                // Check if next line has actual content
+                // For block comments, strip the comment prefix (* or */) to check for real content
+                let nextLineHasContent = nextLine !== undefined && nextLine.trim() !== ''
+                if (nextLineHasContent && isInBlockComment) {
+                  // In block comments, lines like " *" or " *   " or " */" are effectively empty
+                  const commentContent = nextLine.replace(/^\s*\*\/?/, '')
+                  nextLineHasContent = commentContent.trim() !== ''
+                }
+
+                if (isExactlyTwoSpaces && nextLineHasContent) {
+                  totalLength += lineLength
+                  continue
+                }
+              }
             }
 
             const fixRange = [rangeStart, rangeEnd] as const
