@@ -277,6 +277,21 @@ run<RuleOptions, MessageIds>({
     },
   ],
   invalid: [
+    {
+      code: 'foo(a,\n    (b),\n    c);',
+      output: 'foo(a,(b),c);',
+      errors: [
+        { messageId: 'shouldNotWrap' },
+        { messageId: 'shouldNotWrap' },
+      ],
+    },
+    {
+      code: 'const result = [a,\n  ((b))];',
+      output: 'const result = [a,((b))];',
+      errors: [
+        { messageId: 'shouldNotWrap' },
+      ],
+    },
     // wrapping replaces the whitespace between the tokens, so no trailing spaces are left behind (#1355)
     {
       code: 'import {\n    alpha, beta, gamma,\n    type Foo\n} from \'pkg\'',
