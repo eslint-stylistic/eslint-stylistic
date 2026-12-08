@@ -324,15 +324,7 @@ export default createRule<RuleOptions, MessageIds>({
               prev: prev.value,
               next: next.value,
             },
-            fix(fixer) {
-              if (tokenIndex.commentsExistBetween(prev, next))
-                return null
-
-              // `next` may be preceded by opening parens (e.g. `a, (b)`), so only
-              // replace the whitespace right after `prev`.
-              const tokenAfterPrev = tokenIndex.getTokenAfter(prev)!
-              return fixer.replaceTextRange([prev.range[1], tokenAfterPrev.range[0]], '\n')
-            },
+            fix: safeReplaceTextBetween(sourceCode, prev, next, () => '\n'),
           })
         }
         else {
@@ -367,18 +359,16 @@ export default createRule<RuleOptions, MessageIds>({
         if (!currentItem)
           continue
 
-        const itemIdx = lowerBoundToken(tokens, currentItem.range[0])
-        const currentFirstToken = tokens[itemIdx]
+        let itemStartIdx = lowerBoundToken(tokens, currentItem.range[0])
+        // The AST item's range does not include parentheses around it.
+        while (itemStartIdx > 0 && tokens[itemStartIdx - 1] !== left && isOpeningParenToken(tokens[itemStartIdx - 1]))
+          itemStartIdx--
+        const currentFirstToken = tokens[itemStartIdx]
 
         if (i === 0 && tokenAfterLeft === currentFirstToken)
           continue
 
-        let prevIdx = itemIdx - 1
-        while (prevIdx >= 0 && tokens[prevIdx] !== left && isOpeningParenToken(tokens[prevIdx]))
-          prevIdx--
-        const tokenBeforeItem = tokens[prevIdx]
-
-        doCheck(tokenBeforeItem, currentFirstToken)
+        doCheck(tokens[itemStartIdx - 1], currentFirstToken)
       }
 
       doCheck(
