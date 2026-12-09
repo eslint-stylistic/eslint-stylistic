@@ -7,7 +7,7 @@
 import type { ASTNode, JSONSchema, RuleFunction, RuleListener, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import type { IndentContext } from './utils/handlers'
-import { AST_NODE_TYPES, getCommentsBetween, isClosingBraceToken, isClosingParenToken, isColonToken, isCommentToken, isEqToken, isNotOpeningParenToken, isNotSemicolonToken, isOpeningBraceToken, isOpeningParenToken, isSemicolonToken, isSingleLine, isTokenOnSameLine } from '#utils/ast'
+import { AST_NODE_TYPES, getCommentsBetween, isArrowToken, isClosingBraceToken, isClosingParenToken, isColonToken, isCommentToken, isEqToken, isNotOpeningParenToken, isNotSemicolonToken, isOpeningBraceToken, isOpeningParenToken, isSemicolonToken, isSingleLine, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 import { isESTreeSourceCode } from '#utils/eslint-core'
 import { getTokenIndex, lowerBoundToken } from '#utils/token-index'
@@ -1138,13 +1138,13 @@ export default createRule<RuleOptions, MessageIds>({
         if (node.parent.type === 'FunctionDeclaration' || node.parent.type === 'FunctionExpression')
           return
 
-        const colon = tokenIndex.getFirstToken(node)!
-        // type predicates (`x is T`, `asserts x is T`) have no colon before their type annotation
-        if (!isColonToken(colon))
+        const delimiter = tokenIndex.getFirstToken(node)!
+        // Type predicate annotations start at the type itself, without a delimiter.
+        if (!isColonToken(delimiter) && !isArrowToken(delimiter))
           return
 
-        const right = tokenIndex.getTokenAfter(colon)!
-        offsets.setDesiredOffset(right, colon, 1)
+        const right = tokenIndex.getTokenAfter(delimiter)!
+        offsets.setDesiredOffset(right, delimiter, 1)
       },
 
       TSTypeAliasDeclaration(node) {
