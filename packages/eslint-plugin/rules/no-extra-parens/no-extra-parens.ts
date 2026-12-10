@@ -890,12 +890,15 @@ export default createRule<RuleOptions, MessageIds>({
           || isKeywordToken(secondToken) && (
             secondToken.value === 'function'
             || secondToken.value === 'class'
-            || secondToken.value === 'let'
-            && tokenAfterClosingParens
-            && (
-              isOpeningBracketToken(tokenAfterClosingParens)
-              || tokenAfterClosingParens.type === 'Identifier'
-            )
+          )
+          || node.parent.type !== 'ExportDefaultDeclaration'
+          && secondToken
+          && secondToken.value === 'let'
+          && (isKeywordToken(secondToken) || secondToken.type === 'Identifier')
+          && tokenAfterClosingParens
+          && (
+            isOpeningBracketToken(tokenAfterClosingParens)
+            || tokenAfterClosingParens.type === 'Identifier'
           )
           || secondToken && secondToken.type === 'Identifier' && secondToken.value === 'async' && isKeywordToken(thirdToken) && thirdToken.value === 'function'
         )

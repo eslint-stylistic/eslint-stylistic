@@ -638,6 +638,22 @@ run<RuleOptions, MessageIds>({
     // Intentionally conservative (matching TSFunctionType): keep parens around constrained `infer` in unions.
     'type Foo<T> = T extends null | (infer U extends string) ? U : never',
     'type Foo<T> = T extends (infer U extends string) & {} ? U : never',
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1364
+    '(let)[foo] = 1;',
+    '(let)[0] = 1;',
+    '(let[foo]) = 1;',
+    '(let)[foo];',
+    '(let)\nfoo;',
+    '(let as any);',
+    '(let satisfies any);',
+    {
+      code: '(let as any);',
+      options: ['functions'],
+    },
+    {
+      code: '(let satisfies any);',
+      options: ['functions'],
+    },
   ],
 
   invalid: [
@@ -993,6 +1009,77 @@ run<RuleOptions, MessageIds>({
     {
       code: 'type Foo<T> = T extends Array<(infer U extends string)> ? U : never',
       output: 'type Foo<T> = T extends Array<infer U extends string> ? U : never',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1364
+    {
+      code: '((let))[foo] = 1;',
+      output: '(let)[foo] = 1;',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: '((let[foo])) = 1;',
+      output: '(let[foo]) = 1;',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: '((let)[foo]) = 1;',
+      output: '(let)[foo] = 1;',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: '((let as any));',
+      output: '(let as any);',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: '((let satisfies any));',
+      output: '(let satisfies any);',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'export default (let)[foo];',
+      output: 'export default let[foo];',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: '(let) = 1;',
+      output: 'let = 1;',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: '(let).foo = 1;',
+      output: 'let.foo = 1;',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: '(let)();',
+      output: 'let();',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: '(let);',
+      output: 'let;',
       errors: [
         { messageId: 'unexpected' },
       ],
