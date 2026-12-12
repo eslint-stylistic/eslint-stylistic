@@ -278,12 +278,38 @@ run<RuleOptions, MessageIds>({
   ],
   invalid: [
     // wrapping replaces the whitespace between the tokens, so no trailing spaces are left behind (#1355)
+    // wrapped items keep the indentation of the first item (#1355)
     {
       code: 'import {\n    alpha, beta, gamma,\n    type Foo\n} from \'pkg\'',
-      output: 'import {\n    alpha,\nbeta,\ngamma,\n    type Foo\n} from \'pkg\'',
+      output: 'import {\n    alpha,\n    beta,\n    gamma,\n    type Foo\n} from \'pkg\'',
       errors: [
         { messageId: 'shouldWrap', line: 2, column: 11 },
         { messageId: 'shouldWrap', line: 2, column: 17 },
+      ],
+    },
+    // a wrapped closing bracket takes the indentation of the opening bracket's line (#1355)
+    {
+      code: 'function load () {\n    return fetch(\n        \'url\',\n        flag ? [false] : undefined)\n}',
+      output: 'function load () {\n    return fetch(\n        \'url\',\n        flag ? [false] : undefined\n    )\n}',
+      errors: [
+        { messageId: 'shouldWrap', line: 4 },
+      ],
+    },
+    {
+      code: '\tfoo(\n\t\ta, b)',
+      output: '\tfoo(\n\t\ta,\n\t\tb\n\t)',
+      errors: [
+        { messageId: 'shouldWrap', line: 2 },
+        { messageId: 'shouldWrap', line: 2 },
+      ],
+    },
+    {
+      code: 'foo(\n  bar(\n    a, b))',
+      output: 'foo(\n  bar(\n    a,\n    b\n  )\n)',
+      errors: [
+        { messageId: 'shouldWrap', line: 3 },
+        { messageId: 'shouldWrap', line: 3 },
+        { messageId: 'shouldWrap', line: 3 },
       ],
     },
     // opening parens before a wrapped item are kept
@@ -986,7 +1012,7 @@ run<RuleOptions, MessageIds>({
       output: $`
         const [
           a,
-        b
+          b
         ] = c
       `,
       errors: [
@@ -1101,11 +1127,11 @@ run<RuleOptions, MessageIds>({
         interface Foo {
           bar: (
             foo: string,
-        bar: {
+            bar: {
               bar: string,
-        baz: string
-        }
-        ) => void
+              baz: string
+            }
+          ) => void
         }
       `,
       errors: [

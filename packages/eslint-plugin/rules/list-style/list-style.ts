@@ -299,6 +299,10 @@ export default createRule<RuleOptions, MessageIds>({
       })
     }
 
+    function getLineIndent(token: Token) {
+      return /^[ \t]*/.exec(sourceCode.lines[token.loc.start.line - 1])![0]
+    }
+
     function checkWrap(node: ASTNode, items: (ASTNode | null)[], left: Token, right: Token, config: BaseConfig) {
       const len = items.length
 
@@ -307,6 +311,15 @@ export default createRule<RuleOptions, MessageIds>({
           ? len > config.singleLine!.maxItems!
           : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? tokenIndex.getTokenAfter(left)!)
       )
+
+      const tokenAfterLeft = tokenIndex.getTokenAfter(left)!
+
+      // Reuse indentation already in the source so the fix does not depend on the `indent` rule.
+      // Items follow the first item when it starts its own line; otherwise none is known.
+      const itemIndent = isTokenOnSameLine(left, tokenAfterLeft)
+        ? ''
+        : getLineIndent(tokenAfterLeft)
+      const closingIndent = getLineIndent(left)
 
       function doCheck(prev: Token, next: Token) {
         if (isTokenOnSameLine(prev, next)) {
@@ -331,7 +344,10 @@ export default createRule<RuleOptions, MessageIds>({
               // `next` may be preceded by opening parens (e.g. `a, (b)`), so only
               // replace the whitespace right after `prev`.
               const tokenAfterPrev = tokenIndex.getTokenAfter(prev)!
-              return fixer.replaceTextRange([prev.range[1], tokenAfterPrev.range[0]], '\n')
+              const indent = next === right
+                ? closingIndent
+                : itemIndent
+              return fixer.replaceTextRange([prev.range[1], tokenAfterPrev.range[0]], `\n${indent}`)
             },
           })
         }
@@ -356,8 +372,6 @@ export default createRule<RuleOptions, MessageIds>({
           })
         }
       }
-
-      const tokenAfterLeft = tokenIndex.getTokenAfter(left)!
 
       doCheck(left, tokenAfterLeft)
 
