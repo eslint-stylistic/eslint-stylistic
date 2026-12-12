@@ -161,6 +161,11 @@ run<RuleOptions, MessageIds>({
           + b
       }
     `,
+    $`
+      const html = \`
+      <p>a</p>
+      \` + footer
+    `,
   ],
   invalid: [
     {
