@@ -67,6 +67,23 @@ Refer to the [source code](https://github.com/eslint-stylistic/eslint-stylistic/
 Please note that not all rules are used and options configured for each rule might be different from rules' own default values.
 :::
 
+### Overriding a rule
+
+`customize({ quotes: 'double' })` still allows backticks around plain strings because the preset sets `allowTemplateLiterals` to `'always'`. To require double quotes for plain strings while keeping template literals with interpolation, override [`@stylistic/quotes`](/rules/quotes) after the preset:
+
+```js
+import stylistic from '@stylistic/eslint-plugin'
+
+export default [
+  stylistic.configs.customize({ quotes: 'double' }),
+  {
+    rules: {
+      '@stylistic/quotes': ['error', 'double', { allowTemplateLiterals: 'never' }],
+    },
+  },
+]
+```
+
 ## Static Configurations
 
 We also provide a pre-generated static configuration from the [factory function](#configuration-factory) for you to use easily, if you agree with our defaults.
