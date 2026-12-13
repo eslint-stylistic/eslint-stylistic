@@ -638,6 +638,9 @@ run<RuleOptions, MessageIds>({
     // Intentionally conservative (matching TSFunctionType): keep parens around constrained `infer` in unions.
     'type Foo<T> = T extends null | (infer U extends string) ? U : never',
     'type Foo<T> = T extends (infer U extends string) & {} ? U : never',
+    'import.defer(\'foo\')',
+    'import.defer(source)',
+    'import.defer((s, t))',
   ],
 
   invalid: [
@@ -993,6 +996,20 @@ run<RuleOptions, MessageIds>({
     {
       code: 'type Foo<T> = T extends Array<(infer U extends string)> ? U : never',
       output: 'type Foo<T> = T extends Array<infer U extends string> ? U : never',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'import.defer((source))',
+      output: 'import.defer(source)',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'import.defer(((s, t)))',
+      output: 'import.defer((s, t))',
       errors: [
         { messageId: 'unexpected' },
       ],

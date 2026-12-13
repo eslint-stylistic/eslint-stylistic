@@ -216,8 +216,9 @@ function getParentSyntaxParen(node: ASTNode, sourceCode: SourceCode): Token | nu
       return null
 
     case 'ImportExpression':
+      // the paren is not always the second token: `import.defer(...)`
       if (parent.source === node)
-        return tokenIndex.getFirstToken(parent, 1)
+        return tokenIndex.getFirstTokenMatching(parent, isOpeningParenToken)
       return null
 
     case 'SwitchStatement':
