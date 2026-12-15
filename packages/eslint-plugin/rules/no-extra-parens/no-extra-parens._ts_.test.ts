@@ -886,6 +886,62 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: `type Foo = 'a' | (| 'b' | 'c')`,
+      output: `type Foo = 'a' | 'b' | 'c'`,
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: `type Foo = | (| 'a' | 'b') | 'c'`,
+      output: `type Foo = | 'a' | 'b' | 'c'`,
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: `type Foo = (| 'a' | 'b') | 'c'`,
+      output: `type Foo = | 'a' | 'b' | 'c'`,
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo = Bar & (& Baz & Qux)',
+      output: 'type Foo = Bar & Baz & Qux',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo = Bar | (& Baz & Qux)',
+      output: 'type Foo = Bar | & Baz & Qux',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: $`
+        type Foo =
+          | (
+            | 'a'
+            | 'b'
+          )
+          | 'c'
+      `,
+      output: [
+        'type Foo =',
+        '  | ',
+        `    'a'`,
+        `    | 'b'`,
+        '  ',
+        `  | 'c'`,
+      ].join('\n'),
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
       code: 'f<(number) | string>(1)',
       output: 'f<number | string>(1)',
       errors: [
