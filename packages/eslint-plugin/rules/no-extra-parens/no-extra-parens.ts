@@ -688,6 +688,29 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
+     * Gets the leading `|` or `&` of a parenthesized union or intersection type
+     * if the token before the parens is the same operator.
+     * @param node node to evaluate
+     * @param leftParenToken the opening paren that will be removed
+     * @private
+     */
+    function getRedundantLeadingTypeOperator(node: ASTNode, leftParenToken: Token) {
+      if (node.type !== 'TSUnionType' && node.type !== 'TSIntersectionType')
+        return null
+
+      const operator = node.type === 'TSUnionType'
+        ? '|'
+        : '&'
+      const firstToken = sourceCode.getFirstToken(node)!
+      const tokenBeforeLeftParen = sourceCode.getTokenBefore(leftParenToken)
+
+      if (firstToken.value === operator && tokenBeforeLeftParen?.value === operator)
+        return firstToken
+
+      return null
+    }
+
+    /**
      * Report the node
      * @param node node to evaluate
      * @private
@@ -724,7 +747,7 @@ export default createRule<RuleOptions, MessageIds>({
           messageId: 'unexpected',
           fix: isFixable(node)
             ? (fixer) => {
-                return [
+                const fixes = [
                   fixer.replaceText(leftParenToken, requiresLeadingSpace(node)
                     ? ' '
                     : ''),
@@ -732,6 +755,15 @@ export default createRule<RuleOptions, MessageIds>({
                     ? ' '
                     : ''),
                 ]
+
+                // `A | (| B | C)`: drop the leading `|` too, as `A | | B | C` is a syntax error
+                const leadingOperator = getRedundantLeadingTypeOperator(node, leftParenToken)
+                if (leadingOperator) {
+                  const tokenAfterOperator = sourceCode.getTokenAfter(leadingOperator, { includeComments: true })!
+                  fixes.push(fixer.removeRange([leadingOperator.range[0], tokenAfterOperator.range[0]]))
+                }
+
+                return fixes
               }
             : null,
         })
