@@ -688,6 +688,42 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
+     * Checks whether an instantiation expression such as `a<T>` can be unwrapped before the token
+     * that follows `token`. TypeScript only treats `<T>` as type arguments if the next token can't
+     * continue the expression, so `a<T> + b` is parsed as `a < T > +b`, `a<T>()` is a call with type
+     * arguments, and `a<T>.b` is a syntax error.
+     * @param node the instantiation expression
+     * @param token the closing paren to remove
+     * @returns true if the type arguments keep their meaning without the parens
+     * @private
+     */
+    function canEndInstantiationExpression(node: ASTNode, token: Token) {
+      const nextToken = sourceCode.getTokenAfter(token)
+      if (!nextToken)
+        return true
+      if (nextToken.type === 'Template')
+        return false
+      if (nextToken.type !== 'Punctuator')
+        return true
+
+      switch (nextToken.value) {
+        case '(':
+        case '+':
+        case '-':
+        case '<':
+        case '.':
+        case '?.':
+        case '!':
+          return false
+        case '[':
+          // the line break that matters is the one after `>`, which stays when the paren is removed
+          return !isTokenOnSameLine(sourceCode.getLastToken(node)!, nextToken)
+        default:
+          return !nextToken.value.startsWith('>')
+      }
+    }
+
+    /**
      * Report the node
      * @param node node to evaluate
      * @private
@@ -711,6 +747,15 @@ export default createRule<RuleOptions, MessageIds>({
         leftParenToken = sourceCode.getTokenBefore(leftParenToken, isOpeningParenToken)!
         rightParenToken = sourceCode.getTokenAfter(rightParenToken, isClosingParenToken)!
         parenLayers++
+      }
+
+      // with two or more layers, another pair still wraps the node once this one is removed
+      if (
+        node.type === 'TSInstantiationExpression'
+        && !isParenthesizedRaw(2, node, sourceCode)
+        && !canEndInstantiationExpression(node, rightParenToken)
+      ) {
+        return
       }
 
       /**

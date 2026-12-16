@@ -21,6 +21,22 @@ run<RuleOptions, MessageIds>({
     'a<import(\'\')>(1);',
     'new a<import(\'\')>(1);',
     'a<A>(1);',
+    // without the parens, the type arguments of an instantiation expression would be
+    // parsed as comparisons, as call or `new` type arguments, or as a syntax error
+    'a = (make<T>) + b',
+    'a = (make<T>) - b',
+    'a = (make<T>) < b',
+    'a = (make<T>) > b',
+    'a = (make<T>) >= b',
+    'a = (make<T>) >> b',
+    'a = (make<T>)\n+ b',
+    'a = (make<T>).name',
+    'a = (make<T>)?.name',
+    'a = (make<T>)[0]',
+    'a = (make<T>)()',
+    'a = (make<T>)`b`',
+    'a = new (make<T>)()',
+    'a = (make<T>)!',
     {
       code: '(++(<A>a))(b); ((c as C)++)(d);',
       parserOptions: {
@@ -659,6 +675,38 @@ run<RuleOptions, MessageIds>({
           messageId: 'unexpected',
           column: 19,
         },
+      ],
+    },
+    {
+      code: 'a = (make<T>) * b; c = (make<T>) === d; e = (make<T>); f = [(make<T>)]',
+      output: 'a = make<T> * b; c = make<T> === d; e = make<T>; f = [make<T>]',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'a = (make<T>)\n[0]; b = (make<T>\n)[0]',
+      output: 'a = make<T>\n[0]; b = make<T>\n[0]',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'a = ((make<T>)) + b',
+      output: 'a = (make<T>) + b',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'a = (/** @type {F} */ (make<T>)) + b',
+      output: 'a = /** @type {F} */ (make<T>) + b',
+      errors: [
+        { messageId: 'unexpected' },
       ],
     },
     {
