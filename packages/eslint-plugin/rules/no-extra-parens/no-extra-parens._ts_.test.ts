@@ -688,15 +688,23 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
-      code: 'a = (make<T>)\n[0]',
-      output: 'a = make<T>\n[0]',
+      code: 'a = (make<T>)\n[0]; b = (make<T>\n)[0]',
+      output: 'a = make<T>\n[0]; b = make<T>\n[0]',
       errors: [
+        { messageId: 'unexpected' },
         { messageId: 'unexpected' },
       ],
     },
     {
       code: 'a = ((make<T>)) + b',
       output: 'a = (make<T>) + b',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'a = (/** @type {F} */ (make<T>)) + b',
+      output: 'a = /** @type {F} */ (make<T>) + b',
       errors: [
         { messageId: 'unexpected' },
       ],

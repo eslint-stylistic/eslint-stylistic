@@ -692,11 +692,12 @@ export default createRule<RuleOptions, MessageIds>({
      * that follows `token`. TypeScript only treats `<T>` as type arguments if the next token can't
      * continue the expression, so `a<T> + b` is parsed as `a < T > +b`, `a<T>()` is a call with type
      * arguments, and `a<T>.b` is a syntax error.
+     * @param node the instantiation expression
      * @param token the closing paren to remove
      * @returns true if the type arguments keep their meaning without the parens
      * @private
      */
-    function canEndInstantiationExpression(token: Token) {
+    function canEndInstantiationExpression(node: ASTNode, token: Token) {
       const nextToken = sourceCode.getTokenAfter(token)
       if (!nextToken)
         return true
@@ -715,7 +716,8 @@ export default createRule<RuleOptions, MessageIds>({
         case '!':
           return false
         case '[':
-          return !isTokenOnSameLine(token, nextToken)
+          // the line break that matters is the one after `>`, which stays when the paren is removed
+          return !isTokenOnSameLine(sourceCode.getLastToken(node)!, nextToken)
         default:
           return !nextToken.value.startsWith('>')
       }
@@ -747,10 +749,11 @@ export default createRule<RuleOptions, MessageIds>({
         parenLayers++
       }
 
+      // with two or more layers, another pair still wraps the node once this one is removed
       if (
         node.type === 'TSInstantiationExpression'
-        && !isParenthesizedRaw(parenLayers, node, sourceCode)
-        && !canEndInstantiationExpression(rightParenToken)
+        && !isParenthesizedRaw(2, node, sourceCode)
+        && !canEndInstantiationExpression(node, rightParenToken)
       ) {
         return
       }
