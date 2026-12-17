@@ -88,7 +88,7 @@ test({ multiline: true }, '{ // comment\nvoid {}\n}')
 
 test({ multiline: true }, '{\n}', '{}', { line: 1, column: 1, messageId: 'unexpectedLinebreakAfterOpeningBrace' }, { line: 2, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' })
 test({ multiline: true }, '{\n/*comment*/\n}', null, { line: 1, column: 1, messageId: 'unexpectedLinebreakAfterOpeningBrace' }, { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' })
-test({ multiline: true }, '{// comment\n}', null, { line: 1, column: 1, messageId: 'unexpectedLinebreakAfterOpeningBrace' }, { line: 2, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' })
+test({ multiline: true }, '{// comment\n}')
 test({ multiline: true }, '{\nvoid {}\n}', '{void {}}', { line: 1, column: 1, messageId: 'unexpectedLinebreakAfterOpeningBrace' }, { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' })
 test({ multiline: true }, '{\nvoid {} // comment\n}', '{void {} // comment\n}', { line: 1, column: 1, messageId: 'unexpectedLinebreakAfterOpeningBrace' }, { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' })
 test({ multiline: true }, '{\nvoid {};void {}\n}', '{void {};void {}}', { line: 1, column: 1, messageId: 'unexpectedLinebreakAfterOpeningBrace' }, { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' })
@@ -152,6 +152,40 @@ test({ multiline: true, consistent: true }, '{\nvoid {}\nvoid {}}', '{\nvoid {}\
 test({ multiline: true, consistent: true, minElements: 2 }, `{void 0}`)
 test({ multiline: true, consistent: true, minElements: 2 }, `{\nvoid 0\n}`)
 test({ multiline: true, consistent: true, minElements: 2 }, `{\nvoid 0;void 0\n}`)
+
+// Comments that cannot fit on one line must not require single-line braces.
+for (const options of [
+  'never',
+  { minElements: 1 },
+  { multiline: true },
+] as const) {
+  for (const comment of [
+    '// comment',
+    '/* comment\ncontinues */',
+    '/* before */ // comment',
+    '// comment\n/* after */',
+  ]) {
+    test(options, `{\n${comment}\n}`)
+  }
+  test(options, '{ /* comment */ }')
+  test(options, '{\n/* comment */\n}', null, { line: 1, column: 1, messageId: 'unexpectedLinebreakAfterOpeningBrace' }, { line: 3, column: 1, messageId: 'unexpectedLinebreakBeforeClosingBrace' })
+}
+
+for (const code of [
+  'if (condition) {\n// comment\n}',
+  'for (;;) {\n// comment\n}',
+  'function fn() {\n// comment\n}',
+  'switch (value) {\n// comment\n}',
+  'class C {\n// comment\n}',
+  'class C {\nstatic {\n// comment\n}\n}',
+  'namespace N {\n// comment\n}',
+]) {
+  test({ minElements: 1 }, code)
+}
+
+test({ minElements: 1, consistent: true }, '{\n// comment\n}')
+test('always', '{\n// comment\n}')
+test('always', '{ /* comment */ }', null, { line: 1, column: 1, messageId: 'expectedLinebreakAfterOpeningBrace' }, { line: 1, column: 17, messageId: 'expectedLinebreakBeforeClosingBrace' })
 
 // specializations
 
