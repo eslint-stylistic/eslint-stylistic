@@ -86,7 +86,6 @@ catalogs:
     vitepress: ^2.0.0-alpha.21
     vue: ^3.5.47
   prod:
-    '@eslint-community/eslint-utils': ^4.10.1
     '@typescript-eslint/types': ^8.74.0
     '@typescript-eslint/visitor-keys': ^8.74.0
     espree: ^11.2.0
