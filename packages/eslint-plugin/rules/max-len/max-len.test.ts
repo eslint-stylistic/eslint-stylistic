@@ -89,6 +89,13 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: 'foo(\'my-app+v2://example.com/project/settings\');',
+      options: [
+        40,
+        { ignoreUrls: true },
+      ],
+    },
+    {
       code: 'foo(bar(bazz(\'this is a long\'), \'line of\'), \'stuff\');',
       options: [
         40,
@@ -676,6 +683,23 @@ run<RuleOptions, MessageIds>({
           column: 1,
           endLine: 1,
           endColumn: 63,
+        },
+      ],
+    },
+    {
+      code: 'item.includes(\'://\');',
+      options: [
+        20,
+        { ignoreUrls: true },
+      ],
+      errors: [
+        {
+          messageId: 'max',
+          data: { lineLength: 21, maxLength: 20 },
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 22,
         },
       ],
     },
