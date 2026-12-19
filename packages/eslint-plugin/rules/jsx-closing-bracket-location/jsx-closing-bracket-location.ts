@@ -74,6 +74,23 @@ export default createRule<RuleOptions, MessageIds>({
                   },
                 ],
               },
+              empty: {
+                oneOf: [
+                  {
+                    type: 'string',
+                    enum: [
+                      'after-props',
+                      'props-aligned',
+                      'tag-aligned',
+                      'line-aligned',
+                    ],
+                  },
+                  {
+                    type: 'boolean',
+                    enum: [false],
+                  },
+                ],
+              },
             },
             additionalProperties: false,
           },
@@ -97,17 +114,23 @@ export default createRule<RuleOptions, MessageIds>({
     const {
       nonEmpty = 'tag-aligned',
       selfClosing = 'tag-aligned',
+      empty,
     } = typeof config === 'string'
       ? {
           nonEmpty: config,
           selfClosing: config,
+          empty: undefined,
         }
       : 'location' in config!
         ? {
             nonEmpty: config.location,
             selfClosing: config.location,
+            empty: undefined,
           }
-        : config as Extract<RuleOptions[0], { nonEmpty: string }>
+        : config as Extract<RuleOptions[0], { nonEmpty?: string }>
+
+    // Paired elements with no children follow `nonEmpty` unless `empty` is set
+    const emptyLocation = empty ?? nonEmpty
 
     /**
      * Get expected location for the closing bracket
@@ -123,8 +146,10 @@ export default createRule<RuleOptions, MessageIds>({
       else if (tokens.opening.line === (tokens.lastProp as LastPropLocation).lastLine)
         location = 'after-props'
       // Else use configuration dependent on selfClosing property
+      else if (tokens.selfClosing)
+        location = selfClosing
       else
-        location = tokens.selfClosing ? selfClosing : nonEmpty
+        location = tokens.isEmpty ? emptyLocation : nonEmpty
 
       return location
     }
@@ -242,6 +267,12 @@ export default createRule<RuleOptions, MessageIds>({
         column: /^\s*/.exec(openingLine)?.[0].length,
         line: opening.line,
       }
+      const parent = node.parent
+      const isEmpty = !node.selfClosing
+        && parent?.type === 'JSXElement'
+        && parent.children.every(child =>
+          (child.type === 'JSXText' && child.value.trim() === '')
+          || (child.type === 'JSXExpressionContainer' && child.expression.type === 'JSXEmptyExpression'))
       return {
         isTab,
         tag,
@@ -249,6 +280,7 @@ export default createRule<RuleOptions, MessageIds>({
         closing,
         lastProp,
         selfClosing: node.selfClosing,
+        isEmpty,
         openingStartOfLine,
       }
     }

@@ -53,14 +53,17 @@ The first form is a string shortcut corresponding to the `location` values speci
 "@stylistic/jsx-closing-bracket-location": [<enabled>, "<location>"]
 ```
 
-The second form allows you to distinguish between non-empty and self-closing tags. Both properties are optional, and both default to `"tag-aligned"`. You can also disable the rule for one particular type of tag by setting the value to `false`.
+The second form allows you to distinguish between non-empty, empty, and self-closing tags. All properties are optional. `nonEmpty` and `selfClosing` default to `"tag-aligned"`, while `empty` defaults to the value of `nonEmpty`. You can also disable the rule for one particular type of tag by setting the value to `false`.
 
 ```js
 "@stylistic/jsx-closing-bracket-location": [<enabled>, {
   "nonEmpty": "<location>" || false,
-  "selfClosing": "<location>" || false
+  "selfClosing": "<location>" || false,
+  "empty": "<location>" || false
 }]
 ```
+
+Here, `empty` applies to paired tags with no children, or only whitespace or comments between the opening and closing tags, such as `<textarea></textarea>`. `nonEmpty` applies to paired tags that do have children, such as `<button>hi</button>`.
 
 ### `location`
 
@@ -281,6 +284,21 @@ var x = function() {
   lastName="Smith">
   Hello
 </Say>;
+```
+
+::: correct
+
+```jsx
+/* eslint @stylistic/jsx-closing-bracket-location: ["error", {nonEmpty: 'after-props', empty: 'tag-aligned'}] */
+
+<textarea
+  id="x"
+></textarea>;
+
+<button
+  id="y">
+  hi
+</button>;
 ```
 
 ## When Not To Use It

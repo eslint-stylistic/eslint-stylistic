@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: ITC1HpoWPK43-Lw-CE-jrCz6h13gHVcmdnxIuxa6QeU */
+/* @checksum: LNQUFTeGrw2fCRPZi05rflD5Lm_VZ5FXqLIqrnzzxj4 */
 
 export type JsxClosingBracketLocationSchema0 =
   | (
@@ -26,6 +26,14 @@ export type JsxClosingBracketLocationSchema0 =
           )
           | false
       selfClosing?:
+        | (
+          | 'after-props'
+          | 'props-aligned'
+          | 'tag-aligned'
+          | 'line-aligned'
+          )
+          | false
+      empty?:
         | (
           | 'after-props'
           | 'props-aligned'

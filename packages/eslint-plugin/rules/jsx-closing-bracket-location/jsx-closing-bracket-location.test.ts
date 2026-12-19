@@ -486,6 +486,90 @@ run<RuleOptions, MessageIds>({
         { location: 'tag-aligned' },
       ],
     },
+    {
+      code: `
+        <App>
+          <textarea
+            id="x"
+          ></textarea>
+          <button
+            id="y">
+            hi
+          </button>
+        </App>
+      `,
+      options: [
+        {
+          nonEmpty: 'after-props',
+          empty: 'tag-aligned',
+        },
+      ],
+    },
+    {
+      code: `
+        <textarea
+          id="x"
+            ></textarea>
+      `,
+      options: [
+        {
+          nonEmpty: 'after-props',
+          empty: false,
+        },
+      ],
+    },
+    {
+      code: `
+        <textarea
+          id="x"
+        >
+        </textarea>
+      `,
+      options: [
+        {
+          nonEmpty: 'after-props',
+          empty: 'tag-aligned',
+        },
+      ],
+    },
+    {
+      code: `
+        <textarea
+          id="x"
+        >{/* comment */}</textarea>
+      `,
+      options: [
+        {
+          nonEmpty: 'after-props',
+          empty: 'tag-aligned',
+        },
+      ],
+    },
+    {
+      code: `
+        <textarea
+          id="x"></textarea>
+      `,
+      options: [
+        { nonEmpty: 'after-props' },
+      ],
+    },
+    {
+      code: `
+        <App>
+          <textarea
+            id="x"></textarea>
+          <button
+            id="y"
+          >
+            hi
+          </button>
+        </App>
+      `,
+      options: [
+        { empty: 'after-props' },
+      ],
+    },
   ),
 
   invalid: invalids<RuleOptions, MessageIds>(
@@ -2283,6 +2367,55 @@ run<RuleOptions, MessageIds>({
           },
           line: 6,
           column: 6,
+        },
+      ],
+    },
+    {
+      code: `
+        <textarea
+          id="x"
+        ></textarea>
+      `,
+      output: `
+        <textarea
+          id="x"></textarea>
+      `,
+      options: [
+        {
+          nonEmpty: 'tag-aligned',
+          empty: 'after-props',
+        },
+      ],
+      errors: [
+        {
+          messageId: 'bracketLocation',
+          data: { location: MESSAGE_AFTER_PROPS, details: '' },
+        },
+      ],
+    },
+    {
+      code: `
+        <textarea
+          id="x"></textarea>
+      `,
+      output: `
+        <textarea
+          id="x"
+        ></textarea>
+      `,
+      options: [
+        {
+          nonEmpty: 'after-props',
+          empty: 'tag-aligned',
+        },
+      ],
+      errors: [
+        {
+          messageId: 'bracketLocation',
+          data: {
+            location: MESSAGE_TAG_ALIGNED,
+            details: details(9, true),
+          },
         },
       ],
     },
