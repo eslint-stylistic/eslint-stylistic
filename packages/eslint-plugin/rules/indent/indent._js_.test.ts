@@ -7588,9 +7588,21 @@ run<RuleOptions, MessageIds>({
     'foo &&\u2028    !bar(\u2028    )',
     // a multiline node with paragraph separator line breaks
     'foo &&\u2029    !bar(\u2029    )',
+    {
+      // the expressions of a template literal are visited after its quasis
+      code: 'x = `a${b}c${typeof\na}d`;',
+      options: [2],
+    },
   ],
 
   invalid: [
+    {
+      // the expressions of a template literal are visited after its quasis
+      code: 'x = `a${b}c${await\n  foo}d`;',
+      output: 'x = `a${b}c${await\nfoo}d`;',
+      options: [2],
+      errors: expectedErrors([2, 0, 2]),
+    },
     {
       code: $`
         var a = b;

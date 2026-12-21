@@ -10,7 +10,7 @@ import type { IndentContext } from './utils/handlers'
 import { AST_NODE_TYPES, getCommentsBetween, isClosingBraceToken, isClosingParenToken, isColonToken, isCommentToken, isEqToken, isNotOpeningParenToken, isNotSemicolonToken, isOpeningBraceToken, isOpeningParenToken, isSemicolonToken, isSingleLine, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 import { isESTreeSourceCode } from '#utils/eslint-core'
-import { getTokenIndex, lowerBoundToken } from '#utils/token-index'
+import { getTokenIndex, lowerBoundInt32, lowerBoundToken } from '#utils/token-index'
 import {
   addBlocklessNodeIndent,
   addElementListIndent,
@@ -31,8 +31,8 @@ import { OffsetStorage } from './utils/offset-storage'
 import { TokenInfo } from './utils/token-info'
 import { hasBlankLinesBetween, validateTokenIndent } from './utils/validator'
 
-// line breaks other than `\n` (a `\r\n` contains one)
 const RARE_LINE_BREAK_REGEXP = /\r(?!\n)|[\u2028\u2029]/u
+const LINE_BREAK_REGEXP = /\r\n?|[\n\u2028\u2029]/gu
 
 const KNOWN_NODES = new Set([
   'AssignmentExpression',
@@ -1268,19 +1268,43 @@ export default createRule<RuleOptions, MessageIds>({
      */
     const offsetListeners: Record<string, (node: ASTNode) => void> = {}
 
+    // the offsets of the line breaks, to tell the multiline nodes without reading `node.loc`, which some linters
+    // (e.g. oxlint) compute lazily
     const text = sourceCode.text
-    const hasRareLineBreaks = RARE_LINE_BREAK_REGEXP.test(text)
+    const lineBreakOffsets: number[] = []
+
+    if (RARE_LINE_BREAK_REGEXP.test(text)) {
+      for (const match of text.matchAll(LINE_BREAK_REGEXP))
+        lineBreakOffsets.push(match.index)
+    }
+    else {
+      // only `\n` and `\r\n` (whose `\n` is as good to tell a multiline node)
+      for (let index = text.indexOf('\n'); index !== -1; index = text.indexOf('\n', index + 1))
+        lineBreakOffsets.push(index)
+    }
+
+    const lineBreaks = Int32Array.from(lineBreakOffsets)
+    // the nodes are mostly entered in the source order, a cursor avoids most of the binary searches
+    let lineBreakIndex = 0
+    let previousStart = 0
 
     for (const [selector, listener] of Object.entries(baseOffsetListeners)) {
       if (selector === '*') {
         // Skip single-line nodes up front so we don't enqueue ~85% of all AST nodes.
-        // Looks for a line feed in the node's range rather than reading `node.loc`, which some linters
-        // (e.g. oxlint) compute lazily; `node.loc` remains the fallback for the files with other line breaks.
         offsetListeners[selector] = (node) => {
-          const lineFeedIndex = text.indexOf('\n', node.range[0])
+          const start = node.range[0]
 
-          if ((lineFeedIndex !== -1 && lineFeedIndex < node.range[1])
-            || (hasRareLineBreaks && node.loc.start.line !== node.loc.end.line)) {
+          if (start < previousStart) {
+            lineBreakIndex = lowerBoundInt32(lineBreaks, start)
+          }
+          else {
+            while (lineBreakIndex < lineBreaks.length && lineBreaks[lineBreakIndex] < start)
+              lineBreakIndex++
+          }
+          previousStart = start
+
+          // a node is multiline if the first line break after its start is inside it (none after it: `undefined`)
+          if (lineBreaks[lineBreakIndex] < node.range[1]) {
             queuedListeners.push(listener as RuleFunction<any>)
             queuedNodes.push(node)
           }
