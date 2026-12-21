@@ -206,6 +206,9 @@ export default createRule<RuleOptions, MessageIds>({
       return line.slice(0, comment.loc.start.column).replace(/\s+$/u, '')
     }
 
+    // whether each JSX text already checked is the value of an attribute
+    const jsxTextsInAttribute = new Map<Token, boolean>()
+
     /**
      * Tells if a token is a literal ignored by the options.
      * @param token The token to check
@@ -215,8 +218,19 @@ export default createRule<RuleOptions, MessageIds>({
       switch (token.type) {
         case 'String':
           return ignoreStrings
-        case 'JSXText':
-          return ignoreStrings && sourceCode.getNodeByRangeIndex(token.range[0] - 1)!.type === 'JSXAttribute'
+        case 'JSXText': {
+          if (!ignoreStrings)
+            return false
+
+          // a multiline JSX text may be checked for several lines, `getNodeByRangeIndex()` walks the AST
+          let isInAttribute = jsxTextsInAttribute.get(token)
+
+          if (isInAttribute === undefined) {
+            isInAttribute = sourceCode.getNodeByRangeIndex(token.range[0] - 1)!.type === 'JSXAttribute'
+            jsxTextsInAttribute.set(token, isInAttribute)
+          }
+          return isInAttribute
+        }
         case 'Template':
           return ignoreTemplateLiterals
         case 'RegularExpression':
