@@ -33,6 +33,7 @@ import { hasBlankLinesBetween, validateTokenIndent } from './utils/validator'
 
 const RARE_LINE_BREAK_REGEXP = /\r(?!\n)|[\u2028\u2029]/u
 const LINE_BREAK_REGEXP = /\r\n?|[\n\u2028\u2029]/gu
+const MAX_LINE_BREAK_CURSOR_STEPS = 8
 
 const KNOWN_NODES = new Set([
   'AssignmentExpression',
@@ -1284,7 +1285,8 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     const lineBreaks = Int32Array.from(lineBreakOffsets)
-    // the nodes are mostly entered in the source order, a cursor avoids most of the binary searches
+    // the nodes are mostly entered in the source order, a cursor avoids most of the binary searches (only used for
+    // nearby nodes, after a large jump the cursor could walk the same line breaks again for each nesting level)
     let lineBreakIndex = 0
     let previousStart = 0
 
@@ -1294,7 +1296,7 @@ export default createRule<RuleOptions, MessageIds>({
         offsetListeners[selector] = (node) => {
           const start = node.range[0]
 
-          if (start < previousStart) {
+          if (start < previousStart || lineBreaks[lineBreakIndex + MAX_LINE_BREAK_CURSOR_STEPS] < start) {
             lineBreakIndex = lowerBoundInt32(lineBreaks, start)
           }
           else {
