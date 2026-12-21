@@ -31,6 +31,9 @@ import { OffsetStorage } from './utils/offset-storage'
 import { TokenInfo } from './utils/token-info'
 import { hasBlankLinesBetween, validateTokenIndent } from './utils/validator'
 
+// line breaks other than `\n` (a `\r\n` contains one)
+const RARE_LINE_BREAK_REGEXP = /\r(?!\n)|[\u2028\u2029]/u
+
 const KNOWN_NODES = new Set([
   'AssignmentExpression',
   'AssignmentPattern',
@@ -1265,11 +1268,19 @@ export default createRule<RuleOptions, MessageIds>({
      */
     const offsetListeners: Record<string, (node: ASTNode) => void> = {}
 
+    const text = sourceCode.text
+    const hasRareLineBreaks = RARE_LINE_BREAK_REGEXP.test(text)
+
     for (const [selector, listener] of Object.entries(baseOffsetListeners)) {
       if (selector === '*') {
         // Skip single-line nodes up front so we don't enqueue ~85% of all AST nodes.
+        // Looks for a line feed in the node's range rather than reading `node.loc`, which some linters
+        // (e.g. oxlint) compute lazily; `node.loc` remains the fallback for the files with other line breaks.
         offsetListeners[selector] = (node) => {
-          if (node.loc.start.line !== node.loc.end.line) {
+          const lineFeedIndex = text.indexOf('\n', node.range[0])
+
+          if ((lineFeedIndex !== -1 && lineFeedIndex < node.range[1])
+            || (hasRareLineBreaks && node.loc.start.line !== node.loc.end.line)) {
             queuedListeners.push(listener as RuleFunction<any>)
             queuedNodes.push(node)
           }
