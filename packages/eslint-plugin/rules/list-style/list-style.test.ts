@@ -788,6 +788,42 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      description: 'No delimiter after the opening brace (interface)',
+      code: $`
+        interface Foo {
+        a: 1
+        b: 2
+        }
+      `,
+      output: 'interface Foo {a: 1,b: 2,}',
+      options: [
+        {
+          multiLine: { minItems: 3 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotWrap', line: 1, column: 16 },
+        { messageId: 'shouldNotWrap', line: 2, column: 5 },
+        { messageId: 'shouldNotWrap', line: 3, column: 5 },
+      ],
+    },
+    {
+      description: 'No delimiter after the opening brace (type)',
+      code: $`
+        type Foo = {
+          a: 1; b: 2 }
+      `,
+      output: 'type Foo = {a: 1; b: 2 }',
+      options: [
+        {
+          multiLine: { minItems: 3 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotWrap', line: 1, column: 13 },
+      ],
+    },
+    {
       code: $`
         type Foo = {
         a: 1,b: 2
