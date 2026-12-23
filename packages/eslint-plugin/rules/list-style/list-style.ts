@@ -299,13 +299,18 @@ export default createRule<RuleOptions, MessageIds>({
       })
     }
 
+    function getLineIndent(token: Token) {
+      return /^[ \t]*/.exec(sourceCode.lines[token.loc.start.line - 1])![0]
+    }
+
     function checkWrap(node: ASTNode, items: (ASTNode | null)[], left: Token, right: Token, config: BaseConfig) {
       const len = items.length
+      const tokenAfterLeft = tokenIndex.getTokenAfter(left)!
 
       const needWrap = (
         isSingleLine(node)
           ? len > config.singleLine!.maxItems!
-          : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? tokenIndex.getTokenAfter(left)!)
+          : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? tokenAfterLeft)
       )
 
       function doCheck(prev: Token, next: Token) {
@@ -324,7 +329,14 @@ export default createRule<RuleOptions, MessageIds>({
               prev: prev.value,
               next: next.value,
             },
-            fix: safeReplaceTextBetween(sourceCode, prev, next, () => '\n'),
+            fix: safeReplaceTextBetween(sourceCode, prev, next, () => {
+              const indent = next === right
+                ? getLineIndent(left)
+                : isTokenOnSameLine(left, tokenAfterLeft)
+                  ? ''
+                  : getLineIndent(tokenAfterLeft)
+              return `\n${indent}`
+            }),
           })
         }
         else {
@@ -349,8 +361,6 @@ export default createRule<RuleOptions, MessageIds>({
           })
         }
       }
-
-      const tokenAfterLeft = tokenIndex.getTokenAfter(left)!
 
       doCheck(left, tokenAfterLeft)
 

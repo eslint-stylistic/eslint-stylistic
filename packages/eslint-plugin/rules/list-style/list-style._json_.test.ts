@@ -92,7 +92,7 @@ run<RuleOptions, MessageIds>({
         {
           "foo": [
             "bar",
-        "baz"
+            "baz"
           ],
         }
       `,
@@ -128,7 +128,7 @@ run<RuleOptions, MessageIds>({
         {
           "foo": {
             "a": "1",
-        "b": "2"
+            "b": "2"
           }
         }
       `,
