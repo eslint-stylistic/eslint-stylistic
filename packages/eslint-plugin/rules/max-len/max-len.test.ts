@@ -96,6 +96,20 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: 'const url = \'https://example.com\' + path;',
+      options: [
+        30,
+        { ignoreUrls: true },
+      ],
+    },
+    {
+      code: '// ...https://example.com/long/path\n// +https://example.com/long/path\n// -https://example.com/long/path',
+      options: [
+        30,
+        { ignoreUrls: true },
+      ],
+    },
+    {
       code: 'foo(bar(bazz(\'this is a long\'), \'line of\'), \'stuff\');',
       options: [
         40,
@@ -783,6 +797,40 @@ run<RuleOptions, MessageIds>({
           column: 1,
           endLine: 1,
           endColumn: 22,
+        },
+      ],
+    },
+    {
+      code: 'item.includes(\'.://\');',
+      options: [
+        20,
+        { ignoreUrls: true },
+      ],
+      errors: [
+        {
+          messageId: 'max',
+          data: { lineLength: 22, maxLength: 20 },
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 23,
+        },
+      ],
+    },
+    {
+      code: 'item.includes(\'1app://example.com\');',
+      options: [
+        20,
+        { ignoreUrls: true },
+      ],
+      errors: [
+        {
+          messageId: 'max',
+          data: { lineLength: 36, maxLength: 20 },
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 37,
         },
       ],
     },
