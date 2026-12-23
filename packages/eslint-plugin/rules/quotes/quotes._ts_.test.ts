@@ -57,6 +57,14 @@ run<RuleOptions, MessageIds>({
       code: 'import a from "a" with { type: "json" }; import b from \'b\' with { type: \'json\' };',
       options: ['backtick'],
     },
+    {
+      code: 'import type { A } from "a" with { "resolution-mode": "import" }; import b from \'b\' with { \'type\': \'json\' };',
+      options: ['backtick'],
+    },
+    {
+      code: 'export { a } from "a" with { "type": "json" }; export * from \'b\' with { \'type\': \'json\' };',
+      options: ['backtick'],
+    },
     // `backtick` should not warn import with require.
     {
       code: 'import moment = require(\'moment\');',
@@ -204,6 +212,34 @@ run<RuleOptions, MessageIds>({
         class Foo {
           accessor a = \`\`;
           accessor 'a-b' = \`\`;
+        }
+      `,
+      options: ['backtick'],
+    },
+
+    // TSAbstractAccessorProperty
+    {
+      code: $`
+        abstract class Foo {
+          abstract accessor a: "";
+          abstract accessor "a-b": "";
+        }
+      `,
+    },
+    {
+      code: $`
+        abstract class Foo {
+          abstract accessor a: '';
+          abstract accessor 'a-b': '';
+        }
+      `,
+      options: ['single'],
+    },
+    {
+      code: $`
+        abstract class Foo {
+          abstract accessor a: \`\`;
+          abstract accessor 'a-b': \`\`;
         }
       `,
       options: ['backtick'],
