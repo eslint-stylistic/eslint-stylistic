@@ -233,8 +233,6 @@ export default createRule<RuleOptions, MessageIds>({
           return parent.local === node || parent.exported === node
 
         case AST_NODE_TYPES.ImportAttribute:
-          return parent.value === node
-
         case AST_NODE_TYPES.TSImportType:
         case AST_NODE_TYPES.TSAbstractMethodDefinition:
         case AST_NODE_TYPES.TSMethodSignature:
@@ -246,6 +244,7 @@ export default createRule<RuleOptions, MessageIds>({
         case AST_NODE_TYPES.TSEnumMember:
           return node === parent.id
 
+        case AST_NODE_TYPES.TSAbstractAccessorProperty:
         case AST_NODE_TYPES.TSAbstractPropertyDefinition:
         case AST_NODE_TYPES.PropertyDefinition:
         case AST_NODE_TYPES.AccessorProperty:
