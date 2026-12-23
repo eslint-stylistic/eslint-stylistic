@@ -130,9 +130,14 @@ export default createRule<RuleOptions, MessageIds>({
           },
           messageId: 'genericSpacingMismatch',
           fix(fixer) {
-            return before
-              ? fixer.insertTextBefore(node, ' ')
-              : fixer.replaceTextRange([preToken.range[1], node.range[0]], '')
+            if (before)
+              return fixer.insertTextBefore(node, ' ')
+
+            // Removing the line break after a single line comment would comment out the generic
+            if (preToken.type === 'Line')
+              return null
+
+            return fixer.replaceTextRange([preToken.range[1], node.range[0]], '')
           },
         })
       }
@@ -169,15 +174,25 @@ export default createRule<RuleOptions, MessageIds>({
       const textBetween = sourceCode.text.slice(left.range[1], right.range[0])
 
       // raise error only if there is no newline
-      if (/\s/.test(textBetween) && !/^[\r\n]/.test(textBetween)) {
+      if (!textBetween || /^[\r\n]/.test(textBetween))
+        return
+
+      const comments = sourceCode.getCommentsBefore(right)
+      const textWithoutSpaces = comments.map(comment => sourceCode.getText(comment)).join('')
+
+      if (textBetween !== textWithoutSpaces) {
         context.report({
           loc: {
             start: left.loc.end,
             end: right.loc.start,
           },
           messageId: 'genericSpacingMismatch',
-          * fix(fixer) {
-            yield fixer.replaceTextRange([left.range[1], right.range[0]], '')
+          fix(fixer) {
+            // Don't fix anything if there's a single line comment between the tokens
+            if (comments.some(comment => comment.type === 'Line'))
+              return null
+
+            return fixer.replaceTextRange([left.range[1], right.range[0]], textWithoutSpaces)
           },
         })
       }
