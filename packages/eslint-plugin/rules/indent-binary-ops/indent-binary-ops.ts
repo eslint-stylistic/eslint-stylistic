@@ -134,7 +134,7 @@ export default createRule<RuleOptions, MessageIds>({
       }
       const tokenLeft = allTokens[opIdx - 1]
 
-      if (tokenRight.loc.start.line === tokenLeft.loc.start.line)
+      if (tokenRight.loc.start.line === tokenLeft.loc.end.line)
         return
 
       const tokenBeforeAll = tokenIndex.getTokenBefore(node)

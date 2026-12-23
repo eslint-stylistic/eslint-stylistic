@@ -161,6 +161,11 @@ run<RuleOptions, MessageIds>({
           + b
       }
     `,
+    $`
+      const html = \`
+      <p>a</p>
+      \` + footer
+    `,
   ],
   invalid: [
     {
@@ -643,6 +648,34 @@ run<RuleOptions, MessageIds>({
         { aaaaa &&
           bbbbb &&
           ccccc }
+      `,
+    },
+    {
+      code: $`
+        const html = \`
+        <p>a</p>
+        \`
+        + footer
+      `,
+      output: $`
+        const html = \`
+        <p>a</p>
+        \`
+          + footer
+      `,
+    },
+    {
+      code: $`
+        const html = \`
+        <p>a</p>
+        \` +
+        footer
+      `,
+      output: $`
+        const html = \`
+        <p>a</p>
+        \` +
+          footer
       `,
     },
   ],
