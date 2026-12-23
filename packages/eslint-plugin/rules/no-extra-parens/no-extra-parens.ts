@@ -673,6 +673,54 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
+     * Checks whether an instantiation expression such as `a<T>` can be unwrapped before the token
+     * that follows `token`. TypeScript only treats `<T>` as type arguments if the next token can't
+     * continue the expression, so `a<T> + b` is parsed as `a < T > +b`, `a<T>()` is a call with type
+     * arguments, and `a<T>.b` is a syntax error.
+     * @param node the instantiation expression
+     * @param token the closing paren to remove
+     * @returns true if the type arguments keep their meaning without the parens
+     * @private
+     */
+    function canEndInstantiationExpression(node: ASTNode, token: Token) {
+      if (node.parent?.type === 'NewExpression' && node.parent.callee === node)
+        return false
+
+      const nextToken = sourceCode.getTokenAfter(token)
+      if (!nextToken)
+        return true
+      if (nextToken.type === 'Template')
+        return false
+      if (nextToken.type === 'Identifier' && nextToken.value === 'of')
+        return !isTokenOnSameLine(sourceCode.getLastToken(node)!, nextToken)
+      if (nextToken.type !== 'Punctuator')
+        return true
+
+      switch (nextToken.value) {
+        case '(':
+        case '+':
+        case '-':
+        case '<':
+        case '.':
+          return false
+        case '?.': {
+          const afterOptional = sourceCode.getTokenAfter(nextToken)
+          return !!afterOptional
+            && afterOptional.type === 'Punctuator'
+            && (afterOptional.value === '(' || afterOptional.value === '[' || afterOptional.value === '<')
+        }
+        case '[':
+        case '++':
+        case '--':
+        case '!':
+          // the line break that matters is the one after `>`, which stays when the paren is removed
+          return !isTokenOnSameLine(sourceCode.getLastToken(node)!, nextToken)
+        default:
+          return !nextToken.value.startsWith('>')
+      }
+    }
+
+    /**
      * Report the node
      * @param node node to evaluate
      * @private
@@ -686,6 +734,9 @@ export default createRule<RuleOptions, MessageIds>({
           return
 
         if (isIIFE(node) && !('callee' in node && isParenthesised(node.callee)))
+          return
+
+        if (node.type === 'TSInstantiationExpression' && !canEndInstantiationExpression(node, rightParenToken))
           return
       }
 
