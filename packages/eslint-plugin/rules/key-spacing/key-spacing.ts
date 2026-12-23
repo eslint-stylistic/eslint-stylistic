@@ -511,6 +511,10 @@ export default createRule<RuleOptions, MessageIds>({
             range = [tokenAfterColon.range[0] - diffAbs, tokenAfterColon.range[0]]
 
           fix = function (fixer) {
+            // Removing the line break after a single line comment would comment out the colon
+            if (isKeySide && tokenBeforeColon.type === 'Line')
+              return null
+
             return fixer.removeRange(range)
           }
         }
@@ -825,16 +829,15 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
-     * To handle index signatures, be able to get the end position of the parameters
+     * To handle index signatures, be able to get the end position of the parameters.
+     * A comment before the colon belongs to the key, so that the autofix doesn't remove it.
      */
     function getKeyLocEnd(
       node: KeyTypeNodeWithTypeAnnotation,
     ): Tree.Position {
-      return getLastTokenBeforeColon(
-        node.type !== AST_NODE_TYPES.TSIndexSignature
-          ? node.key
-          : node.parameters.at(-1)!,
-      )!.loc.end
+      return sourceCode.getTokenBefore(node.typeAnnotation, {
+        includeComments: true,
+      })!.loc.end
     }
 
     function checkBeforeColon(
@@ -1019,11 +1022,14 @@ export default createRule<RuleOptions, MessageIds>({
         // after the colon — which for a parenthesized type (`baz: (123)`) is
         // the `(`, not the inner type node. Using the inner node would
         // mis-align parenthesized values and let the autofix delete the paren.
+        // The same goes for a comment right after the colon.
         // Colon alignment still uses the type-annotation node itself. See #189.
         const toCheck
           = align === 'colon'
             ? typeAnnotation
-            : sourceCode.getTokenAfter(sourceCode.getFirstToken(typeAnnotation)!)!
+            : sourceCode.getTokenAfter(sourceCode.getFirstToken(typeAnnotation)!, {
+              includeComments: true,
+            })!
         const difference = adjustedColumn(toCheck.loc.start) - alignColumn
 
         if (difference) {
