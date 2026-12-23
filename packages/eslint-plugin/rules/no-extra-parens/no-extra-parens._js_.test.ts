@@ -2127,6 +2127,8 @@ run<RuleOptions, MessageIds>({
     // the parens of the ancestor are removed, so those of the object have to stay
     invalid('x => (({ a })[x] || b)', 'x => ({ a })[x] || b', 1),
     invalid('(({ a }).b || c)', '({ a }).b || c', 1),
+    invalid('x => (({ a }).b?.c)', 'x => ({ a }).b?.c', 1),
+    invalid('((function(){}).foo?.bar)', '(function(){}).foo?.bar', 1),
 
     invalid('new (function(){})', 'new function(){}', null, {
       options: ['functions'],

@@ -135,7 +135,7 @@ export default createRule<RuleOptions, MessageIds>({
       return {}
 
     const tokensToIgnore = new WeakSet()
-    const reportedNodes = new WeakSet<ASTNode>()
+    const reportedParens = new WeakSet<Token>()
     const ALL_NODES = nodes !== 'functions'
     const EXCEPT_COND_ASSIGN = ALL_NODES && options?.conditionalAssign === false
     const EXCEPT_COND_TERNARY = ALL_NODES && options?.ternaryOperandBinaryExpressions === false
@@ -760,7 +760,7 @@ export default createRule<RuleOptions, MessageIds>({
       const firstToken = sourceCode.getFirstToken(node)
       let ancestor = node.parent
       while (ancestor && sourceCode.getFirstToken(ancestor, isNotOpeningParenToken) === firstToken) {
-        if (isParenthesised(ancestor) && !reportedNodes.has(ancestor))
+        if (isParenthesised(ancestor) && !reportedParens.has(sourceCode.getTokenBefore(ancestor)!))
           return true
         ancestor = ancestor.parent
       }
@@ -841,7 +841,7 @@ export default createRule<RuleOptions, MessageIds>({
         })
       }
 
-      reportedNodes.add(node)
+      reportedParens.add(leftParenToken)
 
       if (reportsBuffer) {
         reportsBuffer.reports.push({ node, finishReport })
