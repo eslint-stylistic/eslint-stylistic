@@ -322,6 +322,29 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: '  someFunction(\n    a, (b))',
+      output: '  someFunction(\n    a,\n    (b)\n  )',
+      errors: [
+        { messageId: 'shouldWrap', line: 2, column: 7 },
+        { messageId: 'shouldWrap', line: 2, column: 11 },
+      ],
+    },
+    // single-line wrap keeps opening line's indent for the closing bracket when item indent is unknown
+    {
+      code: '  const foo = [1, 2]',
+      output: '  const foo = [\n1,\n2\n  ]',
+      options: [
+        {
+          singleLine: { maxItems: 1 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldWrap', line: 1, column: 16 },
+        { messageId: 'shouldWrap', line: 1, column: 18 },
+        { messageId: 'shouldWrap', line: 1, column: 20 },
+      ],
+    },
+    {
       code: 'const foo = { kind: \'Foo\', bar: [{ a: 1 }] }',
       output: 'const foo = {kind: \'Foo\', bar: [{a: 1}]}',
       options: [
