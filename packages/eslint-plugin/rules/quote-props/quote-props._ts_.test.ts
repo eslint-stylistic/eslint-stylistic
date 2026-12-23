@@ -35,6 +35,27 @@ run<RuleOptions, MessageIds>({
       code: 'enum x { "a" = 1, "b-b" = 2 }',
       options: ['consistent-as-needed'],
     },
+
+    // the `with` key of an import type's options can't be quoted
+    'type x = typeof import("foo", { with: { "type": "json" } })',
+    {
+      code: 'type x = typeof import("foo", { with: { type: "json" } })',
+      options: [
+        'as-needed',
+        { keywords: true },
+      ],
+    },
+    {
+      code: 'type x = typeof import("foo", { with: { "resolution-mode": "import" } })',
+      options: ['consistent'],
+    },
+    {
+      code: 'type x = typeof import("foo", { with: { type: "json" } })',
+      options: [
+        'consistent-as-needed',
+        { keywords: true },
+      ],
+    },
   ],
   invalid: [
     {
@@ -106,6 +127,23 @@ run<RuleOptions, MessageIds>({
       options: ['consistent-as-needed'],
       errors: [
         { messageId: 'inconsistentlyQuotedProperty' },
+      ],
+    },
+
+    // the attributes inside the `with` object are still checked
+    {
+      code: 'type x = typeof import("foo", { with: { type: "json" } })',
+      output: 'type x = typeof import("foo", { with: { "type": "json" } })',
+      errors: [
+        { messageId: 'unquotedPropertyFound' },
+      ],
+    },
+    {
+      code: 'type x = typeof import("foo", { with: { "type": "json" } })',
+      output: 'type x = typeof import("foo", { with: { type: "json" } })',
+      options: ['as-needed'],
+      errors: [
+        { messageId: 'unnecessarilyQuotedProperty' },
       ],
     },
   ],

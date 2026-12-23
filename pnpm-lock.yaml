@@ -168,9 +168,6 @@ catalogs:
       specifier: ^2.0.0-alpha.21
       version: 2.0.0-alpha.21
   prod:
-    '@eslint-community/eslint-utils':
-      specifier: ^4.10.1
-      version: 4.10.1
     '@typescript-eslint/types':
       specifier: ^8.74.0
       version: 8.74.0
@@ -452,9 +449,6 @@ importers:
 
   packages/eslint-plugin:
     dependencies:
-      '@eslint-community/eslint-utils':
-        specifier: catalog:prod
-        version: 4.10.1(eslint@10.16.0(jiti@2.7.0))
       '@typescript-eslint/types':
         specifier: catalog:prod
         version: 8.74.0

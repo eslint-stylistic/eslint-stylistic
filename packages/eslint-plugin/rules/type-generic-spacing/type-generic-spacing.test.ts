@@ -62,6 +62,8 @@ run<RuleOptions, MessageIds>({
     // handled by `space-before-blocks`
     'interface Foo extends Bar<T> {}',
     'interface Foo extends Bar<T>{}',
+    'type Foo = Bar</* comment */T>',
+    'type Foo = Bar<T/* comment */>',
   ],
   invalid: ([
     ['const val: Set< string> = new Set()', 'const val: Set<string> = new Set()'],
@@ -110,6 +112,10 @@ run<RuleOptions, MessageIds>({
       'const toSortedImplementation = Array.prototype.toSorted || function <T>(name: T): void {}',
       2,
     ],
+    // keeps the comments
+    ['type Foo = Bar< /* comment */ T>', 'type Foo = Bar</* comment */T>'],
+    ['type Foo = Bar<T /* comment */ >', 'type Foo = Bar<T/* comment */>'],
+    ['class Foo /* comment */ <T> {}', 'class Foo /* comment */<T> {}'],
   ] satisfies [string, string, number?][]).map(([code, output, errorLen = 1]) => ({
     code,
     output,
@@ -218,6 +224,37 @@ run<RuleOptions, MessageIds>({
       ],
       errors: [
         { messageId: 'genericSpacingMismatch' },
+        { messageId: 'genericSpacingMismatch' },
+      ],
+    },
+    // removing the line break would comment out the code
+    {
+      code: $`
+        class Foo // comment
+        <T> implements Bar {}
+      `,
+      output: null,
+      errors: [
+        { messageId: 'genericSpacingMismatch' },
+      ],
+    },
+    {
+      code: $`
+        function foo // comment
+        <T>(name: T) {}
+      `,
+      output: null,
+      errors: [
+        { messageId: 'genericSpacingMismatch' },
+      ],
+    },
+    {
+      code: $`
+        type Foo = Bar< // comment
+          T>
+      `,
+      output: null,
+      errors: [
         { messageId: 'genericSpacingMismatch' },
       ],
     },

@@ -1165,6 +1165,20 @@ run<RuleOptions, MessageIds>({
     },
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/441
     `function error_is_reported_ok(): (void) {}`,
+
+    // The space after the colon is measured to the next token, which can be a paren or a comment.
+    {
+      code: 'let foo:( string) = bar;',
+      options: [
+        { after: false },
+      ],
+    },
+    {
+      code: 'let foo:/* comment */ string = bar;',
+      options: [
+        { after: false },
+      ],
+    },
   ],
   invalid: [
     {
@@ -3333,6 +3347,134 @@ run<RuleOptions, MessageIds>({
           data: { type: ':' },
           line: 1,
           column: 32,
+        },
+      ],
+    },
+    {
+      code: 'function foo(): (string | number) {}',
+      options: [
+        { after: false },
+      ],
+      output: 'function foo():(string | number) {}',
+      errors: [
+        {
+          messageId: 'unexpectedSpaceAfter',
+          data: { type: ':' },
+          line: 1,
+          column: 15,
+        },
+      ],
+    },
+    {
+      code: 'let foo: ((string)) = bar;',
+      options: [
+        { after: false },
+      ],
+      output: 'let foo:((string)) = bar;',
+      errors: [
+        {
+          messageId: 'unexpectedSpaceAfter',
+          data: { type: ':' },
+          line: 1,
+          column: 8,
+        },
+      ],
+    },
+    {
+      code: 'let foo: /* comment */ string = bar;',
+      options: [
+        { after: false },
+      ],
+      output: 'let foo:/* comment */ string = bar;',
+      errors: [
+        {
+          messageId: 'unexpectedSpaceAfter',
+          data: { type: ':' },
+          line: 1,
+          column: 8,
+        },
+      ],
+    },
+    {
+      code: 'let foo:( string) = bar;',
+      output: 'let foo: ( string) = bar;',
+      errors: [
+        {
+          messageId: 'expectedSpaceAfter',
+          data: { type: ':' },
+          line: 1,
+          column: 8,
+        },
+      ],
+    },
+    {
+      code: 'let foo:/* comment */ string = bar;',
+      output: 'let foo: /* comment */ string = bar;',
+      errors: [
+        {
+          messageId: 'expectedSpaceAfter',
+          data: { type: ':' },
+          line: 1,
+          column: 8,
+        },
+      ],
+    },
+    {
+      code: $`
+        let foo:// comment
+          string = bar;
+      `,
+      output: $`
+        let foo: // comment
+          string = bar;
+      `,
+      errors: [
+        {
+          messageId: 'expectedSpaceAfter',
+          data: { type: ':' },
+          line: 1,
+          column: 8,
+        },
+      ],
+    },
+    {
+      code: $`
+        let foo: // comment
+          string = bar;
+      `,
+      options: [
+        { after: false },
+      ],
+      output: $`
+        let foo:// comment
+          string = bar;
+      `,
+      errors: [
+        {
+          messageId: 'unexpectedSpaceAfter',
+          data: { type: ':' },
+          line: 1,
+          column: 8,
+        },
+      ],
+    },
+    {
+      code: $`
+        let foo:
+          (string) = bar;
+      `,
+      options: [
+        { after: false },
+      ],
+      output: $`
+        let foo:(string) = bar;
+      `,
+      errors: [
+        {
+          messageId: 'unexpectedSpaceAfter',
+          data: { type: ':' },
+          line: 1,
+          column: 8,
         },
       ],
     },

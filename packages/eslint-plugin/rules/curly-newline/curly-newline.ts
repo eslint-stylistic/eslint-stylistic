@@ -1,6 +1,6 @@
 import type { JSONSchema, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { isCommentToken, isTokenOnSameLine } from '#utils/ast'
+import { getCommentsBetween, isCommentToken, isSingleLine, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 const commonProperties = {
@@ -232,6 +232,12 @@ export default createRule<RuleOptions, MessageIds>({
         }
       }
       else {
+        // Some comment-only blocks cannot be collapsed onto a single line.
+        if (elementCount === 0 && getCommentsBetween(sourceCode, openBrace, closeBrace)
+          .some(comment => comment.type === 'Line' || !isSingleLine(comment))) {
+          return
+        }
+
         const consistent = options.consistent
         const hasLineBreakBetweenOpenBraceAndFirst = !isTokenOnSameLine(openBrace, first)
         const hasLineBreakBetweenCloseBraceAndLast = !isTokenOnSameLine(last, closeBrace)

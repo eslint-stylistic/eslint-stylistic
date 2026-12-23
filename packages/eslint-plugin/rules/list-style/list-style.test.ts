@@ -277,6 +277,21 @@ run<RuleOptions, MessageIds>({
     },
   ],
   invalid: [
+    {
+      code: 'foo(a,\n    (b),\n    c);',
+      output: 'foo(a,(b),c);',
+      errors: [
+        { messageId: 'shouldNotWrap' },
+        { messageId: 'shouldNotWrap' },
+      ],
+    },
+    {
+      code: 'const result = [a,\n  ((b))];',
+      output: 'const result = [a,((b))];',
+      errors: [
+        { messageId: 'shouldNotWrap' },
+      ],
+    },
     // wrapping replaces the whitespace between the tokens, so no trailing spaces are left behind (#1355)
     // wrapped items keep the indentation of the first item (#1355)
     {
@@ -834,6 +849,42 @@ run<RuleOptions, MessageIds>({
         { messageId: 'shouldNotWrap', line: 1, column: 35 },
         { messageId: 'shouldNotWrap', line: 2, column: 22 },
         { messageId: 'shouldNotWrap', line: 3, column: 7 },
+      ],
+    },
+    {
+      description: 'No delimiter after the opening brace (interface)',
+      code: $`
+        interface Foo {
+        a: 1
+        b: 2
+        }
+      `,
+      output: 'interface Foo {a: 1,b: 2,}',
+      options: [
+        {
+          multiLine: { minItems: 3 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotWrap', line: 1, column: 16 },
+        { messageId: 'shouldNotWrap', line: 2, column: 5 },
+        { messageId: 'shouldNotWrap', line: 3, column: 5 },
+      ],
+    },
+    {
+      description: 'No delimiter after the opening brace (type)',
+      code: $`
+        type Foo = {
+          a: 1; b: 2 }
+      `,
+      output: 'type Foo = {a: 1; b: 2 }',
+      options: [
+        {
+          multiLine: { minItems: 3 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotWrap', line: 1, column: 13 },
       ],
     },
     {

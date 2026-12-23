@@ -1,4 +1,4 @@
-import type { RuleListener, Tree } from '#types'
+import type { ASTNode, RuleListener, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { ES3_KEYWORDS_SET, getEspree, isNumericLiteral, isStringLiteral } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
@@ -156,8 +156,18 @@ export default createRule<RuleOptions, MessageIds>({
         : key.value}"`
     }
 
+    /**
+     * The options object of an import type (`import("foo", { with: { ... } })`) only
+     * accepts the `with` keyword as its key, so quoting it is a syntax error.
+     */
+    function isImportTypeOptions(node: ASTNode | undefined): boolean {
+      return node?.type === 'ObjectExpression'
+        && node.parent?.type === 'TSImportType'
+        && node.parent.options === node
+    }
+
     function checkUnnecessaryQuotes(node: Tree.Property | Tree.ImportAttribute | Tree.TSPropertySignature | Tree.TSEnumMember): void {
-      if (node.type === 'Property' && (node.method || node.computed || node.shorthand))
+      if (node.type === 'Property' && (node.method || node.computed || node.shorthand || isImportTypeOptions(node.parent)))
         return
       if (node.type !== 'ImportAttribute' && node.computed)
         return
@@ -203,7 +213,7 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     function checkOmittedQuotes(node: Tree.Property | Tree.ImportAttribute | Tree.TSPropertySignature | Tree.TSEnumMember): void {
-      if (node.type === 'Property' && (node.method || node.computed || node.shorthand))
+      if (node.type === 'Property' && (node.method || node.computed || node.shorthand || isImportTypeOptions(node.parent)))
         return
       if (node.type !== 'ImportAttribute' && node.computed)
         return
@@ -309,6 +319,8 @@ export default createRule<RuleOptions, MessageIds>({
 
       return {
         ObjectExpression(node) {
+          if (isImportTypeOptions(node))
+            return
           checkConsistency(node.properties as any, checkQuotesRedundancy, true)
         },
         ImportDeclaration: checkImportAttributes,
