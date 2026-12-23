@@ -80,21 +80,18 @@ export default createRule<RuleOptions, MessageIds>({
       : maximum!
 
     function generateFixFunction(line: (Tree.JSXAttribute | Tree.JSXSpreadAttribute)[], max: number): ReportDescriptor<MessageIds>['fix'] {
-      const output = []
       const front = line[0].range[0]
       const back = line[line.length - 1].range[1]
+      let code = sourceCode.getText(line[0])
 
-      for (let i = 0; i < line.length; i += max) {
-        const nodes = line.slice(i, i + max)
-        output.push(nodes.reduce((prev, curr) => {
-          if (prev === '')
-            return sourceCode.getText(curr)
-
-          return `${prev} ${sourceCode.getText(curr)}`
-        }, ''))
+      for (let i = 1; i < line.length; i++) {
+        // Comments between two props stay after the first one
+        const between = sourceCode.text.slice(line[i - 1].range[1], line[i].range[0]).trimEnd()
+        const separator = i % max
+          ? ' '
+          : '\n'
+        code += between + separator + sourceCode.getText(line[i])
       }
-
-      const code = output.join('\n')
 
       return function fix(fixer) {
         return fixer.replaceTextRange([front, back], code)

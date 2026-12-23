@@ -658,5 +658,41 @@ items={items}
         },
       ],
     },
+    {
+      code: `
+        <App
+          foo /* one */ bar /* two */ baz // three
+        />
+      `,
+      output: `
+        <App
+          foo /* one */
+bar /* two */
+baz // three
+        />
+      `,
+      options: [
+        { maximum: 1, when: 'multiline' },
+      ],
+      errors: [
+        {
+          messageId: 'newLine',
+          data: { prop: 'bar' },
+        },
+      ],
+    },
+    {
+      code: '<App foo /* one */ bar/* two */ {...baz} />',
+      output: '<App foo /* one */ bar/* two */\n{...baz} />',
+      options: [
+        { maximum: 2 },
+      ],
+      errors: [
+        {
+          messageId: 'newLine',
+          data: { prop: 'baz' },
+        },
+      ],
+    },
   ),
 })
