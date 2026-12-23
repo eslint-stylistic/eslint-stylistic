@@ -277,13 +277,54 @@ run<RuleOptions, MessageIds>({
     },
   ],
   invalid: [
+    {
+      code: 'foo(a,\n    (b),\n    c);',
+      output: 'foo(a,(b),c);',
+      errors: [
+        { messageId: 'shouldNotWrap' },
+        { messageId: 'shouldNotWrap' },
+      ],
+    },
+    {
+      code: 'const result = [a,\n  ((b))];',
+      output: 'const result = [a,((b))];',
+      errors: [
+        { messageId: 'shouldNotWrap' },
+      ],
+    },
     // wrapping replaces the whitespace between the tokens, so no trailing spaces are left behind (#1355)
+    // wrapped items keep the indentation of the first item (#1355)
     {
       code: 'import {\n    alpha, beta, gamma,\n    type Foo\n} from \'pkg\'',
-      output: 'import {\n    alpha,\nbeta,\ngamma,\n    type Foo\n} from \'pkg\'',
+      output: 'import {\n    alpha,\n    beta,\n    gamma,\n    type Foo\n} from \'pkg\'',
       errors: [
         { messageId: 'shouldWrap', line: 2, column: 11 },
         { messageId: 'shouldWrap', line: 2, column: 17 },
+      ],
+    },
+    // a wrapped closing bracket takes the indentation of the opening bracket's line (#1355)
+    {
+      code: 'function load () {\n    return fetch(\n        \'url\',\n        flag ? [false] : undefined)\n}',
+      output: 'function load () {\n    return fetch(\n        \'url\',\n        flag ? [false] : undefined\n    )\n}',
+      errors: [
+        { messageId: 'shouldWrap', line: 4 },
+      ],
+    },
+    {
+      code: '\tfoo(\n\t\ta, b)',
+      output: '\tfoo(\n\t\ta,\n\t\tb\n\t)',
+      errors: [
+        { messageId: 'shouldWrap', line: 2 },
+        { messageId: 'shouldWrap', line: 2 },
+      ],
+    },
+    {
+      code: 'foo(\n  bar(\n    a, b))',
+      output: 'foo(\n  bar(\n    a,\n    b\n  )\n)',
+      errors: [
+        { messageId: 'shouldWrap', line: 3 },
+        { messageId: 'shouldWrap', line: 3 },
+        { messageId: 'shouldWrap', line: 3 },
       ],
     },
     // opening parens before a wrapped item are kept
@@ -293,6 +334,29 @@ run<RuleOptions, MessageIds>({
       errors: [
         { messageId: 'shouldWrap', line: 2, column: 3 },
         { messageId: 'shouldWrap', line: 2, column: 7 },
+      ],
+    },
+    {
+      code: '  someFunction(\n    a, (b))',
+      output: '  someFunction(\n    a,\n    (b)\n  )',
+      errors: [
+        { messageId: 'shouldWrap', line: 2, column: 7 },
+        { messageId: 'shouldWrap', line: 2, column: 11 },
+      ],
+    },
+    // single-line wrap keeps opening line's indent for the closing bracket when item indent is unknown
+    {
+      code: '  const foo = [1, 2]',
+      output: '  const foo = [\n1,\n2\n  ]',
+      options: [
+        {
+          singleLine: { maxItems: 1 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldWrap', line: 1, column: 16 },
+        { messageId: 'shouldWrap', line: 1, column: 18 },
+        { messageId: 'shouldWrap', line: 1, column: 20 },
       ],
     },
     {
@@ -788,6 +852,42 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      description: 'No delimiter after the opening brace (interface)',
+      code: $`
+        interface Foo {
+        a: 1
+        b: 2
+        }
+      `,
+      output: 'interface Foo {a: 1,b: 2,}',
+      options: [
+        {
+          multiLine: { minItems: 3 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotWrap', line: 1, column: 16 },
+        { messageId: 'shouldNotWrap', line: 2, column: 5 },
+        { messageId: 'shouldNotWrap', line: 3, column: 5 },
+      ],
+    },
+    {
+      description: 'No delimiter after the opening brace (type)',
+      code: $`
+        type Foo = {
+          a: 1; b: 2 }
+      `,
+      output: 'type Foo = {a: 1; b: 2 }',
+      options: [
+        {
+          multiLine: { minItems: 3 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotWrap', line: 1, column: 13 },
+      ],
+    },
+    {
       code: $`
         type Foo = {
         a: 1,b: 2
@@ -986,7 +1086,7 @@ run<RuleOptions, MessageIds>({
       output: $`
         const [
           a,
-        b
+          b
         ] = c
       `,
       errors: [
@@ -1101,11 +1201,11 @@ run<RuleOptions, MessageIds>({
         interface Foo {
           bar: (
             foo: string,
-        bar: {
+            bar: {
               bar: string,
-        baz: string
-        }
-        ) => void
+              baz: string
+            }
+          ) => void
         }
       `,
       errors: [

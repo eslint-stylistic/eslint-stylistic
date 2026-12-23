@@ -5,8 +5,9 @@
 
 import type { ASTNode, JSONSchema, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { isSingleLine } from '#utils/ast'
+import { isOpeningBraceToken, isSingleLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
+import { lowerBoundToken } from '#utils/token-index'
 
 const OPTIONS_SCHEMA: JSONSchema.JSONSchema4 = {
   type: 'object',
@@ -90,7 +91,7 @@ export default createRule<RuleOptions, MessageIds>({
      *   too many false positives
      * - We don't care about matching the entire URL, any small segment is fine
      */
-    const URL_REGEXP = /[^:/?#]:\/\/[^?#]/u
+    const URL_REGEXP = /[a-zA-Z0-9+.-]:\/\/[^?#]/u
 
     const sourceCode = context.sourceCode
 
@@ -205,61 +206,63 @@ export default createRule<RuleOptions, MessageIds>({
       return line.slice(0, comment.loc.start.column).replace(/\s+$/u, '')
     }
 
-    /**
-     * Ensure that an array exists at [key] on `object`, and add `value` to it.
-     * @param object the object to mutate
-     * @param key the object's key
-     * @param value the value to add
-     * @private
-     */
-    function ensureArrayAndPush<T extends Record<string, any>>(object: T, key: keyof T, value: unknown): void {
-      if (!Array.isArray(object[key]))
-        object[key] = [] as any
-
-      object[key].push(value)
-    }
+    // whether each JSX text already checked is the value of an attribute
+    const jsxTextsInAttribute = new Map<Token, boolean>()
 
     /**
-     * Retrieves an array containing all strings (" or ') in the source code.
-     * @returns An array of string nodes.
+     * Tells if a token is a literal ignored by the options.
+     * @param token The token to check
+     * @returns If the token is an ignored literal
      */
-    function getAllStrings(): Token[] {
-      return sourceCode.ast.tokens.filter(token => (token.type === 'String'
-        || (token.type === 'JSXText' && sourceCode.getNodeByRangeIndex(token.range[0] - 1)!.type === 'JSXAttribute')))
-    }
+    function isIgnoredLiteral(token: Token): boolean {
+      switch (token.type) {
+        case 'String':
+          return ignoreStrings
+        case 'JSXText': {
+          if (!ignoreStrings)
+            return false
 
-    /**
-     * Retrieves an array containing all template literals in the source code.
-     * @returns An array of template literal nodes.
-     */
-    function getAllTemplateLiterals(): Token[] {
-      return sourceCode.ast.tokens.filter(token => token.type === 'Template')
-    }
+          // a multiline JSX text may be checked for several lines, `getNodeByRangeIndex()` walks the AST
+          let isInAttribute = jsxTextsInAttribute.get(token)
 
-    /**
-     * Retrieves an array containing all RegExp literals in the source code.
-     * @returns An array of RegExp literal nodes.
-     */
-    function getAllRegExpLiterals(): Token[] {
-      return sourceCode.ast.tokens.filter(token => token.type === 'RegularExpression')
-    }
-
-    /**
-     *
-     * reduce an array of AST nodes by line number, both start and end.
-     * @param arr array of AST nodes
-     * @returns accululated AST nodes
-     */
-    function groupArrayByLineNumber(arr: Token[]): Record<number, Token[]> {
-      const obj: Record<number, Token[]> = {}
-
-      for (let i = 0; i < arr.length; i++) {
-        const node = arr[i]
-
-        for (let j = node.loc.start.line; j <= node.loc.end.line; ++j)
-          ensureArrayAndPush(obj, j, node)
+          if (isInAttribute === undefined) {
+            isInAttribute = sourceCode.getNodeByRangeIndex(token.range[0] - 1)!.type === 'JSXAttribute'
+            jsxTextsInAttribute.set(token, isInAttribute)
+          }
+          return isInAttribute
+        }
+        case 'Template':
+          return ignoreTemplateLiterals
+        case 'RegularExpression':
+          return ignoreRegExpLiterals
+        default:
+          return false
       }
-      return obj
+    }
+
+    /**
+     * Tells if a line contains, even partially, a literal ignored by the options.
+     * Works with the offsets only, the tokens are sorted and don't overlap.
+     * @param lineNumber The one-indexed line number
+     * @returns If the line contains an ignored literal
+     */
+    function hasIgnoredLiteral(lineNumber: number): boolean {
+      const tokens = sourceCode.ast.tokens
+      const lineStart = sourceCode.getIndexFromLoc({ line: lineNumber, column: 0 })
+      const nextLineStart = lineNumber < sourceCode.lines.length
+        ? sourceCode.getIndexFromLoc({ line: lineNumber + 1, column: 0 })
+        : Infinity
+      let index = lowerBoundToken(tokens, lineStart)
+
+      // the previous token may span this line (e.g. a multiline template literal)
+      if (index > 0 && tokens[index - 1].range[1] >= lineStart)
+        index--
+
+      for (; index < tokens.length && tokens[index].range[0] < nextLineStart; index++) {
+        if (isIgnoredLiteral(tokens[index]))
+          return true
+      }
+      return false
     }
 
     /**
@@ -273,9 +276,12 @@ export default createRule<RuleOptions, MessageIds>({
 
       sourceCode.getAllComments()
         .forEach((commentNode) => {
-          const containingNode = sourceCode.getNodeByRangeIndex(commentNode.range[0])!
+          // a JSX empty expression starts with a brace, checked first as `getNodeByRangeIndex()` walks the AST
+          const containingNode = isOpeningBraceToken(sourceCode.getTokenBefore(commentNode))
+            ? sourceCode.getNodeByRangeIndex(commentNode.range[0])!
+            : null
 
-          if (isJSXEmptyExpressionInSingleLineContainer(containingNode)) {
+          if (containingNode && isJSXEmptyExpressionInSingleLineContainer(containingNode)) {
             // push a unique node only
             if (comments[comments.length - 1] !== containingNode.parent)
               comments.push(containingNode.parent!)
@@ -297,6 +303,36 @@ export default createRule<RuleOptions, MessageIds>({
       // split (honors line-ending)
       const lines = sourceCode.lines
 
+      /**
+       * Quick path: an upper bound of the length (a tab is at most `tabWidth` wide, a code point at least one UTF-16
+       * unit) keeps only the lines which may be too long, before any work on the comments and the tokens
+       */
+      const quickMaxLength = Math.min(maxCommentLength || maxLength, maxLength)
+      const longLineNumbers: number[] = []
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i]
+        let lineLength = line.length
+
+        if (lineLength * Math.max(tabWidth, 1) <= quickMaxLength)
+          continue
+
+        let tabIndex = -1
+
+        do {
+          if (lineLength > quickMaxLength) {
+            longLineNumbers.push(i + 1)
+            break
+          }
+          tabIndex = line.indexOf('\t', tabIndex + 1)
+          if (tabIndex !== -1)
+            lineLength += tabWidth - 1
+        } while (tabIndex !== -1)
+      }
+
+      if (longLineNumbers.length === 0)
+        return
+
       // list of comments to ignore
       const comments = ignoreComments || maxCommentLength || ignoreTrailingComments
         ? getAllComments()
@@ -305,18 +341,8 @@ export default createRule<RuleOptions, MessageIds>({
       // we iterate over comments in parallel with the lines
       let commentsIndex = 0
 
-      const strings = getAllStrings()
-      const stringsByLine = groupArrayByLineNumber(strings)
-
-      const templateLiterals = getAllTemplateLiterals()
-      const templateLiteralsByLine = groupArrayByLineNumber(templateLiterals)
-
-      const regExpLiterals = getAllRegExpLiterals()
-      const regExpLiteralsByLine = groupArrayByLineNumber(regExpLiterals)
-
-      lines.forEach((line, i) => {
-        // i is zero-indexed, line numbers are one-indexed
-        const lineNumber = i + 1
+      for (const lineNumber of longLineNumbers) {
+        const line = lines[lineNumber - 1]
 
         /**
          * if we're checking comment length; we need to know whether this
@@ -341,6 +367,9 @@ export default createRule<RuleOptions, MessageIds>({
           comment = comments[--commentsIndex]
 
           if (isFullLineComment(line, lineNumber, comment)) {
+            if (ignoreComments)
+              continue
+
             lineIsComment = true
             textToMeasure = line
           }
@@ -362,18 +391,13 @@ export default createRule<RuleOptions, MessageIds>({
         }
         if (ignorePattern && ignorePattern.test(textToMeasure)
           || ignoreUrls && URL_REGEXP.test(textToMeasure)
-          || ignoreStrings && stringsByLine[lineNumber]
-          || ignoreTemplateLiterals && templateLiteralsByLine[lineNumber]
-          || ignoreRegExpLiterals && regExpLiteralsByLine[lineNumber]) {
+          || (ignoreStrings || ignoreTemplateLiterals || ignoreRegExpLiterals) && hasIgnoredLiteral(lineNumber)) {
           // ignore this line
-          return
+          continue
         }
 
         const lineLength = computeLineLength(textToMeasure, tabWidth)
         const commentLengthApplies = lineIsComment && maxCommentLength
-
-        if (lineIsComment && ignoreComments)
-          return
 
         const loc = {
           start: {
@@ -410,7 +434,7 @@ export default createRule<RuleOptions, MessageIds>({
             },
           })
         }
-      })
+      }
     }
 
     return {

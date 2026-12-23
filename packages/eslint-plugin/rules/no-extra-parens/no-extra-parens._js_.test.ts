@@ -649,6 +649,46 @@ run<RuleOptions, MessageIds>({
           );
       }
     `,
+    $`
+      function a() {
+          return (
+              b
+          ).c;
+      }
+    `,
+    $`
+      function a() {
+          return (
+              b
+          )(c);
+      }
+    `,
+    $`
+      function a() {
+          return (
+              b
+          ) ? c : d;
+      }
+    `,
+    $`
+      throw (
+          a
+      ) || b;
+    `,
+    $`
+      function *a() {
+          yield (
+              b
+          ).c;
+      }
+    `,
+    $`
+      function a() {
+          return (
+              /** @type {number} */ (b)
+          );
+      }
+    `,
 
     // linebreaks before postfix update operators are not allowed
     '(a\n)++',
@@ -2257,6 +2297,28 @@ run<RuleOptions, MessageIds>({
       '   a',
       ');',
     ].join('\n')),
+    invalid([
+      'throw ((',
+      '   a',
+      ')) || b;',
+    ].join('\n'), [
+      'throw (',
+      '   a',
+      ') || b;',
+    ].join('\n')),
+    invalid([
+      'function a() {',
+      '    return (/** @type {number} */ (',
+      '        b',
+      '    ));',
+      '}',
+    ].join('\n'), [
+      'function a() {',
+      '    return /** @type {number} */ (',
+      '        b',
+      '    );',
+      '}',
+    ].join('\n'), null),
     invalid([
       'function *a() {',
       '    yield (b);',

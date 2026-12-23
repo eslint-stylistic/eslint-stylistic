@@ -109,6 +109,10 @@ const individualNodeTests = [
     node: AST_NODE_TYPES.TSConstructorType,
     code: [
       $`
+        type Constructor<T> = new () =>
+            T;
+      `,
+      $`
         type Constructor<T> = new (
             ...args: any[]
         ) => T;
@@ -187,6 +191,12 @@ const individualNodeTests = [
   {
     node: AST_NODE_TYPES.TSFunctionType,
     code: [
+      $`
+        interface Props {
+            onAgree: (asked: string) =>
+                Promise<void>;
+        }
+      `,
       $`
         const foo: () => void = () => ({
             a: 1,

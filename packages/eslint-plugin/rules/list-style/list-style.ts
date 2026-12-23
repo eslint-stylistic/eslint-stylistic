@@ -299,13 +299,18 @@ export default createRule<RuleOptions, MessageIds>({
       })
     }
 
+    function getLineIndent(token: Token) {
+      return /^[ \t]*/.exec(sourceCode.lines[token.loc.start.line - 1])![0]
+    }
+
     function checkWrap(node: ASTNode, items: (ASTNode | null)[], left: Token, right: Token, config: BaseConfig) {
       const len = items.length
+      const tokenAfterLeft = tokenIndex.getTokenAfter(left)!
 
       const needWrap = (
         isSingleLine(node)
           ? len > config.singleLine!.maxItems!
-          : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? tokenIndex.getTokenAfter(left)!)
+          : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? tokenAfterLeft)
       )
 
       function doCheck(prev: Token, next: Token) {
@@ -324,15 +329,14 @@ export default createRule<RuleOptions, MessageIds>({
               prev: prev.value,
               next: next.value,
             },
-            fix(fixer) {
-              if (tokenIndex.commentsExistBetween(prev, next))
-                return null
-
-              // `next` may be preceded by opening parens (e.g. `a, (b)`), so only
-              // replace the whitespace right after `prev`.
-              const tokenAfterPrev = tokenIndex.getTokenAfter(prev)!
-              return fixer.replaceTextRange([prev.range[1], tokenAfterPrev.range[0]], '\n')
-            },
+            fix: safeReplaceTextBetween(sourceCode, prev, next, () => {
+              const indent = next === right
+                ? getLineIndent(left)
+                : isTokenOnSameLine(left, tokenAfterLeft)
+                  ? ''
+                  : getLineIndent(tokenAfterLeft)
+              return `\n${indent}`
+            }),
           })
         }
         else {
@@ -350,14 +354,13 @@ export default createRule<RuleOptions, MessageIds>({
               prev: prev.value,
               next: next.value,
             },
-            fix: safeReplaceTextBetween(sourceCode, prev, next, () => items.length === 1
+            // No delimiter right after the opening brace: `{,a: 1}` does not parse.
+            fix: safeReplaceTextBetween(sourceCode, prev, next, () => items.length === 1 || prev === left
               ? ''
               : getDelimiter(node, prev) ?? ''),
           })
         }
       }
-
-      const tokenAfterLeft = tokenIndex.getTokenAfter(left)!
 
       doCheck(left, tokenAfterLeft)
 
@@ -367,18 +370,16 @@ export default createRule<RuleOptions, MessageIds>({
         if (!currentItem)
           continue
 
-        const itemIdx = lowerBoundToken(tokens, currentItem.range[0])
-        const currentFirstToken = tokens[itemIdx]
+        let itemStartIdx = lowerBoundToken(tokens, currentItem.range[0])
+        // The AST item's range does not include parentheses around it.
+        while (itemStartIdx > 0 && tokens[itemStartIdx - 1] !== left && isOpeningParenToken(tokens[itemStartIdx - 1]))
+          itemStartIdx--
+        const currentFirstToken = tokens[itemStartIdx]
 
         if (i === 0 && tokenAfterLeft === currentFirstToken)
           continue
 
-        let prevIdx = itemIdx - 1
-        while (prevIdx >= 0 && tokens[prevIdx] !== left && isOpeningParenToken(tokens[prevIdx]))
-          prevIdx--
-        const tokenBeforeItem = tokens[prevIdx]
-
-        doCheck(tokenBeforeItem, currentFirstToken)
+        doCheck(tokens[itemStartIdx - 1], currentFirstToken)
       }
 
       doCheck(
