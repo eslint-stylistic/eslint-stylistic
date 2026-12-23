@@ -1,4 +1,4 @@
-import type { Tree } from '#types'
+import type { RuleFixer, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions, TypeAnnotationSpacingSchema0 } from './types'
 import {
   isClassOrTypeElement,
@@ -167,6 +167,14 @@ export default createRule<RuleOptions, MessageIds>({
 
     const ruleSet = createRules(options)
 
+    function removeSpaceBetween(fixer: RuleFixer, left: Token, right: Token) {
+      // Removing the line break after a single line comment would comment out the type annotation
+      if (left.type === 'Line')
+        return null
+
+      return fixer.removeRange([left.range[1], right.range[0]])
+    }
+
     /**
      * Checks if there's proper spacing around type annotations (no space
      * before colon, one space after).
@@ -194,7 +202,8 @@ export default createRule<RuleOptions, MessageIds>({
 
       if (previousToken.value === '?' && ruleSet.questionMark !== 'ignore') {
         const questionMark = ruleSet.questionMark
-        const hasInnerSpace = sourceCode.isSpaceBetween(previousToken, punctuatorTokenStart)
+        const innerToken = sourceCode.getTokenBefore(punctuatorTokenEnd, { includeComments: true })!
+        const hasInnerSpace = sourceCode.isSpaceBetween(innerToken, punctuatorTokenEnd)
         // space between ? and :
         if (questionMark.after && !hasInnerSpace) {
           context.report({
@@ -205,7 +214,7 @@ export default createRule<RuleOptions, MessageIds>({
               previousToken: previousToken.value,
             },
             fix(fixer) {
-              return fixer.insertTextAfter(previousToken, ' ')
+              return fixer.insertTextBefore(punctuatorTokenEnd, ' ')
             },
           })
         }
@@ -218,10 +227,7 @@ export default createRule<RuleOptions, MessageIds>({
               previousToken: previousToken.value,
             },
             fix(fixer) {
-              return fixer.removeRange([
-                previousToken.range[1],
-                punctuatorTokenStart.range[0],
-              ])
+              return removeSpaceBetween(fixer, innerToken, punctuatorTokenEnd)
             },
           })
         }
@@ -237,7 +243,6 @@ export default createRule<RuleOptions, MessageIds>({
         if (previousToken.value === '+' || previousToken.value === '-') {
           type = `${previousToken.value}?:`
           punctuatorTokenStart = previousToken
-          previousToken = sourceCode.getTokenBefore(previousToken)!
         }
       }
 
@@ -274,7 +279,9 @@ export default createRule<RuleOptions, MessageIds>({
         })
       }
 
-      const hasPrevSpace = sourceCode.isSpaceBetween(previousToken, punctuatorTokenStart)
+      // The type annotation can be preceded by a comment, so compare against it rather than the name.
+      const spaceStart = sourceCode.getTokenBefore(punctuatorTokenStart, { includeComments: true })!
+      const hasPrevSpace = sourceCode.isSpaceBetween(spaceStart, punctuatorTokenStart)
 
       if (before && !hasPrevSpace) {
         context.report({
@@ -284,7 +291,7 @@ export default createRule<RuleOptions, MessageIds>({
             type,
           },
           fix(fixer) {
-            return fixer.insertTextAfter(previousToken, ' ')
+            return fixer.insertTextBefore(punctuatorTokenStart, ' ')
           },
         })
       }
@@ -296,10 +303,7 @@ export default createRule<RuleOptions, MessageIds>({
             type,
           },
           fix(fixer) {
-            return fixer.removeRange([
-              previousToken.range[1],
-              punctuatorTokenStart.range[0],
-            ])
+            return removeSpaceBetween(fixer, spaceStart, punctuatorTokenStart)
           },
         })
       }

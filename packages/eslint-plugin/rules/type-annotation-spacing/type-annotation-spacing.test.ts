@@ -1179,6 +1179,20 @@ run<RuleOptions, MessageIds>({
         { after: false },
       ],
     },
+
+    // The space before the colon is measured from the previous token, which can be a comment.
+    'let foo /* comment */: string;',
+    'let foo/* comment */: string;',
+    'function foo(a /* comment */?: string) {}',
+    'function foo(a? /* comment */: string) {}',
+    'function foo() /* comment */: string {}',
+    'type Foo<T> = { [K in keyof T] /* comment */: T[K] };',
+    {
+      code: 'let foo/* comment */ : string;',
+      options: [
+        { before: true },
+      ],
+    },
   ],
   invalid: [
     {
@@ -3392,6 +3406,94 @@ run<RuleOptions, MessageIds>({
           data: { type: ':' },
           line: 1,
           column: 8,
+        },
+      ],
+    },
+    {
+      code: 'let foo /* comment */ : string;',
+      output: 'let foo /* comment */: string;',
+      errors: [
+        {
+          messageId: 'unexpectedSpaceBefore',
+          data: { type: ':' },
+        },
+      ],
+    },
+    {
+      code: 'let foo /* comment */: string;',
+      options: [
+        { before: true },
+      ],
+      output: 'let foo /* comment */ : string;',
+      errors: [
+        {
+          messageId: 'expectedSpaceBefore',
+          data: { type: ':' },
+        },
+      ],
+    },
+    {
+      code: 'function foo(a /* comment */ ?: string) {}',
+      output: 'function foo(a /* comment */?: string) {}',
+      errors: [
+        {
+          messageId: 'unexpectedSpaceBefore',
+          data: { type: '?:' },
+        },
+      ],
+    },
+    {
+      code: 'function foo(a? /* comment */ : string) {}',
+      output: 'function foo(a? /* comment */: string) {}',
+      errors: [
+        {
+          messageId: 'unexpectedSpaceBetween',
+          data: { previousToken: '?', type: ':' },
+        },
+      ],
+    },
+    {
+      code: 'function foo(a? /* comment */: string) {}',
+      options: [
+        {
+          overrides: {
+            questionMark: { after: true },
+          },
+        },
+      ],
+      output: 'function foo(a? /* comment */ : string) {}',
+      errors: [
+        {
+          messageId: 'expectedSpaceBetween',
+          data: { previousToken: '?', type: ':' },
+        },
+      ],
+    },
+    {
+      code: $`
+        let foo // comment
+          : string;
+      `,
+      output: null,
+      errors: [
+        {
+          messageId: 'unexpectedSpaceBefore',
+          data: { type: ':' },
+        },
+      ],
+    },
+    {
+      code: $`
+        function foo(
+          a? // comment
+            : string
+        ) {}
+      `,
+      output: null,
+      errors: [
+        {
+          messageId: 'unexpectedSpaceBetween',
+          data: { previousToken: '?', type: ':' },
         },
       ],
     },
