@@ -650,5 +650,33 @@ run<RuleOptions, MessageIds>({
           ccccc }
       `,
     },
+    {
+      code: $`
+        const html = \`
+        <p>a</p>
+        \`
+        + footer
+      `,
+      output: $`
+        const html = \`
+        <p>a</p>
+        \`
+          + footer
+      `,
+    },
+    {
+      code: $`
+        const html = \`
+        <p>a</p>
+        \` +
+        footer
+      `,
+      output: $`
+        const html = \`
+        <p>a</p>
+        \` +
+          footer
+      `,
+    },
   ],
 })
