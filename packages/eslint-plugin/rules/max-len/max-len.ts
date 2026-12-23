@@ -90,7 +90,7 @@ export default createRule<RuleOptions, MessageIds>({
      *   too many false positives
      * - We don't care about matching the entire URL, any small segment is fine
      */
-    const URL_REGEXP = /[^:/?#]:\/\/[^?#]/u
+    const URL_REGEXP = /[a-zA-Z0-9+.-]:\/\/[^?#]/u
 
     const sourceCode = context.sourceCode
 
