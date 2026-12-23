@@ -942,6 +942,32 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: `type Foo = 'a' | (| /* comment */ 'b' | 'c')`,
+      output: `type Foo = 'a' | /* comment */ 'b' | 'c'`,
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: `type Foo = 'a' | ((| 'b' | 'c'))`,
+      output: `type Foo = 'a' | 'b' | 'c'`,
+      recursive: Number.POSITIVE_INFINITY,
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: `type Foo = 'a' | (/* keep */ (| 'b' | 'c'))`,
+      output: `type Foo = 'a' | /* keep */ (| 'b' | 'c')`,
+      options: [
+        'all',
+        { allowParensAfterCommentPattern: 'keep' },
+      ],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
       code: 'f<(number) | string>(1)',
       output: 'f<number | string>(1)',
       errors: [

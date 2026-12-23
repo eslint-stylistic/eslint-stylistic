@@ -704,8 +704,13 @@ export default createRule<RuleOptions, MessageIds>({
       const firstToken = sourceCode.getFirstToken(node)!
       const tokenBeforeLeftParen = sourceCode.getTokenBefore(leftParenToken)
 
-      if (firstToken.value === operator && tokenBeforeLeftParen?.value === operator)
+      if (
+        firstToken.value === operator
+        && tokenBeforeLeftParen?.value === operator
+        && sourceCode.getTokenAfter(leftParenToken) === firstToken
+      ) {
         return firstToken
+      }
 
       return null
     }
