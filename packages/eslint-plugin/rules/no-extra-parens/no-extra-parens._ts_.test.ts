@@ -21,6 +21,26 @@ run<RuleOptions, MessageIds>({
     'a<import(\'\')>(1);',
     'new a<import(\'\')>(1);',
     'a<A>(1);',
+    // without the parens, the type arguments of an instantiation expression would be
+    // parsed as comparisons, as call or `new` type arguments, or as a syntax error
+    'a = (make<T>) + b',
+    'a = (make<T>) - b',
+    'a = (make<T>) < b',
+    'a = (make<T>) > b',
+    'a = (make<T>) >= b',
+    'a = (make<T>) >> b',
+    'a = (make<T>)\n+ b',
+    'a = (make<T>).name',
+    'a = (make<T>)?.name',
+    'a = (make<T>)[0]',
+    'a = (make<T>)()',
+    'a = (make<T>)`b`',
+    'a = new (make<T>)()',
+    'a = new (make<T>)',
+    'a = (make<T>)!',
+    'a = (make<T>)++',
+    'a = (make<T>)--',
+    'for ((make<T>) of y) {}',
     {
       code: '(++(<A>a))(b); ((c as C)++)(d);',
       parserOptions: {
@@ -638,6 +658,9 @@ run<RuleOptions, MessageIds>({
     // Intentionally conservative (matching TSFunctionType): keep parens around constrained `infer` in unions.
     'type Foo<T> = T extends null | (infer U extends string) ? U : never',
     'type Foo<T> = T extends (infer U extends string) & {} ? U : never',
+    'import.defer(\'foo\')',
+    'import.defer(source)',
+    'import.defer((s, t))',
   ],
 
   invalid: [
@@ -659,6 +682,56 @@ run<RuleOptions, MessageIds>({
           messageId: 'unexpected',
           column: 19,
         },
+      ],
+    },
+    {
+      code: 'a = (make<T>) * b; c = (make<T>) === d; e = (make<T>); f = [(make<T>)]',
+      output: 'a = make<T> * b; c = make<T> === d; e = make<T>; f = [make<T>]',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'a = (make<T>)\n[0]; b = (make<T>\n)[0]',
+      output: 'a = make<T>\n[0]; b = make<T>\n[0]',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'a = (make<T>)\n!b; c = (make<T>)\n++d; for ((make<T>)\nof y) {}',
+      output: 'a = make<T>\n!b; c = make<T>\n++d; for (make<T>\nof y) {}',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'a = (make<T>)?.(); b = (make<T>)?.[0]; c = (make<T>)?.<U>()',
+      output: 'a = make<T>?.(); b = make<T>?.[0]; c = make<T>?.<U>()',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'a = ((make<T>)) + b',
+      output: 'a = (make<T>) + b',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'a = (/** @type {F} */ (make<T>)) + b',
+      output: 'a = /** @type {F} */ (make<T>) + b',
+      errors: [
+        { messageId: 'unexpected' },
       ],
     },
     {
@@ -1075,6 +1148,20 @@ run<RuleOptions, MessageIds>({
     {
       code: 'type Foo<T> = T extends Array<(infer U extends string)> ? U : never',
       output: 'type Foo<T> = T extends Array<infer U extends string> ? U : never',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'import.defer((source))',
+      output: 'import.defer(source)',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'import.defer(((s, t)))',
+      output: 'import.defer((s, t))',
       errors: [
         { messageId: 'unexpected' },
       ],

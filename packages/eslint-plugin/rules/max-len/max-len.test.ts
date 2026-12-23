@@ -89,6 +89,13 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: 'foo(\'my-app+v2://example.com/project/settings\');',
+      options: [
+        40,
+        { ignoreUrls: true },
+      ],
+    },
+    {
       code: 'foo(bar(bazz(\'this is a long\'), \'line of\'), \'stuff\');',
       options: [
         40,
@@ -543,9 +550,92 @@ run<RuleOptions, MessageIds>({
         ecmaFeatures: { jsx: true },
       },
     },
+    // a literal spanning several lines ignores each of them
+    {
+      code: `var a = \`\n${'x'.repeat(40)}\n\${b}${'y'.repeat(40)}\`;`,
+      options: [
+        30,
+        { ignoreTemplateLiterals: true },
+      ],
+    },
+    {
+      code: 'var a = `\nfoo` + bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;',
+      options: [
+        30,
+        { ignoreTemplateLiterals: true },
+      ],
+    },
+    {
+      code: `var a = <Foo bar="\n${'x'.repeat(40)}\n" />;`,
+      options: [
+        30,
+        { ignoreStrings: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
   ],
 
   invalid: [
+    // a tab has no width with a `tabWidth` of 0
+    {
+      code: '\t\t\t\tvar abcd = 1;',
+      options: [10, 0],
+      errors: [
+        {
+          messageId: 'max',
+          data: { lineLength: 13, maxLength: 10 },
+          line: 1,
+        },
+      ],
+    },
+    // the literals of the neighbor lines don't ignore a line
+    {
+      code: 'var a = `x`;\nvar bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb = 1;\nvar c = `\nx`;',
+      options: [
+        30,
+        { ignoreTemplateLiterals: true },
+      ],
+      errors: [
+        {
+          messageId: 'max',
+          data: { lineLength: 49, maxLength: 30 },
+          line: 2,
+        },
+      ],
+    },
+    {
+      code: 'var a = \'x\';\r\nvar bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb = 1;\r\nvar c = \'x\';',
+      options: [
+        30,
+        { ignoreStrings: true },
+      ],
+      errors: [
+        {
+          messageId: 'max',
+          data: { lineLength: 49, maxLength: 30 },
+          line: 2,
+        },
+      ],
+    },
+    {
+      code: `var a = <Foo>\n${'x'.repeat(40)}\n</Foo>;`,
+      options: [
+        30,
+        { ignoreStrings: true },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+      errors: [
+        {
+          messageId: 'max',
+          data: { lineLength: 40, maxLength: 30 },
+          line: 2,
+        },
+      ],
+    },
     {
       code: '\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tvar i = 1;',
       errors: [
@@ -676,6 +766,23 @@ run<RuleOptions, MessageIds>({
           column: 1,
           endLine: 1,
           endColumn: 63,
+        },
+      ],
+    },
+    {
+      code: 'item.includes(\'://\');',
+      options: [
+        20,
+        { ignoreUrls: true },
+      ],
+      errors: [
+        {
+          messageId: 'max',
+          data: { lineLength: 21, maxLength: 20 },
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 22,
         },
       ],
     },

@@ -540,21 +540,6 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
-     * Determines if a node following a [no LineTerminator here] restriction is
-     * surrounded by (potentially) invalid extra parentheses.
-     * @param token The token preceding the [no LineTerminator here] restriction.
-     * @param node The node to be checked.
-     * @returns True if the node is incorrectly parenthesised.
-     * @private
-     */
-    function hasExcessParensNoLineTerminator(token: Token, node: ASTNode) {
-      if (isTokenOnSameLine(token, node))
-        return hasExcessParens(node)
-
-      return hasDoubleExcessParens(node)
-    }
-
-    /**
      * Determines whether a node should be preceded by an additional space when removing parens
      * @param node node to evaluate; must be surrounded by parentheses
      * @returns `true` if a space should be inserted before the node
@@ -688,6 +673,54 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
+     * Checks whether an instantiation expression such as `a<T>` can be unwrapped before the token
+     * that follows `token`. TypeScript only treats `<T>` as type arguments if the next token can't
+     * continue the expression, so `a<T> + b` is parsed as `a < T > +b`, `a<T>()` is a call with type
+     * arguments, and `a<T>.b` is a syntax error.
+     * @param node the instantiation expression
+     * @param token the closing paren to remove
+     * @returns true if the type arguments keep their meaning without the parens
+     * @private
+     */
+    function canEndInstantiationExpression(node: ASTNode, token: Token) {
+      if (node.parent?.type === 'NewExpression' && node.parent.callee === node)
+        return false
+
+      const nextToken = sourceCode.getTokenAfter(token)
+      if (!nextToken)
+        return true
+      if (nextToken.type === 'Template')
+        return false
+      if (nextToken.type === 'Identifier' && nextToken.value === 'of')
+        return !isTokenOnSameLine(sourceCode.getLastToken(node)!, nextToken)
+      if (nextToken.type !== 'Punctuator')
+        return true
+
+      switch (nextToken.value) {
+        case '(':
+        case '+':
+        case '-':
+        case '<':
+        case '.':
+          return false
+        case '?.': {
+          const afterOptional = sourceCode.getTokenAfter(nextToken)
+          return !!afterOptional
+            && afterOptional.type === 'Punctuator'
+            && (afterOptional.value === '(' || afterOptional.value === '[' || afterOptional.value === '<')
+        }
+        case '[':
+        case '++':
+        case '--':
+        case '!':
+          // the line break that matters is the one after `>`, which stays when the paren is removed
+          return !isTokenOnSameLine(sourceCode.getLastToken(node)!, nextToken)
+        default:
+          return !nextToken.value.startsWith('>')
+      }
+    }
+
+    /**
      * Gets the leading `|` or `&` of a parenthesized union or intersection type
      * if the token before the parens is the same operator.
      * @param node node to evaluate
@@ -730,6 +763,9 @@ export default createRule<RuleOptions, MessageIds>({
 
         if (isIIFE(node) && !('callee' in node && isParenthesised(node.callee)))
           return
+
+        if (node.type === 'TSInstantiationExpression' && !canEndInstantiationExpression(node, rightParenToken))
+          return
       }
 
       let parenLayers = 2
@@ -739,6 +775,18 @@ export default createRule<RuleOptions, MessageIds>({
         leftParenToken = sourceCode.getTokenBefore(leftParenToken, isOpeningParenToken)!
         rightParenToken = sourceCode.getTokenAfter(rightParenToken, isClosingParenToken)!
         parenLayers++
+      }
+
+      const tokenBeforeLeftParen = sourceCode.getTokenBefore(leftParenToken)
+
+      // Without the parentheses, a line break after `return`, `throw` or `yield` would end the statement
+      if (
+        isKeywordToken(tokenBeforeLeftParen)
+        && ['return', 'throw', 'yield'].includes(tokenBeforeLeftParen.value)
+        && !isTokenOnSameLine(tokenBeforeLeftParen, sourceCode.getTokenAfter(leftParenToken)!)
+        && sourceCode.getNodeByRangeIndex(tokenBeforeLeftParen.range[0])!.range[1] >= node.range[1]
+      ) {
+        return
       }
 
       /**
@@ -817,8 +865,6 @@ export default createRule<RuleOptions, MessageIds>({
 
         if (
           !(['AwaitExpression', 'UnaryExpression'].includes(node.left.type) && isExponentiation)
-          // The parent is a ReturnStatement spanning multiple lines without parentheses
-          && !(node.parent.type === 'ReturnStatement' && node.parent.loc.start.line !== node.left.loc.start.line && !isParenthesised(node))
           && !isMixedLogicalAndCoalesceExpressions(node.left, node)
           && (leftPrecedence > nodePrecedence || (leftPrecedence === nodePrecedence && !isExponentiation))
           || isParenthesisedTwice(node.left)
@@ -1347,15 +1393,12 @@ export default createRule<RuleOptions, MessageIds>({
           report(argument)
       },
       ReturnStatement(node) {
-        const returnToken = sourceCode.getFirstToken(node)
-
         if (isReturnAssignException(node))
           return
 
         if (
           node.argument
-          && returnToken
-          && hasExcessParensNoLineTerminator(returnToken, node.argument)
+          && hasExcessParens(node.argument)
           // RegExp literal is allowed to have parens (https://github.com/eslint/eslint/issues/1589)
           && !isRegExpLiteral(node.argument)
         ) {
@@ -1389,11 +1432,7 @@ export default createRule<RuleOptions, MessageIds>({
         if (!node.argument || isTypeAssertion(node.argument))
           return
 
-        const throwToken = sourceCode.getFirstToken(node)
-        if (!throwToken)
-          return
-
-        if (hasExcessParensNoLineTerminator(throwToken, node.argument))
+        if (hasExcessParens(node.argument))
           report(node.argument)
       },
       'UnaryExpression': checkArgumentWithPrecedence,
@@ -1436,11 +1475,8 @@ export default createRule<RuleOptions, MessageIds>({
         if (!node.argument || isTypeAssertion(node.argument))
           return
 
-        const yieldToken = sourceCode.getFirstToken(node)
-
         if ((precedence(node.argument) >= precedence(node)
-          && yieldToken
-          && hasExcessParensNoLineTerminator(yieldToken, node.argument))
+          && hasExcessParens(node.argument))
         || hasDoubleExcessParens(node.argument)) {
           report(node.argument)
         }
