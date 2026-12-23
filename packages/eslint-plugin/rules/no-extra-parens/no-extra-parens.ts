@@ -704,7 +704,7 @@ export default createRule<RuleOptions, MessageIds>({
       if (
         isKeywordToken(tokenBeforeLeftParen)
         && ['return', 'throw', 'yield'].includes(tokenBeforeLeftParen.value)
-        && !isTokenOnSameLine(tokenBeforeLeftParen, node)
+        && !isTokenOnSameLine(tokenBeforeLeftParen, sourceCode.getTokenAfter(leftParenToken)!)
         && sourceCode.getNodeByRangeIndex(tokenBeforeLeftParen.range[0])!.range[1] >= node.range[1]
       ) {
         return
