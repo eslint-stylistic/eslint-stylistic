@@ -907,12 +907,14 @@ export default createRule<RuleOptions, MessageIds>({
           || isKeywordToken(secondToken) && (
             secondToken.value === 'function'
             || secondToken.value === 'class'
-            || secondToken.value === 'let'
-            && tokenAfterClosingParens
-            && (
-              isOpeningBracketToken(tokenAfterClosingParens)
-              || tokenAfterClosingParens.type === 'Identifier'
-            )
+          )
+          || secondToken
+          && (secondToken.type === 'Keyword' || secondToken.type === 'Identifier')
+          && secondToken.value === 'let'
+          && tokenAfterClosingParens
+          && (
+            isOpeningBracketToken(tokenAfterClosingParens)
+            || tokenAfterClosingParens.type === 'Identifier'
           )
           || secondToken && secondToken.type === 'Identifier' && secondToken.value === 'async' && isKeywordToken(thirdToken) && thirdToken.value === 'function'
         )
@@ -1094,12 +1096,6 @@ export default createRule<RuleOptions, MessageIds>({
         checkExpressionOrExportStatement(node.expression)
       },
       ForInStatement(node) {
-        if (isTypeAssertion(node.right)) {
-          // as of 7.20.0 there's no way to skip checking the right of the ForIn
-          // so just don't validate it at all
-          return
-        }
-
         if (node.left.type !== 'VariableDeclaration') {
           const firstLeftToken = sourceCode.getFirstToken(node.left, isNotOpeningParenToken)!
 
@@ -1113,6 +1109,12 @@ export default createRule<RuleOptions, MessageIds>({
             // ForInStatement#left expression cannot start with `let[`, or with `let` in TypeScript.
             tokensToIgnore.add(firstLeftToken)
           }
+        }
+
+        if (isTypeAssertion(node.right)) {
+          // as of 7.20.0 there's no way to skip checking the right of the ForIn
+          // so just don't validate it at all
+          return
         }
 
         if (hasExcessParens(node.left))
