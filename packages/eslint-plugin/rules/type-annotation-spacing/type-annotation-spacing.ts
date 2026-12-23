@@ -241,7 +241,10 @@ export default createRule<RuleOptions, MessageIds>({
         }
       }
 
-      const hasNextSpace = sourceCode.isSpaceBetween(punctuatorTokenEnd, typeAnnotation)
+      // The type can be wrapped in parentheses or preceded by a comment, so compare against the
+      // token right after the colon rather than the type node itself.
+      const nextToken = sourceCode.getTokenAfter(punctuatorTokenEnd, { includeComments: true })!
+      const hasNextSpace = sourceCode.isSpaceBetween(punctuatorTokenEnd, nextToken)
 
       if (after && !hasNextSpace) {
         context.report({
@@ -265,7 +268,7 @@ export default createRule<RuleOptions, MessageIds>({
           fix(fixer) {
             return fixer.removeRange([
               punctuatorTokenEnd.range[1],
-              typeAnnotation.range[0],
+              nextToken.range[0],
             ])
           },
         })
