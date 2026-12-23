@@ -10,6 +10,8 @@ ESLint Stylistic is migrated from 3 different sources packages:
 - `@typescript-eslint/eslint-plugin`: Stylistic rules for TypeScript
 - `eslint-plugin-react`: Framework-agnostic JSX rules
 
+Only the stylistic rules moved. ESLint Stylistic is a plugin for ESLint, so keep `eslint` installed alongside it.
+
 :::tip
 
 If you are directly migrating from `eslint` and `@typescript-eslint/eslint-plugin`, you might want to check v4 first for a even smoother migration experience.
@@ -35,6 +37,7 @@ Since v4, we moved the plugin to **ESM-only**, which only supports flat config a
 ::: code-group
 
 ```js [Flat Config]
+// eslint.config.js
 import stylistic from '@stylistic/eslint-plugin'
 
 export default [
@@ -98,6 +101,7 @@ And usually typescript-eslint would ask you to disable the built-in rules, in fa
 ::: code-group
 
 ```js [Flat Config]
+// eslint.config.js
 import stylistic from '@stylistic/eslint-plugin'
 
 export default [
