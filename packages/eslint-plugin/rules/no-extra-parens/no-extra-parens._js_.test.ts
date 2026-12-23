@@ -2110,6 +2110,24 @@ run<RuleOptions, MessageIds>({
     invalid('_ => (a = 0)', '_ => a = 0', 1),
     invalid('x => (({}))', 'x => ({})', 1),
 
+    // the parens of an ancestor stay, so the first token can't start the arrow body or the statement
+    invalid('x => (({ a })[x] || b) * c', 'x => ({ a }[x] || b) * c', 1),
+    invalid('x => (({ a }).b, c)', 'x => ({ a }.b, c)', 1),
+    invalid('x => (({ a }).b ? c : d).e', 'x => ({ a }.b ? c : d).e', 1),
+    invalid('(({ a }).b || c) * d', '({ a }.b || c) * d', 1),
+    invalid('((function(){}).foo || a).b', '(function(){}.foo || a).b', 1),
+    invalid('((class{}).foo || a).b', '(class{}.foo || a).b', 1),
+    invalid('((let)[a] || b) * c', '(let[a] || b) * c', 1),
+    invalid('export default ((function(){}).foo || a).b', 'export default (function(){}.foo || a).b', 1, {
+      parserOptions: { sourceType: 'module' },
+    }),
+    invalid('export default ((class{}).foo || a).b', 'export default (class{}.foo || a).b', 1, {
+      parserOptions: { sourceType: 'module' },
+    }),
+    // the parens of the ancestor are removed, so those of the object have to stay
+    invalid('x => (({ a })[x] || b)', 'x => ({ a })[x] || b', 1),
+    invalid('(({ a }).b || c)', '({ a }).b || c', 1),
+
     invalid('new (function(){})', 'new function(){}', null, {
       options: ['functions'],
     }),
