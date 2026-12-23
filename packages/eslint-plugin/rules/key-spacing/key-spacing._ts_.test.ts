@@ -348,6 +348,59 @@ run<RuleOptions, MessageIds>({
         { align: 'value' },
       ],
     },
+    // comment before the colon
+    {
+      code: $`
+        interface X {
+          a /* comment */: string;
+          b? /* comment */: string;
+          [key: string] /* comment */: string;
+        }
+      `,
+    },
+    {
+      code: $`
+        class X {
+          a /* comment */: string;
+          b! /* comment */: string;
+        }
+      `,
+    },
+    // colon on the line after the key
+    {
+      code: $`
+        interface X {
+          a // comment
+            : string;
+          b
+            : string;
+        }
+      `,
+    },
+    {
+      code: $`
+        interface X {
+          a // comment
+            : string;
+          abc: number;
+        }
+      `,
+      options: [
+        { align: 'value' },
+      ],
+    },
+    {
+      code: $`
+        interface X {
+          a // comment
+            : string;
+          abc: number;
+        }
+      `,
+      options: [
+        { align: 'colon' },
+      ],
+    },
     // align: colon
     {
       code: $`
@@ -933,6 +986,108 @@ run<RuleOptions, MessageIds>({
       ],
       errors: [
         { messageId: 'missingValue' },
+      ],
+    },
+    {
+      // align: value — a comment before the value is the alignment anchor
+      code: $`
+        interface X {
+          a: /* comment */ string;
+          abcdef: number;
+        }
+      `,
+      output: $`
+        interface X {
+          a:      /* comment */ string;
+          abcdef: number;
+        }
+      `,
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
+    },
+    {
+      // align: value — a comment before the colon is part of the key
+      code: $`
+        interface X {
+          a /* comment */: string;
+          abcdef: number;
+        }
+      `,
+      output: $`
+        interface X {
+          a /* comment */: string;
+          abcdef:          number;
+        }
+      `,
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'missingValue' },
+      ],
+    },
+    {
+      // align: colon — a comment before the colon is part of the key
+      code: $`
+        interface X {
+          a /* comment */: string;
+          abcdef: number;
+        }
+      `,
+      output: $`
+        interface X {
+          a /* comment */: string;
+          abcdef         : number;
+        }
+      `,
+      options: [
+        { align: 'colon' },
+      ],
+      errors: [
+        { messageId: 'missingKey' },
+      ],
+    },
+    {
+      code: $`
+        interface X {
+          a /* comment */ : string;
+          b? /* comment */ : string;
+          [key: string] /* comment */ : string;
+        }
+      `,
+      output: $`
+        interface X {
+          a /* comment */: string;
+          b? /* comment */: string;
+          [key: string] /* comment */: string;
+        }
+      `,
+      errors: [
+        { messageId: 'extraKey' },
+        { messageId: 'extraKey' },
+        { messageId: 'extraKey' },
+      ],
+    },
+    {
+      code: $`
+        class X {
+          a/* comment */: string;
+        }
+      `,
+      output: $`
+        class X {
+          a/* comment */ : string;
+        }
+      `,
+      options: [
+        { beforeColon: true },
+      ],
+      errors: [
+        { messageId: 'missingKey' },
       ],
     },
     {
