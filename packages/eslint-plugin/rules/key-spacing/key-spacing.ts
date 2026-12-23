@@ -840,11 +840,23 @@ export default createRule<RuleOptions, MessageIds>({
       })!.loc.end
     }
 
+    /**
+     * Columns can only be compared if the key ends on the line of the colon.
+     */
+    function isColonOnKeyLine(
+      node: KeyTypeNodeWithTypeAnnotation,
+    ): boolean {
+      return getKeyLocEnd(node).line === node.typeAnnotation.loc.start.line
+    }
+
     function checkBeforeColon(
       node: KeyTypeNodeWithTypeAnnotation,
       expectedWhitespaceBeforeColon: number,
       mode: 'minimum' | 'strict',
     ): void {
+      if (!isColonOnKeyLine(node))
+        return
+
       const { typeAnnotation } = node
       const colon = typeAnnotation.loc.start.column
       const keyEnd = getKeyLocEnd(node)
@@ -999,7 +1011,7 @@ export default createRule<RuleOptions, MessageIds>({
             : options.mode) ?? 'strict'
 
       for (const node of group) {
-        if (isKeyTypeNode(node)) {
+        if (isKeyTypeNode(node) && isColonOnKeyLine(node)) {
           const keyEnd = adjustedColumn(getKeyLocEnd(node))
           alignColumn = Math.max(
             alignColumn,
@@ -1016,6 +1028,11 @@ export default createRule<RuleOptions, MessageIds>({
       for (const node of group) {
         if (!isApplicable(node))
           continue
+
+        if (!isColonOnKeyLine(node)) {
+          checkAfterColon(node, expectedWhitespaceAfterColon, mode)
+          continue
+        }
 
         const { typeAnnotation } = node
         // For value alignment, the value's first token is the token right

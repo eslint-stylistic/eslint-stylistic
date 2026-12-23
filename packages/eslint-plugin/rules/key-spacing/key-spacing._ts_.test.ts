@@ -366,6 +366,41 @@ run<RuleOptions, MessageIds>({
         }
       `,
     },
+    // colon on the line after the key
+    {
+      code: $`
+        interface X {
+          a // comment
+            : string;
+          b
+            : string;
+        }
+      `,
+    },
+    {
+      code: $`
+        interface X {
+          a // comment
+            : string;
+          abc: number;
+        }
+      `,
+      options: [
+        { align: 'value' },
+      ],
+    },
+    {
+      code: $`
+        interface X {
+          a // comment
+            : string;
+          abc: number;
+        }
+      `,
+      options: [
+        { align: 'colon' },
+      ],
+    },
     // align: colon
     {
       code: $`
