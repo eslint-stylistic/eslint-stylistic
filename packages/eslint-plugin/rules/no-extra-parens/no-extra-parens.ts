@@ -135,6 +135,7 @@ export default createRule<RuleOptions, MessageIds>({
       return {}
 
     const tokensToIgnore = new WeakSet()
+    const reportedParens = new WeakSet<Token>()
     const ALL_NODES = nodes !== 'functions'
     const EXCEPT_COND_ASSIGN = ALL_NODES && options?.conditionalAssign === false
     const EXCEPT_COND_TERNARY = ALL_NODES && options?.ternaryOperandBinaryExpressions === false
@@ -749,6 +750,24 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
+     * Determines whether parentheses that stay, those of an ancestor, already open before the first token of a node.
+     * Ancestors are checked before their descendants, so any that lose their parentheses have been reported by now.
+     * @param node The node to check.
+     * @returns True if an ancestor starts with the same token and keeps its parentheses.
+     * @private
+     */
+    function startsInKeptParens(node: ASTNode) {
+      const firstToken = sourceCode.getFirstToken(node)
+      let ancestor = node.parent
+      while (ancestor && sourceCode.getFirstToken(ancestor, isNotOpeningParenToken) === firstToken) {
+        if (isParenthesised(ancestor) && !reportedParens.has(sourceCode.getTokenBefore(ancestor)!))
+          return true
+        ancestor = ancestor.parent
+      }
+      return false
+    }
+
+    /**
      * Report the node
      * @param node node to evaluate
      * @private
@@ -758,7 +777,7 @@ export default createRule<RuleOptions, MessageIds>({
       let rightParenToken = sourceCode.getTokenAfter(node)!
 
       if (!isParenthesisedTwice(node)) {
-        if (tokensToIgnore.has(sourceCode.getFirstToken(node)!))
+        if (tokensToIgnore.has(sourceCode.getFirstToken(node)!) && !(ALL_NODES && startsInKeptParens(node)))
           return
 
         if (isIIFE(node) && !('callee' in node && isParenthesised(node.callee)))
@@ -821,6 +840,8 @@ export default createRule<RuleOptions, MessageIds>({
             : null,
         })
       }
+
+      reportedParens.add(leftParenToken)
 
       if (reportsBuffer) {
         reportsBuffer.reports.push({ node, finishReport })
