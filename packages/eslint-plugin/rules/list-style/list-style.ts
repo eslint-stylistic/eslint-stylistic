@@ -350,7 +350,8 @@ export default createRule<RuleOptions, MessageIds>({
               prev: prev.value,
               next: next.value,
             },
-            fix: safeReplaceTextBetween(sourceCode, prev, next, () => items.length === 1
+            // No delimiter right after the opening brace: `{,a: 1}` does not parse.
+            fix: safeReplaceTextBetween(sourceCode, prev, next, () => items.length === 1 || prev === left
               ? ''
               : getDelimiter(node, prev) ?? ''),
           })
