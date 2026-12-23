@@ -48,12 +48,6 @@ run<RuleOptions, MessageIds>({
       },
     },
     {
-      code: 'const x = (1 as 1) | (1 as 1);',
-      parserOptions: {
-        ecmaFeatures: { jsx: false },
-      },
-    },
-    {
       code: 'const x = (<1>1) | (<1>1);',
       parserOptions: {
         ecmaFeatures: { jsx: false },
@@ -77,11 +71,68 @@ run<RuleOptions, MessageIds>({
         ecmaFeatures: { jsx: false },
       },
     },
+    'const x = (a as A) & b;',
+    'const x = (a satisfies A) < b;',
+    'const x = a == (b as B) & c;',
+    'const x = a && (b as B) ? c : d;',
+    'const x = a < (b as B);',
+    'const x = (a == b) as A;',
+    'for ((a in b) as boolean;;) {}',
+    'for ((a in b) satisfies boolean;;) {}',
     {
-      code: 'const x = 1 | (2 as 2);',
-      parserOptions: {
-        ecmaFeatures: { jsx: false },
-      },
+      code: 'for ((let) as T;;) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: 'for ((let) satisfies T;;) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: 'for ((let.a) as T;;) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: 'for ((let(a)) satisfies T;;) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: 'for ((let) as T in a) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: 'for ((let.a) satisfies T in b) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: 'for ((let) as T in (obj as Obj)) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: 'for ((let.a) satisfies T in (obj as Obj)) {}',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: '(let) as A;',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: '(let) satisfies A;',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: '(let[0]) as A;',
+      parserOptions: { sourceType: 'script' },
+    },
+    {
+      code: $`
+        const x = (
+          a + b
+        ) as A;
+      `,
+    },
+    {
+      code: 'const x = a || (b as B);',
+      options: ['functions'],
     },
     {
       code: 'const x = (<1>1) | 2;',
@@ -167,13 +218,6 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
-      code: 'const x = 1 | (2 as 2);',
-      options: [
-        'all',
-        { nestedBinaryExpressions: false },
-      ],
-    },
-    {
       code: 'const x = await (foo as Promise<void>);',
       options: [
         'all',
@@ -189,20 +233,6 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: '(x as boolean) ? 1 : 0;',
-      options: [
-        'all',
-        { nestedBinaryExpressions: false },
-      ],
-    },
-    {
-      code: 'x ? (1 as 1) : 2;',
-      options: [
-        'all',
-        { nestedBinaryExpressions: false },
-      ],
-    },
-    {
-      code: 'x ? 1 : (2 as 2);',
       options: [
         'all',
         { nestedBinaryExpressions: false },
@@ -278,14 +308,6 @@ run<RuleOptions, MessageIds>({
         { nestedBinaryExpressions: false },
       ],
     },
-    {
-      code: 'const x = { ...(1 as 1), ...{} };',
-      options: [
-        'all',
-        { nestedBinaryExpressions: false },
-      ],
-    },
-    '<A {...(b as B)} {...(c satisfies C)} />',
     {
       code: 'throw (1 as 1);',
       options: [
@@ -403,26 +425,6 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
-      code: 'x ? (<1>1) : 2;',
-      parserOptions: {
-        ecmaFeatures: { jsx: false },
-      },
-      options: [
-        'all',
-        { nestedBinaryExpressions: false },
-      ],
-    },
-    {
-      code: 'x ? 1 : (<2>2);',
-      parserOptions: {
-        ecmaFeatures: { jsx: false },
-      },
-      options: [
-        'all',
-        { nestedBinaryExpressions: false },
-      ],
-    },
-    {
       code: 'while (<boolean>foo) {};',
       parserOptions: {
         ecmaFeatures: { jsx: false },
@@ -514,16 +516,6 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'new (<1>1)();',
-      parserOptions: {
-        ecmaFeatures: { jsx: false },
-      },
-      options: [
-        'all',
-        { nestedBinaryExpressions: false },
-      ],
-    },
-    {
-      code: 'const x = { ...(<1>1), ...{} };',
       parserOptions: {
         ecmaFeatures: { jsx: false },
       },
@@ -1250,6 +1242,122 @@ run<RuleOptions, MessageIds>({
       code: '(let);',
       output: 'let;',
       errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'const x = (1 as 1) | (1 as 1);',
+      output: 'const x = (1 as 1) | 1 as 1;',
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      errors: [
+        { messageId: 'unexpected', column: 22 },
+      ],
+    },
+    {
+      code: 'const x = 1 | (2 as 2);',
+      output: 'const x = 1 | 2 as 2;',
+      options: [
+        'all',
+        { nestedBinaryExpressions: false },
+      ],
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'const x = (a as A) || b;',
+      output: 'const x = a as A || b;',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'const x = (a as A) ?? b;',
+      output: 'const x = a as A ?? b;',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'const x = (a satisfies A) == b;',
+      output: 'const x = a satisfies A == b;',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'const x = a && (b satisfies B)',
+      output: 'const x = a && b satisfies B',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'x ? (1 as 1) : (2 satisfies 2);',
+      output: 'x ? 1 as 1 : 2 satisfies 2;',
+      errors: [
+        { messageId: 'unexpected', column: 5 },
+        { messageId: 'unexpected', column: 16 },
+      ],
+    },
+    {
+      code: 'x ? (<1>1) : (<2>2);',
+      output: 'x ? <1>1 : <2>2;',
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      errors: [
+        { messageId: 'unexpected', column: 5 },
+        { messageId: 'unexpected', column: 14 },
+      ],
+    },
+    {
+      code: 'const x = { ...(1 as 1), ...(<2>2) };',
+      output: 'const x = { ...1 as 1, ...<2>2 };',
+      parserOptions: {
+        ecmaFeatures: { jsx: false },
+      },
+      errors: [
+        { messageId: 'unexpected', column: 16 },
+        { messageId: 'unexpected', column: 29 },
+      ],
+    },
+    {
+      code: '<A {...(b as B)} {...(c satisfies C)} />',
+      output: '<A {...b as B} {...c satisfies C} />',
+      errors: [
+        { messageId: 'unexpected', column: 8 },
+        { messageId: 'unexpected', column: 22 },
+      ],
+    },
+    {
+      code: 'const x = (a + b) as A;',
+      output: 'const x = a + b as A;',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'async function f() { return (await a) satisfies A }',
+      output: 'async function f() { return await a satisfies A }',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'for ((a + b) as number;;) {}',
+      output: 'for (a + b as number;;) {}',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'function f() { (\'use strict\') as string; (\'abc\') satisfies string; }',
+      output: null,
+      errors: [
+        { messageId: 'unexpected' },
         { messageId: 'unexpected' },
       ],
     },
