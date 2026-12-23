@@ -698,11 +698,16 @@ export default createRule<RuleOptions, MessageIds>({
      * @private
      */
     function canEndInstantiationExpression(node: ASTNode, token: Token) {
+      if (node.parent?.type === 'NewExpression' && node.parent.callee === node)
+        return false
+
       const nextToken = sourceCode.getTokenAfter(token)
       if (!nextToken)
         return true
       if (nextToken.type === 'Template')
         return false
+      if (nextToken.type === 'Identifier' && nextToken.value === 'of')
+        return !isTokenOnSameLine(sourceCode.getLastToken(node)!, nextToken)
       if (nextToken.type !== 'Punctuator')
         return true
 
@@ -712,10 +717,17 @@ export default createRule<RuleOptions, MessageIds>({
         case '-':
         case '<':
         case '.':
-        case '?.':
-        case '!':
           return false
+        case '?.': {
+          const afterOptional = sourceCode.getTokenAfter(nextToken)
+          return !!afterOptional
+            && afterOptional.type === 'Punctuator'
+            && (afterOptional.value === '(' || afterOptional.value === '[' || afterOptional.value === '<')
+        }
         case '[':
+        case '++':
+        case '--':
+        case '!':
           // the line break that matters is the one after `>`, which stays when the paren is removed
           return !isTokenOnSameLine(sourceCode.getLastToken(node)!, nextToken)
         default:
@@ -738,6 +750,9 @@ export default createRule<RuleOptions, MessageIds>({
 
         if (isIIFE(node) && !('callee' in node && isParenthesised(node.callee)))
           return
+
+        if (node.type === 'TSInstantiationExpression' && !canEndInstantiationExpression(node, rightParenToken))
+          return
       }
 
       let parenLayers = 2
@@ -747,15 +762,6 @@ export default createRule<RuleOptions, MessageIds>({
         leftParenToken = sourceCode.getTokenBefore(leftParenToken, isOpeningParenToken)!
         rightParenToken = sourceCode.getTokenAfter(rightParenToken, isClosingParenToken)!
         parenLayers++
-      }
-
-      // with two or more layers, another pair still wraps the node once this one is removed
-      if (
-        node.type === 'TSInstantiationExpression'
-        && !isParenthesizedRaw(2, node, sourceCode)
-        && !canEndInstantiationExpression(node, rightParenToken)
-      ) {
-        return
       }
 
       /**

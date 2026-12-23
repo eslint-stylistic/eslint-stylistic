@@ -36,7 +36,11 @@ run<RuleOptions, MessageIds>({
     'a = (make<T>)()',
     'a = (make<T>)`b`',
     'a = new (make<T>)()',
+    'a = new (make<T>)',
     'a = (make<T>)!',
+    'a = (make<T>)++',
+    'a = (make<T>)--',
+    'for ((make<T>) of y) {}',
     {
       code: '(++(<A>a))(b); ((c as C)++)(d);',
       parserOptions: {
@@ -691,6 +695,24 @@ run<RuleOptions, MessageIds>({
       code: 'a = (make<T>)\n[0]; b = (make<T>\n)[0]',
       output: 'a = make<T>\n[0]; b = make<T>\n[0]',
       errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'a = (make<T>)\n!b; c = (make<T>)\n++d; for ((make<T>)\nof y) {}',
+      output: 'a = make<T>\n!b; c = make<T>\n++d; for (make<T>\nof y) {}',
+      errors: [
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'a = (make<T>)?.(); b = (make<T>)?.[0]; c = (make<T>)?.<U>()',
+      output: 'a = make<T>?.(); b = make<T>?.[0]; c = make<T>?.<U>()',
+      errors: [
+        { messageId: 'unexpected' },
         { messageId: 'unexpected' },
         { messageId: 'unexpected' },
       ],
