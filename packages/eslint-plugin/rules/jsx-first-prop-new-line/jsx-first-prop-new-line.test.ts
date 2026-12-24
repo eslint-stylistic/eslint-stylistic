@@ -347,6 +347,60 @@ fullscreen keyField="id" items={items}
         { messageId: 'propOnSameLine' },
       ],
     },
+    {
+      code: `
+        <Foo<
+          Items
+        > bar />
+      `,
+      features: ['ts', 'no-babel-old'],
+      output: `
+        <Foo<
+          Items
+        >
+bar />
+      `,
+      options: ['always'],
+      errors: [
+        { messageId: 'propOnNewLine' },
+      ],
+    },
+    {
+      code: `
+        <Foo<
+          Items
+        > bar baz />
+      `,
+      features: ['ts', 'no-babel-old'],
+      output: `
+        <Foo<
+          Items
+        >
+bar baz />
+      `,
+      options: ['multiprop'],
+      errors: [
+        { messageId: 'propOnNewLine' },
+      ],
+    },
+    {
+      code: `
+        <Foo<
+          Items
+        > bar baz />
+      `,
+      features: ['ts', 'no-babel-old'],
+      output: `
+        <Foo<
+          Items
+        >
+bar baz />
+      `,
+      options: ['multiline-multiprop'],
+      errors: [
+        { messageId: 'propOnNewLine' },
+      ],
+    },
     // comments
     {
       code: `

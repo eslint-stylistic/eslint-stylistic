@@ -1,3 +1,4 @@
+import type { ASTNode } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { isSingleLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
@@ -31,6 +32,11 @@ export default createRule<RuleOptions, MessageIds>({
   create(context, [configuration]) {
     const sourceCode = context.sourceCode
 
+    /** Get the last token of the tag name or of its type arguments */
+    function getTokenBeforeProp(prop: ASTNode) {
+      return sourceCode.getTokenBefore(prop)!
+    }
+
     return {
       JSXOpeningElement(node) {
         if (
@@ -40,7 +46,7 @@ export default createRule<RuleOptions, MessageIds>({
           || (configuration === 'always')
         ) {
           node.attributes.some((decl) => {
-            if (decl.loc.start.line === node.loc.start.line) {
+            if (decl.loc.start.line === getTokenBeforeProp(decl).loc.end.line) {
               context.report({
                 node: decl,
                 messageId: 'propOnNewLine',
@@ -58,8 +64,7 @@ export default createRule<RuleOptions, MessageIds>({
           || (configuration === 'multiprop' && !isSingleLine(node) && node.attributes.length === 1)
         ) {
           const firstNode = node.attributes[0]
-          // The end of the tag name or of its type arguments
-          const tokenBefore = sourceCode.getTokenBefore(firstNode)!
+          const tokenBefore = getTokenBeforeProp(firstNode)
           if (tokenBefore.loc.end.line < firstNode.loc.start.line) {
             context.report({
               node: firstNode,
