@@ -126,6 +126,7 @@ export default createRule<RuleOptions, MessageIds>({
         node: Child
         source: string
         leadingSpace?: boolean
+        afterTextWithSpace?: boolean
         trailingSpace?: boolean
         leadingNewLine?: boolean
         trailingNewLine?: boolean
@@ -210,10 +211,12 @@ export default createRule<RuleOptions, MessageIds>({
             if (!prevChild && !nextChild)
               return
 
+            const afterTextWithSpace = (prevChild?.type === 'Literal' || prevChild?.type === 'JSXText') && prevChild.raw.endsWith(' ')
+
             const spaceBetweenPrev = () => {
               // There must only be one token at most
               const tokenBetweenNodes = context.sourceCode.getTokensBetween(prevChild!, child)[0]
-              return ((prevChild!.type === 'Literal' || prevChild!.type === 'JSXText') && prevChild!.raw.endsWith(' '))
+              return afterTextWithSpace
                 || ((child.type === 'Literal' || child.type === 'JSXText') && child.raw.startsWith(' '))
                 || isWhiteSpaces(tokenBetweenNodes?.value)
             }
@@ -243,6 +246,9 @@ export default createRule<RuleOptions, MessageIds>({
 
             if (leadingSpace)
               fixDetailsByNode[key].leadingSpace = true
+
+            if (afterTextWithSpace)
+              fixDetailsByNode[key].afterTextWithSpace = true
 
             if (leadingNewLine)
               fixDetailsByNode[key].leadingNewLine = true
@@ -274,7 +280,11 @@ export default createRule<RuleOptions, MessageIds>({
 
           const replaceText = `${leadingSpaceString}${leadingNewLineString}${source}${trailingNewLineString}${trailingSpaceString}`
 
-          report(nodeToReport, fixer => fixer.replaceText(nodeToReport, replaceText))
+          // Editors can apply fixes that only touch each other together, and then both would add the space.
+          // So the fix of the child also covers the space at the end of the text before it.
+          const overlap = details.afterTextWithSpace ? ' ' : ''
+
+          report(nodeToReport, fixer => fixer.replaceTextRange([nodeToReport.range[0] - overlap.length, nodeToReport.range[1]], overlap + replaceText))
         })
       }
     }

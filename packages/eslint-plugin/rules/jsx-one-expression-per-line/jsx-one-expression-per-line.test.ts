@@ -1900,6 +1900,29 @@ Go to page 2
       ],
     },
     {
+      code: '<p>foo {b}</p>',
+      output: '<p>\nfoo\n{\' \'}\n{b}\n</p>',
+      recursive: 10,
+      verifyAfterFix: true,
+      errors: [
+        {
+          messageId: 'moveToNewLine',
+          fix: {
+            range: [3, 7],
+            text: '\nfoo\n{\' \'}',
+          },
+        },
+        // This overlaps the fix above, because editors can apply fixes that only touch each other together.
+        {
+          messageId: 'moveToNewLine',
+          fix: {
+            range: [6, 10],
+            text: ' \n{\' \'}\n{b}\n',
+          },
+        },
+      ],
+    },
+    {
       code: '<p>foo\u00A0 {b}</p>',
       output: '<p>\nfoo\u00A0\n{\' \'}\n{b}\n</p>',
       recursive: 10,
