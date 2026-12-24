@@ -266,7 +266,7 @@ export default createRule<RuleOptions, MessageIds>({
           // The one that is applied first has to keep the space between them, so both of them add it.
           const trailingSpaceString = details.trailingSpace
             ? '{\' \'}\n'
-            : /\S +$/.test(details.source)
+            : /\S[^\S\n]* $/.test(details.source)
               ? '\n{\' \'}'
               : ''
           const leadingNewLineString = details.leadingNewLine ? '\n' : ''

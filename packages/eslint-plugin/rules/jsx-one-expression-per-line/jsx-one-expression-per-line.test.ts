@@ -1900,6 +1900,16 @@ Go to page 2
       ],
     },
     {
+      code: '<p>foo\u00A0 {b}</p>',
+      output: '<p>\nfoo\u00A0\n{\' \'}\n{b}\n</p>',
+      recursive: 10,
+      verifyAfterFix: true,
+      errors: [
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+      ],
+    },
+    {
       code: '<p>\n  {name} has\n  read {count}\n</p>',
       output: '<p>\n  {name}\n{\' \'}\nhas\n  read\n{\' \'}\n{count}\n</p>',
       recursive: 10,
