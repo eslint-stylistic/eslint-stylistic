@@ -668,11 +668,20 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
-      code: 'var foo = [ /* a */]',
+      code: 'var foo = [ /* a */ ]',
       output: 'var foo = [/* a */]',
       options: ['never'],
       errors: [
         { messageId: 'unexpectedSpaceAfter' },
+        { messageId: 'unexpectedSpaceBefore' },
+      ],
+    },
+    {
+      code: 'var [/* a */ ] = z',
+      output: 'var [/* a */] = z',
+      options: ['never'],
+      errors: [
+        { messageId: 'unexpectedSpaceBefore' },
       ],
     },
     {

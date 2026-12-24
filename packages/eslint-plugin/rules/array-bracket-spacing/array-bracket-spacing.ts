@@ -191,6 +191,7 @@ export default createRule<RuleOptions, MessageIds>({
         ? sourceCode.getTokenBefore(node.typeAnnotation)!
         : sourceCode.getLastToken(node)!
       const penultimate = sourceCode.getTokenBefore(last)!
+      const penultimateOrComment = sourceCode.getTokenBefore(last, { includeComments: true })!
       const firstElement = node.elements[0]
       const lastElement = node.elements[node.elements.length - 1]
 
@@ -216,11 +217,11 @@ export default createRule<RuleOptions, MessageIds>({
           reportNoBeginningSpace(node, first)
       }
 
-      if (first !== penultimate && isTokenOnSameLine(penultimate, last)) {
+      if (first !== penultimateOrComment && isTokenOnSameLine(penultimate, last)) {
         if (closingBracketMustBeSpaced && !sourceCode.isSpaceBetween(penultimate, last))
           reportRequiredEndingSpace(node, last)
 
-        if (!closingBracketMustBeSpaced && sourceCode.isSpaceBetween(sourceCode.getTokenBefore(last, { includeComments: true })!, last))
+        if (!closingBracketMustBeSpaced && sourceCode.isSpaceBetween(penultimateOrComment, last))
           reportNoEndingSpace(node, last)
       }
     }
