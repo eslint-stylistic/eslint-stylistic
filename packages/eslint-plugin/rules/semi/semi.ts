@@ -249,9 +249,13 @@ export default createRule<RuleOptions, MessageIds>({
     /**
      * Check whether a given token can connect the previous statement.
      * @param token A token to check.
-     * @returns `true` if the token is one of `[`, `(`, `/`, `+`, `-`, ```, `++`, and `--`.
+     * @returns `true` if the token is one of `[`, `(`, `/`, `+`, `-`, ```, `<`, `++`, and `--`.
      */
     function maybeAsiHazardBefore(token: Token) {
+      // `<` starts a JSX element or a type assertion, `</` closes the script block of a Svelte file
+      if (token?.value === '<')
+        return sourceCode.getTokenAfter(token)?.value !== '/'
+
       return (
         Boolean(token)
         && OPT_OUT_PATTERN.test(token.value)
