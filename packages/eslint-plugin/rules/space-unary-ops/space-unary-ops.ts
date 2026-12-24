@@ -5,7 +5,7 @@
 
 import type { ASTNode, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { canTokensBeAdjacent, isKeywordToken } from '#utils/ast'
+import { canTokensBeAdjacent, getCommentsBetween, isKeywordToken } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 export default createRule<RuleOptions, MessageIds>({
@@ -237,7 +237,7 @@ export default createRule<RuleOptions, MessageIds>({
       secondToken: Token,
     ) {
       if ('prefix' in node && node.prefix) {
-        if (secondToken.range[0] > firstToken.range[1]) {
+        if (sourceCode.isSpaceBetween(firstToken, secondToken)) {
           context.report({
             node,
             messageId: 'unexpectedAfter',
@@ -245,6 +245,17 @@ export default createRule<RuleOptions, MessageIds>({
               operator: firstToken.value,
             },
             fix(fixer) {
+              const comments = getCommentsBetween(sourceCode, firstToken, secondToken)
+              if (comments.length > 0) {
+                if (comments.some(comment => comment.type === 'Line'))
+                  return null
+
+                return fixer.replaceTextRange(
+                  [firstToken.range[1], secondToken.range[0]],
+                  comments.map(comment => sourceCode.getText(comment)).join(''),
+                )
+              }
+
               if (canTokensBeAdjacent(firstToken, secondToken))
                 return fixer.removeRange([firstToken.range[1], secondToken.range[0]])
 
@@ -254,7 +265,7 @@ export default createRule<RuleOptions, MessageIds>({
         }
       }
       else {
-        if (secondToken.range[0] > firstToken.range[1]) {
+        if (sourceCode.isSpaceBetween(firstToken, secondToken)) {
           context.report({
             node,
             messageId: 'unexpectedBefore',
@@ -262,6 +273,17 @@ export default createRule<RuleOptions, MessageIds>({
               operator: secondToken.value,
             },
             fix(fixer) {
+              const comments = getCommentsBetween(sourceCode, firstToken, secondToken)
+              if (comments.length > 0) {
+                if (comments.some(comment => comment.type === 'Line'))
+                  return null
+
+                return fixer.replaceTextRange(
+                  [firstToken.range[1], secondToken.range[0]],
+                  comments.map(comment => sourceCode.getText(comment)).join(''),
+                )
+              }
+
               return fixer.removeRange([firstToken.range[1], secondToken.range[0]])
             },
           })
