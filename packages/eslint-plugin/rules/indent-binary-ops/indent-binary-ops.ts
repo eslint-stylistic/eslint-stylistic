@@ -202,7 +202,15 @@ export default createRule<RuleOptions, MessageIds>({
     function handlerType(node: Tree.TSIntersectionType | Tree.TSUnionType) {
       if (node.loc.start.line === node.loc.end.line || node.types.length <= 1)
         return
-      for (let i = 0; i < node.types.length; i++)
+      // Without a leading operator, the token before the first type of a branch of
+      // a conditional type is its `?` or `:`, and `indent` handles that line
+      const { parent } = node
+      const isConditionalBranch = parent.type === 'TSConditionalType'
+        && (parent.trueType === node || parent.falseType === node)
+      const start = isConditionalBranch && !['|', '&'].includes(sourceCode.getFirstToken(node)!.value)
+        ? 1
+        : 0
+      for (let i = start; i < node.types.length; i++)
         handler(node, node.types[i])
     }
 

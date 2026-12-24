@@ -16,6 +16,25 @@ run<RuleOptions, MessageIds>({
             : T[K];
       }
     `,
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/676
+    $`
+      type Foo<T> = T extends string
+        ? 1
+        : T extends number
+          ? T
+          & Bar
+          : T
+            | Baz
+    `,
+    $`
+      type Foo<
+        T,
+      > = T extends string
+        ? T & {
+          a: string
+        }
+        : never
+    `,
     $`
       type Foo =
         | A
