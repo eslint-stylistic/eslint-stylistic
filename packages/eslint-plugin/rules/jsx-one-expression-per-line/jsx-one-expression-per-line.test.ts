@@ -1877,5 +1877,37 @@ Go to page 2
         { messageId: 'moveToNewLine' },
       ],
     },
+    {
+      code: '<p>{page} of {pages}</p>',
+      output: '<p>\n{page}\n{\' \'}\nof \n{\' \'}\n{pages}\n</p>',
+      recursive: 10,
+      verifyAfterFix: true,
+      errors: [
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+      ],
+    },
+    {
+      code: '<p>\n  Page {page} of {pages}\n</p>',
+      output: '<p>\n  Page \n{\' \'}\n{page}\n{\' \'}\nof \n{\' \'}\n{pages}\n</p>',
+      recursive: 10,
+      verifyAfterFix: true,
+      errors: [
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+      ],
+    },
+    {
+      code: '<p>\n  {name} has\n  read {count}\n</p>',
+      output: '<p>\n  {name}\n{\' \'}\nhas\n  read\n{\' \'}\n{count}\n</p>',
+      recursive: 10,
+      verifyAfterFix: true,
+      errors: [
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+      ],
+    },
   ),
 })
