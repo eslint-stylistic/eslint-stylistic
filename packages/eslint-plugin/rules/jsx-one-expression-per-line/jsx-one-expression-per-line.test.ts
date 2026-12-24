@@ -1877,5 +1877,70 @@ Go to page 2
         { messageId: 'moveToNewLine' },
       ],
     },
+    {
+      code: '<p>{page} of {pages}</p>',
+      output: '<p>\n{page}\n{\' \'}\nof \n{\' \'}\n{pages}\n</p>',
+      recursive: 10,
+      verifyAfterFix: true,
+      errors: [
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+      ],
+    },
+    {
+      code: '<p>\n  Page {page} of {pages}\n</p>',
+      output: '<p>\n  Page \n{\' \'}\n{page}\n{\' \'}\nof \n{\' \'}\n{pages}\n</p>',
+      recursive: 10,
+      verifyAfterFix: true,
+      errors: [
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+      ],
+    },
+    {
+      code: '<p>foo {b}</p>',
+      output: '<p>\nfoo\n{\' \'}\n{b}\n</p>',
+      recursive: 10,
+      verifyAfterFix: true,
+      errors: [
+        {
+          messageId: 'moveToNewLine',
+          fix: {
+            range: [3, 7],
+            text: '\nfoo\n{\' \'}',
+          },
+        },
+        // This overlaps the fix above, because editors can apply fixes that only touch each other together.
+        {
+          messageId: 'moveToNewLine',
+          fix: {
+            range: [6, 10],
+            text: ' \n{\' \'}\n{b}\n',
+          },
+        },
+      ],
+    },
+    {
+      code: '<p>foo\u00A0 {b}</p>',
+      output: '<p>\nfoo\u00A0\n{\' \'}\n{b}\n</p>',
+      recursive: 10,
+      verifyAfterFix: true,
+      errors: [
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+      ],
+    },
+    {
+      code: '<p>\n  {name} has\n  read {count}\n</p>',
+      output: '<p>\n  {name}\n{\' \'}\nhas\n  read\n{\' \'}\n{count}\n</p>',
+      recursive: 10,
+      verifyAfterFix: true,
+      errors: [
+        { messageId: 'moveToNewLine' },
+        { messageId: 'moveToNewLine' },
+      ],
+    },
   ),
 })
