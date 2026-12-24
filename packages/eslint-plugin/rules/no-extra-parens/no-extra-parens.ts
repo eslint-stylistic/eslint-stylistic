@@ -721,6 +721,18 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
+     * Determines whether removing the parens of a type would leave a line break before the `[` that follows them.
+     * TypeScript ends the type at such a line break.
+     * @param node the parenthesized type
+     * @returns true if the parens keep the `[` attached to the type
+     * @private
+     */
+    function hasLineBreakBeforeBracket(node: ASTNode) {
+      const nextToken = sourceCode.getTokenAfter(node, { skip: 1 })!
+      return isOpeningBracketToken(nextToken) && !isTokenOnSameLine(sourceCode.getLastToken(node)!, nextToken)
+    }
+
+    /**
      * Gets the leading `|` or `&` of a parenthesized union or intersection type
      * if the token before the parens is the same operator.
      * @param node node to evaluate
@@ -1485,11 +1497,11 @@ export default createRule<RuleOptions, MessageIds>({
         }
       },
       TSArrayType(node) {
-        if (hasExcessParensWithPrecedence(node.elementType, precedence(node)))
+        if (hasExcessParensWithPrecedence(node.elementType, precedence(node)) && !hasLineBreakBeforeBracket(node.elementType))
           report(node.elementType)
       },
       TSIndexedAccessType(node) {
-        if (hasExcessParensWithPrecedence(node.objectType, precedence(node)))
+        if (hasExcessParensWithPrecedence(node.objectType, precedence(node)) && !hasLineBreakBeforeBracket(node.objectType))
           report(node.objectType)
 
         if (hasExcessParens(node.indexType))
