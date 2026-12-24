@@ -227,8 +227,37 @@ run<RuleOptions, MessageIds>({
     { code: 'switch(x){ case (9): { break; } }', options: neverArgs },
     { code: 'switch(x) { default:{ break; } }', options: alwaysArgs },
     { code: 'switch(x){ default: { break; } }', options: neverArgs },
+
+    // comments
+    { code: 'if(a) /* c */{}', options: neverArgs },
+    { code: 'function a() /* c */{}', options: neverArgs },
   ],
   invalid: [
+    // comments are kept
+    {
+      code: 'if(a) /* c */ {}',
+      output: 'if(a) /* c */{}',
+      options: neverArgs,
+      errors: [expectedNoSpacingError],
+    },
+    {
+      code: 'function a() /* c */ {}',
+      output: 'function a() /* c */{}',
+      options: neverArgs,
+      errors: [expectedNoSpacingError],
+    },
+    {
+      code: 'class A /* c */ {}',
+      output: 'class A /* c */{}',
+      options: neverArgs,
+      errors: [expectedNoSpacingError],
+    },
+    {
+      code: 'switch(a) /* c */ { case 1: b }',
+      output: 'switch(a) /* c */{ case 1: b }',
+      options: neverArgs,
+      errors: [expectedNoSpacingError],
+    },
     {
       code: 'if(a){}',
       output: 'if(a) {}',
