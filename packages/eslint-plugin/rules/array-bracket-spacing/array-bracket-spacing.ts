@@ -85,7 +85,7 @@ export default createRule<RuleOptions, MessageIds>({
      * @param token The token to use for the report.
      */
     function reportNoBeginningSpace(node: ASTNode, token: Token) {
-      const nextToken = sourceCode.getTokenAfter(token)!
+      const nextToken = sourceCode.getTokenAfter(token, { includeComments: true })!
 
       context.report({
         node,
@@ -106,7 +106,7 @@ export default createRule<RuleOptions, MessageIds>({
      * @param token The token to use for the report.
      */
     function reportNoEndingSpace(node: ASTNode, token: Token) {
-      const previousToken = sourceCode.getTokenBefore(token)!
+      const previousToken = sourceCode.getTokenBefore(token, { includeComments: true })!
 
       context.report({
         node,
@@ -212,7 +212,7 @@ export default createRule<RuleOptions, MessageIds>({
         if (openingBracketMustBeSpaced && !sourceCode.isSpaceBetween(first, second))
           reportRequiredBeginningSpace(node, first)
 
-        if (!openingBracketMustBeSpaced && sourceCode.isSpaceBetween(first, second))
+        if (!openingBracketMustBeSpaced && sourceCode.isSpaceBetween(first, sourceCode.getTokenAfter(first, { includeComments: true })!))
           reportNoBeginningSpace(node, first)
       }
 
@@ -220,7 +220,7 @@ export default createRule<RuleOptions, MessageIds>({
         if (closingBracketMustBeSpaced && !sourceCode.isSpaceBetween(penultimate, last))
           reportRequiredEndingSpace(node, last)
 
-        if (!closingBracketMustBeSpaced && sourceCode.isSpaceBetween(penultimate, last))
+        if (!closingBracketMustBeSpaced && sourceCode.isSpaceBetween(sourceCode.getTokenBefore(last, { includeComments: true })!, last))
           reportNoEndingSpace(node, last)
       }
     }
