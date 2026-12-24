@@ -766,5 +766,37 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
+
+    // Comments next to the operator
+    {
+      code: 'a +/*c*/b',
+      output: 'a + /*c*/b',
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '+' },
+        },
+      ],
+    },
+    {
+      code: 'a/*c*/=/*d*/b',
+      output: 'a/*c*/ = /*d*/b',
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: '=' },
+        },
+      ],
+    },
+    {
+      code: 'a ? b/*c*/: d',
+      output: 'a ? b/*c*/ : d',
+      errors: [
+        {
+          messageId: 'missingSpace',
+          data: { operator: ':' },
+        },
+      ],
+    },
   ],
 })
