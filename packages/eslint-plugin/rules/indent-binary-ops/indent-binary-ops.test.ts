@@ -311,6 +311,26 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: $`
+        type Foo<T> = T extends string
+          ?
+        A
+        | B
+          :
+        C
+        & D
+      `,
+      output: $`
+        type Foo<T> = T extends string
+          ?
+          A
+          | B
+          :
+          C
+          & D
+      `,
+    },
+    {
+      code: $`
         type T =
         a
         | b
