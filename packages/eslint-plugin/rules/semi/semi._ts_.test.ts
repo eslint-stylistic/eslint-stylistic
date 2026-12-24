@@ -46,6 +46,21 @@ run<RuleOptions, MessageIds>({
 
       return acc
     }, []),
+    // Type assertions
+    {
+      code: $`
+        const foo = bar;
+        <any>window.baz()
+      `,
+      options: ['never'],
+    },
+    {
+      code: $`
+        const foo = bar
+        ;<any>window.baz()
+      `,
+      options: ['never'],
+    },
   ],
   invalid: [
     {
