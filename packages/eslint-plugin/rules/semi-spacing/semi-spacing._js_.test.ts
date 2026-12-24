@@ -86,8 +86,31 @@ run<RuleOptions, MessageIds>({
       code: 'class C { foo; ;;;;;;;;;; }',
       parserOptions: { ecmaVersion: 2022 },
     },
-  ],
+
+    // Comments next to the semicolon are kept
+    'foo() /* c */; bar()',
+    'foo(); /* c */ bar()',
+      ],
   invalid: [
+    {
+      code: 'for (let i = 0 /* c */ ; i < n;) {}',
+      output: 'for (let i = 0 /* c */; i < n;) {}',
+      errors: [{ messageId: 'unexpectedWhitespaceBefore' }],
+    },
+    {
+      code: 'foo() /* c */ ;bar()',
+      output: 'foo() /* c */; bar()',
+      errors: [
+        { messageId: 'unexpectedWhitespaceBefore' },
+        { messageId: 'missingWhitespaceAfter' },
+      ],
+    },
+    {
+      code: 'foo(); /* c */ bar()',
+      output: 'foo();/* c */ bar()',
+      options: [{ before: false, after: false }],
+      errors: [{ messageId: 'unexpectedWhitespaceAfter' }],
+    },
     {
       code: 'var a = \'b\'  ;',
       output: 'var a = \'b\';',
