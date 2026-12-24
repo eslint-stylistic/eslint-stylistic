@@ -140,6 +140,41 @@ run<RuleOptions, MessageIds>({
       `,
       options: ['multiprop'],
     },
+    // no props, on multiple lines
+    {
+      code: `
+        <Foo
+        />
+      `,
+      options: ['multiprop'],
+    },
+    {
+      code: `
+        <Foo // comment
+        >
+        </Foo>
+      `,
+      options: ['multiprop'],
+    },
+    // type arguments on multiple lines
+    {
+      code: `
+        <Foo<
+          Items
+        > bar />
+      `,
+      features: ['ts', 'no-babel-old'],
+      options: ['never'],
+    },
+    {
+      code: `
+        <Foo<
+          Items
+        > bar />
+      `,
+      features: ['ts', 'no-babel-old'],
+      options: ['multiprop'],
+    },
   ),
 
   invalid: invalids<RuleOptions, MessageIds>(
@@ -281,6 +316,72 @@ fullscreen keyField="id" items={items}
       options: ['multiline'],
       errors: [
         { messageId: 'propOnNewLine' },
+      ],
+    },
+    // type arguments
+    {
+      code: `
+        <Foo<Items>
+          bar />
+      `,
+      features: ['ts', 'no-babel-old'],
+      output: `
+        <Foo<Items> bar />
+      `,
+      options: ['never'],
+      errors: [
+        { messageId: 'propOnSameLine' },
+      ],
+    },
+    {
+      code: `
+        <Foo<Items>
+          bar />
+      `,
+      features: ['ts', 'no-babel-old'],
+      output: `
+        <Foo<Items> bar />
+      `,
+      options: ['multiprop'],
+      errors: [
+        { messageId: 'propOnSameLine' },
+      ],
+    },
+    // comments
+    {
+      code: `
+        <Foo /* comment */ bar baz />
+      `,
+      output: `
+        <Foo /* comment */
+bar baz />
+      `,
+      options: ['always'],
+      errors: [
+        { messageId: 'propOnNewLine' },
+      ],
+    },
+    {
+      code: `
+        <Foo // comment
+          bar />
+      `,
+      output: null,
+      options: ['never'],
+      errors: [
+        { messageId: 'propOnSameLine' },
+      ],
+    },
+    {
+      code: `
+        <Foo
+          /* comment */
+          bar />
+      `,
+      output: null,
+      options: ['multiprop'],
+      errors: [
+        { messageId: 'propOnSameLine' },
       ],
     },
   ),

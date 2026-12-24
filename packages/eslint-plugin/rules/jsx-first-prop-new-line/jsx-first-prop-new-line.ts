@@ -29,6 +29,8 @@ export default createRule<RuleOptions, MessageIds>({
     },
   },
   create(context, [configuration]) {
+    const sourceCode = context.sourceCode
+
     return {
       JSXOpeningElement(node) {
         if (
@@ -43,7 +45,8 @@ export default createRule<RuleOptions, MessageIds>({
                 node: decl,
                 messageId: 'propOnNewLine',
                 fix(fixer) {
-                  return fixer.replaceTextRange([(node.typeArguments || node.name).range[1], decl.range[0]], '\n')
+                  const tokenBefore = sourceCode.getTokenBefore(decl, { includeComments: true })!
+                  return fixer.replaceTextRange([tokenBefore.range[1], decl.range[0]], '\n')
                 },
               })
             }
@@ -52,15 +55,20 @@ export default createRule<RuleOptions, MessageIds>({
         }
         else if (
           (configuration === 'never' && node.attributes.length > 0)
-          || (configuration === 'multiprop' && !isSingleLine(node) && node.attributes.length <= 1)
+          || (configuration === 'multiprop' && !isSingleLine(node) && node.attributes.length === 1)
         ) {
           const firstNode = node.attributes[0]
-          if (node.loc.start.line < firstNode.loc.start.line) {
+          // The end of the tag name or of its type arguments
+          const tokenBefore = sourceCode.getTokenBefore(firstNode)!
+          if (tokenBefore.loc.end.line < firstNode.loc.start.line) {
             context.report({
               node: firstNode,
               messageId: 'propOnSameLine',
               fix(fixer) {
-                return fixer.replaceTextRange([node.name.range[1], firstNode.range[0]], ' ')
+                if (sourceCode.commentsExistBetween(tokenBefore, firstNode))
+                  return null
+
+                return fixer.replaceTextRange([tokenBefore.range[1], firstNode.range[0]], ' ')
               },
             })
           }
