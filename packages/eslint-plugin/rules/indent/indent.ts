@@ -1180,6 +1180,9 @@ export default createRule<RuleOptions, MessageIds>({
 
         offsets.setDesiredOffsets([startToken.range[1], endToken.range[0]], startToken, 1)
         offsets.setDesiredOffset(endToken, startToken, 0)
+
+        if (node.nameType)
+          checkOperatorToken(ctx, node.constraint, node.nameType, 'as')
       },
 
       'TSAsExpression': node => checkOperatorToken(ctx, node.expression, node.typeAnnotation, 'as'),
