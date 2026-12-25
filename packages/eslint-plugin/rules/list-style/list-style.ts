@@ -111,6 +111,7 @@ export default createRule<RuleOptions, MessageIds>({
               'TSEnumBody': { $ref: '#/items/0/$defs/overrideConfig' },
               'TSFunctionType': { $ref: '#/items/0/$defs/overrideConfig' },
               'TSInterfaceBody': { $ref: '#/items/0/$defs/overrideConfig' },
+              'TSMappedType': { $ref: '#/items/0/$defs/overrideConfig' },
               'TSTupleType': { $ref: '#/items/0/$defs/overrideConfig' },
               'TSTypeLiteral': { $ref: '#/items/0/$defs/overrideConfig' },
               'TSTypeParameterDeclaration': { $ref: '#/items/0/$defs/overrideConfig' },
@@ -307,7 +308,10 @@ export default createRule<RuleOptions, MessageIds>({
       const len = items.length
       const tokenAfterLeft = tokenIndex.getTokenAfter(left)!
 
-      const needWrap = (
+      // A mapped member cannot go back on one line when maxItems is zero,
+      // even if a comment prevented the fix after the opening brace.
+      const forceMappedWrap = node.type === AST_NODE_TYPES.TSMappedType && config.singleLine!.maxItems === 0
+      const needWrap = forceMappedWrap || (
         isSingleLine(node)
           ? len > config.singleLine!.maxItems!
           : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? tokenAfterLeft)
@@ -422,6 +426,7 @@ export default createRule<RuleOptions, MessageIds>({
         // const [, a] = foo
         case AST_NODE_TYPES.ArrayExpression:
         case AST_NODE_TYPES.ArrayPattern:
+        case AST_NODE_TYPES.TSMappedType:
           return tokenIndex.getFirstToken(node)
 
         default: {
@@ -477,6 +482,7 @@ export default createRule<RuleOptions, MessageIds>({
 
         // const foo = [a, ]
         case AST_NODE_TYPES.ArrayExpression:
+        case AST_NODE_TYPES.TSMappedType:
           return tokenIndex.getLastToken(node)
 
         case AST_NODE_TYPES.ArrayPattern:
@@ -621,9 +627,10 @@ export default createRule<RuleOptions, MessageIds>({
       TSInterfaceBody(node) {
         check('{}', node, node.body)
       },
-      // TSMappedType(node) {
-      //   check('[]', node, )
-      // },
+      TSMappedType(node) {
+        // The single mapped member has no separate AST node.
+        check('{}', node, [null])
+      },
       TSTupleType(node) {
         check('[]', node, node.elementTypes)
       },

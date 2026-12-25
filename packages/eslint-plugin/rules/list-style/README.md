@@ -301,6 +301,7 @@ You can also specify different options for various node types:
 - `TSFunctionType`: parameters of TypeScript function types
 - `TSInterfaceBody`: interface declarations
 - `TSEnumBody`: enum declarations
+- `TSMappedType`: outer braces of mapped types (one member)
 - `TSTupleType`: tuple types
 - `TSTypeLiteral`: type literals
 - `TSTypeParameterDeclaration`: type parameter declarations
