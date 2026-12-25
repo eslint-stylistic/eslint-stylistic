@@ -237,6 +237,17 @@ class Foo {
 
 #### beforeStatementContinuationChars
 
+`"always"` only requires a semicolon between separate statements that this rule checks. For example, it requires one after `do {} while (false)` if the next statement starts with `[`, but not after a function declaration, which ends with `}`.
+
+In the following example, JavaScript parses both lines as a single expression, `getItems()[0]`, so `semi` has no statement boundary to check after `getItems()`:
+
+```js
+getItems()
+[0]
+```
+
+If you intended two statements, insert a semicolon after `getItems()`. Use [no-unexpected-multiline](https://eslint.org/docs/latest/rules/no-unexpected-multiline) to flag this kind of line break.
+
 Examples of additional **incorrect** code for this rule with the `"never", { "beforeStatementContinuationChars": "always" }` options:
 
 ::: incorrect
