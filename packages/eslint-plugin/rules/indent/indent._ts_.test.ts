@@ -2658,5 +2658,39 @@ declare function h(x: number): number;
         },
       ],
     },
+    {
+      code: $`
+        type X<T> = {
+            [K in keyof T
+        as K]: T[K]
+        }
+        type Y<T> = {
+            [K in keyof T as
+            K]: T[K]
+        }
+      `,
+      output: $`
+        type X<T> = {
+            [K in keyof T
+                as K]: T[K]
+        }
+        type Y<T> = {
+            [K in keyof T as
+                K]: T[K]
+        }
+      `,
+      errors: [
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '8 spaces', actual: 0 },
+          line: 3,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '8 spaces', actual: 4 },
+          line: 7,
+        },
+      ],
+    },
   ],
 })
