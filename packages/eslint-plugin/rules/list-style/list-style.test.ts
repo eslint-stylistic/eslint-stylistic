@@ -25,6 +25,16 @@ run<RuleOptions, MessageIds>({
     'const foo = (a, b) => {\n\n}',
     'const foo = (a, b): { a:b } => {\n\n}',
     'interface Foo { a: 1, b: 2 }',
+    'type M = { [K in keyof T]: string }',
+    'type M = {\n  -readonly [K in keyof T]+?: T[K];\n}',
+    {
+      code: 'type M = {[K in keyof T]: string}',
+      options: [
+        {
+          overrides: { TSMappedType: 'off' },
+        },
+      ],
+    },
     'interface Foo {\na: 1\nb: 2\n}',
     'enum Foo { A, B }',
     'enum Foo {\nA,\nB\n}',
@@ -277,6 +287,66 @@ run<RuleOptions, MessageIds>({
     },
   ],
   invalid: [
+    // A comment blocks the opening fix. Don't undo the closing fix on the next pass.
+    {
+      code: 'type M = {/*c*/[K in T]: T\n}',
+      output: null,
+      options: [
+        {
+          singleLine: { maxItems: 0 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldWrap' },
+      ],
+    },
+    // Mapped types have one member, even with modifiers and key remapping (#1273).
+    {
+      code: 'type M = {[K in keyof T]: string}',
+      output: 'type M = { [K in keyof T]: string }',
+      errors: [
+        { messageId: 'shouldSpacing' },
+        { messageId: 'shouldSpacing' },
+      ],
+    },
+    {
+      code: 'type M = { +readonly [K in keyof T as `get${K & string}`]-?: T[K]; }',
+      output: 'type M = {+readonly [K in keyof T as `get${K & string}`]-?: T[K];}',
+      options: [
+        {
+          overrides: {
+            TSMappedType: {
+              singleLine: { spacing: 'never' },
+            },
+          },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotSpacing' },
+        { messageId: 'shouldNotSpacing' },
+      ],
+    },
+    {
+      code: 'type M = {/* keep */[K in keyof T]: { value: T[K] }/* end */}',
+      output: 'type M = { /* keep */[K in keyof T]: { value: T[K] }/* end */ }',
+      errors: [
+        { messageId: 'shouldSpacing' },
+        { messageId: 'shouldSpacing' },
+      ],
+    },
+    {
+      code: 'type M = {readonly [K in keyof T]?: T[K]}',
+      output: 'type M = {\nreadonly [K in keyof T]?: T[K]\n}',
+      options: [
+        {
+          singleLine: { maxItems: 0 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldWrap' },
+        { messageId: 'shouldWrap' },
+      ],
+    },
     {
       code: 'foo(a,\n    (b),\n    c);',
       output: 'foo(a,(b),c);',

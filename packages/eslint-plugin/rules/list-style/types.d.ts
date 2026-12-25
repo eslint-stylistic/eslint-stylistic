@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: aPUyl_hHy9tKpYY0CXQItQCWKTMQnkS395GsyYTMsws */
+/* @checksum: n0-CHksUxeSwC2Y7u1Ljm3jOafRXsHITXnhpBrPTcYo */
 
 export type OverrideConfig = BaseConfig | 'off'
 
@@ -32,6 +32,7 @@ export interface ListStyleSchema0 {
     'TSEnumBody'?: OverrideConfig
     'TSFunctionType'?: OverrideConfig
     'TSInterfaceBody'?: OverrideConfig
+    'TSMappedType'?: OverrideConfig
     'TSTupleType'?: OverrideConfig
     'TSTypeLiteral'?: OverrideConfig
     'TSTypeParameterDeclaration'?: OverrideConfig
