@@ -566,6 +566,28 @@ export default createRule<RuleOptions, MessageIds>({
 
     const ignoredNodeFirstTokens = new Set<Token>()
 
+    function checkSignatureParams(
+      node: ASTNode,
+      params: Tree.Parameter[],
+      returnType: Tree.TSTypeAnnotation | undefined,
+      offset: number | 'first' | 'off',
+    ) {
+      const closingParen = returnType
+        ? sourceCode.getTokenBefore(returnType, { filter: isClosingParenToken })!
+        : sourceCode.getLastToken(node, { filter: isClosingParenToken })!
+
+      const openingParen = sourceCode.getTokenBefore(
+        params.length
+          ? (params[0].decorators?.[0] ?? params[0])
+          : closingParen,
+        { filter: isOpeningParenToken },
+      )!
+
+      parameterParens.add(openingParen)
+      parameterParens.add(closingParen)
+      addElementListIndent(ctx, params, openingParen, closingParen, offset)
+    }
+
     const baseOffsetListeners: RuleListener = {
       'ArrayExpression': node => checkArrayLikeNode(ctx, node),
 
@@ -1170,6 +1192,34 @@ export default createRule<RuleOptions, MessageIds>({
 
         const operator = sourceCode.getTokenBefore(node.initializer, isEqToken)!
         checkAssignmentOperator(ctx, operator)
+      },
+
+      TSDeclareFunction(node) {
+        checkSignatureParams(node, node.params, node.returnType, options.FunctionDeclaration.parameters)
+      },
+
+      TSEmptyBodyFunctionExpression(node) {
+        checkSignatureParams(node, node.params, node.returnType, options.FunctionExpression.parameters)
+      },
+
+      TSMethodSignature(node) {
+        checkSignatureParams(node, node.params, node.returnType, options.FunctionDeclaration.parameters)
+      },
+
+      TSCallSignatureDeclaration(node) {
+        checkSignatureParams(node, node.params, node.returnType, options.FunctionDeclaration.parameters)
+      },
+
+      TSConstructSignatureDeclaration(node) {
+        checkSignatureParams(node, node.params, node.returnType, options.FunctionDeclaration.parameters)
+      },
+
+      TSFunctionType(node) {
+        checkSignatureParams(node, node.params, node.returnType, options.FunctionDeclaration.parameters)
+      },
+
+      TSConstructorType(node) {
+        checkSignatureParams(node, node.params, node.returnType, options.FunctionDeclaration.parameters)
       },
 
       'TSTypeLiteral': node => checkObjectLikeNode(ctx, node, node.members),
