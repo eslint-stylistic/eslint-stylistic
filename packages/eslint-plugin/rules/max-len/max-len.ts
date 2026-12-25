@@ -89,12 +89,32 @@ export default createRule<RuleOptions, MessageIds>({
      * - We're matching part of a string where we think there *might* be a URL
      * - We're only concerned about URLs, as picking out any URI would cause
      *   too many false positives
-     * - A scheme must start with a letter. Skip leading punctuation like the
-     *   dots in `...https://`, but don't match `app://` inside `1app://`.
+     * - A scheme starts with a letter. Allow leading punctuation (`...https://`),
+     *   but don't match a suffix of `9my-app://` or `9+my-app://`.
+     * - Leave `://` available as a boundary if a rejected list marker is
+     *   immediately followed by another URL (`9.docs://https://example.com`).
      */
-    const URL_REGEXP = /(?:^|[^a-zA-Z0-9+.-])[+.-]*[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^?#]/u
+    const URL_REGEXP = /(?:(?:^|[^a-zA-Z0-9+.-])[+.-]*|(?:^|[^a-zA-Z0-9+."'`-])(\d+\.))[a-zA-Z][a-zA-Z0-9+.-]*(?=:\/\/[^?#])/gu
 
     const sourceCode = context.sourceCode
+
+    function hasUrl(line: string, lineNumber: number): boolean {
+      if (!line.includes('://'))
+        return false
+
+      for (const match of line.matchAll(URL_REGEXP)) {
+        // Only allow a list marker without a space (//1.https://…) inside a comment.
+        if (!match[1])
+          return true
+
+        const start = sourceCode.getIndexFromLoc({ line: lineNumber, column: match.index })
+        const comments = sourceCode.getAllComments()
+        const comment = comments[lowerBoundToken(comments, start + 1) - 1]
+        if (comment && comment.range[1] >= start + match[0].length)
+          return true
+      }
+      return false
+    }
 
     /**
      * Computes the length of a line that may contain tabs. The width of each
@@ -391,7 +411,7 @@ export default createRule<RuleOptions, MessageIds>({
           textToMeasure = line
         }
         if (ignorePattern && ignorePattern.test(textToMeasure)
-          || ignoreUrls && URL_REGEXP.test(textToMeasure)
+          || ignoreUrls && hasUrl(textToMeasure, lineNumber)
           || (ignoreStrings || ignoreTemplateLiterals || ignoreRegExpLiterals) && hasIgnoredLiteral(lineNumber)) {
           // ignore this line
           continue
