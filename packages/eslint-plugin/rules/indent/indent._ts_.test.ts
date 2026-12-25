@@ -1037,6 +1037,14 @@ run<RuleOptions, MessageIds>({
           =
               require('source')
     `,
+    $`
+      type O<T> = {
+          [K in keyof T as
+              {} extends Record<K, unknown>
+                  ? never
+                  : K]: T[K]
+      }
+    `,
   ],
   invalid: [
     ...individualNodeTests.invalid!,
@@ -2647,6 +2655,40 @@ declare function h(x: number): number;
         {
           messageId: 'wrongIndentation',
           data: { expected: '8 spaces', actual: 0 },
+        },
+      ],
+    },
+    {
+      code: $`
+        type X<T> = {
+            [K in keyof T
+        as K]: T[K]
+        }
+        type Y<T> = {
+            [K in keyof T as
+            K]: T[K]
+        }
+      `,
+      output: $`
+        type X<T> = {
+            [K in keyof T
+                as K]: T[K]
+        }
+        type Y<T> = {
+            [K in keyof T as
+                K]: T[K]
+        }
+      `,
+      errors: [
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '8 spaces', actual: 0 },
+          line: 3,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '8 spaces', actual: 4 },
+          line: 7,
         },
       ],
     },
