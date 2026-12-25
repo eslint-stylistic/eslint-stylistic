@@ -96,6 +96,42 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: 'const url = \'https://example.com\' + path;',
+      options: [
+        30,
+        { ignoreUrls: true },
+      ],
+    },
+    {
+      code: `// ...https://example.com/long/path
+// +https://example.com/long/path
+// -https://example.com/long/path
+// 1.https://example.com/long/path
+//42.git+ssh://example.com/long/path
+/*42.https://example.com/long/path */
+// (42.https://example.com/long/path)
+// [42.my-app+v2.1://example.com/long/path]
+// 12.git+ssh://example.com/long/path`,
+      options: [
+        30,
+        { ignoreUrls: true },
+      ],
+    },
+    {
+      code: 'const docs = "See 9.my-app:// https://example.com/long/path";',
+      options: [
+        30,
+        { ignoreUrls: true },
+      ],
+    },
+    {
+      code: 'const docs = "See 9.docs://https://example.com/long/path";',
+      options: [
+        30,
+        { ignoreUrls: true },
+      ],
+    },
+    {
       code: 'foo(bar(bazz(\'this is a long\'), \'line of\'), \'stuff\');',
       options: [
         40,
@@ -784,6 +820,69 @@ run<RuleOptions, MessageIds>({
           endLine: 1,
           endColumn: 22,
         },
+      ],
+    },
+    {
+      code: 'item.includes(\'.://\');',
+      options: [
+        20,
+        { ignoreUrls: true },
+      ],
+      errors: [
+        {
+          messageId: 'max',
+          data: { lineLength: 22, maxLength: 20 },
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 23,
+        },
+      ],
+    },
+    {
+      code: 'item.includes(\'1app://example.com\');',
+      options: [
+        20,
+        { ignoreUrls: true },
+      ],
+      errors: [
+        {
+          messageId: 'max',
+          data: { lineLength: 36, maxLength: 20 },
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 37,
+        },
+      ],
+    },
+    {
+      code: `item.includes('9my-app+v2://example.com');
+item.includes('9+my-app://example.com');
+item.includes('9-my-app://example.com');
+item.includes('9.my-app://example.com');
+item.includes(' 9.my-app://example.com');
+item.includes('(42.https://example.com)');
+item.includes(' 9.docs://9-my-app://example.com');`,
+      options: [
+        20,
+        { ignoreUrls: true },
+      ],
+      errors: [
+        {
+          messageId: 'max',
+          data: { lineLength: 42, maxLength: 20 },
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 43,
+        },
+        { messageId: 'max', line: 2 },
+        { messageId: 'max', line: 3 },
+        { messageId: 'max', line: 4 },
+        { messageId: 'max', line: 5 },
+        { messageId: 'max', line: 6 },
+        { messageId: 'max', line: 7 },
       ],
     },
     {
