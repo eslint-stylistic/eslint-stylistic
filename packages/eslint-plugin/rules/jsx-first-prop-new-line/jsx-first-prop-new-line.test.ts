@@ -327,5 +327,19 @@ propOne="one"
         { messageId: 'propOnSameLine' },
       ],
     },
+    {
+      code: `
+        <DataTable<
+          Items
+        > fullscreen
+        />
+      `,
+      features: ['ts', 'no-babel-old'],
+      output: null,
+      options: ['never'],
+      errors: [
+        { messageId: 'propOnSameLine' },
+      ],
+    },
   ),
 })

@@ -33,7 +33,8 @@ export default createRule<RuleOptions, MessageIds>({
 
     return {
       JSXOpeningElement(node) {
-        const nameEnd = (node.typeArguments || node.name).range[1]
+        const nameNode = node.typeArguments || node.name
+        const nameEnd = nameNode.range[1]
 
         if (
           (configuration === 'multiline' && !isSingleLine(node))
@@ -65,7 +66,7 @@ export default createRule<RuleOptions, MessageIds>({
               node: firstNode,
               messageId: 'propOnSameLine',
               fix(fixer) {
-                if (sourceCode.commentsExistBetween(node.typeArguments || node.name, firstNode))
+                if (nameNode.loc.end.line !== node.loc.start.line || sourceCode.commentsExistBetween(nameNode, firstNode))
                   return null
 
                 return fixer.replaceTextRange([nameEnd, firstNode.range[0]], ' ')
