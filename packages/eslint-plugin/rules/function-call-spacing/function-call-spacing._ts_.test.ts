@@ -16,6 +16,7 @@ run<RuleOptions, MessageIds>({
     '( f )<a>( 0 )',
     '( (f) )<a>( (0) )',
     '( f()() )<a>(0)',
+    'import.defer(source)',
 
     // optional call
     'f?.<a>()',
@@ -38,6 +39,7 @@ run<RuleOptions, MessageIds>({
       '( f )<a> ( 0 )',
       '( (f) )<a> ( (0) )',
       '( f () )<a> (0)',
+      'import.defer (source)',
 
       // optional call
       'f?.b<a> (b, b)',
@@ -47,5 +49,20 @@ run<RuleOptions, MessageIds>({
     })),
   ],
   invalid: [
+    {
+      code: 'import.defer (source)',
+      output: 'import.defer(source)',
+      errors: [
+        { messageId: 'unexpectedWhitespace' },
+      ],
+    },
+    {
+      code: 'import.defer((source))',
+      output: 'import.defer ((source))',
+      options: ['always'],
+      errors: [
+        { messageId: 'missing' },
+      ],
+    },
   ],
 })
