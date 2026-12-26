@@ -29,8 +29,13 @@ export default createRule<RuleOptions, MessageIds>({
     },
   },
   create(context, [configuration]) {
+    const sourceCode = context.sourceCode
+
     return {
       JSXOpeningElement(node) {
+        const nameNode = node.typeArguments || node.name
+        const nameEnd = nameNode.range[1]
+
         if (
           (configuration === 'multiline' && !isSingleLine(node))
           || (configuration === 'multiline-multiprop' && !isSingleLine(node) && node.attributes.length > 1)
@@ -43,7 +48,8 @@ export default createRule<RuleOptions, MessageIds>({
                 node: decl,
                 messageId: 'propOnNewLine',
                 fix(fixer) {
-                  return fixer.replaceTextRange([(node.typeArguments || node.name).range[1], decl.range[0]], '\n')
+                  const comments = sourceCode.text.slice(nameEnd, decl.range[0]).trimEnd()
+                  return fixer.replaceTextRange([nameEnd, decl.range[0]], `${comments}\n`)
                 },
               })
             }
@@ -60,7 +66,10 @@ export default createRule<RuleOptions, MessageIds>({
               node: firstNode,
               messageId: 'propOnSameLine',
               fix(fixer) {
-                return fixer.replaceTextRange([node.name.range[1], firstNode.range[0]], ' ')
+                if (nameNode.loc.end.line !== node.loc.start.line || sourceCode.commentsExistBetween(nameNode, firstNode))
+                  return null
+
+                return fixer.replaceTextRange([nameEnd, firstNode.range[0]], ' ')
               },
             })
           }

@@ -283,5 +283,63 @@ fullscreen keyField="id" items={items}
         { messageId: 'propOnNewLine' },
       ],
     },
+    {
+      code: `
+        <Foo /* comment */ propOne="one"
+          propTwo="two"
+        />
+      `,
+      output: `
+        <Foo /* comment */
+propOne="one"
+          propTwo="two"
+        />
+      `,
+      errors: [
+        { messageId: 'propOnNewLine' },
+      ],
+    },
+    {
+      code: `
+        <Foo // comment
+          propOne="one"
+        />
+      `,
+      output: null,
+      options: ['never'],
+      errors: [
+        { messageId: 'propOnSameLine' },
+      ],
+    },
+    {
+      code: `
+        <DataTable<Items>
+          fullscreen
+        />
+      `,
+      features: ['ts', 'no-babel-old'],
+      output: `
+        <DataTable<Items> fullscreen
+        />
+      `,
+      options: ['never'],
+      errors: [
+        { messageId: 'propOnSameLine' },
+      ],
+    },
+    {
+      code: `
+        <DataTable<
+          Items
+        > fullscreen
+        />
+      `,
+      features: ['ts', 'no-babel-old'],
+      output: null,
+      options: ['never'],
+      errors: [
+        { messageId: 'propOnSameLine' },
+      ],
+    },
   ),
 })
