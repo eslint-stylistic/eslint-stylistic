@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: aPUyl_hHy9tKpYY0CXQItQCWKTMQnkS395GsyYTMsws */
+/* @checksum: 0OKe4eBQ0xf1zT3XFz5sLi6tom_eyJrXm-r57AqUnho */
 
 export type OverrideConfig = BaseConfig | 'off'
 
@@ -23,6 +23,7 @@ export interface ListStyleSchema0 {
     'IfStatement'?: OverrideConfig
     'ImportAttributes'?: OverrideConfig
     'ImportDeclaration'?: OverrideConfig
+    'ImportExpression'?: OverrideConfig
     'JSONArrayExpression'?: OverrideConfig
     'JSONObjectExpression'?: OverrideConfig
     'NewExpression'?: OverrideConfig
