@@ -1,4 +1,3 @@
-import type { Token } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { createRule } from '#utils/create-rule'
 
@@ -33,8 +32,10 @@ export default createRule<RuleOptions, MessageIds>({
 
           const sourceCode = context.sourceCode
           const equalToken = sourceCode.getTokenAfter(attrNode.name)!
-          const spacedBefore = sourceCode.isSpaceBetween(attrNode.name as unknown as Token, equalToken)
-          const spacedAfter = sourceCode.isSpaceBetween(equalToken, attrNode.value as unknown as Token)
+          const before = sourceCode.getTokenBefore(equalToken, { includeComments: true })!
+          const after = sourceCode.getTokenAfter(equalToken, { includeComments: true })!
+          const spacedBefore = sourceCode.isSpaceBetween(before, equalToken)
+          const spacedAfter = sourceCode.isSpaceBetween(equalToken, after)
 
           if (config === 'never') {
             if (spacedBefore) {
@@ -43,7 +44,9 @@ export default createRule<RuleOptions, MessageIds>({
                 messageId: 'noSpaceBefore',
                 loc: equalToken.loc.start,
                 fix(fixer) {
-                  return fixer.removeRange([attrNode.name.range[1], equalToken.range[0]])
+                  if (before.type === 'Line')
+                    return null
+                  return fixer.removeRange([before.range[1], equalToken.range[0]])
                 },
               })
             }
@@ -53,7 +56,7 @@ export default createRule<RuleOptions, MessageIds>({
                 messageId: 'noSpaceAfter',
                 loc: equalToken.loc.start,
                 fix(fixer) {
-                  return fixer.removeRange([equalToken.range[1], attrNode.value!.range[0]])
+                  return fixer.removeRange([equalToken.range[1], after.range[0]])
                 },
               })
             }
