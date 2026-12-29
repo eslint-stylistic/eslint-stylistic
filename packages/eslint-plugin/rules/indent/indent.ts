@@ -1237,6 +1237,9 @@ export default createRule<RuleOptions, MessageIds>({
           const closingBracket = sourceCode.getTokenAfter(node.nameType, isClosingBracketToken)!
 
           offsets.setDesiredOffsets([asToken.range[0], closingBracket.range[0]], bracket, 1)
+          if (node.nameType.type === AST_NODE_TYPES.TSConditionalType) {
+            offsets.setDesiredOffset(sourceCode.getFirstToken(node.nameType)!, bracket, 0)
+          }
         }
       },
 

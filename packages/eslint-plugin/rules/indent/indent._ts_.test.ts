@@ -1114,9 +1114,9 @@ run<RuleOptions, MessageIds>({
     $`
       type O<T> = {
           [K in keyof T as
-              {} extends Record<K, unknown>
-                  ? never
-                  : K]: T[K]
+          {} extends Record<K, unknown>
+              ? never
+              : K]: T[K]
       }
     `,
     $`
