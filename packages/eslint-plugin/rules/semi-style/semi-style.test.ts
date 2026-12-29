@@ -673,6 +673,18 @@ run<RuleOptions, MessageIds>({
     },
 
     {
+      code: 'foo\n/**/;',
+      output: null,
+      errors: [
+        {
+          messageId: 'expectedSemiColon',
+          data: {
+            pos: 'the end of the previous line',
+          },
+        },
+      ],
+    },
+    {
       code: 'foo;\n/**/bar',
       output: null,
       options: ['first'],

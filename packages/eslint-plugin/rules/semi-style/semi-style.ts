@@ -115,7 +115,7 @@ export default createRule<RuleOptions, MessageIds>({
               : 'the beginning of the next line',
           },
           fix(fixer) {
-            if (prevToken && nextToken && sourceCode.commentsExistBetween(prevToken, nextToken))
+            if (prevToken && sourceCode.commentsExistBetween(prevToken, nextToken ?? semiToken))
               return null
 
             const start = prevToken ? prevToken.range[1] : semiToken.range[0]
