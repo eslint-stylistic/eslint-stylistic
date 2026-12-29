@@ -61,8 +61,8 @@ export default createRule<RuleOptions, MessageIds>({
           operator: operator.value,
         },
         fix(fixer) {
-          const previousToken = tokenIndex.getTokenBefore(operator)!
-          const afterToken = tokenIndex.getTokenAfter(operator)!
+          const previousToken = tokenIndex.getTokenBefore(operator)
+          const afterToken = tokenIndex.getTokenAfter(operator)
           let fixString = ''
 
           if (!tokenIndex.isSpaceBetween(previousToken, operator))
