@@ -72,6 +72,30 @@ run<RuleOptions, MessageIds>({
 
   invalid: invalids<RuleOptions, MessageIds>(
     {
+      code: '<App foo /* before */ = /* after */ {bar} />',
+      output: '<App foo /* before */=/* after */ {bar} />',
+      errors: [
+        { messageId: 'noSpaceBefore' },
+        { messageId: 'noSpaceAfter' },
+      ],
+    },
+    {
+      code: '<App foo // keep\n={bar} />',
+      output: null,
+      errors: [
+        { messageId: 'noSpaceBefore' },
+      ],
+    },
+    {
+      code: '<App foo /* before */=/* after */ {bar} />',
+      output: '<App foo /* before */ = /* after */ {bar} />',
+      options: ['always'],
+      errors: [
+        { messageId: 'needSpaceBefore' },
+        { messageId: 'needSpaceAfter' },
+      ],
+    },
+    {
       code: '<App foo = {bar} />',
       output: '<App foo={bar} />',
       errors: [
