@@ -36,6 +36,14 @@ run<RuleOptions, MessageIds>({
         : never
     `,
     $`
+      type Foo<T> = T extends string
+        ? T extends number
+          ? 1
+          : 2
+        : T
+          | Baz
+    `,
+    $`
       type Foo =
         | A
         | B
