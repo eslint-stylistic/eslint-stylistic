@@ -89,9 +89,10 @@ export default createRule<RuleOptions, MessageIds>({
      * - We're matching part of a string where we think there *might* be a URL
      * - We're only concerned about URLs, as picking out any URI would cause
      *   too many false positives
-     * - We don't care about matching the entire URL, any small segment is fine
+     * - A scheme must start with a letter. Skip leading punctuation like the
+     *   dots in `...https://`, but don't match `app://` inside `1app://`.
      */
-    const URL_REGEXP = /[a-zA-Z0-9+.-]:\/\/[^?#]/u
+    const URL_REGEXP = /(?:^|[^a-zA-Z0-9+.-])[+.-]*[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^?#]/u
 
     const sourceCode = context.sourceCode
 
