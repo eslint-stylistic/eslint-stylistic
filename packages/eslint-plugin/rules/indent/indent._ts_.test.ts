@@ -1114,9 +1114,9 @@ run<RuleOptions, MessageIds>({
     $`
       type O<T> = {
           [K in keyof T as
-          {} extends Record<K, unknown>
-              ? never
-              : K]: T[K]
+              {} extends Record<K, unknown>
+                  ? never
+                  : K]: T[K]
       }
     `,
     $`
@@ -2770,6 +2770,41 @@ declare function h(x: number): number;
           messageId: 'wrongIndentation',
           data: { expected: '8 spaces', actual: 4 },
           line: 7,
+        },
+      ],
+    },
+    {
+      code: $`
+        type O<T> = {
+            [K in keyof T as
+            {} extends Record<K, unknown>
+                ? never
+                : K]: T[K];
+        };
+      `,
+      output: $`
+        type O<T> = {
+            [K in keyof T as
+                {} extends Record<K, unknown>
+                    ? never
+                    : K]: T[K];
+        };
+      `,
+      errors: [
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '8 spaces', actual: 4 },
+          line: 3,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '12 spaces', actual: 8 },
+          line: 4,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '12 spaces', actual: 8 },
+          line: 5,
         },
       ],
     },
