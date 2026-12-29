@@ -90,12 +90,14 @@ run<RuleOptions, MessageIds>({
     // Comments next to the semicolon are kept
     'foo() /* c */; bar()',
     'foo(); /* c */ bar()',
-      ],
+  ],
   invalid: [
     {
       code: 'for (let i = 0 /* c */ ; i < n;) {}',
       output: 'for (let i = 0 /* c */; i < n;) {}',
-      errors: [{ messageId: 'unexpectedWhitespaceBefore' }],
+      errors: [
+        { messageId: 'unexpectedWhitespaceBefore' },
+      ],
     },
     {
       code: 'foo() /* c */ ;bar()',
@@ -108,8 +110,12 @@ run<RuleOptions, MessageIds>({
     {
       code: 'foo(); /* c */ bar()',
       output: 'foo();/* c */ bar()',
-      options: [{ before: false, after: false }],
-      errors: [{ messageId: 'unexpectedWhitespaceAfter' }],
+      options: [
+        { before: false, after: false },
+      ],
+      errors: [
+        { messageId: 'unexpectedWhitespaceAfter' },
+      ],
     },
     {
       code: 'var a = \'b\'  ;',
