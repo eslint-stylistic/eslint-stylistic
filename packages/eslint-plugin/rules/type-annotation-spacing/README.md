@@ -2,6 +2,7 @@
 description: Require consistent spacing around type annotations.
 related_rules:
   - key-spacing
+  - arrow-spacing
 ---
 
 # type-annotation-spacing
@@ -73,6 +74,8 @@ class Foo {
 :::
 
 ## Options
+
+In a TypeScript function type such as `(arg: string) => boolean`, `type-annotation-spacing` controls the spacing around `:`. Use [`arrow-spacing`](arrow-spacing) to control the spacing around `=>`.
 
 ### after
 
@@ -241,7 +244,7 @@ class Foo {
 }
 
 type Foo = {
-    name: (name : string)=>string;
+    name: (name : string) => string;
 }
 ```
 
@@ -286,7 +289,7 @@ interface Foo {
 }
 
 type Foo = {
-    name : (name:string)=>string;
+    name : (name:string) => string;
 }
 ```
 
