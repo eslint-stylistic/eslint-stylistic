@@ -640,6 +640,14 @@ run<RuleOptions, MessageIds>({
     'type Foo = (Bar\n)[]',
     'type Foo = (\n  typeof bar\n)[number]',
     'type Foo = (Bar /*\n*/)[]',
+    'type Foo = (/** @type {any} */ (Bar)\n)[]',
+    {
+      code: 'type Foo = (/* keep */ (Bar)\n)[number]',
+      options: [
+        'all',
+        { allowParensAfterCommentPattern: 'keep' },
+      ],
+    },
     `type Foo = (keyof T)[K]`,
     `type Foo = (A | B)[K]`,
     `type Foo = (() => void)[K]`,
@@ -714,6 +722,13 @@ run<RuleOptions, MessageIds>({
     {
       code: 'type Foo = ((typeof bar\n))[number]',
       output: 'type Foo = (typeof bar\n)[number]',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo = (/** @type {any} */ (Bar\n))[]',
+      output: 'type Foo = /** @type {any} */ (Bar\n)[]',
       errors: [
         { messageId: 'unexpected' },
       ],

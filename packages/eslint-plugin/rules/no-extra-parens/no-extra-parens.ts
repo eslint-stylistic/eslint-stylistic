@@ -721,18 +721,6 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
-     * Determines whether removing the parens of a type would leave a line break before the `[` that follows them.
-     * TypeScript ends the type at such a line break.
-     * @param node the parenthesized type
-     * @returns true if the parens keep the `[` attached to the type
-     * @private
-     */
-    function hasLineBreakBeforeBracket(node: ASTNode) {
-      const nextToken = sourceCode.getTokenAfter(node, { skip: 1 })!
-      return isOpeningBracketToken(nextToken) && !isTokenOnSameLine(sourceCode.getLastToken(node)!, nextToken)
-    }
-
-    /**
      * Gets the leading `|` or `&` of a parenthesized union or intersection type
      * if the token before the parens is the same operator.
      * @param node node to evaluate
@@ -799,6 +787,21 @@ export default createRule<RuleOptions, MessageIds>({
         && sourceCode.getNodeByRangeIndex(tokenBeforeLeftParen.range[0])!.range[1] >= node.range[1]
       ) {
         return
+      }
+
+      // Without the parentheses, a line break before `[` would end the type
+      if (
+        (node.parent?.type === 'TSArrayType' && node.parent.elementType === node)
+        || (node.parent?.type === 'TSIndexedAccessType' && node.parent.objectType === node)
+      ) {
+        const tokenAfterRightParen = sourceCode.getTokenAfter(rightParenToken)
+        if (
+          tokenAfterRightParen
+          && isOpeningBracketToken(tokenAfterRightParen)
+          && !isTokenOnSameLine(sourceCode.getTokenBefore(rightParenToken)!, tokenAfterRightParen)
+        ) {
+          return
+        }
       }
 
       /**
@@ -1497,11 +1500,11 @@ export default createRule<RuleOptions, MessageIds>({
         }
       },
       TSArrayType(node) {
-        if (hasExcessParensWithPrecedence(node.elementType, precedence(node)) && !hasLineBreakBeforeBracket(node.elementType))
+        if (hasExcessParensWithPrecedence(node.elementType, precedence(node)))
           report(node.elementType)
       },
       TSIndexedAccessType(node) {
-        if (hasExcessParensWithPrecedence(node.objectType, precedence(node)) && !hasLineBreakBeforeBracket(node.objectType))
+        if (hasExcessParensWithPrecedence(node.objectType, precedence(node)))
           report(node.objectType)
 
         if (hasExcessParens(node.indexType))
