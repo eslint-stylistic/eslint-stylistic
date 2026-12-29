@@ -789,6 +789,21 @@ export default createRule<RuleOptions, MessageIds>({
         return
       }
 
+      // Without the parentheses, a line break before `[` would end the type
+      if (
+        (node.parent?.type === 'TSArrayType' && node.parent.elementType === node)
+        || (node.parent?.type === 'TSIndexedAccessType' && node.parent.objectType === node)
+      ) {
+        const tokenAfterRightParen = sourceCode.getTokenAfter(rightParenToken)
+        if (
+          tokenAfterRightParen
+          && isOpeningBracketToken(tokenAfterRightParen)
+          && !isTokenOnSameLine(sourceCode.getTokenBefore(rightParenToken)!, tokenAfterRightParen)
+        ) {
+          return
+        }
+      }
+
       /**
        * Finishes reporting
        * @private

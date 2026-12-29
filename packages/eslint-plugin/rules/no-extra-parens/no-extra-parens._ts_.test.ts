@@ -636,6 +636,18 @@ run<RuleOptions, MessageIds>({
     `type Foo = (() => string)[]`,
     `type Foo = (new () => string)[]`,
     `type Foo = (keyof T)[]`,
+    // a line break before `[` ends the type
+    'type Foo = (Bar\n)[]',
+    'type Foo = (\n  typeof bar\n)[number]',
+    'type Foo = (Bar /*\n*/)[]',
+    'type Foo = (/** @type {any} */ (Bar)\n)[]',
+    {
+      code: 'type Foo = (/* keep */ (Bar)\n)[number]',
+      options: [
+        'all',
+        { allowParensAfterCommentPattern: 'keep' },
+      ],
+    },
     `type Foo = (keyof T)[K]`,
     `type Foo = (A | B)[K]`,
     `type Foo = (() => void)[K]`,
@@ -698,6 +710,27 @@ run<RuleOptions, MessageIds>({
           messageId: 'unexpected',
           column: 19,
         },
+      ],
+    },
+    {
+      code: 'type Foo = (\n  Bar)[]',
+      output: 'type Foo = \n  Bar[]',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo = ((typeof bar\n))[number]',
+      output: 'type Foo = (typeof bar\n)[number]',
+      errors: [
+        { messageId: 'unexpected' },
+      ],
+    },
+    {
+      code: 'type Foo = (/** @type {any} */ (Bar\n))[]',
+      output: 'type Foo = /** @type {any} */ (Bar\n)[]',
+      errors: [
+        { messageId: 'unexpected' },
       ],
     },
     {
