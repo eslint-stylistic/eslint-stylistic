@@ -163,6 +163,7 @@ export default createRule<RuleOptions, MessageIds>({
 
     const PRECEDENCE_OF_ASSIGNMENT_EXPR = precedence({ type: 'AssignmentExpression' } as Tree.AssignmentExpression) as 1
     const PRECEDENCE_OF_LOGICAL_EXPR = precedence({ type: 'LogicalExpression', operator: '||' } as Tree.LogicalExpression) as 4
+    const PRECEDENCE_OF_RELATIONAL_EXPR = precedence({ type: 'BinaryExpression', operator: '<' } as Tree.BinaryExpression) as 10
     const PRECEDENCE_OF_UPDATE_EXPR = precedence({ type: 'UpdateExpression' } as Tree.UpdateExpression) as 17
 
     type ReportsBuffer = {
@@ -320,9 +321,6 @@ export default createRule<RuleOptions, MessageIds>({
         const t = node.type
         return t === 'FunctionExpression'
           || t === 'ArrowFunctionExpression'
-          || t === 'TSAsExpression'
-          || t === 'TSSatisfiesExpression'
-          || t === 'TSTypeAssertion'
       }
 
       if (IGNORE_JSX && (node.type === 'JSXElement' || node.type === 'JSXFragment')) {
@@ -634,7 +632,7 @@ export default createRule<RuleOptions, MessageIds>({
      * Almost all nodes are fixable, except if all of the following conditions are met:
      * The node is a string Literal
      * It has a single pair of parentheses
-     * It is the only child of an ExpressionStatement
+     * It is the only child of an ExpressionStatement, apart from type assertions, which compile away
      * @param node The node to evaluate.
      * @returns Whether or not the node is fixable.
      * @private
@@ -647,7 +645,11 @@ export default createRule<RuleOptions, MessageIds>({
       if (isParenthesisedTwice(node))
         return true
 
-      return !isTopLevelExpressionStatement(node.parent)
+      let parent = node.parent!
+      while (isTypeAssertion(parent))
+        parent = parent.parent!
+
+      return !isTopLevelExpressionStatement(parent)
     }
 
     /**
@@ -883,7 +885,7 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function checkBinaryLogical(node: Tree.BinaryExpression | Tree.LogicalExpression) {
       function shouldSkip(expression: ASTNode) {
-        if (isTypeAssertion(expression))
+        if (expression.type === 'TSTypeAssertion')
           return !hasDoubleExcessParens(expression)
 
         return (
@@ -893,11 +895,26 @@ export default createRule<RuleOptions, MessageIds>({
         || !hasExcessParens(expression)
       }
 
+      /**
+       * `as` and `satisfies` bind like a relational operator, but without parentheses,
+       * their type would take in a following `|`, `&`, `<` or `?`.
+       */
+      function getOperandPrecedence(expression: ASTNode) {
+        if (expression.type !== 'TSAsExpression' && expression.type !== 'TSSatisfiesExpression')
+          return precedence(expression)
+
+        const tokenAfterParens = sourceCode.getTokenAfter(expression, { skip: 1 })
+
+        return tokenAfterParens && ['|', '&', '<', '?'].includes(tokenAfterParens.value)
+          ? precedence(expression)
+          : PRECEDENCE_OF_RELATIONAL_EXPR
+      }
+
       const nodePrecedence = precedence(node)
       const isExponentiation = node.operator === '**'
 
       if (!shouldSkip(node.left)) {
-        const leftPrecedence = precedence(node.left)
+        const leftPrecedence = getOperandPrecedence(node.left)
 
         if (
           !(['AwaitExpression', 'UnaryExpression'].includes(node.left.type) && isExponentiation)
@@ -910,7 +927,7 @@ export default createRule<RuleOptions, MessageIds>({
       }
 
       if (!shouldSkip(node.right)) {
-        const rightPrecedence = precedence(node.right)
+        const rightPrecedence = getOperandPrecedence(node.right)
 
         if (
           !isMixedLogicalAndCoalesceExpressions(node.right, node)
@@ -1042,9 +1059,6 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     function checkSpread(node: Tree.SpreadElement | Tree.JSXSpreadAttribute) {
-      if (isTypeAssertion(node.argument))
-        return
-
       if (ALLOW_NODES_IN_SPREAD && ALLOW_NODES_IN_SPREAD.has(node.argument.type))
         return
 
@@ -1063,6 +1077,32 @@ export default createRule<RuleOptions, MessageIds>({
         if (shouldReport)
           report(type)
       })
+    }
+
+    /**
+     * Determines whether the `let` that starts a `for` head is inside a type assertion. Only the TypeScript
+     * parser accepts type assertions, and it reads any `for` head that starts with `let` as a declaration.
+     * @param letToken The `let` token.
+     * @param head The `for` head expression.
+     * @returns True if the `let` is inside a type assertion.
+     * @private
+     */
+    function isLetInTypeAssertion(letToken: Token, head: ASTNode) {
+      let node = sourceCode.getNodeByRangeIndex(letToken.range[0])!
+      while (node !== head && !isTypeAssertion(node))
+        node = node.parent!
+
+      return isTypeAssertion(node)
+    }
+
+    function checkTypeAssertionOperand(node: Tree.TSAsExpression | Tree.TSSatisfiesExpression) {
+      if (
+        hasExcessParensWithPrecedence(node.expression, PRECEDENCE_OF_RELATIONAL_EXPR)
+        // Without the parentheses, a line break before `as` or `satisfies` would end the expression
+        && isTokenOnSameLine(sourceCode.getLastToken(node.expression)!, sourceCode.getTokenAfter(node.expression, isNotClosingParenToken)!)
+      ) {
+        report(node.expression)
+      }
     }
 
     // TODO: Maybe we can add `ignoreNodes` to `createRule`, so that every rule can specific AST Nodes to ignore.
@@ -1140,17 +1180,11 @@ export default createRule<RuleOptions, MessageIds>({
 
         const availableTypes = new Set(['BinaryExpression', 'LogicalExpression'])
 
-        function shouldCheck(expression: ASTNode, precedenceLimit: number) {
-          return isTypeAssertion(expression)
-            ? hasDoubleExcessParens(expression)
-            : hasExcessParensWithPrecedence(expression, precedenceLimit)
-        }
-
         if (
           !(EXCEPT_COND_TERNARY && availableTypes.has(node.test.type))
           && !(ALLOW_NESTED_TERNARY && ['ConditionalExpression'].includes(node.test.type))
           && !isCondAssignException(node)
-          && shouldCheck(node.test, PRECEDENCE_OF_LOGICAL_EXPR)
+          && hasExcessParensWithPrecedence(node.test, PRECEDENCE_OF_LOGICAL_EXPR)
         ) {
           report(node.test)
         }
@@ -1158,7 +1192,7 @@ export default createRule<RuleOptions, MessageIds>({
         if (
           !(EXCEPT_COND_TERNARY && availableTypes.has(node.consequent.type))
           && !(ALLOW_NESTED_TERNARY && ['ConditionalExpression'].includes(node.consequent.type))
-          && shouldCheck(node.consequent, PRECEDENCE_OF_ASSIGNMENT_EXPR)
+          && hasExcessParensWithPrecedence(node.consequent, PRECEDENCE_OF_ASSIGNMENT_EXPR)
         ) {
           report(node.consequent)
         }
@@ -1166,7 +1200,7 @@ export default createRule<RuleOptions, MessageIds>({
         if (
           !(EXCEPT_COND_TERNARY && availableTypes.has(node.alternate.type))
           && !(ALLOW_NESTED_TERNARY && ['ConditionalExpression'].includes(node.alternate.type))
-          && shouldCheck(node.alternate, PRECEDENCE_OF_ASSIGNMENT_EXPR)
+          && hasExcessParensWithPrecedence(node.alternate, PRECEDENCE_OF_ASSIGNMENT_EXPR)
         ) {
           report(node.alternate)
         }
@@ -1182,24 +1216,25 @@ export default createRule<RuleOptions, MessageIds>({
         checkExpressionOrExportStatement(node.expression)
       },
       ForInStatement(node) {
-        if (isTypeAssertion(node.right)) {
-          // as of 7.20.0 there's no way to skip checking the right of the ForIn
-          // so just don't validate it at all
-          return
-        }
-
         if (node.left.type !== 'VariableDeclaration') {
           const firstLeftToken = sourceCode.getFirstToken(node.left, isNotOpeningParenToken)!
 
           if (
             firstLeftToken.value === 'let'
-            && isOpeningBracketToken(
-              sourceCode.getTokenAfter(firstLeftToken, isNotClosingParenToken)!,
+            && (
+              isOpeningBracketToken(sourceCode.getTokenAfter(firstLeftToken, isNotClosingParenToken)!)
+              || isLetInTypeAssertion(firstLeftToken, node.left)
             )
           ) {
-            // ForInStatement#left expression cannot start with `let[`.
+            // ForInStatement#left expression cannot start with `let[`, or with `let` in TypeScript.
             tokensToIgnore.add(firstLeftToken)
           }
+        }
+
+        if (isTypeAssertion(node.right)) {
+          // as of 7.20.0 there's no way to skip checking the right of the ForIn
+          // so just don't validate it at all
+          return
         }
 
         if (hasExcessParens(node.left))
@@ -1231,31 +1266,29 @@ export default createRule<RuleOptions, MessageIds>({
         if (node.update && hasExcessParens(node.update) && !isTypeAssertion(node.update))
           report(node.update)
 
-        if (node.init && !isTypeAssertion(node.init)) {
+        if (node.init) {
           if (node.init.type !== 'VariableDeclaration') {
             const firstToken = sourceCode.getFirstToken(node.init, isNotOpeningParenToken)!
 
             if (
               firstToken.value === 'let'
-              && isOpeningBracketToken(
-                sourceCode.getTokenAfter(firstToken, isNotClosingParenToken)!,
+              && (
+                isOpeningBracketToken(sourceCode.getTokenAfter(firstToken, isNotClosingParenToken)!)
+                || isLetInTypeAssertion(firstToken, node.init)
               )
             ) {
-              // ForStatement#init expression cannot start with `let[`.
+              // ForStatement#init expression cannot start with `let[`, or with `let` in TypeScript.
               tokensToIgnore.add(firstToken)
             }
           }
 
           startNewReportsBuffering()
 
-          if (hasExcessParens(node.init))
+          if (!isTypeAssertion(node.init) && hasExcessParens(node.init))
             report(node.init)
         }
       },
       'ForStatement > *.init:exit': function (node: ASTNode) {
-        if (isTypeAssertion(node))
-          return
-
         /**
          * Removing parentheses around `in` expressions might change semantics and cause errors.
          *
@@ -1571,6 +1604,8 @@ export default createRule<RuleOptions, MessageIds>({
           report(node.initializer)
         }
       },
+      'TSAsExpression': checkTypeAssertionOperand,
+      'TSSatisfiesExpression': checkTypeAssertionOperand,
     }
 
     if (!sourceCode.text.includes('for')) {
