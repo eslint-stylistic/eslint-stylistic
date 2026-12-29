@@ -3,7 +3,7 @@
  * @author Marcin Kumorek
  */
 
-import type { ASTNode, Token, Tree } from '#types'
+import type { ASTNode, RuleFixer, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { canTokensBeAdjacent, getCommentsBetween, isKeywordToken } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
@@ -88,6 +88,24 @@ export default createRule<RuleOptions, MessageIds>({
       }
     }
 
+    function removeSpaceBetween(fixer: RuleFixer, firstToken: Token, secondToken: Token) {
+      const comments = getCommentsBetween(sourceCode, firstToken, secondToken)
+      if (comments.length > 0) {
+        if (comments.some(comment => comment.type === 'Line'))
+          return null
+
+        return fixer.replaceTextRange(
+          [firstToken.range[1], secondToken.range[0]],
+          comments.map(comment => sourceCode.getText(comment)).join(''),
+        )
+      }
+
+      if (canTokensBeAdjacent(firstToken, secondToken))
+        return fixer.removeRange([firstToken.range[1], secondToken.range[0]])
+
+      return null
+    }
+
     /**
      * Verify Unary Word Operator doesn't have spaces after the word operator
      * @param node AST node
@@ -97,7 +115,7 @@ export default createRule<RuleOptions, MessageIds>({
      */
     function verifyWordDoesntHaveSpaces(node: ASTNode, firstToken: Token, secondToken: Token, word: string) {
       if (canTokensBeAdjacent(firstToken, secondToken)) {
-        if (secondToken.range[0] > firstToken.range[1]) {
+        if (sourceCode.isSpaceBetween(firstToken, secondToken)) {
           context.report({
             node,
             messageId: 'unexpectedAfterWord',
@@ -105,7 +123,7 @@ export default createRule<RuleOptions, MessageIds>({
               word,
             },
             fix(fixer) {
-              return fixer.removeRange([firstToken.range[1], secondToken.range[0]])
+              return removeSpaceBetween(fixer, firstToken, secondToken)
             },
           })
         }
@@ -236,58 +254,18 @@ export default createRule<RuleOptions, MessageIds>({
       firstToken: Token,
       secondToken: Token,
     ) {
-      if ('prefix' in node && node.prefix) {
-        if (sourceCode.isSpaceBetween(firstToken, secondToken)) {
-          context.report({
-            node,
-            messageId: 'unexpectedAfter',
-            data: {
-              operator: firstToken.value,
-            },
-            fix(fixer) {
-              const comments = getCommentsBetween(sourceCode, firstToken, secondToken)
-              if (comments.length > 0) {
-                if (comments.some(comment => comment.type === 'Line'))
-                  return null
-
-                return fixer.replaceTextRange(
-                  [firstToken.range[1], secondToken.range[0]],
-                  comments.map(comment => sourceCode.getText(comment)).join(''),
-                )
-              }
-
-              if (canTokensBeAdjacent(firstToken, secondToken))
-                return fixer.removeRange([firstToken.range[1], secondToken.range[0]])
-
-              return null
-            },
-          })
-        }
-      }
-      else {
-        if (sourceCode.isSpaceBetween(firstToken, secondToken)) {
-          context.report({
-            node,
-            messageId: 'unexpectedBefore',
-            data: {
-              operator: secondToken.value,
-            },
-            fix(fixer) {
-              const comments = getCommentsBetween(sourceCode, firstToken, secondToken)
-              if (comments.length > 0) {
-                if (comments.some(comment => comment.type === 'Line'))
-                  return null
-
-                return fixer.replaceTextRange(
-                  [firstToken.range[1], secondToken.range[0]],
-                  comments.map(comment => sourceCode.getText(comment)).join(''),
-                )
-              }
-
-              return fixer.removeRange([firstToken.range[1], secondToken.range[0]])
-            },
-          })
-        }
+      if (sourceCode.isSpaceBetween(firstToken, secondToken)) {
+        const isPrefix = 'prefix' in node && node.prefix
+        context.report({
+          node,
+          messageId: isPrefix ? 'unexpectedAfter' : 'unexpectedBefore',
+          data: {
+            operator: isPrefix ? firstToken.value : secondToken.value,
+          },
+          fix(fixer) {
+            return removeSpaceBetween(fixer, firstToken, secondToken)
+          },
+        })
       }
     }
 
