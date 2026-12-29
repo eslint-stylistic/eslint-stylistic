@@ -646,6 +646,64 @@ run<RuleOptions, MessageIds>({
       options: ['never'],
     },
 
+    // JSX
+    {
+      code: $`
+        const [open, setOpen] = useState(false);
+        <Dialog open={open} />
+      `,
+      options: ['never'],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: $`
+        const [open, setOpen] = useState(false)
+        ;<Dialog open={open} />
+      `,
+      options: ['never'],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: $`
+        import { Button } from 'lib';
+        <Button>Click</Button>
+      `,
+      options: ['never'],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: $`
+        foo();
+        <></>
+      `,
+      options: [
+        'never',
+        { beforeStatementContinuationChars: 'never' },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    {
+      code: $`
+        const f = () => {};
+        <div></div>
+      `,
+      options: [
+        'never',
+        { beforeStatementContinuationChars: 'always' },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+
     // https://github.com/eslint/eslint/issues/9521
     {
       code: $`
@@ -2455,6 +2513,26 @@ run<RuleOptions, MessageIds>({
         { beforeStatementContinuationChars: 'always' },
       ],
       parserOptions: { ecmaVersion: 2015 },
+      errors: [
+        { messageId: 'missingSemi' },
+      ],
+    },
+    {
+      code: $`
+        const f = () => {}
+        <div></div>
+      `,
+      output: $`
+        const f = () => {};
+        <div></div>
+      `,
+      options: [
+        'never',
+        { beforeStatementContinuationChars: 'always' },
+      ],
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       errors: [
         { messageId: 'missingSemi' },
       ],
