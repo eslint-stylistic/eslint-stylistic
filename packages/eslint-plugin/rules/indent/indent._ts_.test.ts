@@ -1037,6 +1037,80 @@ run<RuleOptions, MessageIds>({
           =
               require('source')
     `,
+    $`
+      declare function f(a: {
+          b: B
+      }, c?: {
+          d?: D
+      }): E
+    `,
+    $`
+      class A {
+          g(a: {
+              b: B
+          }, c?: {
+              d?: D
+          }): E
+          g() {}
+      }
+      
+      abstract class B {
+          abstract g(a: {
+              b: B
+          }, c?: {
+              d?: D
+          }): E
+      }
+      
+      declare class C {
+          constructor(a: {
+              b: B
+          }, c?: {
+              d?: D
+          })
+      }
+    `,
+    $`
+      interface F {
+          g(a: {
+              b: B
+          }, c?: {
+              d?: D
+          }): E
+      }
+    `,
+    $`
+      interface F {
+          (a: {
+              b: B
+          }, c?: {
+              d?: D
+          }): E
+      }
+    `,
+    $`
+      interface F {
+          new (a: {
+              b: B
+          }, c?: {
+              d?: D
+          }): E
+      }
+    `,
+    $`
+      type H = (a: {
+          b: B
+      }, c?: {
+          d?: D
+      }) => E
+    `,
+    $`
+      type C = new (a: {
+          b: B
+      }, c?: {
+          d?: D
+      }) => E
+    `,
   ],
   invalid: [
     ...individualNodeTests.invalid!,
