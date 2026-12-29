@@ -4149,5 +4149,20 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
+    {
+      code: $`
+        const foo = {
+          a // comment
+            : 1
+        };
+      `,
+      output: null,
+      errors: [
+        {
+          messageId: 'extraKey',
+          data: { computed: '', key: 'a' },
+        },
+      ],
+    },
   ],
 })

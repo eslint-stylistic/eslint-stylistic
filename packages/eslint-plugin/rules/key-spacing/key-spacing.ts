@@ -511,6 +511,10 @@ export default createRule<RuleOptions, MessageIds>({
             range = [tokenAfterColon.range[0] - diffAbs, tokenAfterColon.range[0]]
 
           fix = function (fixer) {
+            // Removing the line break after a single line comment would comment out the colon
+            if (isKeySide && tokenBeforeColon.type === 'Line')
+              return null
+
             return fixer.removeRange(range)
           }
         }
@@ -825,16 +829,24 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
-     * To handle index signatures, be able to get the end position of the parameters
+     * To handle index signatures, be able to get the end position of the parameters.
+     * A comment before the colon belongs to the key, so that the autofix doesn't remove it.
      */
     function getKeyLocEnd(
       node: KeyTypeNodeWithTypeAnnotation,
     ): Tree.Position {
-      return getLastTokenBeforeColon(
-        node.type !== AST_NODE_TYPES.TSIndexSignature
-          ? node.key
-          : node.parameters.at(-1)!,
-      )!.loc.end
+      return sourceCode.getTokenBefore(node.typeAnnotation, {
+        includeComments: true,
+      })!.loc.end
+    }
+
+    /**
+     * Columns can only be compared if the key ends on the line of the colon.
+     */
+    function isColonOnKeyLine(
+      node: KeyTypeNodeWithTypeAnnotation,
+    ): boolean {
+      return getKeyLocEnd(node).line === node.typeAnnotation.loc.start.line
     }
 
     function checkBeforeColon(
@@ -842,6 +854,9 @@ export default createRule<RuleOptions, MessageIds>({
       expectedWhitespaceBeforeColon: number,
       mode: 'minimum' | 'strict',
     ): void {
+      if (!isColonOnKeyLine(node))
+        return
+
       const { typeAnnotation } = node
       const colon = typeAnnotation.loc.start.column
       const keyEnd = getKeyLocEnd(node)
@@ -996,7 +1011,7 @@ export default createRule<RuleOptions, MessageIds>({
             : options.mode) ?? 'strict'
 
       for (const node of group) {
-        if (isKeyTypeNode(node)) {
+        if (isKeyTypeNode(node) && isColonOnKeyLine(node)) {
           const keyEnd = adjustedColumn(getKeyLocEnd(node))
           alignColumn = Math.max(
             alignColumn,
@@ -1014,16 +1029,24 @@ export default createRule<RuleOptions, MessageIds>({
         if (!isApplicable(node))
           continue
 
+        if (!isColonOnKeyLine(node)) {
+          checkAfterColon(node, expectedWhitespaceAfterColon, mode)
+          continue
+        }
+
         const { typeAnnotation } = node
         // For value alignment, the value's first token is the token right
         // after the colon — which for a parenthesized type (`baz: (123)`) is
         // the `(`, not the inner type node. Using the inner node would
         // mis-align parenthesized values and let the autofix delete the paren.
+        // The same goes for a comment right after the colon.
         // Colon alignment still uses the type-annotation node itself. See #189.
         const toCheck
           = align === 'colon'
             ? typeAnnotation
-            : sourceCode.getTokenAfter(sourceCode.getFirstToken(typeAnnotation)!)!
+            : sourceCode.getTokenAfter(sourceCode.getFirstToken(typeAnnotation)!, {
+              includeComments: true,
+            })!
         const difference = adjustedColumn(toCheck.loc.start) - alignColumn
 
         if (difference) {
