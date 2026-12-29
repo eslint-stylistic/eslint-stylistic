@@ -126,10 +126,10 @@ export default createRule<RuleOptions, MessageIds>({
         node: Child
         source: string
         leadingSpace?: boolean
+        afterTextWithSpace?: boolean
         trailingSpace?: boolean
         leadingNewLine?: boolean
         trailingNewLine?: boolean
-        trailingSpaceDeferred?: boolean
       }> = {}
 
       children.forEach((child) => {
@@ -199,12 +199,6 @@ export default createRule<RuleOptions, MessageIds>({
               prevChild = childrenGroupedByLine[line][i - 1]
             }
 
-            // Text ending in a space and followed by another child on the same line.
-            // The next child's own fix is deferred to a later pass (adjacent fixes
-            // overlap), by which time the trailing space would be stripped from this
-            // text and no longer visible, so this text must preserve it itself.
-            let trailingSpaceBeforeSibling = false
-
             if (i === lastIndex) {
               if (line === closingElementStartLine)
                 nextChild = closingElement
@@ -212,19 +206,17 @@ export default createRule<RuleOptions, MessageIds>({
             else {
               // We don't need to append a trailing because the next child will prepend a leading.
               // nextChild = childrenGroupedByLine[line][i + 1];
-              trailingSpaceBeforeSibling = (child.type === 'Literal' || child.type === 'JSXText') && child.raw.endsWith(' ')
             }
 
             if (!prevChild && !nextChild)
               return
 
-            // The previous text is itself fixed (it has a previous child), so it preserves its own trailing space.
-            const prevPreservesTrailingSpace = i > 1 || (i === 1 && line === openingElementEndLine)
+            const afterTextWithSpace = (prevChild?.type === 'Literal' || prevChild?.type === 'JSXText') && prevChild.raw.endsWith(' ')
 
             const spaceBetweenPrev = () => {
               // There must only be one token at most
               const tokenBetweenNodes = context.sourceCode.getTokensBetween(prevChild!, child)[0]
-              return ((prevChild!.type === 'Literal' || prevChild!.type === 'JSXText') && prevChild!.raw.endsWith(' ') && !prevPreservesTrailingSpace)
+              return afterTextWithSpace
                 || ((child.type === 'Literal' || child.type === 'JSXText') && child.raw.startsWith(' '))
                 || isWhiteSpaces(tokenBetweenNodes?.value)
             }
@@ -240,7 +232,6 @@ export default createRule<RuleOptions, MessageIds>({
             const source = context.sourceCode.getText(child)
             const leadingSpace = !!(prevChild && spaceBetweenPrev())
             const trailingSpace = !!(nextChild && spaceBetweenNext())
-            const trailingSpaceDeferred = !!prevChild && trailingSpaceBeforeSibling
             const leadingNewLine = !!prevChild
             const trailingNewLine = !!nextChild
 
@@ -256,6 +247,9 @@ export default createRule<RuleOptions, MessageIds>({
             if (leadingSpace)
               fixDetailsByNode[key].leadingSpace = true
 
+            if (afterTextWithSpace)
+              fixDetailsByNode[key].afterTextWithSpace = true
+
             if (leadingNewLine)
               fixDetailsByNode[key].leadingNewLine = true
 
@@ -264,9 +258,6 @@ export default createRule<RuleOptions, MessageIds>({
 
             if (trailingSpace)
               fixDetailsByNode[key].trailingSpace = true
-
-            if (trailingSpaceDeferred)
-              fixDetailsByNode[key].trailingSpaceDeferred = true
           })
         })
 
@@ -277,15 +268,23 @@ export default createRule<RuleOptions, MessageIds>({
           const source = details.source.replace(/(^ +| +$)/g, '')
 
           const leadingSpaceString = details.leadingSpace ? '\n{\' \'}' : ''
+          // The fixes of a text and of the child after it touch, so only one of them is applied per pass.
+          // The one that is applied first has to keep the space between them, so both of them add it.
           const trailingSpaceString = details.trailingSpace
             ? '{\' \'}\n'
-            : details.trailingSpaceDeferred ? '\n{\' \'}' : ''
+            : /\S[^\S\r\n]* $/.test(details.source)
+              ? '\n{\' \'}'
+              : ''
           const leadingNewLineString = details.leadingNewLine ? '\n' : ''
           const trailingNewLineString = details.trailingNewLine ? '\n' : ''
 
           const replaceText = `${leadingSpaceString}${leadingNewLineString}${source}${trailingNewLineString}${trailingSpaceString}`
 
-          report(nodeToReport, fixer => fixer.replaceText(nodeToReport, replaceText))
+          // Editors can apply fixes that only touch each other together, and then both would add the space.
+          // So the fix of the child also covers the space at the end of the text before it.
+          const overlap = details.afterTextWithSpace ? ' ' : ''
+
+          report(nodeToReport, fixer => fixer.replaceTextRange([nodeToReport.range[0] - overlap.length, nodeToReport.range[1]], overlap + replaceText))
         })
       }
     }
