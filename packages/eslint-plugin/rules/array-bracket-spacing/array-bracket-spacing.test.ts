@@ -623,9 +623,67 @@ run<RuleOptions, MessageIds>({
       code: 'var obj = {\'foo\': [1, 2]}',
       options: ['never'],
     },
+
+    // never - comments
+    {
+      code: 'var foo = [/* a */ 1, 2 /* b */]',
+      options: ['never'],
+    },
+    {
+      code: 'var [/* a */ x, y /* b */] = z',
+      options: ['never'],
+    },
   ],
 
   invalid: [
+    // never - comments are kept
+    {
+      code: 'var foo = [ /* a */ 1, 2 /* b */ ]',
+      output: 'var foo = [/* a */ 1, 2 /* b */]',
+      options: ['never'],
+      errors: [
+        {
+          messageId: 'unexpectedSpaceAfter',
+          line: 1,
+          column: 12,
+          endLine: 1,
+          endColumn: 13,
+        },
+        {
+          messageId: 'unexpectedSpaceBefore',
+          line: 1,
+          column: 33,
+          endLine: 1,
+          endColumn: 34,
+        },
+      ],
+    },
+    {
+      code: 'var [ /* a */ x, y /* b */ ] = z',
+      output: 'var [/* a */ x, y /* b */] = z',
+      options: ['never'],
+      errors: [
+        { messageId: 'unexpectedSpaceAfter' },
+        { messageId: 'unexpectedSpaceBefore' },
+      ],
+    },
+    {
+      code: 'var foo = [ /* a */ ]',
+      output: 'var foo = [/* a */]',
+      options: ['never'],
+      errors: [
+        { messageId: 'unexpectedSpaceAfter' },
+        { messageId: 'unexpectedSpaceBefore' },
+      ],
+    },
+    {
+      code: 'var [/* a */ ] = z',
+      output: 'var [/* a */] = z',
+      options: ['never'],
+      errors: [
+        { messageId: 'unexpectedSpaceBefore' },
+      ],
+    },
     {
       code: 'var foo = [ ]',
       output: 'var foo = []',
