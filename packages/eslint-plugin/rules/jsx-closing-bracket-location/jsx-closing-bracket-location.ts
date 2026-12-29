@@ -269,7 +269,7 @@ export default createRule<RuleOptions, MessageIds>({
         const lastComment = context.sourceCode.getCommentsInside(node).at(-1)
         // when last prop(or start tag) need to be on the same line with closing tag
         // but have comment between last prop and closing tag. change to 'line-aligned'
-        const hasTrailingComment = lastComment && lastComment.range[0] > (lastAttributeNode ?? node.name).range[1]
+        const hasTrailingComment = lastComment && lastComment.range[0] >= (lastAttributeNode ?? node.name).range[1]
         if (
           (expectedLocation === 'after-props' || expectedLocation === 'after-tag')
           && !(hasCorrectLocation(tokens, expectedLocation) && usingSameIndentation)

@@ -2286,5 +2286,49 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
+    {
+      code: `
+        <input
+          type="text"// comment
+          />
+      `,
+      output: `
+        <input
+          type="text"// comment
+        />
+      `,
+      errors: [
+        {
+          messageId: 'bracketLocation',
+          data: {
+            location: MESSAGE_TAG_ALIGNED,
+            details: details(9, false),
+          },
+          line: 4,
+          column: 11,
+        },
+      ],
+    },
+    {
+      code: `
+        <input/* comment */
+          />
+      `,
+      output: `
+        <input/* comment */
+        />
+      `,
+      errors: [
+        {
+          messageId: 'bracketLocation',
+          data: {
+            location: MESSAGE_LINE_ALIGNED,
+            details: details(9, false),
+          },
+          line: 3,
+          column: 11,
+        },
+      ],
+    },
   ),
 })
