@@ -401,6 +401,32 @@ run<RuleOptions, MessageIds>({
         { align: 'colon' },
       ],
     },
+    {
+      code: $`
+        interface X {
+          a // very long comment
+            : string; method(): void;
+          b:      number;
+          abcdef: boolean;
+        }
+      `,
+      options: [
+        { align: 'value' },
+      ],
+    },
+    {
+      code: $`
+        interface X {
+          a // very long comment
+            : string; method(): void;
+          b     : number;
+          abcdef: boolean;
+        }
+      `,
+      options: [
+        { align: 'colon' },
+      ],
+    },
     // align: colon
     {
       code: $`
@@ -1088,6 +1114,30 @@ run<RuleOptions, MessageIds>({
       ],
       errors: [
         { messageId: 'missingKey' },
+      ],
+    },
+    {
+      code: $`
+        interface X {
+          a // very long comment
+            :   string; method(): void;
+          b:      number;
+          abcdef: boolean;
+        }
+      `,
+      output: $`
+        interface X {
+          a // very long comment
+            : string; method(): void;
+          b:      number;
+          abcdef: boolean;
+        }
+      `,
+      options: [
+        { align: 'value' },
+      ],
+      errors: [
+        { messageId: 'extraValue' },
       ],
     },
     {
