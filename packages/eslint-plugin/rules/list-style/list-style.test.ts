@@ -317,6 +317,20 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: 'foo(/* lead */ a, b /* trail */)',
+      output: 'foo(\n/* lead */ a,\nb /* trail */\n)',
+      options: [
+        {
+          singleLine: { maxItems: 1 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldWrap' },
+        { messageId: 'shouldWrap' },
+        { messageId: 'shouldWrap' },
+      ],
+    },
+    {
       code: 'import((source), (options))',
       output: 'import(\n(source),\n(options)\n)',
       options: [

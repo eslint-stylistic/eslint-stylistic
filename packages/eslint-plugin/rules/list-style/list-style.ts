@@ -307,9 +307,10 @@ export default createRule<RuleOptions, MessageIds>({
     function checkWrap(node: ASTNode, items: (ASTNode | null)[], left: Token, right: Token, config: BaseConfig) {
       const len = items.length
       const tokenAfterLeft = tokenIndex.getTokenAfter(left)!
+      const singleLineNode = isSingleLine(node)
 
       const needWrap = (
-        isSingleLine(node)
+        singleLineNode
           ? len > config.singleLine!.maxItems!
           : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? tokenAfterLeft)
       )
@@ -363,9 +364,8 @@ export default createRule<RuleOptions, MessageIds>({
         }
       }
 
-      // Wrap outside import hints so a partial fix doesn't undo itself on the next pass.
-      const wrapImport = node.type === AST_NODE_TYPES.ImportExpression && isSingleLine(node)
-      doCheck(left, wrapImport
+      // Wrap outside leading/trailing comments so a partial fix doesn't undo itself on the next pass.
+      doCheck(left, singleLineNode
         ? tokenIndex.getTokenAfterWithComments(left)!
         : tokenAfterLeft)
 
@@ -388,7 +388,7 @@ export default createRule<RuleOptions, MessageIds>({
       }
 
       doCheck(
-        wrapImport
+        singleLineNode
           ? tokenIndex.getTokenBeforeWithComments(right)!
           : tokenIndex.getTokenBefore(right)!,
         right,
