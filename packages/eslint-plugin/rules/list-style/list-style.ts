@@ -9,7 +9,6 @@ import {
   isOpeningBraceToken,
   isOpeningBracketToken,
   isOpeningParenToken,
-  isSingleLine,
   isTokenOnSameLine,
 } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
@@ -307,14 +306,38 @@ export default createRule<RuleOptions, MessageIds>({
     function checkWrap(node: ASTNode, items: (ASTNode | null)[], left: Token, right: Token, config: BaseConfig) {
       const len = items.length
       const tokenAfterLeft = tokenIndex.getTokenAfter(left)!
+      const tokenBeforeRight = tokenIndex.getTokenBefore(right)!
 
-      // A mapped member cannot go back on one line when maxItems is zero,
-      // even if a comment prevented the fix after the opening brace.
-      const forceMappedWrap = node.type === AST_NODE_TYPES.TSMappedType && config.singleLine!.maxItems === 0
-      const needWrap = forceMappedWrap || (
-        isSingleLine(node)
-          ? len > config.singleLine!.maxItems!
-          : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? tokenAfterLeft)
+      const pairs: [Token, Token][] = [
+        [left, tokenAfterLeft],
+      ]
+
+      const tokens = tokenIndex.tokens
+      for (let i = 0; i < len; i++) {
+        const currentItem = items[i]
+        if (!currentItem)
+          continue
+
+        let itemStartIdx = lowerBoundToken(tokens, currentItem.range[0])
+        // The AST item's range does not include parentheses around it.
+        while (itemStartIdx > 0 && tokens[itemStartIdx - 1] !== left && isOpeningParenToken(tokens[itemStartIdx - 1]))
+          itemStartIdx--
+        const currentFirstToken = tokens[itemStartIdx]
+
+        if (i === 0 && tokenAfterLeft === currentFirstToken)
+          continue
+
+        pairs.push([tokens[itemStartIdx - 1], currentFirstToken])
+      }
+
+      pairs.push([tokenBeforeRight, right])
+
+      const needWrap = (
+        len > config.singleLine!.maxItems!
+        && pairs.every(([, next], i) => i === pairs.length - 1 || next.loc.start.line === pairs[i + 1][0].loc.end.line)
+      ) || (
+        len >= config.multiLine!.minItems!
+        && !isTokenOnSameLine(left, items[0] ?? tokenAfterLeft)
       )
 
       function doCheck(prev: Token, next: Token) {
@@ -366,30 +389,8 @@ export default createRule<RuleOptions, MessageIds>({
         }
       }
 
-      doCheck(left, tokenAfterLeft)
-
-      const tokens = tokenIndex.tokens
-      for (let i = 0; i < len; i++) {
-        const currentItem = items[i]
-        if (!currentItem)
-          continue
-
-        let itemStartIdx = lowerBoundToken(tokens, currentItem.range[0])
-        // The AST item's range does not include parentheses around it.
-        while (itemStartIdx > 0 && tokens[itemStartIdx - 1] !== left && isOpeningParenToken(tokens[itemStartIdx - 1]))
-          itemStartIdx--
-        const currentFirstToken = tokens[itemStartIdx]
-
-        if (i === 0 && tokenAfterLeft === currentFirstToken)
-          continue
-
-        doCheck(tokens[itemStartIdx - 1], currentFirstToken)
-      }
-
-      doCheck(
-        tokenIndex.getTokenBefore(right)!,
-        right,
-      )
+      for (const [prev, next] of pairs)
+        doCheck(prev, next)
     }
 
     type ParenType = '[]' | '{}' | '()' | '<>'

@@ -35,6 +35,14 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
+    {
+      code: 'type M = { [K in T]: `a\nb` }',
+      options: [
+        {
+          singleLine: { maxItems: 0 },
+        },
+      ],
+    },
     'interface Foo {\na: 1\nb: 2\n}',
     'enum Foo { A, B }',
     'enum Foo {\nA,\nB\n}',
@@ -298,6 +306,47 @@ run<RuleOptions, MessageIds>({
       ],
       errors: [
         { messageId: 'shouldWrap' },
+      ],
+    },
+    {
+      code: 'type M = {/*c*/a: T\n}',
+      output: null,
+      options: [
+        {
+          singleLine: { maxItems: 0 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldWrap' },
+      ],
+    },
+    // Multi-line member stays multi-line when outer breaks are removed (matches TSTypeLiteral).
+    {
+      code: 'type M = {\n  [K in T]: `a\nb`;\n}',
+      output: 'type M = {[K in T]: `a\nb`;}',
+      options: [
+        {
+          singleLine: { maxItems: 0 },
+          multiLine: { minItems: 2 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotWrap' },
+        { messageId: 'shouldNotWrap' },
+      ],
+    },
+    {
+      code: 'type M = {\n  a: `a\nb`;\n}',
+      output: 'type M = {a: `a\nb`;}',
+      options: [
+        {
+          singleLine: { maxItems: 0 },
+          multiLine: { minItems: 2 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotWrap' },
+        { messageId: 'shouldNotWrap' },
       ],
     },
     // Mapped types have one member, even with modifiers and key remapping (#1273).
