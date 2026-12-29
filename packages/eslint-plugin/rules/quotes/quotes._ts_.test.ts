@@ -681,6 +681,47 @@ run<RuleOptions, MessageIds>({
       options: ['backtick'],
     },
 
+    // TSAbstractAccessorProperty
+    {
+      code: $`
+        abstract class Foo {
+          abstract accessor a: "";
+          abstract accessor "a-b": "";
+          abstract accessor ["c-d"]: "";
+        }
+      `,
+      output: $`
+        abstract class Foo {
+          abstract accessor a: \`\`;
+          abstract accessor "a-b": \`\`;
+          abstract accessor [\`c-d\`]: \`\`;
+        }
+      `,
+      errors: [
+        {
+          ...useBacktick,
+          line: 2,
+          column: 24,
+        },
+        {
+          ...useBacktick,
+          line: 3,
+          column: 28,
+        },
+        {
+          ...useBacktick,
+          line: 4,
+          column: 22,
+        },
+        {
+          ...useBacktick,
+          line: 4,
+          column: 30,
+        },
+      ],
+      options: ['backtick'],
+    },
+
     // TSAbstractPropertyDefinition
     {
       code: $`
