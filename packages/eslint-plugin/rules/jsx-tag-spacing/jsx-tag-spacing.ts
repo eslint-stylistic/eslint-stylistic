@@ -1,6 +1,6 @@
 import type { RuleContext, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { getTokenBeforeClosingBracket, isSingleLine, isTokenOnSameLine } from '#utils/ast'
+import { isSingleLine, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 type Option = Exclude<RuleOptions[0], undefined>
@@ -30,6 +30,8 @@ function validateClosingSlash(
             end: lastTokens[1].loc.end,
           },
           fix(fixer) {
+            if (sourceCode.commentsExistBetween(lastTokens[0], lastTokens[1]))
+              return null
             return fixer.removeRange([lastTokens[0].range[1], lastTokens[1].range[0]])
           },
         })
@@ -64,6 +66,8 @@ function validateClosingSlash(
             end: firstTokens[1].loc.end,
           },
           fix(fixer) {
+            if (sourceCode.commentsExistBetween(firstTokens[0], firstTokens[1]))
+              return null
             return fixer.removeRange([firstTokens[0].range[1], firstTokens[1].range[0]])
           },
         })
@@ -91,8 +95,7 @@ function validateBeforeSelfClosing(
   option: Option['beforeSelfClosing'],
 ) {
   const sourceCode = context.sourceCode
-  const leftToken = getTokenBeforeClosingBracket(node)
-  const closingSlash = sourceCode.getTokenAfter(leftToken)!
+  const [leftToken, closingSlash] = sourceCode.getLastTokens(node, 3)
 
   if (!isSingleLine(node) && option === 'proportional-always') {
     if (isTokenOnSameLine(leftToken, closingSlash)) {
@@ -111,9 +114,9 @@ function validateBeforeSelfClosing(
   if (!isTokenOnSameLine(leftToken, closingSlash))
     return
 
-  const adjacent = !sourceCode.isSpaceBetween(leftToken as unknown as Token, closingSlash)
+  const leftTokenOrComment = sourceCode.getTokenBefore(closingSlash, { includeComments: true })!
 
-  if ((option === 'always' || option === 'proportional-always') && adjacent) {
+  if ((option === 'always' || option === 'proportional-always') && !sourceCode.isSpaceBetween(leftToken, closingSlash)) {
     context.report({
       node,
       messageId: 'beforeSelfCloseNeedSpace',
@@ -123,14 +126,13 @@ function validateBeforeSelfClosing(
       },
     })
   }
-  else if (option === 'never' && !adjacent) {
+  else if (option === 'never' && sourceCode.isSpaceBetween(leftTokenOrComment, closingSlash)) {
     context.report({
       node,
       messageId: 'beforeSelfCloseNoSpace',
       loc: closingSlash.loc.start,
       fix(fixer) {
-        const previousToken = sourceCode.getTokenBefore(closingSlash)!
-        return fixer.removeRange([previousToken.range[1], closingSlash.range[0]])
+        return fixer.removeRange([leftTokenOrComment.range[1], closingSlash.range[0]])
       },
     })
   }
@@ -161,6 +163,8 @@ function validateAfterOpening(
           end: node.name.loc.start,
         },
         fix(fixer) {
+          if (sourceCode.commentsExistBetween(openingToken, node.name))
+            return null
           return fixer.removeRange([openingToken.range[1], node.name.range[0]])
         },
       })
@@ -189,10 +193,7 @@ function validateBeforeClosing(
   // Don't enforce this rule for self closing tags
   if (!('selfClosing' in node && node.selfClosing)) {
     const sourceCode = context.sourceCode
-    const leftToken = option === 'proportional-always'
-      ? getTokenBeforeClosingBracket(node)
-      : sourceCode.getLastTokens(node, 2)[0]
-    const closingToken = sourceCode.getTokenAfter(leftToken)!
+    const [leftToken, closingToken] = sourceCode.getLastTokens(node, 2)
 
     if (!isSingleLine(node) && option === 'proportional-always') {
       if (isTokenOnSameLine(leftToken, closingToken)) {
@@ -211,9 +212,11 @@ function validateBeforeClosing(
     if (leftToken.loc.start.line !== closingToken.loc.start.line)
       return
 
-    const adjacent = !sourceCode.isSpaceBetween(leftToken as unknown as Token, closingToken)
+    const leftTokenOrComment = sourceCode.getTokenBefore(closingToken, { includeComments: true })!
+    // An opening tag on a single line can't have a space with 'proportional-always'
+    const isSpaceForbidden = option === 'never' || (option === 'proportional-always' && node.type === 'JSXOpeningElement')
 
-    if (option === 'never' && !adjacent) {
+    if (isSpaceForbidden && sourceCode.isSpaceBetween(leftTokenOrComment, closingToken)) {
       context.report({
         node,
         messageId: 'beforeCloseNoSpace',
@@ -222,11 +225,11 @@ function validateBeforeClosing(
           end: closingToken.loc.start,
         },
         fix(fixer) {
-          return fixer.removeRange([leftToken.range[1], closingToken.range[0]])
+          return fixer.removeRange([leftTokenOrComment.range[1], closingToken.range[0]])
         },
       })
     }
-    else if (option === 'always' && adjacent) {
+    else if (option === 'always' && !sourceCode.isSpaceBetween(leftToken, closingToken)) {
       context.report({
         node,
         loc: {
@@ -234,19 +237,6 @@ function validateBeforeClosing(
           end: closingToken.loc.start,
         },
         messageId: 'beforeCloseNeedSpace',
-        fix(fixer) {
-          return fixer.insertTextBefore(closingToken, ' ')
-        },
-      })
-    }
-    else if (option === 'proportional-always' && node.type === 'JSXOpeningElement' && adjacent !== (isSingleLine(node))) {
-      context.report({
-        node,
-        messageId: 'beforeCloseNeedSpace',
-        loc: {
-          start: leftToken.loc.end,
-          end: closingToken.loc.start,
-        },
         fix(fixer) {
           return fixer.insertTextBefore(closingToken, ' ')
         },

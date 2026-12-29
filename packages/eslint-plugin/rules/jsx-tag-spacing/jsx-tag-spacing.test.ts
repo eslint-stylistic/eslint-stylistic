@@ -283,6 +283,33 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
+    {
+      code: '<App<string> />',
+      features: ['ts'],
+    },
+    {
+      code: '<App<string>/>',
+      options: beforeSelfClosingOptions('never'),
+      features: ['ts'],
+    },
+    {
+      code: `
+        <App<
+          string
+        >
+        />
+      `,
+      options: beforeSelfClosingOptions('proportional-always'),
+      features: ['ts'],
+    },
+    {
+      code: '<App foo /* comment *//>',
+      options: beforeSelfClosingOptions('never'),
+    },
+    {
+      code: '<App foo /* comment */></App /* comment */>',
+      options: beforeClosingOptions('never'),
+    },
   ),
 
   invalid: invalids<RuleOptions, MessageIds>(
@@ -647,6 +674,92 @@ run<RuleOptions, MessageIds>({
         { messageId: 'beforeCloseNeedSpace' },
       ],
       options: beforeClosingOptions('always'),
+    },
+    {
+      code: '<App<string>/>',
+      output: '<App<string> />',
+      errors: [
+        { messageId: 'beforeSelfCloseNeedSpace' },
+      ],
+      features: ['ts'],
+    },
+    {
+      code: '<App<string> />',
+      output: '<App<string>/>',
+      options: beforeSelfClosingOptions('never'),
+      errors: [
+        { messageId: 'beforeSelfCloseNoSpace' },
+      ],
+      features: ['ts'],
+    },
+    {
+      code: `
+        <App<
+          string
+        >/>
+      `,
+      output: `
+        <App<
+          string
+        >
+/>
+      `,
+      options: beforeSelfClosingOptions('proportional-always'),
+      errors: [
+        { messageId: 'beforeSelfCloseNeedNewline' },
+      ],
+      features: ['ts'],
+    },
+    {
+      code: '<App foo /* comment */ />',
+      output: '<App foo /* comment *//>',
+      options: beforeSelfClosingOptions('never'),
+      errors: [
+        { messageId: 'beforeSelfCloseNoSpace' },
+      ],
+    },
+    {
+      code: '<App foo /* comment */ ></App /* comment */ >',
+      output: '<App foo /* comment */></App /* comment */>',
+      options: beforeClosingOptions('never'),
+      errors: [
+        { messageId: 'beforeCloseNoSpace' },
+        { messageId: 'beforeCloseNoSpace' },
+      ],
+    },
+    {
+      code: '<App foo ></App>',
+      output: '<App foo></App>',
+      options: beforeClosingOptions('proportional-always'),
+      errors: [
+        { messageId: 'beforeCloseNoSpace' },
+      ],
+    },
+    {
+      code: '< /* comment */ App></ /* comment */ App>',
+      output: null,
+      options: afterOpeningOptions('never'),
+      errors: [
+        { messageId: 'afterOpenNoSpace' },
+        { messageId: 'afterOpenNoSpace' },
+      ],
+    },
+    {
+      code: '<App / /* comment */ >',
+      output: null,
+      options: closingSlashOptions('never'),
+      errors: [
+        { messageId: 'selfCloseSlashNoSpace' },
+      ],
+    },
+    {
+      code: '<App>< /* comment */ /App>',
+      output: null,
+      options: closingSlashOptions('never'),
+      errors: [
+        { messageId: 'closeSlashNoSpace' },
+      ],
+      features: ['no-ts'],
     },
   ),
 })
