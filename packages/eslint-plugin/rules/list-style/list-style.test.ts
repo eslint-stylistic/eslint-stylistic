@@ -15,6 +15,15 @@ run<RuleOptions, MessageIds>({
     'const a = [\n1,\n2,\n3\n]',
     'import { foo, bar } from "foo"',
     'import {\nfoo,\nbar\n} from "foo"',
+    'import(\n"foo",\n{ with: {} },\n)',
+    {
+      code: 'import( "foo" )',
+      options: [
+        {
+          overrides: { ImportExpression: 'off' },
+        },
+      ],
+    },
     'const a = [`\n\n`, `\n\n`]',
     'log(a, b)',
     'log(\na,\nb\n)',
@@ -277,6 +286,68 @@ run<RuleOptions, MessageIds>({
     },
   ],
   invalid: [
+    // https://github.com/eslint-stylistic/eslint-stylistic/issues/1271
+    {
+      code: 'import("foo",\n  { with: {} })',
+      output: 'import("foo",{ with: {} })',
+      errors: [
+        { messageId: 'shouldNotWrap' },
+      ],
+    },
+    {
+      code: 'import.defer( (source) )',
+      output: 'import.defer((source))',
+      errors: [
+        { messageId: 'shouldNotSpacing' },
+        { messageId: 'shouldNotSpacing' },
+      ],
+    },
+    {
+      code: 'import(/* @vite-ignore */ path, options /* keep */)',
+      output: 'import(\n/* @vite-ignore */ path,\noptions /* keep */\n)',
+      options: [
+        {
+          singleLine: { maxItems: 1 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldWrap' },
+        { messageId: 'shouldWrap' },
+        { messageId: 'shouldWrap' },
+      ],
+    },
+    {
+      code: 'foo(/* lead */ a, b /* trail */)',
+      output: 'foo(\n/* lead */ a,\nb /* trail */\n)',
+      options: [
+        {
+          singleLine: { maxItems: 1 },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldWrap' },
+        { messageId: 'shouldWrap' },
+        { messageId: 'shouldWrap' },
+      ],
+    },
+    {
+      code: 'import((source), (options))',
+      output: 'import(\n(source),\n(options)\n)',
+      options: [
+        {
+          overrides: {
+            ImportExpression: {
+              singleLine: { maxItems: 1 },
+            },
+          },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldWrap' },
+        { messageId: 'shouldWrap' },
+        { messageId: 'shouldWrap' },
+      ],
+    },
     {
       code: 'foo(a,\n    (b),\n    c);',
       output: 'foo(a,(b),c);',

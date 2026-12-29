@@ -102,6 +102,7 @@ export default createRule<RuleOptions, MessageIds>({
               'IfStatement': { $ref: '#/items/0/$defs/overrideConfig' },
               'ImportAttributes': { $ref: '#/items/0/$defs/overrideConfig' },
               'ImportDeclaration': { $ref: '#/items/0/$defs/overrideConfig' },
+              'ImportExpression': { $ref: '#/items/0/$defs/overrideConfig' },
               'JSONArrayExpression': { $ref: '#/items/0/$defs/overrideConfig' },
               'JSONObjectExpression': { $ref: '#/items/0/$defs/overrideConfig' },
               'NewExpression': { $ref: '#/items/0/$defs/overrideConfig' },
@@ -306,9 +307,10 @@ export default createRule<RuleOptions, MessageIds>({
     function checkWrap(node: ASTNode, items: (ASTNode | null)[], left: Token, right: Token, config: BaseConfig) {
       const len = items.length
       const tokenAfterLeft = tokenIndex.getTokenAfter(left)!
+      const singleLineNode = isSingleLine(node)
 
       const needWrap = (
-        isSingleLine(node)
+        singleLineNode
           ? len > config.singleLine!.maxItems!
           : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? tokenAfterLeft)
       )
@@ -362,7 +364,10 @@ export default createRule<RuleOptions, MessageIds>({
         }
       }
 
-      doCheck(left, tokenAfterLeft)
+      // Wrap outside leading/trailing comments so a partial fix doesn't undo itself on the next pass.
+      doCheck(left, singleLineNode
+        ? tokenIndex.getTokenAfterWithComments(left)!
+        : tokenAfterLeft)
 
       const tokens = tokenIndex.tokens
       for (let i = 0; i < len; i++) {
@@ -383,7 +388,9 @@ export default createRule<RuleOptions, MessageIds>({
       }
 
       doCheck(
-        tokenIndex.getTokenBefore(right)!,
+        singleLineNode
+          ? tokenIndex.getTokenBeforeWithComments(right)!
+          : tokenIndex.getTokenBefore(right)!,
         right,
       )
     }
@@ -417,6 +424,10 @@ export default createRule<RuleOptions, MessageIds>({
         case AST_NODE_TYPES.CallExpression:
         case AST_NODE_TYPES.NewExpression:
           return tokenIndex.getTokenAfterMatching(node.typeArguments ?? node.callee, isOpeningParenToken)
+
+        // import((source), options) or import.defer((source))
+        case AST_NODE_TYPES.ImportExpression:
+          return tokenIndex.getFirstTokenMatching(node, isOpeningParenToken)
 
         // const foo = [, a]
         // const [, a] = foo
@@ -468,6 +479,7 @@ export default createRule<RuleOptions, MessageIds>({
         // fun(a, (b))
         // fun(/** @type {T} */ (b))
         case AST_NODE_TYPES.CallExpression:
+        case AST_NODE_TYPES.ImportExpression:
         case AST_NODE_TYPES.NewExpression: {
           const maybeRight = tokenIndex.getLastToken(node)
           return maybeRight && isClosingParenToken(maybeRight)
@@ -593,6 +605,11 @@ export default createRule<RuleOptions, MessageIds>({
 
         if (node.attributes)
           check('{}', node, node.attributes, 'ImportAttributes')
+      },
+      ImportExpression(node) {
+        check('()', node, node.options
+          ? [node.source, node.options]
+          : [node.source])
       },
       JSONArrayExpression(node: Tree.ArrayExpression) {
         check('[]', node, node.elements)

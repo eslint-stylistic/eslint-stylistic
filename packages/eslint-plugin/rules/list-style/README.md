@@ -57,6 +57,7 @@ let [c, d] = bar;
 function foo(a) {}
 const foo = function (a) {}
 foo(a, b);
+import('foo');
 new Foo<Bar>(a, b);
 import {name} from 'package.json' with {type: 'json'}
 export {name} from 'package.json' with {type: 'json'}
@@ -83,6 +84,7 @@ let [ c, d ] = bar;
 function foo( a ) {}
 const foo = function ( a ) {}
 foo( a, b );
+import( 'foo' );
 new Foo< Bar >( a, b );
 import { name } from 'package.json' with { type: 'json' }
 export { name } from 'package.json' with { type: 'json' }
@@ -264,7 +266,7 @@ You can specify different options for specific bracket types:
 
 - `{}` - curly braces (objects)
 - `[]` - square brackets (arrays)
-- `()` - parentheses (function calls, parameters)
+- `()` - parentheses (function calls, dynamic imports, parameters)
 - `<>` - angle brackets (TypeScript generics)
 
 Examples of correct code for this rule with the "overrides" option specified for brackets:
@@ -294,6 +296,7 @@ You can also specify different options for various node types:
 - `IfStatement`: condition of if statements
 - `ImportDeclaration`: named imports
 - `ImportAttributes`: import attributes
+- `ImportExpression`: arguments of dynamic imports (the module specifier and optional options object)
 - `NewExpression`: arguments of new expressions
 - `ObjectExpression`: object literals
 - `ObjectPattern`: object patterns of destructuring assignments
