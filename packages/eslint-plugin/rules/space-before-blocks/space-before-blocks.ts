@@ -126,9 +126,9 @@ export default createRule<RuleOptions, MessageIds>({
 
       const precedingToken = sourceCode.getTokenBefore(node)
       if (precedingToken && !isConflicted(precedingToken, node) && isTokenOnSameLine(precedingToken, node)) {
-        const hasSpace = sourceCode.isSpaceBetween(precedingToken, node)
+        const precedingTokenOrComment = sourceCode.getTokenBefore(node, { includeComments: true })!
 
-        if (config === 'always' && !hasSpace) {
+        if (config === 'always' && !sourceCode.isSpaceBetween(precedingToken, node)) {
           context.report({
             node,
             messageId: 'missingSpace',
@@ -137,13 +137,13 @@ export default createRule<RuleOptions, MessageIds>({
             },
           })
         }
-        else if (config === 'never' && hasSpace) {
+        else if (config === 'never' && sourceCode.isSpaceBetween(precedingTokenOrComment, node)) {
           context.report({
             node,
             messageId: 'unexpectedSpace',
             fix(fixer) {
               return fixer.removeRange([
-                precedingToken.range[1],
+                precedingTokenOrComment.range[1],
                 node.range[0],
               ])
             },
