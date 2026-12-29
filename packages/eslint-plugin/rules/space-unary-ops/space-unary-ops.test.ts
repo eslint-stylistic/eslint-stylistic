@@ -442,6 +442,25 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
+    // Comments without surrounding whitespace are not spacing.
+    'x = !/* c */a',
+    'x = -/* c */1',
+    'x = ++/* c */a',
+    'x = a/* c */++',
+    'x = !/* c */!a',
+    'x = a/* c */!',
+    {
+      code: 'delete/* c */(foo.bar)',
+      options: [
+        { words: false },
+      ],
+    },
+    {
+      code: 'typeof/* c */(a)',
+      options: [
+        { words: false },
+      ],
+    },
   ],
 
   invalid: [
@@ -1286,6 +1305,137 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedBefore',
           data: { operator: '!' },
+        },
+      ],
+    },
+    // Comments between the operator and operand are kept.
+    {
+      code: 'x = - /* c */ a',
+      output: 'x = -/* c */a',
+      options: [
+        { nonwords: false },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedAfter',
+          data: { operator: '-' },
+        },
+      ],
+    },
+    {
+      code: 'x = ! /* c */ a',
+      output: 'x = !/* c */a',
+      options: [
+        { nonwords: false },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedAfter',
+          data: { operator: '!' },
+        },
+      ],
+    },
+    {
+      code: 'x = ++ /* c */ a',
+      output: 'x = ++/* c */a',
+      options: [
+        { nonwords: false },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedAfter',
+          data: { operator: '++' },
+        },
+      ],
+    },
+    {
+      code: 'x = a /* c */ ++',
+      output: 'x = a/* c */++',
+      options: [
+        { nonwords: false },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedBefore',
+          data: { operator: '++' },
+        },
+      ],
+    },
+    {
+      code: 'x = - // c\n a',
+      output: null,
+      options: [
+        { nonwords: false },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedAfter',
+          data: { operator: '-' },
+        },
+      ],
+    },
+    {
+      code: 'x = - /* a */ /* b */ a',
+      output: 'x = -/* a *//* b */a',
+      options: [
+        { nonwords: false },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedAfter',
+          data: { operator: '-' },
+        },
+      ],
+    },
+    {
+      code: 'x = - /* c */ -a',
+      output: 'x = -/* c */-a',
+      options: [
+        { nonwords: false },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedAfter',
+          data: { operator: '-' },
+        },
+      ],
+    },
+    {
+      code: 'x = a /* c */ !',
+      output: 'x = a/* c */!',
+      options: [
+        { nonwords: false },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedBefore',
+          data: { operator: '!' },
+        },
+      ],
+    },
+    {
+      code: 'delete /* c */ (foo.bar)',
+      output: 'delete/* c */(foo.bar)',
+      options: [
+        { words: false },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedAfterWord',
+          data: { word: 'delete' },
+        },
+      ],
+    },
+    {
+      code: 'delete // c\n (foo.bar)',
+      output: null,
+      options: [
+        { words: false },
+      ],
+      errors: [
+        {
+          messageId: 'unexpectedAfterWord',
+          data: { word: 'delete' },
         },
       ],
     },
