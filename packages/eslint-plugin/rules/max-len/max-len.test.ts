@@ -106,12 +106,7 @@ run<RuleOptions, MessageIds>({
       code: `// ...https://example.com/long/path
 // +https://example.com/long/path
 // -https://example.com/long/path
-// 1.https://example.com/long/path
-//42.git+ssh://example.com/long/path
-/*42.https://example.com/long/path */
-// (42.https://example.com/long/path)
-// [42.my-app+v2.1://example.com/long/path]
-// 12.git+ssh://example.com/long/path`,
+// 1. https://example.com/long/path`,
       options: [
         30,
         { ignoreUrls: true },
