@@ -876,19 +876,6 @@ export function isNodeFirstInLine(context: { sourceCode: SourceCode }, node: AST
 }
 
 /**
- * Find the token before the closing bracket.
- * @param node - The JSX element node.
- * @returns The token before the closing bracket.
- */
-export function getTokenBeforeClosingBracket(node: Tree.JSXOpeningElement | Tree.JSXClosingElement) {
-  const attributes = 'attributes' in node && node.attributes
-  if (!attributes || attributes.length === 0)
-    return node.name
-
-  return attributes[attributes.length - 1]
-}
-
-/**
  * Checks if the node is a single line.
  * @param node - The node to check.
  * @returns True if the node is a single line, false otherwise.
