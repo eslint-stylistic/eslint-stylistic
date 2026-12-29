@@ -90,6 +90,18 @@ run<RuleOptions, MessageIds>({
     // Comments next to the semicolon are kept
     'foo() /* c */; bar()',
     'foo(); /* c */ bar()',
+    {
+      code: 'foo() /* c */ ; bar()',
+      options: [
+        { before: true, after: true },
+      ],
+    },
+    {
+      code: 'foo(); /* c */\nbar()',
+      options: [
+        { before: false, after: false },
+      ],
+    },
   ],
   invalid: [
     {
@@ -104,6 +116,31 @@ run<RuleOptions, MessageIds>({
       output: 'foo() /* c */; bar()',
       errors: [
         { messageId: 'unexpectedWhitespaceBefore' },
+        { messageId: 'missingWhitespaceAfter' },
+      ],
+    },
+    {
+      code: 'foo()/* c */ ;bar()',
+      output: 'foo()/* c */; bar()',
+      errors: [
+        { messageId: 'unexpectedWhitespaceBefore' },
+        { messageId: 'missingWhitespaceAfter' },
+      ],
+    },
+    {
+      code: 'foo() /* c */; bar()',
+      output: 'foo() /* c */ ; bar()',
+      options: [
+        { before: true, after: true },
+      ],
+      errors: [
+        { messageId: 'missingWhitespaceBefore' },
+      ],
+    },
+    {
+      code: 'foo();/* c */ bar()',
+      output: 'foo(); /* c */ bar()',
+      errors: [
         { messageId: 'missingWhitespaceAfter' },
       ],
     },
