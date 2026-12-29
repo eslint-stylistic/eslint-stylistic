@@ -57,6 +57,14 @@ run<RuleOptions, MessageIds>({
       code: 'import a from "a" with { type: "json" }; import b from \'b\' with { type: \'json\' };',
       options: ['backtick'],
     },
+    {
+      code: 'import type { A } from "a" with { "resolution-mode": "import" }; import b from \'b\' with { \'type\': \'json\' };',
+      options: ['backtick'],
+    },
+    {
+      code: 'export { a } from "a" with { "type": "json" }; export * from \'b\' with { \'type\': \'json\' };',
+      options: ['backtick'],
+    },
     // `backtick` should not warn import with require.
     {
       code: 'import moment = require(\'moment\');',
@@ -204,6 +212,34 @@ run<RuleOptions, MessageIds>({
         class Foo {
           accessor a = \`\`;
           accessor 'a-b' = \`\`;
+        }
+      `,
+      options: ['backtick'],
+    },
+
+    // TSAbstractAccessorProperty
+    {
+      code: $`
+        abstract class Foo {
+          abstract accessor a: "";
+          abstract accessor "a-b": "";
+        }
+      `,
+    },
+    {
+      code: $`
+        abstract class Foo {
+          abstract accessor a: '';
+          abstract accessor 'a-b': '';
+        }
+      `,
+      options: ['single'],
+    },
+    {
+      code: $`
+        abstract class Foo {
+          abstract accessor a: \`\`;
+          abstract accessor 'a-b': \`\`;
         }
       `,
       options: ['backtick'],
@@ -640,6 +676,47 @@ run<RuleOptions, MessageIds>({
           ...useBacktick,
           line: 3,
           column: 20,
+        },
+      ],
+      options: ['backtick'],
+    },
+
+    // TSAbstractAccessorProperty
+    {
+      code: $`
+        abstract class Foo {
+          abstract accessor a: "";
+          abstract accessor "a-b": "";
+          abstract accessor ["c-d"]: "";
+        }
+      `,
+      output: $`
+        abstract class Foo {
+          abstract accessor a: \`\`;
+          abstract accessor "a-b": \`\`;
+          abstract accessor [\`c-d\`]: \`\`;
+        }
+      `,
+      errors: [
+        {
+          ...useBacktick,
+          line: 2,
+          column: 24,
+        },
+        {
+          ...useBacktick,
+          line: 3,
+          column: 28,
+        },
+        {
+          ...useBacktick,
+          line: 4,
+          column: 22,
+        },
+        {
+          ...useBacktick,
+          line: 4,
+          column: 30,
         },
       ],
       options: ['backtick'],
