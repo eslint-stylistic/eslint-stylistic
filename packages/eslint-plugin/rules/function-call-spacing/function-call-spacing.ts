@@ -213,8 +213,8 @@ export default createRule<RuleOptions, MessageIds>({
         checkSpacing(node, lastCalleeToken, openingParenToken)
       },
       ImportExpression(node) {
-        const leftToken = sourceCode.getFirstToken(node)!
-        const rightToken = sourceCode.getTokenAfter(leftToken)!
+        const rightToken = sourceCode.getFirstToken(node, isOpeningParenToken)!
+        const leftToken = sourceCode.getTokenBefore(rightToken)!
 
         checkSpacing(node, leftToken, rightToken)
       },
