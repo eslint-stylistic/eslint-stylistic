@@ -7,7 +7,7 @@
 import type { ASTNode, JSONSchema, RuleFunction, RuleListener, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import type { IndentContext } from './utils/handlers'
-import { AST_NODE_TYPES, getCommentsBetween, isArrowToken, isClosingBraceToken, isClosingBracketToken, isClosingParenToken, isColonToken, isCommentToken, isEqToken, isNotClosingParenToken, isNotOpeningParenToken, isNotSemicolonToken, isOpeningBraceToken, isOpeningBracketToken, isOpeningParenToken, isSemicolonToken, isSingleLine, isTokenOnSameLine } from '#utils/ast'
+import { AST_NODE_TYPES, getCommentsBetween, isArrowToken, isClosingBraceToken, isClosingBracketToken, isClosingParenToken, isColonToken, isCommentToken, isEqToken, isNotOpeningParenToken, isNotSemicolonToken, isOpeningBraceToken, isOpeningBracketToken, isOpeningParenToken, isSemicolonToken, isSingleLine, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 import { isESTreeSourceCode } from '#utils/eslint-core'
 import { getTokenIndex, lowerBoundInt32, lowerBoundToken } from '#utils/token-index'
@@ -1183,7 +1183,7 @@ export default createRule<RuleOptions, MessageIds>({
 
         if (node.nameType) {
           const bracket = sourceCode.getTokenAfter(startToken, isOpeningBracketToken)!
-          const asToken = sourceCode.getTokenAfter(node.constraint, isNotClosingParenToken)!
+          const asToken = sourceCode.getTokenBefore(node.nameType, isNotOpeningParenToken)!
           const closingBracket = sourceCode.getTokenAfter(node.nameType, isClosingBracketToken)!
 
           offsets.setDesiredOffsets([asToken.range[0], closingBracket.range[0]], bracket, 1)

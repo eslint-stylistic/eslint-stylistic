@@ -1045,6 +1045,13 @@ run<RuleOptions, MessageIds>({
                   : K]: T[K]
       }
     `,
+    $`
+      type P<T> = {
+          readonly [K in (keyof T) as
+              (K)
+          ]: T[K]
+      }
+    `,
   ],
   invalid: [
     ...individualNodeTests.invalid!,
