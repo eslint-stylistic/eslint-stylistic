@@ -55,7 +55,7 @@ export default createRule<RuleOptions, MessageIds>({
      * @returns True if the given token has leading space, false if not.
      */
     function hasLeadingSpace(token: Token) {
-      const tokenBefore = sourceCode.getTokenBefore(token)
+      const tokenBefore = sourceCode.getTokenBefore(token, { includeComments: true })
 
       return tokenBefore && isTokenOnSameLine(tokenBefore, token) && sourceCode.isSpaceBetween(tokenBefore, token)
     }
@@ -66,7 +66,7 @@ export default createRule<RuleOptions, MessageIds>({
      * @returns True if the given token has trailing space, false if not.
      */
     function hasTrailingSpace(token: Token) {
-      const tokenAfter = sourceCode.getTokenAfter(token)
+      const tokenAfter = sourceCode.getTokenAfter(token, { includeComments: true })
 
       return tokenAfter && isTokenOnSameLine(token, tokenAfter) && sourceCode.isSpaceBetween(token, tokenAfter)
     }
@@ -125,7 +125,7 @@ export default createRule<RuleOptions, MessageIds>({
       if (isSemicolonToken(token)) {
         if (hasLeadingSpace(token)) {
           if (!requireSpaceBefore) {
-            const tokenBefore = sourceCode.getTokenBefore(token)
+            const tokenBefore = sourceCode.getTokenBefore(token, { includeComments: true })
             const loc = {
               start: tokenBefore!.loc.end,
               end: token.loc.start,
@@ -159,7 +159,7 @@ export default createRule<RuleOptions, MessageIds>({
         if (!isFirstTokenInCurrentLine(token) && !isLastTokenInCurrentLine(token) && !isBeforeClosingParen(token)) {
           if (hasTrailingSpace(token)) {
             if (!requireSpaceAfter) {
-              const tokenAfter = sourceCode.getTokenAfter(token)
+              const tokenAfter = sourceCode.getTokenAfter(token, { includeComments: true })
               const loc = {
                 start: token.loc.end,
                 end: tokenAfter!.loc.start,
