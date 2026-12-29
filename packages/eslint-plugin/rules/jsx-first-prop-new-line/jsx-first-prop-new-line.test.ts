@@ -369,6 +369,24 @@ bar />
       code: `
         <Foo<
           Items
+        > bar />
+      `,
+      features: ['ts', 'no-babel-old'],
+      output: `
+        <Foo<
+          Items
+        >
+bar />
+      `,
+      options: ['multiline'],
+      errors: [
+        { messageId: 'propOnNewLine' },
+      ],
+    },
+    {
+      code: `
+        <Foo<
+          Items
         > bar baz />
       `,
       features: ['ts', 'no-babel-old'],
