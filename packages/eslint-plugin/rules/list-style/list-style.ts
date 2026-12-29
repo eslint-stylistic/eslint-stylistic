@@ -9,7 +9,6 @@ import {
   isOpeningBraceToken,
   isOpeningBracketToken,
   isOpeningParenToken,
-  isSingleLine,
   isTokenOnSameLine,
 } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
@@ -111,6 +110,7 @@ export default createRule<RuleOptions, MessageIds>({
               'TSEnumBody': { $ref: '#/items/0/$defs/overrideConfig' },
               'TSFunctionType': { $ref: '#/items/0/$defs/overrideConfig' },
               'TSInterfaceBody': { $ref: '#/items/0/$defs/overrideConfig' },
+              'TSMappedType': { $ref: '#/items/0/$defs/overrideConfig' },
               'TSTupleType': { $ref: '#/items/0/$defs/overrideConfig' },
               'TSTypeLiteral': { $ref: '#/items/0/$defs/overrideConfig' },
               'TSTypeParameterDeclaration': { $ref: '#/items/0/$defs/overrideConfig' },
@@ -306,11 +306,38 @@ export default createRule<RuleOptions, MessageIds>({
     function checkWrap(node: ASTNode, items: (ASTNode | null)[], left: Token, right: Token, config: BaseConfig) {
       const len = items.length
       const tokenAfterLeft = tokenIndex.getTokenAfter(left)!
+      const tokenBeforeRight = tokenIndex.getTokenBefore(right)!
+
+      const pairs: [Token, Token][] = [
+        [left, tokenAfterLeft],
+      ]
+
+      const tokens = tokenIndex.tokens
+      for (let i = 0; i < len; i++) {
+        const currentItem = items[i]
+        if (!currentItem)
+          continue
+
+        let itemStartIdx = lowerBoundToken(tokens, currentItem.range[0])
+        // The AST item's range does not include parentheses around it.
+        while (itemStartIdx > 0 && tokens[itemStartIdx - 1] !== left && isOpeningParenToken(tokens[itemStartIdx - 1]))
+          itemStartIdx--
+        const currentFirstToken = tokens[itemStartIdx]
+
+        if (i === 0 && tokenAfterLeft === currentFirstToken)
+          continue
+
+        pairs.push([tokens[itemStartIdx - 1], currentFirstToken])
+      }
+
+      pairs.push([tokenBeforeRight, right])
 
       const needWrap = (
-        isSingleLine(node)
-          ? len > config.singleLine!.maxItems!
-          : len >= config.multiLine!.minItems! && !isTokenOnSameLine(left, items[0] ?? tokenAfterLeft)
+        len > config.singleLine!.maxItems!
+        && pairs.every(([, next], i) => i === pairs.length - 1 || next.loc.start.line === pairs[i + 1][0].loc.end.line)
+      ) || (
+        len >= config.multiLine!.minItems!
+        && !isTokenOnSameLine(left, items[0] ?? tokenAfterLeft)
       )
 
       function doCheck(prev: Token, next: Token) {
@@ -362,30 +389,8 @@ export default createRule<RuleOptions, MessageIds>({
         }
       }
 
-      doCheck(left, tokenAfterLeft)
-
-      const tokens = tokenIndex.tokens
-      for (let i = 0; i < len; i++) {
-        const currentItem = items[i]
-        if (!currentItem)
-          continue
-
-        let itemStartIdx = lowerBoundToken(tokens, currentItem.range[0])
-        // The AST item's range does not include parentheses around it.
-        while (itemStartIdx > 0 && tokens[itemStartIdx - 1] !== left && isOpeningParenToken(tokens[itemStartIdx - 1]))
-          itemStartIdx--
-        const currentFirstToken = tokens[itemStartIdx]
-
-        if (i === 0 && tokenAfterLeft === currentFirstToken)
-          continue
-
-        doCheck(tokens[itemStartIdx - 1], currentFirstToken)
-      }
-
-      doCheck(
-        tokenIndex.getTokenBefore(right)!,
-        right,
-      )
+      for (const [prev, next] of pairs)
+        doCheck(prev, next)
     }
 
     type ParenType = '[]' | '{}' | '()' | '<>'
@@ -422,6 +427,7 @@ export default createRule<RuleOptions, MessageIds>({
         // const [, a] = foo
         case AST_NODE_TYPES.ArrayExpression:
         case AST_NODE_TYPES.ArrayPattern:
+        case AST_NODE_TYPES.TSMappedType:
           return tokenIndex.getFirstToken(node)
 
         default: {
@@ -477,6 +483,7 @@ export default createRule<RuleOptions, MessageIds>({
 
         // const foo = [a, ]
         case AST_NODE_TYPES.ArrayExpression:
+        case AST_NODE_TYPES.TSMappedType:
           return tokenIndex.getLastToken(node)
 
         case AST_NODE_TYPES.ArrayPattern:
@@ -621,9 +628,10 @@ export default createRule<RuleOptions, MessageIds>({
       TSInterfaceBody(node) {
         check('{}', node, node.body)
       },
-      // TSMappedType(node) {
-      //   check('[]', node, )
-      // },
+      TSMappedType(node) {
+        // The single mapped member has no separate AST node.
+        check('{}', node, [null])
+      },
       TSTupleType(node) {
         check('[]', node, node.elementTypes)
       },
