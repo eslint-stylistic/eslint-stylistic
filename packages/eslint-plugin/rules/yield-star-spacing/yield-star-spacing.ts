@@ -5,6 +5,7 @@
 
 import type { ASTNode, Token } from '#types'
 import type { MessageIds, RuleOptions } from './types'
+import { getCommentsBetween } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 export default createRule<RuleOptions, MessageIds>({
@@ -88,6 +89,17 @@ export default createRule<RuleOptions, MessageIds>({
 
               return fixer.insertTextBefore(node, ' ')
             }
+            const comments = getCommentsBetween(sourceCode, leftToken, rightToken)
+            if (comments.length > 0) {
+              if (comments.some(comment => comment.type === 'Line'))
+                return null
+
+              return fixer.replaceTextRange(
+                [leftToken.range[1], rightToken.range[0]],
+                comments.map(comment => sourceCode.getText(comment)).join(''),
+              )
+            }
+
             return fixer.removeRange([leftToken.range[1], rightToken.range[0]])
           },
         })
