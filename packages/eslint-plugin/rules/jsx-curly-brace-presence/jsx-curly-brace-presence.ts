@@ -150,8 +150,12 @@ export default createRule<RuleOptions, MessageIds>({
 
       for (let index = parts.length - 1; index >= 0; index--) {
         const part = parts[index]
-        if (part.trim() === '')
+        if (part.trim() === '') {
+          // for example a no-break space, which Babel keeps
+          if (/[^ \t\r\n]/.test(part))
+            nextText = part
           continue
+        }
 
         const firstCharIndex = part.search(/\S/)
         const leftWhitespace = part.slice(0, firstCharIndex)

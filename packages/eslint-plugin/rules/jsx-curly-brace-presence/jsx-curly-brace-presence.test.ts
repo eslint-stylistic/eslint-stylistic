@@ -995,6 +995,15 @@ run<RuleOptions, MessageIds>({
       ],
       options: ['always'],
     },
+    // Babel keeps a no-break space on a line of its own
+    {
+      code: '<App>foo\n\u00A0\n</App>',
+      output: '<App>{"foo "}\n\u00A0\n</App>',
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: ['always'],
+    },
     // not a line break in JSX text, at least for Babel
     {
       code: '<App>foo\u2028bar</App>',
