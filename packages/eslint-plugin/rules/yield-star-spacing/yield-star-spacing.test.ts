@@ -280,6 +280,31 @@ run<RuleOptions, MessageIds>({
       ],
       errors: [unexpectedBeforeError, unexpectedAfterError],
     },
+    // comments between yield, the star and the operand are kept
+    {
+      code: 'function *foo(){ yield /* c */* foo; }',
+      output: 'function *foo(){ yield/* c */* foo; }',
+      options: ['after'],
+      errors: [unexpectedBeforeError],
+    },
+    {
+      code: 'function *foo(){ yield* /* c */ foo; }',
+      output: 'function *foo(){ yield */* c */foo; }',
+      options: ['before'],
+      errors: [missingBeforeError, unexpectedAfterError],
+    },
+    {
+      code: 'function *foo(){ yield /* c */ * /* d */ foo; }',
+      output: 'function *foo(){ yield/* c */*/* d */foo; }',
+      options: ['neither'],
+      errors: [unexpectedBeforeError, unexpectedAfterError],
+    },
+    {
+      code: 'function *foo(){ yield // c\n* foo; }',
+      output: 'function *foo(){ yield // c\n* foo; }',
+      options: ['after'],
+      errors: [unexpectedBeforeError],
+    },
   ],
 
 })
