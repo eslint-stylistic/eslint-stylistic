@@ -1216,6 +1216,11 @@ export default createRule<RuleOptions, MessageIds>({
             // ForOfStatement#left expression cannot start with `let`.
             tokensToIgnore.add(firstLeftToken)
           }
+
+          if (!node.await && node.left.type === 'Identifier' && node.left.name === 'async') {
+            // `for (async of foo)` is a syntax error, only `for await (async of foo)` is allowed.
+            tokensToIgnore.add(firstLeftToken)
+          }
         }
 
         if (hasExcessParens(node.left))
