@@ -16,6 +16,8 @@ export default createRule<RuleOptions, MessageIds>({
     },
   },
   create(context) {
+    const sourceCode = context.sourceCode
+
     return {
       JSXAttribute(node) {
         const { value } = node
@@ -28,7 +30,18 @@ export default createRule<RuleOptions, MessageIds>({
         context.report({
           node,
           messageId: 'omitBooleanValue',
-          fix: fixer => fixer.removeRange([node.name.range[1], value.range[1]]),
+          fix(fixer) {
+            const comments = sourceCode.getCommentsInside(node)
+
+            // Removing the line break after a line comment could comment out the rest of the tag
+            if (comments.some(comment => comment.type === 'Line'))
+              return null
+
+            return fixer.replaceTextRange(
+              [node.name.range[1], value.range[1]],
+              comments.map(comment => sourceCode.getText(comment)).join(''),
+            )
+          },
         })
       },
     }

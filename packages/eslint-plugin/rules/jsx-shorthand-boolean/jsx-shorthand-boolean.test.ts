@@ -31,5 +31,26 @@ run({
         { messageId: 'omitBooleanValue' },
       ],
     },
+    {
+      code: '<div disabled /* comment */={true} />',
+      output: '<div disabled/* comment */ />',
+      errors: [
+        { messageId: 'omitBooleanValue' },
+      ],
+    },
+    {
+      code: '<div disabled={/* comment */ true} />',
+      output: '<div disabled/* comment */ />',
+      errors: [
+        { messageId: 'omitBooleanValue' },
+      ],
+    },
+    {
+      code: '<div disabled={ // comment\n true} />',
+      output: null,
+      errors: [
+        { messageId: 'omitBooleanValue' },
+      ],
+    },
   ],
 })
