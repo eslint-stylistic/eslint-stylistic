@@ -98,7 +98,14 @@ export default createRule<RuleOptions, MessageIds>({
             )
           }
 
-          return fixer.insertTextBefore(node, `\n${indent}`)
+          // JSX drops spaces at the end of a line, so keep them in an expression.
+          const textBefore = sourceCode.lines[node.loc.start.line - 1].slice(0, node.loc.start.column)
+          const space = /[^ \t]( +)$/.exec(textBefore)?.[1] ?? ''
+
+          return fixer.replaceTextRange(
+            [node.range[0] - space.length, node.range[0]],
+            `${space && `{'${space}'}`}\n${indent}`,
+          )
         },
       })
     }
