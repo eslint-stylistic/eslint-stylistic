@@ -184,6 +184,11 @@ export default createRule<RuleOptions, MessageIds>({
             const INDENT = isTab ? '\t' : ' '
             const indentBefore = INDENT.repeat(start.column)
             const indentAfter = INDENT.repeat(Math.max(0, start.column - (isTab ? 1 : 2)))
+            const endsBeforeTokenAfter = tokenAfter && (tokenAfter.value === ';' || tokenAfter.value === '}')
+            // Keep any comments between the JSX and the token after it, as they are replaced too
+            const textAfter = endsBeforeTokenAfter
+              ? sourceCode.text.slice(node.range[1], tokenAfter.range[0]).trimEnd()
+              : ''
             // Strip newline after operator if parens newline is specified
             context.report({
               node,
@@ -191,13 +196,13 @@ export default createRule<RuleOptions, MessageIds>({
               fix: fixer => fixer.replaceTextRange(
                 [
                   tokenBefore.range[0],
-                  tokenAfter && (tokenAfter.value === ';' || tokenAfter.value === '}')
+                  endsBeforeTokenAfter
                     ? tokenAfter.range[0]
                     : node.range[1],
                 ],
                 `${trimTokenBeforeNewline(tokenBefore)}(\n${indentBefore}${textBefore}${textBefore.length > 0
                   ? `\n${indentBefore}`
-                  : ''}${sourceCode.getText(node)}\n${indentAfter})`,
+                  : ''}${sourceCode.getText(node)}${textAfter}\n${indentAfter})`,
               ),
             })
           }
