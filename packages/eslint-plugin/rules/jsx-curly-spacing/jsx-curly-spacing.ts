@@ -210,6 +210,10 @@ export default createRule<RuleOptions, MessageIds>({
           token: token.value,
         },
         fix(fixer) {
+          // the brace would become part of the comment
+          if (sourceCode.getCommentsBefore(token).at(-1)?.type === 'Line')
+            return null
+
           const previousToken = sourceCode.getTokenBefore(token)
           return fixByTrimmingWhitespace(fixer, previousToken!.range[1], token.range[0], 'end', spacing)
         },
