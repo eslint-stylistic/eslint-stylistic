@@ -4280,6 +4280,54 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: `
+        <App foo={
+          bar // comment
+        } />;
+      `,
+      output: `
+        <App foo={bar // comment
+        } />;
+      `,
+      options: [
+        { when: 'never', allowMultiline: false },
+      ],
+      errors: [
+        {
+          messageId: 'noNewlineAfter',
+          data: { token: '{' },
+        },
+        {
+          messageId: 'noNewlineBefore',
+          data: { token: '}' },
+        },
+      ],
+    },
+    {
+      code: `
+        <App foo={
+          bar // comment
+        } />;
+      `,
+      output: `
+        <App foo={ bar // comment
+        } />;
+      `,
+      options: [
+        { when: 'always', allowMultiline: false },
+      ],
+      errors: [
+        {
+          messageId: 'noNewlineAfter',
+          data: { token: '{' },
+        },
+        {
+          messageId: 'noNewlineBefore',
+          data: { token: '}' },
+        },
+      ],
+    },
+    {
+      code: `
         <div className={ this.state.renderInfo ? "infoPanel col-xs-12" : "unToggled col-xs-12" } />
       `,
       output: `
