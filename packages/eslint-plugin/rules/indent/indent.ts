@@ -824,7 +824,8 @@ export default createRule<RuleOptions, MessageIds>({
           const closingCurly = lastClosingCurly
 
           if (!fromToken) {
-            const withToken = sourceCode.getTokenBefore(openingCurly, token => token.value === 'with')!
+            // `with`, or `assert` in the legacy syntax
+            const withToken = sourceCode.getTokenBefore(openingCurly)!
             offsets.setDesiredOffsets([withToken.range[0], lastToken.range[1]], sourceCode.getFirstToken(node)!, 1)
           }
 
