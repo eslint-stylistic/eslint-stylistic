@@ -1,6 +1,6 @@
 import type { ASTNode } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { isNodeFirstInLine } from '#utils/ast'
+import { isWhiteSpaces } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 export default createRule<RuleOptions, MessageIds>({
@@ -124,7 +124,8 @@ export default createRule<RuleOptions, MessageIds>({
         }
         if (
           node.type !== 'ArrayExpression' && node.type !== 'ObjectExpression'
-          && nodeIndent !== nestedIndent && isNodeFirstInLine(context, node)
+          && nodeIndent !== nestedIndent
+          && isWhiteSpaces(context.sourceCode.lines[node.loc.start.line - 1].slice(0, node.loc.start.column))
         ) {
           context.report({
             node,
