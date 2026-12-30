@@ -995,6 +995,15 @@ run<RuleOptions, MessageIds>({
       ],
       options: ['always'],
     },
+    // not a line break in JSX text, at least for Babel
+    {
+      code: '<App>foo\u2028bar</App>',
+      output: '<App>{"foo\u2028bar"}</App>',
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: ['always'],
+    },
     {
       code: '<App>foo &middot; bar</App>',
       errors: [

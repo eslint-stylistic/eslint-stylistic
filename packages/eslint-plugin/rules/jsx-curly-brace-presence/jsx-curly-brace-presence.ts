@@ -145,11 +145,13 @@ export default createRule<RuleOptions, MessageIds>({
         return `{${JSON.stringify(rawText)}}`
 
       // the line breaks are the items at the odd positions
-      const parts = rawText.split(new RegExp(`(${LINEBREAK_MATCHER.source})`))
+      const parts = rawText.split(/(\r\n|[\r\n])/)
+      let nextText = ''
 
-      return parts.map((part, index) => {
+      for (let index = parts.length - 1; index >= 0; index--) {
+        const part = parts[index]
         if (part.trim() === '')
-          return part
+          continue
 
         const firstCharIndex = part.search(/\S/)
         const leftWhitespace = part.slice(0, firstCharIndex)
@@ -160,15 +162,16 @@ export default createRule<RuleOptions, MessageIds>({
         // which stay text.
         if (index < parts.length - 1)
           text = text.replace(/[ \t]+$/, '')
-        const nextText = parts.slice(index + 1).find(part => part.trim() !== '')
         if (nextText && !(endsWithHTMLEntity(text) && startsWithHTMLEntity(nextText)))
           text += ' '
 
-        if (containsHTMLEntity(text))
-          return `${leftWhitespace}${wrapNonHTMLEntities(text)}`
+        parts[index] = containsHTMLEntity(text)
+          ? `${leftWhitespace}${wrapNonHTMLEntities(text)}`
+          : `${leftWhitespace}{${JSON.stringify(text)}}`
+        nextText = part
+      }
 
-        return `${leftWhitespace}{${JSON.stringify(text)}}`
-      }).join('')
+      return parts.join('')
     }
 
     /**
