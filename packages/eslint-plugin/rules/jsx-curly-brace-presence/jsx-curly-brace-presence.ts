@@ -73,6 +73,14 @@ export default createRule<RuleOptions, MessageIds>({
       return HTML_ENTITY_REGEX().test(rawStringValue)
     }
 
+    function startsWithHTMLEntity(rawStringValue: string) {
+      return /^\s*&[A-Z\d#]+;/i.test(rawStringValue)
+    }
+
+    function endsWithHTMLEntity(rawStringValue: string) {
+      return /&[A-Z\d#]+;$/i.test(rawStringValue)
+    }
+
     function containsOnlyHtmlEntities(rawStringValue: string) {
       return rawStringValue.replace(HTML_ENTITY_REGEX(), '').trim() === ''
     }
@@ -136,19 +144,31 @@ export default createRule<RuleOptions, MessageIds>({
       if (!containsLineTerminators(rawText))
         return `{${JSON.stringify(rawText)}}`
 
-      return rawText.split('\n').map((line) => {
-        if (line.trim() === '')
-          return line
+      // the line breaks are the items at the odd positions
+      const parts = rawText.split(new RegExp(`(${LINEBREAK_MATCHER.source})`))
 
-        const firstCharIndex = line.search(/\S/)
-        const leftWhitespace = line.slice(0, firstCharIndex)
-        const text = line.slice(firstCharIndex)
+      return parts.map((part, index) => {
+        if (part.trim() === '')
+          return part
 
-        if (containsHTMLEntity(line))
+        const firstCharIndex = part.search(/\S/)
+        const leftWhitespace = part.slice(0, firstCharIndex)
+        let text = part.slice(firstCharIndex)
+
+        // JSX drops the whitespace before a line break, and joins the lines
+        // of a text with a space. It still does between two HTML entities,
+        // which stay text.
+        if (index < parts.length - 1)
+          text = text.replace(/[ \t]+$/, '')
+        const nextText = parts.slice(index + 1).find(part => part.trim() !== '')
+        if (nextText && !(endsWithHTMLEntity(text) && startsWithHTMLEntity(nextText)))
+          text += ' '
+
+        if (containsHTMLEntity(text))
           return `${leftWhitespace}${wrapNonHTMLEntities(text)}`
 
         return `${leftWhitespace}{${JSON.stringify(text)}}`
-      }).join('\n')
+      }).join('')
     }
 
     /**
