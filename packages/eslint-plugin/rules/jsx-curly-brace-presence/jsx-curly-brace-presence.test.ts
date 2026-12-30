@@ -944,6 +944,75 @@ run<RuleOptions, MessageIds>({
       ],
       output: `<App prop={"foo &middot; bar"} />`,
     },
+    // JSX joins the lines of a text with a space
+    {
+      code: `
+        <App>
+          foo
+          bar <b>baz</b> foo
+
+          bar
+        </App>
+      `,
+      output: `
+        <App>
+          {"foo "}
+          {"bar "}<b>{"baz"}</b> {"foo "}
+
+          {"bar"}
+        </App>
+      `,
+      errors: [
+        { messageId: 'missingCurly' },
+        { messageId: 'missingCurly' },
+        { messageId: 'missingCurly' },
+      ],
+      options: ['always'],
+    },
+    {
+      code: `
+        <App>
+          foo &middot;
+          bar
+        </App>
+      `,
+      output: `
+        <App>
+          {"foo "}&middot;{" "}
+          {"bar"}
+        </App>
+      `,
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: ['always'],
+    },
+    {
+      code: '<App>\r\n  foo\r\n  bar\r\n</App>',
+      output: '<App>\r\n  {"foo "}\r\n  {"bar"}\r\n</App>',
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: ['always'],
+    },
+    // Babel keeps a no-break space on a line of its own
+    {
+      code: '<App>foo\n\u00A0\n</App>',
+      output: '<App>{"foo "}\n\u00A0\n</App>',
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: ['always'],
+    },
+    // not a line break in JSX text, at least for Babel
+    {
+      code: '<App>foo\u2028bar</App>',
+      output: '<App>{"foo\u2028bar"}</App>',
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: ['always'],
+    },
     {
       code: '<App>foo &middot; bar</App>',
       errors: [
@@ -997,9 +1066,9 @@ run<RuleOptions, MessageIds>({
              b      c
                 d
         ">
-          {"a"}
-              {"b     c   "}
-                 {"d      "}
+          {"a "}
+              {"b     c "}
+                 {"d"}
         </App>
       `,
     },
@@ -1026,9 +1095,9 @@ run<RuleOptions, MessageIds>({
              b      c
                 d
         '>
-          {"a"}
-              {"b     c   "}
-                 {"d      "}
+          {"a "}
+              {"b     c "}
+                 {"d"}
         </App>
       `,
     },
