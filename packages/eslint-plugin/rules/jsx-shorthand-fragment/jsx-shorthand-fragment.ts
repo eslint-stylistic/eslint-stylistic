@@ -28,6 +28,12 @@ export default createRule<RuleOptions, MessageIds>({
           const closing = (node.parent as Tree.JSXElement | undefined)?.closingElement
           if (!closing)
             return null
+
+          // Replacing the tags would delete a comment inside either tag
+          const sourceCode = context.sourceCode
+          if (sourceCode.getCommentsInside(node).length > 0 || sourceCode.getCommentsInside(closing).length > 0)
+            return null
+
           return [
             fixer.replaceText(node, '<>'),
             fixer.replaceText(closing, '</>'),
