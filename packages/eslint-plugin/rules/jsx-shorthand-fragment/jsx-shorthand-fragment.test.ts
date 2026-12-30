@@ -58,5 +58,19 @@ run({
         { messageId: 'preferShorthandFragment' as const },
       ],
     },
+    {
+      code: '<Fragment /* comment */><div /></Fragment>',
+      output: null,
+      errors: [
+        { messageId: 'preferShorthandFragment' as const },
+      ],
+    },
+    {
+      code: '<React.Fragment /* comment */><span /></React.Fragment>',
+      output: null,
+      errors: [
+        { messageId: 'preferShorthandFragment' as const },
+      ],
+    },
   ],
 })
