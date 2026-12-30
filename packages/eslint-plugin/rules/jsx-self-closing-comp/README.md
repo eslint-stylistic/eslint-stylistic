@@ -97,7 +97,13 @@ var ProfileCompound = <Hello.Compound name="John"><img src="picture.png" /></Hel
 
 ### `html`
 
-When `true`, html components tags should be self-closed.
+- `true` (default): require empty DOM elements to self-close.
+- `false`: ignore DOM elements.
+- `"voidElements"`: require empty [HTML void elements](https://html.spec.whatwg.org/multipage/syntax.html#void-elements), such as `br` and `img`, to self-close. Other simple JSX tag names starting with a lowercase ASCII letter must have a closing tag, except `this`, which refers to a component.
+
+This mode compares tag names as written; it does not resolve their namespaces. For example, `<x-card />` becomes `<x-card></x-card>`, and `<path />` inside an SVG becomes `<path></path>`. It does not expand member or namespaced names such as `<ui.Button />` or `<svg:path />`. The `component` option still controls components such as `<Hello />` and `<this />` in this mode.
+
+If self-closing an element would discard a comment inside its closing tag, this mode reports it without an automatic fix.
 
 Examples of **incorrect** code for this rule:
 
@@ -123,6 +129,32 @@ var contentContainer = <div className="content" />;
 var contentContainer = <div className="content"><div /></div>;
 
 var intentionalSpace = <div>{' '}</div>;
+```
+
+:::
+
+Examples with `"voidElements"`:
+
+::: incorrect
+
+```jsx
+/* eslint @stylistic/jsx-self-closing-comp: ["error", { "html": "voidElements" }] */
+
+var icon = <i className="foo" />;
+var lineBreak = <br></br>;
+var greeting = <Hello></Hello>;
+```
+
+:::
+
+::: correct
+
+```jsx
+/* eslint @stylistic/jsx-self-closing-comp: ["error", { "html": "voidElements" }] */
+
+var icon = <i className="foo"></i>;
+var lineBreak = <br />;
+var greeting = <Hello />;
 ```
 
 :::
