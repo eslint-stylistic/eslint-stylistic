@@ -5633,6 +5633,11 @@ run<RuleOptions, MessageIds>({
       >
     `,
     $`
+      <>
+          text</
+              >
+    `,
+    $`
       <
       >
           <A />
@@ -13259,6 +13264,52 @@ run<RuleOptions, MessageIds>({
         >
       `,
       errors: expectedErrors([4, 0, 4]),
+    },
+    {
+      // the line of `</` starts inside the JSX text
+      code: $`
+        <>
+            <A />
+            text</
+        >
+      `,
+      output: $`
+        <>
+            <A />
+            text</
+                >
+      `,
+      errors: expectedErrors([4, 8, 0]),
+    },
+    {
+      code: $`
+        <>
+            text<
+        />
+      `,
+      output: $`
+        <>
+            text<
+                />
+      `,
+      errors: expectedErrors([3, 8, 0]),
+    },
+    {
+      code: $`
+        <div>
+            <>
+                text</
+            >
+        </div>
+      `,
+      output: $`
+        <div>
+            <>
+                text</
+                    >
+        </div>
+      `,
+      errors: expectedErrors([4, 12, 4]),
     },
 
     {
