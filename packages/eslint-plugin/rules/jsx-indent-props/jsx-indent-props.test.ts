@@ -15,6 +15,14 @@ run<RuleOptions, MessageIds>({
   },
   valid: valids<RuleOptions>(
     {
+      code: '<Foo\n /*keep*/ a={x}\n/>',
+      options: [4],
+    },
+    {
+      code: '<Foo\n /* a\n b */ z="1"\n/>',
+      options: [4],
+    },
+    {
       code: `
         <App foo
         />
@@ -308,6 +316,30 @@ run<RuleOptions, MessageIds>({
   ),
 
   invalid: invalids<RuleOptions, MessageIds>(
+    {
+      code: '<Foo\n\u00A0a={x}\n/>',
+      output: '<Foo\n    a={x}\n/>',
+      options: [4],
+      errors: [
+        { messageId: 'wrongIndent' },
+      ],
+    },
+    {
+      code: '<Foo\n a={x}\n/>',
+      output: '<Foo\n    a={x}\n/>',
+      options: [4],
+      errors: [
+        { messageId: 'wrongIndent' },
+      ],
+    },
+    {
+      code: '<Foo\n /*keep*/ {...props}\n /* own line */\n z="1"\n/>',
+      output: '<Foo\n /*keep*/ {...props}\n /* own line */\n    z="1"\n/>',
+      options: [4],
+      errors: [
+        { messageId: 'wrongIndent', line: 4 },
+      ],
+    },
     {
       code: `
         <App
