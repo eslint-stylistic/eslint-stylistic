@@ -944,6 +944,57 @@ run<RuleOptions, MessageIds>({
       ],
       output: `<App prop={"foo &middot; bar"} />`,
     },
+    // JSX joins the lines of a text with a space
+    {
+      code: `
+        <App>
+          foo
+          bar <b>baz</b> foo
+
+          bar
+        </App>
+      `,
+      output: `
+        <App>
+          {"foo "}
+          {"bar "}<b>{"baz"}</b> {"foo "}
+
+          {"bar"}
+        </App>
+      `,
+      errors: [
+        { messageId: 'missingCurly' },
+        { messageId: 'missingCurly' },
+        { messageId: 'missingCurly' },
+      ],
+      options: ['always'],
+    },
+    {
+      code: `
+        <App>
+          foo &middot;
+          bar
+        </App>
+      `,
+      output: `
+        <App>
+          {"foo "}&middot;{" "}
+          {"bar"}
+        </App>
+      `,
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: ['always'],
+    },
+    {
+      code: '<App>\r\n  foo\r\n  bar\r\n</App>',
+      output: '<App>\r\n  {"foo "}\r\n  {"bar"}\r\n</App>',
+      errors: [
+        { messageId: 'missingCurly' },
+      ],
+      options: ['always'],
+    },
     {
       code: '<App>foo &middot; bar</App>',
       errors: [
@@ -997,9 +1048,9 @@ run<RuleOptions, MessageIds>({
              b      c
                 d
         ">
-          {"a"}
-              {"b     c   "}
-                 {"d      "}
+          {"a "}
+              {"b     c "}
+                 {"d"}
         </App>
       `,
     },
@@ -1026,9 +1077,9 @@ run<RuleOptions, MessageIds>({
              b      c
                 d
         '>
-          {"a"}
-              {"b     c   "}
-                 {"d      "}
+          {"a "}
+              {"b     c "}
+                 {"d"}
         </App>
       `,
     },
