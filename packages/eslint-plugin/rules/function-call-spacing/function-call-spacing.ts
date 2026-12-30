@@ -16,6 +16,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require or disallow spacing between function identifiers and their invocations',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: {
       anyOf: [

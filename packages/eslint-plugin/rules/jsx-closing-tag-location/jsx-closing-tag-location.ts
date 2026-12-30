@@ -15,6 +15,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce closing tag location for multiline JSX',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

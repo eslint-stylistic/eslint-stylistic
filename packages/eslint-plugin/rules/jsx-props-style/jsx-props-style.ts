@@ -18,6 +18,7 @@ export default createRule<RuleOptions, MessageIds>({
       experimental: true,
       description: 'Enforce consistent line break styles for JSX props',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

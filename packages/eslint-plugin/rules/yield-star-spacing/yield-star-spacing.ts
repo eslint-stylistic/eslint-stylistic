@@ -14,6 +14,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require or disallow spacing around the `*` in `yield*` expressions',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

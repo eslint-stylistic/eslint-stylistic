@@ -119,6 +119,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce consistent line breaks after opening and before closing braces',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

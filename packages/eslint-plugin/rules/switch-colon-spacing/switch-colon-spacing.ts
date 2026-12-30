@@ -15,6 +15,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce spacing around colons of switch statements',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

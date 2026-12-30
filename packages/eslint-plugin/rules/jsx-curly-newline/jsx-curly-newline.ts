@@ -11,6 +11,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce consistent linebreaks in curly braces in JSX attributes and expressions',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

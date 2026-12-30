@@ -75,6 +75,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Disallow mixed binary operators',
     },
+    languages: ['js/js'],
     schema: [
       {
         type: 'object',

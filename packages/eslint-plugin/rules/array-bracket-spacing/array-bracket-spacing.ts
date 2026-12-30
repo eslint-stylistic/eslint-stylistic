@@ -15,6 +15,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce consistent spacing inside array brackets',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     deprecated: {
       message: 'This rule is deprecated and replaced by list-style.',

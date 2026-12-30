@@ -14,6 +14,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require parenthesis around regex literals',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [],
     messages: {

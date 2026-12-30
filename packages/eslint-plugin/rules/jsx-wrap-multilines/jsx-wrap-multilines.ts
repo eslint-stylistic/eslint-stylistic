@@ -13,6 +13,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Disallow missing parentheses around multiline JSX',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

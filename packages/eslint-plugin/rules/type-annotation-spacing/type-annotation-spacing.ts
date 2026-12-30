@@ -104,6 +104,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require consistent spacing around type annotations',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

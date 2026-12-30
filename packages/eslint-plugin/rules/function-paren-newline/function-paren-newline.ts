@@ -21,6 +21,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce consistent line breaks inside function parentheses',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     deprecated: {
       message: 'This rule is deprecated and replaced by list-style.',

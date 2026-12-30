@@ -14,6 +14,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce spacing between rest and spread operators and their expressions',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

@@ -86,6 +86,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforces consistent spacing inside TypeScript type generics',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

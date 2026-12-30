@@ -31,6 +31,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce consistent spacing around `*` operators in generator functions',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

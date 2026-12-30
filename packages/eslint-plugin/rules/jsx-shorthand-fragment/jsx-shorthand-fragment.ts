@@ -10,6 +10,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce shorthand fragment syntax.',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [],
     messages: {

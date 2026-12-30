@@ -225,6 +225,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce consistent indentation',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

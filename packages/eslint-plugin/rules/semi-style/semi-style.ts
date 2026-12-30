@@ -79,6 +79,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce location of semicolons',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

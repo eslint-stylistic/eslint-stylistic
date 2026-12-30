@@ -10,6 +10,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require or disallow newlines around variable declarations',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

@@ -12,6 +12,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce consistent spacing before function parenthesis',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

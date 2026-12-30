@@ -21,6 +21,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce line breaks between arguments of a function call',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     deprecated: {
       message: 'This rule is deprecated and replaced by list-style.',

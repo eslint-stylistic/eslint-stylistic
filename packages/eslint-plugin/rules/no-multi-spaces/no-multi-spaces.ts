@@ -18,6 +18,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Disallow multiple spaces',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

@@ -106,6 +106,7 @@ export default createRule<RuleOptions, MessageIds>({
       description:
         'Require a specific member delimiter style for interfaces and type literals',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

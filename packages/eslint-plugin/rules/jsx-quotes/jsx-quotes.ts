@@ -33,6 +33,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce the consistent use of either double or single quotes in JSX attributes',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

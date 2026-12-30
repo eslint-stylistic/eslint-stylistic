@@ -72,6 +72,7 @@ export default createRule<RuleOptions, MessageIds>({
       description:
         'Enforce the consistent use of either backticks, double, or single quotes',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

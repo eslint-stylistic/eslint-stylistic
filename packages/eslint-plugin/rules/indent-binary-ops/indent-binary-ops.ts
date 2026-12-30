@@ -30,6 +30,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Indentation for binary operators',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

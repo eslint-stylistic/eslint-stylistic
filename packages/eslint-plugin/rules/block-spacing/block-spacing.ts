@@ -13,6 +13,7 @@ export default createRule<RuleOptions, MessageIds>({
       description:
         'Disallow or enforce spaces inside of blocks after opening block and before closing block',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

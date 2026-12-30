@@ -16,6 +16,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce a particular style for multiline comments',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: {
       anyOf: [

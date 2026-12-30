@@ -14,6 +14,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Disallow whitespace before properties',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [],
     messages: {

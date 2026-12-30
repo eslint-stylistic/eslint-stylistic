@@ -14,6 +14,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce or disallow parentheses when invoking a constructor with no arguments',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

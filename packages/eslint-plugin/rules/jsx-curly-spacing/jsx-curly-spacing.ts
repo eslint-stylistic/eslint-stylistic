@@ -55,6 +55,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce or disallow spaces inside of curly braces in JSX attributes and expressions',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: {
       type: 'array',

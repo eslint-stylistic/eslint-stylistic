@@ -54,6 +54,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce a maximum number of statements allowed per line',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

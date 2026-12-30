@@ -78,7 +78,21 @@ export default antfu(
   {
     files: ['packages/eslint-plugin/rules/**/*.ts'],
     rules: {
-      'eslint-plugin/meta-property-ordering': 'error',
+      'eslint-plugin/meta-property-ordering': [
+        'error',
+        [
+          'type',
+          'docs',
+          'languages',
+          'fixable',
+          'hasSuggestions',
+          'deprecated',
+          'replacedBy',
+          'schema',
+          'defaultOptions',
+          'messages',
+        ],
+      ],
       'eslint-plugin/require-meta-schema-description': 'off',
     },
   },

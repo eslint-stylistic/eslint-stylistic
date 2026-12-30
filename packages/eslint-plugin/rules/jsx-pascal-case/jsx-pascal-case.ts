@@ -69,6 +69,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce PascalCase for user-defined JSX components',
     },
+    languages: ['js/js'],
     schema: [
       {
         type: 'object',

@@ -16,6 +16,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce the location of arrow function bodies',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {
