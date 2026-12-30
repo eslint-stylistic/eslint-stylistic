@@ -612,6 +612,20 @@ run<RuleOptions, MessageIds>({
   name: 'indent',
   rule,
   valid: [
+    // legacy import assertions
+    $`
+      import "./foo.json" assert { type: "json" };
+    `,
+    $`
+      import "./foo.json" assert {
+          type: "json"
+      };
+    `,
+    $`
+      import json from "./foo.json" assert {
+          type: "json"
+      };
+    `,
     ...individualNodeTests.valid!,
     // type predicates have no colon before their type annotation
     {
@@ -1128,6 +1142,30 @@ run<RuleOptions, MessageIds>({
     `,
   ],
   invalid: [
+    {
+      code: $`
+        import "./foo.json" assert {
+        type: "json"
+          };
+      `,
+      output: $`
+        import "./foo.json" assert {
+            type: "json"
+        };
+      `,
+      errors: [
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '4 spaces', actual: 0 },
+          line: 2,
+        },
+        {
+          messageId: 'wrongIndentation',
+          data: { expected: '0 spaces', actual: 2 },
+          line: 3,
+        },
+      ],
+    },
     ...individualNodeTests.invalid!,
     // https://github.com/eslint-stylistic/eslint-stylistic/issues/1326
     {
