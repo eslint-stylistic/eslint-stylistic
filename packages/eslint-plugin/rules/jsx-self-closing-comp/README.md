@@ -101,7 +101,7 @@ var ProfileCompound = <Hello.Compound name="John"><img src="picture.png" /></Hel
 - `false`: ignore DOM elements.
 - `"voidElements"`: require empty [HTML void elements](https://html.spec.whatwg.org/multipage/syntax.html#void-elements), such as `br` and `img`, to self-close. Other simple JSX tag names starting with a lowercase ASCII letter must have a closing tag, except `this`, which refers to a component.
 
-This mode compares tag names as written; it does not resolve their namespaces. For example, `<x-card />` becomes `<x-card></x-card>`, and `<path />` inside an SVG becomes `<path></path>`. It does not expand member or namespaced names such as `<ui.Button />` or `<svg:path />`. The `component` option still controls components such as `<Hello />` and `<this />` in this mode.
+This mode compares tag names as written. For example, `<x-card />` becomes `<x-card></x-card>`, and `<path />` inside an SVG becomes `<path></path>`. It ignores namespaced tags such as `<svg:path />`. The `component` option controls `<Hello />`, `<this />` and member expressions such as `<ui.Button />`, even when the first name starts with a lowercase letter.
 
 If self-closing an element would discard a comment inside its closing tag, this mode reports it without an automatic fix.
 

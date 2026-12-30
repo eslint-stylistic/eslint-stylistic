@@ -15,6 +15,24 @@ run<RuleOptions, MessageIds>({
 
   valid: valids<RuleOptions>(
     {
+      code: '<ui.Button></ui.Button>',
+      options: [
+        { html: 'voidElements', component: false },
+      ],
+    },
+    {
+      code: '<svg:path></svg:path>',
+      options: [
+        { html: 'voidElements', component: false },
+      ],
+    },
+    {
+      code: '<svg:path></svg:path>',
+      options: [
+        { html: 'voidElements', component: true },
+      ],
+    },
+    {
       code: '<this />',
       options: [
         { html: 'voidElements' },
@@ -244,6 +262,16 @@ run<RuleOptions, MessageIds>({
   ),
 
   invalid: invalids<RuleOptions, MessageIds>(
+    {
+      code: '<ui.Button></ui.Button>',
+      output: '<ui.Button />',
+      options: [
+        { html: 'voidElements', component: true },
+      ],
+      errors: [
+        { messageId: 'notSelfClosing' },
+      ],
+    },
     {
       code: '<this></this>',
       output: '<this />',

@@ -65,9 +65,9 @@ export default createRule<RuleOptions, MessageIds>({
     const isVoidElementsMode = html === 'voidElements'
 
     function isDOM(node: Tree.JSXOpeningElement) {
-      // JSX `this` refers to the current receiver, not an intrinsic element.
-      if (isVoidElementsMode && node.name.type === 'JSXIdentifier' && node.name.name === 'this')
-        return false
+      // Only simple tag names can be HTML elements. JSX `this` refers to the current receiver.
+      if (isVoidElementsMode)
+        return node.name.type === 'JSXIdentifier' && node.name.name !== 'this' && isDOMComponent(node)
 
       return isDOMComponent(node)
     }
