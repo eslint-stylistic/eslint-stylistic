@@ -194,5 +194,64 @@ run<RuleOptions, MessageIds>({
       ],
       options: ['line-aligned'],
     },
+    // JSX drops spaces at the end of a line
+    {
+      code: `
+        <App>
+          foo </App>
+      `,
+      output: `
+        <App>
+          foo{' '}
+        </App>
+      `,
+      errors: [
+        { messageId: 'onOwnLine' },
+      ],
+    },
+    {
+      code: `
+        const x = <App>
+          {foo}  </App>
+      `,
+      output: `
+        const x = <App>
+          {foo}{'  '}
+        </App>
+      `,
+      errors: [
+        { messageId: 'onOwnLine' },
+      ],
+      options: ['line-aligned'],
+    },
+    {
+      code: `
+        <>
+          <Foo /> </>
+      `,
+      features: ['fragment', 'no-ts-old'], // TODO: FIXME: remove no-ts-old and fix
+      output: `
+        <>
+          <Foo />{' '}
+        </>
+      `,
+      errors: [
+        { messageId: 'onOwnLine' },
+      ],
+    },
+    {
+      code: `
+        <App>
+          foo{' '}</App>
+      `,
+      output: `
+        <App>
+          foo{' '}
+        </App>
+      `,
+      errors: [
+        { messageId: 'onOwnLine' },
+      ],
+    },
   ),
 })
