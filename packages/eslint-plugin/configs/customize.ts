@@ -10,6 +10,16 @@ type Rules = Partial<{
 }>
 
 /**
+ * Files the presets apply to. Most rules in the presets only support
+ * the JavaScript language (`meta.languages: ['js/js']`), so enabling
+ * them for every file would make ESLint throw when another language,
+ * such as CSS, is linted in the same config. Users who want the
+ * unrestricted rules (for example `eol-last`) on other languages can
+ * enable those rules in a separate config block for those files.
+ */
+export const presetFiles = ['**/*.?([cm])[jt]s?(x)']
+
+/**
  * A factory function to customize the recommended config
  */
 export function customize(options: StylisticCustomizeOptions = {}): Linter.Config {
@@ -306,6 +316,7 @@ export function customize(options: StylisticCustomizeOptions = {}): Linter.Confi
   }
 
   return {
+    files: presetFiles,
     plugins: {
       [pluginName]: plugin,
     },

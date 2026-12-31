@@ -1,6 +1,7 @@
 import css from '@eslint/css'
 import { Linter } from 'eslint'
 import { describe, expect, it } from 'vitest'
+import { configs } from '../configs'
 import rules from './index'
 
 // Rules that are not restricted to the JavaScript language in this pass:
@@ -92,5 +93,81 @@ describe('meta.languages', () => {
 
     expect(messages).toHaveLength(1)
     expect(messages[0].ruleId).toBe('@stylistic/eol-last')
+  })
+})
+
+describe('presets', () => {
+  const presets = () => [
+    ['recommended', configs.recommended],
+    [
+      'customize',
+      configs.customize(),
+    ],
+    ['all', configs.all],
+  ] as const
+
+  it('keeps customize returning a single config object', () => {
+    const config = configs.customize()
+
+    expect(Array.isArray(config)).toBe(false)
+    expect(config.plugins?.['@stylistic']).toBeDefined()
+    expect(config.rules?.['@stylistic/semi']).toBeDefined()
+    expect(config.files).toEqual(['**/*.?([cm])[jt]s?(x)'])
+  })
+
+  it.each(presets())('%s does not throw when CSS is linted in the same config', (_name, preset) => {
+    const linter = new Linter()
+    const messages = linter.verify('a { color: red; }', [
+      preset,
+      {
+        files: ['**/*.css'],
+        plugins: { css },
+        language: 'css/css',
+        rules: {
+          '@stylistic/spaced-comment': 'off',
+        },
+      },
+    ], { filename: 'a.css' })
+
+    expect(messages.filter(message => message.ruleId?.startsWith('@stylistic/'))).toEqual([])
+  })
+
+  it.each([
+    'a.js',
+    'a.jsx',
+    'a.mjs',
+    'a.cjs',
+    'a.ts',
+    'a.tsx',
+    'a.mts',
+    'a.cts',
+  ])(
+    'recommended still lints %s',
+    (filename) => {
+      const linter = new Linter()
+      const messages = linter.verify('const a = 1;', [configs.recommended], { filename })
+
+      expect(messages.map(message => message.ruleId)).toContain('@stylistic/semi')
+    },
+  )
+
+  it('unrestricted rules can still be enabled for other languages separately', () => {
+    const linter = new Linter()
+    const messages = linter.verify('a { color: red; }', [
+      configs.recommended,
+      {
+        files: ['**/*.css'],
+        plugins: {
+          css,
+          '@stylistic': { rules },
+        },
+        language: 'css/css',
+        rules: {
+          '@stylistic/eol-last': 'error',
+        },
+      },
+    ], { filename: 'a.css' })
+
+    expect(messages.map(message => message.ruleId)).toEqual(['@stylistic/eol-last'])
   })
 })
