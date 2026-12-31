@@ -1425,6 +1425,9 @@ run<RuleOptions, MessageIds>({
     'for ((let()).foo of bar);',
     'for ((let().foo) of bar);',
 
+    // ForOfStatement#left expression cannot be `async` unless it's `for await`. `for (async of foo)` is a syntax error.
+    'for ((async) of foo);',
+
     // https://github.com/eslint/eslint/issues/11706 (also in invalid[])
     'for (let a = (b in c); ;);',
     'for (let a = (b && c in d); ;);',
@@ -3699,6 +3702,31 @@ run<RuleOptions, MessageIds>({
     invalid(
       'for ((lett) of foo);',
       'for (lett of foo);',
+      1,
+    ),
+    invalid(
+      'for (((async)) of foo);',
+      'for ((async) of foo);',
+      1,
+    ),
+    invalid(
+      'for ((async).a of foo);',
+      'for (async.a of foo);',
+      1,
+    ),
+    invalid(
+      'for ((async.a) of foo);',
+      'for (async.a of foo);',
+      1,
+    ),
+    invalid(
+      'async function f() { for await ((async) of foo); }',
+      'async function f() { for await (async of foo); }',
+      1,
+    ),
+    invalid(
+      'for ((async) in foo);',
+      'for (async in foo);',
       1,
     ),
 
