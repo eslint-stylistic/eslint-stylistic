@@ -146,6 +146,13 @@ export default createRule<RuleOptions, MessageIds>({
     function checkAfter(node: SupportNodes) {
       if (!SHOULD_CHECK_AFTER.has(node.parent.type))
         return
+
+      // const foo = new Foo<T>
+      //                       ^
+      // without parentheses, the next token is not part of the expression
+      if (node.range[1] === node.parent.range[1])
+        return
+
       const nextToken = sourceCode.getTokenAfter(node, { includeComments: true })!
       const hasSpace = sourceCode.isSpaceBetween(node, nextToken)
 

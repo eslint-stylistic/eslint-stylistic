@@ -64,9 +64,17 @@ run<RuleOptions, MessageIds>({
     'interface Foo extends Bar<T>{}',
     'type Foo = Bar</* comment */T>',
     'type Foo = Bar<T/* comment */>',
+    // without parentheses, the generic ends the expression
+    'const foo = new Foo<T>',
+    $`
+      const foo = new Foo<T>
+      const bar = 1
+    `,
+    'const foo = { bar: new Foo<T> }',
   ],
   invalid: ([
     ['const val: Set< string> = new Set()', 'const val: Set<string> = new Set()'],
+    ['const foo = new Foo<T> ()', 'const foo = new Foo<T>()'],
     ['const val: Array<  number > = []', 'const val: Array<number> = []', 2],
     ['const val = callback< string  >(() => \'foo\')', 'const val = callback<string>(() => \'foo\')', 2],
     ['type Foo< T> = T', 'type Foo<T> = T'],
@@ -155,6 +163,12 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: 'interface Foo { foo<T> (name: T): void }',
+      options: [
+        { after: true },
+      ],
+    },
+    {
+      code: 'foo(new Foo<T>)',
       options: [
         { after: true },
       ],
