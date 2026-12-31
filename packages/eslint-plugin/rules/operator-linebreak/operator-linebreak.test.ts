@@ -1106,6 +1106,80 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: 'foo+\n++bar',
+      output: 'foo+ ++bar',
+      options: ['none'],
+      errors: [
+        { messageId: 'noLinebreak' },
+      ],
+    },
+    {
+      // Insert an additional space to avoid turning a division into a comment.
+      code: 'foo// comment\n/ bar',
+      output: 'foo / // comment\nbar',
+      options: ['after'],
+      errors: [
+        { messageId: 'operatorAtEnd' },
+      ],
+    },
+    {
+      code: 'foo/* a */// b\n/ bar',
+      output: 'foo / /* a */// b\nbar',
+      options: ['after'],
+      errors: [
+        { messageId: 'operatorAtEnd' },
+      ],
+    },
+    {
+      code: 'foo\n/\n/* a */bar',
+      output: 'foo\n/ /* a */bar',
+      options: ['before'],
+      errors: [
+        { messageId: 'badLinebreak' },
+      ],
+    },
+    {
+      code: 'foo/\n/bar/',
+      output: 'foo\n/ /bar/',
+      options: ['before'],
+      errors: [
+        { messageId: 'operatorAtBeginning' },
+      ],
+    },
+    {
+      code: 'foo /\n/bar/',
+      output: 'foo / /bar/',
+      options: ['none'],
+      errors: [
+        { messageId: 'noLinebreak' },
+      ],
+    },
+    {
+      // Insert an additional space to avoid merging a keyword operator with the token next to it.
+      code: 'foo\nin\nbar',
+      output: 'foo in\nbar',
+      options: ['after'],
+      errors: [
+        { messageId: 'badLinebreak' },
+      ],
+    },
+    {
+      code: 'foo\nin bar',
+      output: 'foo in bar',
+      options: ['none'],
+      errors: [
+        { messageId: 'noLinebreak' },
+      ],
+    },
+    {
+      code: 'foo instanceof\nbar',
+      output: 'foo instanceof bar',
+      options: ['none'],
+      errors: [
+        { messageId: 'noLinebreak' },
+      ],
+    },
+    {
       code: 'foo //comment\n&& bar',
       output: 'foo && //comment\nbar',
       errors: [

@@ -5,7 +5,7 @@
 
 import type { ASTNode, ReportFixFunction, Token, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
-import { AST_TOKEN_TYPES, createGlobalLinebreakMatcher, isTokenOnSameLine } from '#utils/ast'
+import { AST_TOKEN_TYPES, canTokensBeAdjacent, createGlobalLinebreakMatcher, isTokenOnSameLine } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 import { getTokenIndex } from '#utils/token-index'
 
@@ -130,10 +130,15 @@ export default createRule<RuleOptions, MessageIds>({
             return null
         }
 
-        if (newTextAfter === '' && tokenAfter.type === 'Punctuator' && '+-'.includes(operatorToken.value) && tokenAfter.value === operatorToken.value) {
-          // To avoid accidentally creating a ++ or -- operator, insert a space if the operator is a +/- and the following token is a unary +/-.
-          newTextAfter += ' '
-        }
+        // Insert a space where the operator would merge with the token before it (`a in`), or with the token or comment after it (`+ +a`, `/ // comment`).
+        if (newTextBefore === '' && !canTokensBeAdjacent(tokenBeforeForSwap, operatorToken))
+          newTextBefore = ' '
+
+        const mergesWithNext = newTextAfter === ''
+          ? !canTokensBeAdjacent(operatorToken, tokenAfterForSwap)
+          : operatorToken.value === '/' && newTextAfter.startsWith('/')
+        if (mergesWithNext)
+          newTextAfter = ` ${newTextAfter}`
 
         return fixer.replaceTextRange([tokenBeforeForSwap.range[1], tokenAfterForSwap.range[0]], newTextBefore + operatorToken.value + newTextAfter)
       }
