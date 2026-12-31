@@ -31,6 +31,20 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: `
+        <Grid<
+          Row
+        > />
+      `,
+      features: ['ts'],
+    },
+    {
+      code: `
+        <App/* keep this comment */
+        />
+      `,
+    },
+    {
+      code: `
         <App
           // comment
         />
@@ -496,6 +510,57 @@ run<RuleOptions, MessageIds>({
       `,
       output: `
         <App />
+      `,
+      errors: [
+        {
+          messageId: 'bracketLocation',
+          data: { location: MESSAGE_AFTER_TAG, details: '' },
+        },
+      ],
+    },
+    {
+      code: `
+        <Grid<Row>
+        />
+      `,
+      features: ['ts'],
+      output: `
+        <Grid<Row> />
+      `,
+      errors: [
+        {
+          messageId: 'bracketLocation',
+          data: { location: MESSAGE_AFTER_TAG, details: '' },
+        },
+      ],
+    },
+    {
+      code: `
+        <UI.Grid<
+          /* item type */ Row
+        >
+        >items</UI.Grid>
+      `,
+      features: ['ts'],
+      output: `
+        <UI.Grid<
+          /* item type */ Row
+        > >items</UI.Grid>
+      `,
+      errors: [
+        {
+          messageId: 'bracketLocation',
+          data: { location: MESSAGE_AFTER_TAG, details: '' },
+        },
+      ],
+    },
+    {
+      code: `
+        <App
+          / /* end */ >
+      `,
+      output: `
+        <App / /* end */ >
       `,
       errors: [
         {

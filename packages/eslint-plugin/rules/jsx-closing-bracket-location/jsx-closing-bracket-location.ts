@@ -158,9 +158,8 @@ export default createRule<RuleOptions, MessageIds>({
     function hasCorrectLocation(tokens: Tokens, expectedLocation: string | false | undefined): boolean {
       switch (expectedLocation) {
         case 'after-tag':
-          return tokens.tag.line === tokens.closing.line
         case 'after-props':
-          return (tokens.lastProp as LastPropLocation).lastLine === tokens.closing.line
+          return tokens.lastContentToken.loc.end.line === tokens.closing.line
         case 'props-aligned':
         case 'tag-aligned':
         case 'line-aligned': {
@@ -221,8 +220,9 @@ export default createRule<RuleOptions, MessageIds>({
     function getTokensLocations(node: Tree.JSXOpeningElement) {
       const sourceCode = context.sourceCode
       const opening = sourceCode.getFirstToken(node)!.loc.start
-      const closing = sourceCode.getLastTokens(node, node.selfClosing ? 2 : 1)[0].loc.start
-      const tag = sourceCode.getFirstToken(node.name)!.loc.start
+      // The last token before `>` or `/>` can end a prop, type arguments, or the tag name.
+      const [lastContentToken, closingToken] = sourceCode.getLastTokens(node, node.selfClosing ? 3 : 2)
+      const closing = closingToken.loc.start
       let lastProp: LastProp
       if (node.attributes.length) {
         lastProp = node.attributes[node.attributes.length - 1]
@@ -244,7 +244,8 @@ export default createRule<RuleOptions, MessageIds>({
       }
       return {
         isTab,
-        tag,
+        lastContentToken,
+        closingToken,
         opening,
         closing,
         lastProp,
@@ -255,10 +256,6 @@ export default createRule<RuleOptions, MessageIds>({
 
     return {
       'JSXOpeningElement:exit': function (node) {
-        const lastAttributeNode = node.attributes.at(-1)
-        const cachedLastAttributeEndPos = lastAttributeNode ? lastAttributeNode.range[1] : null
-
-        let expectedNextLine: boolean | undefined
         const tokens = getTokensLocations(node)
         let expectedLocation = getExpectedLocation(tokens)
         let usingSameIndentation = true
@@ -266,14 +263,12 @@ export default createRule<RuleOptions, MessageIds>({
         if (expectedLocation === 'tag-aligned')
           usingSameIndentation = tokens.isTab.openTab === tokens.isTab.closeTab
 
-        const lastComment = context.sourceCode.getCommentsInside(node).at(-1)
-        // when last prop(or start tag) need to be on the same line with closing tag
-        // but have comment between last prop and closing tag. change to 'line-aligned'
-        const hasTrailingComment = lastComment && lastComment.range[0] > (lastAttributeNode ?? node.name).range[1]
+        const beforeClosing = context.sourceCode.getTokenBefore(tokens.closingToken, { includeComments: true })!
+        // Keep a trailing comment on its own side of the line break.
         if (
           (expectedLocation === 'after-props' || expectedLocation === 'after-tag')
           && !(hasCorrectLocation(tokens, expectedLocation) && usingSameIndentation)
-          && hasTrailingComment
+          && beforeClosing !== tokens.lastContentToken
         ) {
           expectedLocation = 'line-aligned'
         }
@@ -291,7 +286,7 @@ export default createRule<RuleOptions, MessageIds>({
         const correctColumn = getCorrectColumn(tokens, expectedLocation)
 
         if (correctColumn !== null) {
-          expectedNextLine = tokens.lastProp
+          const expectedNextLine = tokens.lastProp
             && ((tokens.lastProp as LastPropLocation).lastLine === tokens.closing.line)
           data.details = ` (expected column ${correctColumn + 1}${expectedNextLine ? ' on the next line)' : ')'}`
         }
@@ -302,21 +297,16 @@ export default createRule<RuleOptions, MessageIds>({
           loc: tokens.closing,
           data,
           fix(fixer) {
-            const closingTag = tokens.selfClosing ? '/>' : '>'
+            const range: [number, number] = [beforeClosing.range[1], tokens.closingToken.range[0]]
             switch (expectedLocation) {
               case 'after-tag':
-                if (cachedLastAttributeEndPos)
-                  return fixer.replaceTextRange([cachedLastAttributeEndPos, node.range[1]], (expectedNextLine ? '\n' : '') + closingTag)
-
-                return fixer.replaceTextRange([node.name.range[1], node.range[1]], (expectedNextLine ? '\n' : ' ') + closingTag)
+                return fixer.replaceTextRange(range, ' ')
               case 'after-props':
-                return fixer.replaceTextRange([cachedLastAttributeEndPos!, node.range[1]], (expectedNextLine ? '\n' : '') + closingTag)
+                return fixer.removeRange(range)
               case 'props-aligned':
               case 'tag-aligned':
-              case 'line-aligned': {
-                const rangeStart = hasTrailingComment ? lastComment.range[1] : cachedLastAttributeEndPos
-                return fixer.replaceTextRange([rangeStart!, node.range[1]], `\n${getIndentation(tokens, expectedLocation, correctColumn!)}${closingTag}`)
-              }
+              case 'line-aligned':
+                return fixer.replaceTextRange(range, `\n${getIndentation(tokens, expectedLocation, correctColumn!)}`)
             }
             return null
           },
