@@ -300,10 +300,10 @@ run<RuleOptions, MessageIds>({
       errors: [unexpectedBeforeError, unexpectedAfterError],
     },
     {
-      code: 'function *foo(){ yield // c\n* foo; }',
-      output: 'function *foo(){ yield // c\n* foo; }',
-      options: ['after'],
-      errors: [unexpectedBeforeError],
+      code: 'function *foo(){ yield * // c\nfoo; }',
+      output: 'function *foo(){ yield * // c\nfoo; }',
+      options: ['before'],
+      errors: [unexpectedAfterError],
     },
   ],
 
