@@ -160,8 +160,15 @@ export class OffsetStorage {
         : undefined
       if (lockedFirstToken) {
         const firstTokenOfLine = this._tokenInfo.getFirstTokenOfLine(lockedFirstToken)!
-        result = this.getDesiredIndent(firstTokenOfLine)
-          + this._getIndentString(lockedFirstToken.loc.start.column - firstTokenOfLine.loc.start.column)
+        if (firstTokenOfLine.loc.start.line === lockedFirstToken.loc.start.line) {
+          result = this.getDesiredIndent(firstTokenOfLine)
+            + this._getIndentString(lockedFirstToken.loc.start.column - firstTokenOfLine.loc.start.column)
+        }
+        else {
+          // The line starts inside a token that begins on an earlier line (like a multiline JSX text),
+          // so align with the locked token's own column.
+          result = this._getIndentString(lockedFirstToken.loc.start.column)
+        }
       }
       else {
         const descIdx = this._getOffsetDescriptorIndexByIdx(idx)
