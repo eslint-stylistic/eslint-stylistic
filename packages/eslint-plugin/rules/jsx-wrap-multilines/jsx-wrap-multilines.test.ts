@@ -1895,5 +1895,72 @@ const obj = {
         { messageId: 'missingParens' },
       ],
     },
+    {
+      code: `
+    var hello = () =>
+      <div>
+        <p>Hello</p>
+      </div> /* keep me */;
+          `,
+      output: `
+    var hello = () => (
+      <div>
+        <p>Hello</p>
+      </div> /* keep me */
+    );
+          `,
+      options: [
+        { arrow: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
+    },
+    {
+      code: `
+    var hello = () =>
+      <div>
+        <p>Hello</p>
+      </div> // keep me
+    ;
+          `,
+      output: `
+    var hello = () => (
+      <div>
+        <p>Hello</p>
+      </div> // keep me
+    );
+          `,
+      options: [
+        { arrow: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
+    },
+    {
+      code: `
+    var hello = {
+      foo:
+        <div>
+          <p>Hello</p>
+        </div> // keep me
+    };
+          `,
+      output: `
+    var hello = {
+      foo: (
+        <div>
+          <p>Hello</p>
+        </div> // keep me
+      )};
+          `,
+      options: [
+        { propertyValue: 'parens-new-line' },
+      ],
+      errors: [
+        { messageId: 'missingParens' },
+      ],
+    },
   ),
 })
