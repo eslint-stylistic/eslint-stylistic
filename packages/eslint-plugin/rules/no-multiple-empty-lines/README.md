@@ -14,6 +14,7 @@ This rule aims to reduce the scrolling required when reading through your code. 
 This rule has an object option:
 
 - `"max"` (default: `2`) enforces a maximum number of consecutive empty lines.
+- `"maxAfterImports"` sets a separate maximum after the last top-level import or require.
 - `"maxEOF"` enforces a maximum number of consecutive empty lines at the end of files.
 - `"maxBOF"` enforces a maximum number of consecutive empty lines at the beginning of files.
 
@@ -145,6 +146,38 @@ var foo = 5;⏎
 ⏎
 ⏎
 var bar = 3;
+```
+
+:::
+
+### maxAfterImports
+
+Use `maxAfterImports` to allow a different number of empty lines after the last top-level import. The rule also counts CommonJS `require()` calls used as standalone statements or variable initializers, and TypeScript `import x = require('x')` declarations. The default is `max`.
+
+For example, `{ "max": 1, "maxAfterImports": 2 }` allows up to two empty lines after the last import and one between imports or other statements. It does not require any empty lines. If the file ends with an import, `maxEOF` still applies.
+
+::: incorrect
+
+```js
+/* eslint @stylistic/no-multiple-empty-lines: ["error", { "max": 1, "maxAfterImports": 2 }] */⏎
+import 'a'⏎
+⏎
+⏎
+import 'b'⏎
+run()
+```
+
+:::
+
+::: correct
+
+```js
+/* eslint @stylistic/no-multiple-empty-lines: ["error", { "max": 1, "maxAfterImports": 2 }] */⏎
+import 'a'⏎
+import 'b'⏎
+⏎
+⏎
+run()
 ```
 
 :::

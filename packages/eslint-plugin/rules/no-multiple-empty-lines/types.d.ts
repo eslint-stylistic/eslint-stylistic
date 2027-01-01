@@ -1,11 +1,12 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: sgRKd9EmqWwgUrWdVPISPNql93oD-5v4QFDGrR08O1I */
+/* @checksum: y8NiDtFCEpktA9a51PJjggKjV091XFT51N3yfiwLG_g */
 
 export interface NoMultipleEmptyLinesSchema0 {
   max: number
   maxEOF?: number
   maxBOF?: number
+  maxAfterImports?: number
 }
 
 export type NoMultipleEmptyLinesRuleOptions = [

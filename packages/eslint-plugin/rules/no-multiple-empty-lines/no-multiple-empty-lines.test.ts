@@ -59,11 +59,23 @@ function getExpectedErrorBOF(lines: number): TestCaseError<MessageIds> {
   }
 }
 
+const afterImports: RuleOptions = [
+  { max: 1, maxAfterImports: 2 },
+]
+
 run<RuleOptions, MessageIds>({
   name: 'no-multiple-empty-lines',
   rule,
 
   valid: [
+    ...[
+      'import x = require("x");\n\n\nrun();',
+      'import "a";\nimport "b";\n\n\nrun();',
+      'import {\n  x,\n} from "a"; // comment\n\n\nrun();',
+      'const { x } = require("a");\n\n\nrun();',
+      'const x = require("a").x;\n\n\nrun();',
+      'require("a");\n\n\nrun();',
+    ].map(code => ({ code, options: afterImports })),
     {
       code: '// valid 1\nvar a = 5;\nvar b = 3;\n\n',
       options: [
@@ -187,6 +199,92 @@ run<RuleOptions, MessageIds>({
   ],
 
   invalid: [
+    {
+      code: 'import x = namespace.x;\n\n\nrun();',
+      output: 'import x = namespace.x;\n\nrun();',
+      options: afterImports,
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'import "a";\n\n\n\nrun();',
+      output: 'import "a";\n\n\nrun();',
+      options: afterImports,
+      errors: [
+        getExpectedError(2),
+      ],
+    },
+    {
+      code: 'import "a";\n\n\nrun();',
+      output: 'import "a";\n\nrun();',
+      options: [
+        { max: 1 },
+      ],
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'import "a";\n\n\nconst x = require("x");\n\n\nrun();',
+      output: 'import "a";\n\nconst x = require("x");\n\n\nrun();',
+      options: afterImports,
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'import "a";\n\n\nrun();\n\n\nrun();',
+      output: 'import "a";\n\n\nrun();\n\nrun();',
+      options: afterImports,
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'require("a");\n\nrun();',
+      output: 'require("a");\nrun();',
+      options: [
+        { max: 2, maxAfterImports: 0 },
+      ],
+      errors: [
+        getExpectedError(0),
+      ],
+    },
+    {
+      code: 'function load() {\n  require("x");\n\n\n  run();\n}',
+      output: 'function load() {\n  require("x");\n\n  run();\n}',
+      options: afterImports,
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'import("a");\n\n\nrun();',
+      output: 'import("a");\n\nrun();',
+      options: afterImports,
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'import "a"; run();\n\n\nrun();',
+      output: 'import "a"; run();\n\nrun();',
+      options: afterImports,
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'import "a";\n\n',
+      output: 'import "a";\n',
+      options: [
+        { max: 1, maxAfterImports: 2, maxEOF: 0 },
+      ],
+      errors: [
+        getExpectedErrorEOF(0),
+      ],
+    },
     {
       code: '// invalid 1\nvar a = 5;\n\n\nvar b = 3;',
       output: '// invalid 1\nvar a = 5;\n\nvar b = 3;',
