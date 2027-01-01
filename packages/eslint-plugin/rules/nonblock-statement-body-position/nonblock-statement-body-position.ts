@@ -23,6 +23,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce the location of single-line statements',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       POSITION_SCHEMA,

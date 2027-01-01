@@ -50,6 +50,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Disallow unnecessary parentheses',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: {
       anyOf: [

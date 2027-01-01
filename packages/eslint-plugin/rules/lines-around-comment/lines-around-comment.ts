@@ -107,6 +107,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require empty lines around comments',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

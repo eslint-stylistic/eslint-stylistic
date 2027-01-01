@@ -589,6 +589,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require or disallow padding lines between statements',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     hasSuggestions: false,
     // This is intentionally an array schema as you can pass 0..n config objects

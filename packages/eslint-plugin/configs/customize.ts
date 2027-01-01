@@ -10,6 +10,37 @@ type Rules = Partial<{
 }>
 
 /**
+ * Files the presets skip. Most rules in the presets only support
+ * the JavaScript language (`meta.languages: ['js/js']`), so enabling
+ * them for every file would make ESLint throw when another language,
+ * such as CSS, is linted in the same config. Excluding the known
+ * non-JavaScript languages keeps parser-configured files such as
+ * Vue, Svelte, Astro and MDX covered, and does not add new files
+ * to the lint run the way a positive `files` glob would. Other
+ * non-JavaScript languages still need excluding in the user's own
+ * config. Users who want the unrestricted rules (for example
+ * `eol-last`) on those languages can enable them in a separate
+ * config block that registers the plugin again for those files.
+ * The exclusion is by extension, so it also skips files with those
+ * extensions that are parsed as JavaScript, such as JSON linted
+ * through `jsonc-eslint-parser`. Keeping the exclusion avoids
+ * throwing for the `@eslint/json` language instead, and those
+ * users can re-enable the rules they need the same way, in a
+ * separate block that registers the plugin for those files. For
+ * the same reason, an override block that references
+ * `@stylistic` rules without a `files` scope needs to register
+ * the plugin itself if those files are linted, since the preset
+ * does not register it for them.
+ */
+export const presetIgnores = [
+  '**/*.css',
+  '**/*.json',
+  '**/*.jsonc',
+  '**/*.json5',
+  '**/*.md',
+]
+
+/**
  * A factory function to customize the recommended config
  */
 export function customize(options: StylisticCustomizeOptions = {}): Linter.Config {
@@ -306,6 +337,7 @@ export function customize(options: StylisticCustomizeOptions = {}): Linter.Confi
   }
 
   return {
+    ignores: [...presetIgnores],
     plugins: {
       [pluginName]: plugin,
     },

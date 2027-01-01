@@ -11,6 +11,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Disallow unnecessary semicolons',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [],
     messages: {

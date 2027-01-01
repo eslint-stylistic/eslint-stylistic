@@ -34,6 +34,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require or disallow an empty line between class members',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

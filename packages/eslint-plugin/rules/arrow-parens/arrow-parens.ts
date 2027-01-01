@@ -24,6 +24,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require parentheses around arrow function arguments',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

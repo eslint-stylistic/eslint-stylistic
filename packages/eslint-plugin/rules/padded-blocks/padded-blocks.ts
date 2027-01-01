@@ -18,6 +18,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require or disallow padding within blocks',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

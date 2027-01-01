@@ -10,6 +10,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce props indentation in JSX',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

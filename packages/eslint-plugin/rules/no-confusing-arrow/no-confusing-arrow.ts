@@ -25,6 +25,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Disallow arrow functions where they could be confused with comparisons',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

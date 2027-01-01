@@ -8,6 +8,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce or disallow spaces around equal signs in JSX attributes',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

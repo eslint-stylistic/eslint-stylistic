@@ -12,6 +12,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require one JSX element per line',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

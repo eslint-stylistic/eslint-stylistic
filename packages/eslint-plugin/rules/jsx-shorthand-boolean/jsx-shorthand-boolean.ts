@@ -9,6 +9,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce shorthand for boolean JSX attributes.',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [],
     messages: {

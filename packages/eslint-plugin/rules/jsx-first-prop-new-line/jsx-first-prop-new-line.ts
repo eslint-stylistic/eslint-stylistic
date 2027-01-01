@@ -10,6 +10,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce proper position of the first property in JSX',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

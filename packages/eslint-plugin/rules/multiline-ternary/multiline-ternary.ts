@@ -14,6 +14,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce newlines between operands of ternary expressions',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

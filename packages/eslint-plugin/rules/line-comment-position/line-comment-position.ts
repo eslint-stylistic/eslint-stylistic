@@ -9,6 +9,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce position of line comments',
     },
+    languages: ['js/js'],
     schema: [
       {
         oneOf: [

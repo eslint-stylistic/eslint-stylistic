@@ -29,6 +29,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require parentheses around immediate `function` invocations',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

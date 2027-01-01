@@ -11,6 +11,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce maximum of props on a single line in JSX',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

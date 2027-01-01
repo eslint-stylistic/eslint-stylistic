@@ -23,6 +23,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce consistent comma style',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

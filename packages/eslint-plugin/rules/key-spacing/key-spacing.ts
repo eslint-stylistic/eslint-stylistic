@@ -113,6 +113,7 @@ export default createRule<RuleOptions, MessageIds>({
       description:
         'Enforce consistent spacing between property names and type annotations in types and interfaces',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

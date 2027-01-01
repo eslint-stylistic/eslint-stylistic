@@ -15,6 +15,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce consistent spacing before or after unary operators',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

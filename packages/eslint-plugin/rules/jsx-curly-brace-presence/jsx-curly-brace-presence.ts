@@ -17,6 +17,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Disallow unnecessary JSX expressions when literals alone are sufficient or enforce JSX expressions on literals in JSX children or attributes',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

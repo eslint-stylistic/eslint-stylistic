@@ -61,6 +61,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require or disallow trailing commas',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: {
       $defs: {

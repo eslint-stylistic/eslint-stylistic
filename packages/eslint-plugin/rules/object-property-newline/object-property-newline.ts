@@ -10,6 +10,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce placing object properties on separate lines',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     deprecated: {
       message: 'This rule is deprecated and replaced by list-style.',

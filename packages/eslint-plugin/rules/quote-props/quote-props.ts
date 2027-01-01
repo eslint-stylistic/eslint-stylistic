@@ -69,6 +69,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require quotes around object literal, type literal, interfaces and enums property names',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: {
       anyOf: [

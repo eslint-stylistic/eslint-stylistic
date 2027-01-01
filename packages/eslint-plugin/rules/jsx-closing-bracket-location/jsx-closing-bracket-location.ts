@@ -9,6 +9,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce closing bracket location in JSX',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

@@ -10,6 +10,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Disallow extra closing tags for components without children',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

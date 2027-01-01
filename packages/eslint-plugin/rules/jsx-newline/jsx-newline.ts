@@ -11,6 +11,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require or prevent a new line after jsx elements and expressions.',
     },
+    languages: ['js/js'],
     fixable: 'code',
     schema: [
       {

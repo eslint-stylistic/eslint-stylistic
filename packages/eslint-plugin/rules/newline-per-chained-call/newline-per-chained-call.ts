@@ -16,6 +16,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Require a newline after each call in a method chain',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

@@ -173,6 +173,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce consistent spacing after the `//` or `/*` in a comment',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

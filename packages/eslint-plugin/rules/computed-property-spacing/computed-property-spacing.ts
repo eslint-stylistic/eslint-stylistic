@@ -19,6 +19,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce consistent spacing inside computed property brackets',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {

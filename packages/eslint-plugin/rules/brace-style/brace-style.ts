@@ -11,6 +11,7 @@ export default createRule<RuleOptions, MessageIds>({
     docs: {
       description: 'Enforce consistent brace style for blocks',
     },
+    languages: ['js/js'],
     fixable: 'whitespace',
     schema: [
       {
