@@ -68,6 +68,7 @@ Since most of their rules only support the JavaScript language, the presets igno
 Rules that support other languages, such as `eol-last`, can be enabled for those files in a separate config block. Register the plugin again in that block, since the preset does not apply to the ignored files:
 
 ```js
+import css from '@eslint/css'
 import stylistic from '@stylistic/eslint-plugin'
 
 export default [
@@ -75,8 +76,10 @@ export default [
   {
     files: ['**/*.css'],
     plugins: {
+      css,
       '@stylistic': stylistic,
     },
+    language: 'css/css',
     rules: {
       '@stylistic/eol-last': 'error',
     },

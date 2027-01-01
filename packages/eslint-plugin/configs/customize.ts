@@ -327,7 +327,7 @@ export function customize(options: StylisticCustomizeOptions = {}): Linter.Confi
   }
 
   return {
-    ignores: presetIgnores,
+    ignores: [...presetIgnores],
     plugins: {
       [pluginName]: plugin,
     },

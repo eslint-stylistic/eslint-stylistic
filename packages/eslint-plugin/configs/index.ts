@@ -23,7 +23,7 @@ function getAll(): Linter.Config {
     ...createAllConfigs(plugin, '@stylistic', name => !allConfigsIgnore.some(re => re.test(name))),
     // Same scoping as the recommended preset: most of these rules
     // only support the JavaScript language.
-    ignores: presetIgnores,
+    ignores: [...presetIgnores],
   } as Linter.Config
 }
 

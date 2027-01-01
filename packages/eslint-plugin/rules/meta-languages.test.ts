@@ -125,6 +125,14 @@ describe('presets', () => {
     ])
   })
 
+  it('gives each preset its own ignores array', () => {
+    const customized = configs.customize()
+
+    expect(customized.ignores).not.toBe(configs.recommended.ignores)
+    expect(customized.ignores).not.toBe(configs.all.ignores)
+    expect(configs.recommended.ignores).not.toBe(configs.all.ignores)
+  })
+
   it.each(presets())('%s does not throw when CSS is linted in the same config', (_name, preset) => {
     const linter = new Linter()
     const messages = linter.verify('a { color: red; }', [
