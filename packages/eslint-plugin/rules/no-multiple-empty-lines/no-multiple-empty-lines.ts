@@ -11,6 +11,7 @@ import { createRule } from '#utils/create-rule'
 function isRequire(node: ASTNode | null): boolean {
   while (
     node?.type === 'MemberExpression'
+    || node?.type === 'ChainExpression'
     || node?.type === 'TSAsExpression'
     || node?.type === 'TSTypeAssertion'
     || node?.type === 'TSNonNullExpression'
@@ -28,8 +29,12 @@ function isRequire(node: ASTNode | null): boolean {
 }
 
 function isImportStatement(node: Tree.Statement): boolean {
-  if (node.type === 'ExportNamedDeclaration' && node.declaration?.type === 'TSImportEqualsDeclaration')
+  if (
+    node.type === 'ExportNamedDeclaration'
+    && (node.declaration?.type === 'TSImportEqualsDeclaration' || node.declaration?.type === 'VariableDeclaration')
+  ) {
     node = node.declaration
+  }
 
   return node.type === 'ImportDeclaration'
     || (node.type === 'TSImportEqualsDeclaration' && node.moduleReference.type === 'TSExternalModuleReference')

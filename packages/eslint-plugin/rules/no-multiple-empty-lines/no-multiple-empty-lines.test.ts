@@ -83,10 +83,15 @@ run<RuleOptions, MessageIds>({
       'import {\n  x,\n} from "a"; // comment\n\n\nrun();',
       'const { x } = require("a");\n\n\nrun();',
       'const x = require("a").x;\n\n\nrun();',
+      'const x = require("a")?.x;\n\n\nrun();',
+      'export const a = require("a");\n\n\nrun();',
+      'export const x = (require("a") as A)?.x;\n\n\nrun();',
       'require("a");\n\n\nrun();',
     ].map(code => ({ code, options: afterImports })),
     ...[
       'export import a = A.B;\n\nrun();',
+      'export const a = load?.("a");\n\nrun();',
+      'export { a } from "a";\n\nrun();',
       'const a = load(require("a")) as A;\n\nrun();',
     ].map(code => ({ code, options: noLinesAfterImports })),
     {
@@ -257,6 +262,8 @@ run<RuleOptions, MessageIds>({
     ...[
       'require("a");',
       'const a = require("a") as A;',
+      'const a = require("a")?.x;',
+      'export const a = require("a");',
       'export import a = require("a");',
     ].map(statement => ({
       code: `${statement}\n\nrun();`,
