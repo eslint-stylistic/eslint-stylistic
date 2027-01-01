@@ -506,6 +506,18 @@ run<RuleOptions, MessageIds>({
       code: `<App prop={/* comment */ 'foo'} />`,
     },
     {
+      code: `<App horror={/* comment */ <div />} />`,
+      options: [
+        { propElementValues: 'never' },
+      ],
+    },
+    {
+      code: `<App horror={<div /> /* comment */} />`,
+      options: [
+        { propElementValues: 'never' },
+      ],
+    },
+    {
       code: `
         <App>
           {
