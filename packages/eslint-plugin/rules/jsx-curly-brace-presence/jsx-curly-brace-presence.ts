@@ -156,6 +156,11 @@ export default createRule<RuleOptions, MessageIds>({
      * @param JSXExpressionNode - The AST node with an unnecessary JSX expression
      */
     function reportUnnecessaryCurly(JSXExpressionNode: Tree.JSXExpressionContainer) {
+      // Curly braces containing comments are necessary, as in lintUnnecessaryCurly.
+      // This also covers the propElementValues path, which calls this directly.
+      if (context.sourceCode.getCommentsInside(JSXExpressionNode).length > 0)
+        return
+
       context.report({
         messageId: 'unnecessaryCurly',
         node: JSXExpressionNode,
