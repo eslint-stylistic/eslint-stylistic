@@ -9,23 +9,29 @@ import type { MessageIds, RuleOptions } from './types'
 import { createRule } from '#utils/create-rule'
 
 function isRequire(node: ASTNode | null): boolean {
-  while (
-    node?.type === 'MemberExpression'
-    || node?.type === 'ChainExpression'
-    || node?.type === 'TSAsExpression'
-    || node?.type === 'TSTypeAssertion'
-    || node?.type === 'TSNonNullExpression'
-    || node?.type === 'TSSatisfiesExpression'
-    || node?.type === 'TSInstantiationExpression'
-  ) {
-    node = node.type === 'MemberExpression'
-      ? node.object
-      : node.expression
+  while (node) {
+    switch (node.type) {
+      case 'CallExpression':
+        if (node.callee.type === 'Identifier')
+          return node.callee.name === 'require'
+        node = node.callee
+        break
+      case 'MemberExpression':
+        node = node.object
+        break
+      case 'ChainExpression':
+      case 'TSAsExpression':
+      case 'TSTypeAssertion':
+      case 'TSNonNullExpression':
+      case 'TSSatisfiesExpression':
+      case 'TSInstantiationExpression':
+        node = node.expression
+        break
+      default:
+        return false
+    }
   }
-
-  return node?.type === 'CallExpression'
-    && node.callee.type === 'Identifier'
-    && node.callee.name === 'require'
+  return false
 }
 
 function isImportStatement(node: Tree.Statement): boolean {

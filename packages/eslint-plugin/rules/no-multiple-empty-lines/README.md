@@ -154,6 +154,8 @@ var bar = 3;
 
 Use `maxAfterImports` to allow a different number of empty lines after the last top-level import. The rule also counts CommonJS `require()` calls used as standalone statements or variable initializers, and TypeScript `import x = require('x')` declarations. The default is `max`.
 
+Calls chained from `require()`, such as `require('dotenv').config()`, count as imports. Assignments like `x = require('x')` and calls that take a required module as an argument, like `load(require('x'))`, use the general limit.
+
 For example, `{ "max": 1, "maxAfterImports": 2 }` allows up to two empty lines after the last import and one between imports or other statements. It does not require any empty lines. If the file ends with an import, `maxEOF` still applies.
 
 ::: incorrect

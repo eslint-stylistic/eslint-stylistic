@@ -87,6 +87,8 @@ run<RuleOptions, MessageIds>({
       'export const a = require("a");\n\n\nrun();',
       'export const x = (require("a") as A)?.x;\n\n\nrun();',
       'require("a");\n\n\nrun();',
+      'require("dotenv").config();\n\n\nrun();',
+      'const debug = require("debug")("app");\n\n\nrun();',
     ].map(code => ({ code, options: afterImports })),
     ...[
       'export import a = A.B;\n\nrun();',
@@ -261,6 +263,8 @@ run<RuleOptions, MessageIds>({
     },
     ...[
       'require("a");',
+      'require("dotenv").config();',
+      'const debug = require("debug")("app");',
       'const a = require("a") as A;',
       'const a = require("a")?.x;',
       'export const a = require("a");',
