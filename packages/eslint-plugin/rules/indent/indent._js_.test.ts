@@ -8844,6 +8844,30 @@ run<RuleOptions, MessageIds>({
     },
     {
       code: $`
+        if (a) {
+            const
+        first = 1,
+                second = 2;
+        }
+      `,
+      output: $`
+        if (a) {
+            const
+            first = 1,
+            second = 2;
+        }
+      `,
+      options: [
+        4,
+        { VariableDeclarator: 'first' },
+      ],
+      errors: expectedErrors([
+        [3, 4, 0],
+        [4, 4, 8],
+      ]),
+    },
+    {
+      code: $`
         var foo = 'foo',
           bar = bar;
       `,
