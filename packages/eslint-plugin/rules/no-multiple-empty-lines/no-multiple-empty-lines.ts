@@ -9,8 +9,18 @@ import type { MessageIds, RuleOptions } from './types'
 import { createRule } from '#utils/create-rule'
 
 function isRequire(node: ASTNode | null): boolean {
-  while (node?.type === 'MemberExpression')
-    node = node.object
+  while (
+    node?.type === 'MemberExpression'
+    || node?.type === 'TSAsExpression'
+    || node?.type === 'TSTypeAssertion'
+    || node?.type === 'TSNonNullExpression'
+    || node?.type === 'TSSatisfiesExpression'
+    || node?.type === 'TSInstantiationExpression'
+  ) {
+    node = node.type === 'MemberExpression'
+      ? node.object
+      : node.expression
+  }
 
   return node?.type === 'CallExpression'
     && node.callee.type === 'Identifier'
@@ -18,6 +28,9 @@ function isRequire(node: ASTNode | null): boolean {
 }
 
 function isImportStatement(node: Tree.Statement): boolean {
+  if (node.type === 'ExportNamedDeclaration' && node.declaration?.type === 'TSImportEqualsDeclaration')
+    node = node.declaration
+
   return node.type === 'ImportDeclaration'
     || (node.type === 'TSImportEqualsDeclaration' && node.moduleReference.type === 'TSExternalModuleReference')
     || (node.type === 'ExpressionStatement' && isRequire(node.expression))

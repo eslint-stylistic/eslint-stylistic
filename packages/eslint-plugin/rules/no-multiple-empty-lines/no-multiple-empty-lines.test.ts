@@ -63,6 +63,10 @@ const afterImports: RuleOptions = [
   { max: 1, maxAfterImports: 2 },
 ]
 
+const noLinesAfterImports: RuleOptions = [
+  { max: 2, maxAfterImports: 0 },
+]
+
 run<RuleOptions, MessageIds>({
   name: 'no-multiple-empty-lines',
   rule,
@@ -70,12 +74,21 @@ run<RuleOptions, MessageIds>({
   valid: [
     ...[
       'import x = require("x");\n\n\nrun();',
+      'export import x = require("x");\n\n\nrun();',
+      'const x = require("x") as X;\n\n\nrun();',
+      'const x = <X>require("x");\n\n\nrun();',
+      'const x = (require("x") as X).y!.z satisfies Z;\n\n\nrun();',
+      'const x = require("x").y<Z>;\n\n\nrun();',
       'import "a";\nimport "b";\n\n\nrun();',
       'import {\n  x,\n} from "a"; // comment\n\n\nrun();',
       'const { x } = require("a");\n\n\nrun();',
       'const x = require("a").x;\n\n\nrun();',
       'require("a");\n\n\nrun();',
     ].map(code => ({ code, options: afterImports })),
+    ...[
+      'export import a = A.B;\n\nrun();',
+      'const a = load(require("a")) as A;\n\nrun();',
+    ].map(code => ({ code, options: noLinesAfterImports })),
     {
       code: '// valid 1\nvar a = 5;\nvar b = 3;\n\n',
       options: [
@@ -241,16 +254,18 @@ run<RuleOptions, MessageIds>({
         getExpectedError(1),
       ],
     },
-    {
-      code: 'require("a");\n\nrun();',
-      output: 'require("a");\nrun();',
-      options: [
-        { max: 2, maxAfterImports: 0 },
-      ],
+    ...[
+      'require("a");',
+      'const a = require("a") as A;',
+      'export import a = require("a");',
+    ].map(statement => ({
+      code: `${statement}\n\nrun();`,
+      output: `${statement}\nrun();`,
+      options: noLinesAfterImports,
       errors: [
         getExpectedError(0),
       ],
-    },
+    })),
     {
       code: 'function load() {\n  require("x");\n\n\n  run();\n}',
       output: 'function load() {\n  require("x");\n\n  run();\n}',
