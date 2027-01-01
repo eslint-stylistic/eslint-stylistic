@@ -21,6 +21,16 @@ type Rules = Partial<{
  * config. Users who want the unrestricted rules (for example
  * `eol-last`) on those languages can enable them in a separate
  * config block that registers the plugin again for those files.
+ * The exclusion is by extension, so it also skips files with those
+ * extensions that are parsed as JavaScript, such as JSON linted
+ * through `jsonc-eslint-parser`. Keeping the exclusion avoids
+ * throwing for the `@eslint/json` language instead, and those
+ * users can re-enable the rules they need the same way, in a
+ * separate block that registers the plugin for those files. For
+ * the same reason, an override block that references
+ * `@stylistic` rules without a `files` scope needs to register
+ * the plugin itself if those files are linted, since the preset
+ * does not register it for them.
  */
 export const presetIgnores = [
   '**/*.css',

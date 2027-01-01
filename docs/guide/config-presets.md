@@ -65,6 +65,8 @@ Refer to the [source code](https://github.com/eslint-stylistic/eslint-stylistic/
 
 Since most of their rules only support the JavaScript language, the presets ignore known non-JavaScript files (`**/*.css`, `**/*.json`, `**/*.jsonc`, `**/*.json5` and `**/*.md`). This keeps them from being enabled for those languages when they are linted in the same config, while parser-configured files such as Vue, Svelte, Astro and MDX stay covered. Other non-JavaScript languages still need excluding in your own config.
 
+The exclusion is by file extension, so it also skips files with those extensions that are parsed as JavaScript, such as JSON linted through `jsonc-eslint-parser`. That is deliberate: dropping the JSON exclusions would make the presets throw for the `@eslint/json` language instead. If you parse JSON as JavaScript and want rules such as `eol-last` on those files, enable them in a separate config block that registers the plugin again, as shown below for CSS.
+
 Rules that support other languages, such as `eol-last`, can be enabled for those files in a separate config block. Register the plugin again in that block, since the preset does not apply to the ignored files:
 
 ```js
@@ -107,6 +109,8 @@ export default [
   },
 ]
 ```
+
+If the same config also lints the files the presets ignore (CSS, JSON or Markdown), an unscoped override like the one above also applies to those files, where the preset does not register the plugin, and ESLint throws `Could not find plugin "@stylistic"`. Scope the override to your JavaScript files with `files`, or register the plugin in the override block.
 
 ## Static Configurations
 

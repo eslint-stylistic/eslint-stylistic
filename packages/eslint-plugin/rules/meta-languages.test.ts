@@ -150,6 +150,40 @@ describe('presets', () => {
     expect(messages).toEqual([])
   })
 
+  // The preset exclusion is by extension, so JSON parsed as
+  // JavaScript (for example through jsonc-eslint-parser) is
+  // skipped too, rather than throwing for the @eslint/json
+  // language. A separate block that registers the plugin again
+  // re-enables the rules for those files.
+  it('skips JSON files, and a separate block can re-enable rules for them', () => {
+    const linter = new Linter()
+    // Parenthesised so the content also parses as JavaScript,
+    // standing in for a JSON parser configured by the user.
+    const code = '({ "a": 1 })'
+
+    const skipped = linter.verify(code, [
+      configs.recommended,
+      {
+        files: ['**/*.json'],
+      },
+    ], { filename: 'a.json' })
+    expect(skipped.map(message => message.ruleId)).not.toContain('@stylistic/eol-last')
+
+    const reEnabled = linter.verify(code, [
+      configs.recommended,
+      {
+        files: ['**/*.json'],
+        plugins: {
+          '@stylistic': configs.recommended.plugins!['@stylistic'],
+        },
+        rules: {
+          '@stylistic/eol-last': 'error',
+        },
+      },
+    ], { filename: 'a.json' })
+    expect(reEnabled.map(message => message.ruleId)).toContain('@stylistic/eol-last')
+  })
+
   it.each([
     'a.js',
     'a.jsx',
