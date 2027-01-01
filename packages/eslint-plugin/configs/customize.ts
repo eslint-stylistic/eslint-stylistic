@@ -13,11 +13,13 @@ type Rules = Partial<{
  * Files the presets apply to. Most rules in the presets only support
  * the JavaScript language (`meta.languages: ['js/js']`), so enabling
  * them for every file would make ESLint throw when another language,
- * such as CSS, is linted in the same config. Users who want the
- * unrestricted rules (for example `eol-last`) on other languages can
- * enable those rules in a separate config block for those files.
+ * such as CSS, is linted in the same config. Vue single-file
+ * components are included because their script blocks are JavaScript
+ * or TypeScript. Users who want the unrestricted rules (for example
+ * `eol-last`) on other languages can enable those rules in a
+ * separate config block for those files.
  */
-export const presetFiles = ['**/*.?([cm])[jt]s?(x)']
+export const presetFiles = ['**/*.?([cm])[jt]s?(x)', '**/*.vue']
 
 /**
  * A factory function to customize the recommended config

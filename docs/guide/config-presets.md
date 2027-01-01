@@ -63,7 +63,7 @@ module.exports = {
 
 Refer to the [source code](https://github.com/eslint-stylistic/eslint-stylistic/blob/main/packages/eslint-plugin/configs/customize.ts) for the full list of configured rules.
 
-The presets only apply to JavaScript and TypeScript files (`**/*.?([cm])[jt]s?(x)`), since most of their rules only support the JavaScript language. This keeps them from being enabled for other languages, such as CSS, linted in the same config. Rules that support other languages, such as `eol-last`, can be enabled for those files in a separate config block.
+The presets only apply to JavaScript and TypeScript files (`**/*.?([cm])[jt]s?(x)`) and Vue single-file components (`**/*.vue`), since most of their rules only support the JavaScript language. This keeps them from being enabled for other languages, such as CSS, linted in the same config. Rules that support other languages, such as `eol-last`, can be enabled for those files in a separate config block.
 
 ::: info Rules' Default
 Please note that not all rules are used and options configured for each rule might be different from rules' own default values.

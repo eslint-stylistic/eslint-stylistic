@@ -112,7 +112,7 @@ describe('presets', () => {
     expect(Array.isArray(config)).toBe(false)
     expect(config.plugins?.['@stylistic']).toBeDefined()
     expect(config.rules?.['@stylistic/semi']).toBeDefined()
-    expect(config.files).toEqual(['**/*.?([cm])[jt]s?(x)'])
+    expect(config.files).toEqual(['**/*.?([cm])[jt]s?(x)', '**/*.vue'])
   })
 
   it.each(presets())('%s does not throw when CSS is linted in the same config', (_name, preset) => {
@@ -129,7 +129,7 @@ describe('presets', () => {
       },
     ], { filename: 'a.css' })
 
-    expect(messages.filter(message => message.ruleId?.startsWith('@stylistic/'))).toEqual([])
+    expect(messages).toEqual([])
   })
 
   it.each([
