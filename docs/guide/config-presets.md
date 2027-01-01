@@ -63,7 +63,26 @@ module.exports = {
 
 Refer to the [source code](https://github.com/eslint-stylistic/eslint-stylistic/blob/main/packages/eslint-plugin/configs/customize.ts) for the full list of configured rules.
 
-The presets only apply to JavaScript and TypeScript files (`**/*.?([cm])[jt]s?(x)`) and Vue single-file components (`**/*.vue`), since most of their rules only support the JavaScript language. This keeps them from being enabled for other languages, such as CSS, linted in the same config. Rules that support other languages, such as `eol-last`, can be enabled for those files in a separate config block.
+Since most of their rules only support the JavaScript language, the presets ignore known non-JavaScript files (`**/*.css`, `**/*.json`, `**/*.jsonc`, `**/*.json5` and `**/*.md`). This keeps them from being enabled for those languages when they are linted in the same config, while parser-configured files such as Vue, Svelte, Astro and MDX stay covered. Other non-JavaScript languages still need excluding in your own config.
+
+Rules that support other languages, such as `eol-last`, can be enabled for those files in a separate config block. Register the plugin again in that block, since the preset does not apply to the ignored files:
+
+```js
+import stylistic from '@stylistic/eslint-plugin'
+
+export default [
+  stylistic.configs.recommended,
+  {
+    files: ['**/*.css'],
+    plugins: {
+      '@stylistic': stylistic,
+    },
+    rules: {
+      '@stylistic/eol-last': 'error',
+    },
+  },
+]
+```
 
 ::: info Rules' Default
 Please note that not all rules are used and options configured for each rule might be different from rules' own default values.

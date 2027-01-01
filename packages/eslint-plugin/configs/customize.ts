@@ -10,16 +10,25 @@ type Rules = Partial<{
 }>
 
 /**
- * Files the presets apply to. Most rules in the presets only support
+ * Files the presets skip. Most rules in the presets only support
  * the JavaScript language (`meta.languages: ['js/js']`), so enabling
  * them for every file would make ESLint throw when another language,
- * such as CSS, is linted in the same config. Vue single-file
- * components are included because their script blocks are JavaScript
- * or TypeScript. Users who want the unrestricted rules (for example
- * `eol-last`) on other languages can enable those rules in a
- * separate config block for those files.
+ * such as CSS, is linted in the same config. Excluding the known
+ * non-JavaScript languages keeps parser-configured files such as
+ * Vue, Svelte, Astro and MDX covered, and does not add new files
+ * to the lint run the way a positive `files` glob would. Other
+ * non-JavaScript languages still need excluding in the user's own
+ * config. Users who want the unrestricted rules (for example
+ * `eol-last`) on those languages can enable them in a separate
+ * config block that registers the plugin again for those files.
  */
-export const presetFiles = ['**/*.?([cm])[jt]s?(x)', '**/*.vue']
+export const presetIgnores = [
+  '**/*.css',
+  '**/*.json',
+  '**/*.jsonc',
+  '**/*.json5',
+  '**/*.md',
+]
 
 /**
  * A factory function to customize the recommended config
@@ -318,7 +327,7 @@ export function customize(options: StylisticCustomizeOptions = {}): Linter.Confi
   }
 
   return {
-    files: presetFiles,
+    ignores: presetIgnores,
     plugins: {
       [pluginName]: plugin,
     },

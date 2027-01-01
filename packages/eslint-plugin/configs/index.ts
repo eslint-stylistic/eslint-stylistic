@@ -3,7 +3,7 @@ import type { Configs } from '../dts/configs'
 import { createAllConfigs } from '#utils/configs-all'
 import { warnDeprecation } from '#utils/index'
 import plugin from '../src/plugin'
-import { customize, presetFiles } from './customize'
+import { customize, presetIgnores } from './customize'
 import disableLegacy from './disable-legacy'
 
 export type * from './customize'
@@ -23,7 +23,7 @@ function getAll(): Linter.Config {
     ...createAllConfigs(plugin, '@stylistic', name => !allConfigsIgnore.some(re => re.test(name))),
     // Same scoping as the recommended preset: most of these rules
     // only support the JavaScript language.
-    files: presetFiles,
+    ignores: presetIgnores,
   } as Linter.Config
 }
 

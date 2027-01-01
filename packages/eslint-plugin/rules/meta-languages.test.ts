@@ -1,5 +1,8 @@
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { basename, join } from 'node:path'
 import css from '@eslint/css'
-import { Linter } from 'eslint'
+import { ESLint, Linter } from 'eslint'
 import { describe, expect, it } from 'vitest'
 import { configs } from '../configs'
 import rules from './index'
@@ -112,7 +115,14 @@ describe('presets', () => {
     expect(Array.isArray(config)).toBe(false)
     expect(config.plugins?.['@stylistic']).toBeDefined()
     expect(config.rules?.['@stylistic/semi']).toBeDefined()
-    expect(config.files).toEqual(['**/*.?([cm])[jt]s?(x)', '**/*.vue'])
+    expect(config.files).toBeUndefined()
+    expect(config.ignores).toEqual([
+      '**/*.css',
+      '**/*.json',
+      '**/*.jsonc',
+      '**/*.json5',
+      '**/*.md',
+    ])
   })
 
   it.each(presets())('%s does not throw when CSS is linted in the same config', (_name, preset) => {
@@ -141,15 +151,45 @@ describe('presets', () => {
     'a.tsx',
     'a.mts',
     'a.cts',
+    'a.svelte',
+    'a.astro',
   ])(
     'recommended still lints %s',
     (filename) => {
       const linter = new Linter()
-      const messages = linter.verify('const a = 1;', [configs.recommended], { filename })
+      // The empty block stands in for the user's own parser config
+      // for this extension, which is what makes the file lintable.
+      const messages = linter.verify('const a = 1;', [
+        configs.recommended,
+        {
+          files: [`**/*${filename.slice(filename.indexOf('.'))}`],
+        },
+      ], { filename })
 
       expect(messages.map(message => message.ruleId)).toContain('@stylistic/semi')
     },
   )
+
+  it.each(presets())('%s does not add files to the lint run', async (_name, preset) => {
+    const dir = await mkdtemp(join(tmpdir(), 'eslint-stylistic-presets-'))
+    try {
+      await writeFile(join(dir, 'c.js'), 'const a = 1\n')
+      await writeFile(join(dir, 'b.ts'), 'const a: number = 1\n')
+      await writeFile(join(dir, 'A.vue'), '<script>const a = 1</script>\n')
+
+      const eslint = new ESLint({
+        cwd: dir,
+        overrideConfig: [preset],
+        overrideConfigFile: true,
+      })
+      const results = await eslint.lintFiles('.')
+
+      expect(results.map(result => basename(result.filePath))).toEqual(['c.js'])
+    }
+    finally {
+      await rm(dir, { force: true, recursive: true })
+    }
+  })
 
   it('unrestricted rules can still be enabled for other languages separately', () => {
     const linter = new Linter()
