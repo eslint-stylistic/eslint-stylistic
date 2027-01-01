@@ -4,9 +4,49 @@
  * @author Greg Cochard
  */
 
-import type { RuleListener, Tree } from '#types'
+import type { ASTNode, RuleListener, Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import { createRule } from '#utils/create-rule'
+
+function isRequire(node: ASTNode | null): boolean {
+  while (node) {
+    switch (node.type) {
+      case 'CallExpression':
+        if (node.callee.type === 'Identifier')
+          return node.callee.name === 'require'
+        node = node.callee
+        break
+      case 'MemberExpression':
+        node = node.object
+        break
+      case 'ChainExpression':
+      case 'TSAsExpression':
+      case 'TSTypeAssertion':
+      case 'TSNonNullExpression':
+      case 'TSSatisfiesExpression':
+      case 'TSInstantiationExpression':
+        node = node.expression
+        break
+      default:
+        return false
+    }
+  }
+  return false
+}
+
+function isImportStatement(node: Tree.Statement): boolean {
+  if (
+    node.type === 'ExportNamedDeclaration'
+    && (node.declaration?.type === 'TSImportEqualsDeclaration' || node.declaration?.type === 'VariableDeclaration')
+  ) {
+    node = node.declaration
+  }
+
+  return node.type === 'ImportDeclaration'
+    || (node.type === 'TSImportEqualsDeclaration' && node.moduleReference.type === 'TSExternalModuleReference')
+    || (node.type === 'ExpressionStatement' && isRequire(node.expression))
+    || (node.type === 'VariableDeclaration' && node.declarations.some(declaration => isRequire(declaration.init)))
+}
 
 function isLineNonEmpty(line: string): boolean {
   const len = line.length
@@ -43,6 +83,10 @@ export default createRule<RuleOptions, MessageIds>({
             type: 'integer',
             minimum: 0,
           },
+          maxAfterImports: {
+            type: 'integer',
+            minimum: 0,
+          },
         },
         required: ['max'],
         additionalProperties: false,
@@ -62,6 +106,7 @@ export default createRule<RuleOptions, MessageIds>({
       max,
       maxEOF = max,
       maxBOF = max,
+      maxAfterImports = max,
     } = options!
 
     const sourceCode = context.sourceCode
@@ -104,6 +149,13 @@ export default createRule<RuleOptions, MessageIds>({
     const listeners: RuleListener = {
       'Program:exit': function (node) {
         const hasTemplateLines = templateLiteralLines !== null && templateLiteralLines.size > 0
+        const lastImport = maxAfterImports === max
+          ? undefined
+          : node.body.findLast(isImportStatement)
+        // A statement after the import on the same line ends the import section.
+        const lastImportLine = lastImport && sourceCode.getTokenAfter(lastImport)?.loc.start.line !== lastImport.loc.end.line
+          ? lastImport.loc.end.line
+          : undefined
         let lastLineNumber = 0
 
         for (let i = 0; i < lineCount; i++) {
@@ -111,7 +163,9 @@ export default createRule<RuleOptions, MessageIds>({
           if (isLineNonEmpty(rawLines[i]) || (hasTemplateLines && templateLiteralLines!.has(lineNumber))) {
             const maxAllowed = lastLineNumber === 0
               ? maxBOF
-              : max
+              : lastLineNumber === lastImportLine
+                ? maxAfterImports
+                : max
             if (lineNumber - lastLineNumber - 1 > maxAllowed) {
               reportRange(node, lastLineNumber, lineNumber, maxAllowed, lastLineNumber === 0
                 ? 'blankBeginningOfFile'

@@ -59,11 +59,43 @@ function getExpectedErrorBOF(lines: number): TestCaseError<MessageIds> {
   }
 }
 
+const afterImports: RuleOptions = [
+  { max: 1, maxAfterImports: 2 },
+]
+
+const noLinesAfterImports: RuleOptions = [
+  { max: 2, maxAfterImports: 0 },
+]
+
 run<RuleOptions, MessageIds>({
   name: 'no-multiple-empty-lines',
   rule,
 
   valid: [
+    ...[
+      'import x = require("x");\n\n\nrun();',
+      'export import x = require("x");\n\n\nrun();',
+      'const x = require("x") as X;\n\n\nrun();',
+      'const x = <X>require("x");\n\n\nrun();',
+      'const x = (require("x") as X).y!.z satisfies Z;\n\n\nrun();',
+      'const x = require("x").y<Z>;\n\n\nrun();',
+      'import "a";\nimport "b";\n\n\nrun();',
+      'import {\n  x,\n} from "a"; // comment\n\n\nrun();',
+      'const { x } = require("a");\n\n\nrun();',
+      'const x = require("a").x;\n\n\nrun();',
+      'const x = require("a")?.x;\n\n\nrun();',
+      'export const a = require("a");\n\n\nrun();',
+      'export const x = (require("a") as A)?.x;\n\n\nrun();',
+      'require("a");\n\n\nrun();',
+      'require("dotenv").config();\n\n\nrun();',
+      'const debug = require("debug")("app");\n\n\nrun();',
+    ].map(code => ({ code, options: afterImports })),
+    ...[
+      'export import a = A.B;\n\nrun();',
+      'export const a = load?.("a");\n\nrun();',
+      'export { a } from "a";\n\nrun();',
+      'const a = load(require("a")) as A;\n\nrun();',
+    ].map(code => ({ code, options: noLinesAfterImports })),
     {
       code: '// valid 1\nvar a = 5;\nvar b = 3;\n\n',
       options: [
@@ -187,6 +219,98 @@ run<RuleOptions, MessageIds>({
   ],
 
   invalid: [
+    {
+      code: 'import x = namespace.x;\n\n\nrun();',
+      output: 'import x = namespace.x;\n\nrun();',
+      options: afterImports,
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'import "a";\n\n\n\nrun();',
+      output: 'import "a";\n\n\nrun();',
+      options: afterImports,
+      errors: [
+        getExpectedError(2),
+      ],
+    },
+    {
+      code: 'import "a";\n\n\nrun();',
+      output: 'import "a";\n\nrun();',
+      options: [
+        { max: 1 },
+      ],
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'import "a";\n\n\nconst x = require("x");\n\n\nrun();',
+      output: 'import "a";\n\nconst x = require("x");\n\n\nrun();',
+      options: afterImports,
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'import "a";\n\n\nrun();\n\n\nrun();',
+      output: 'import "a";\n\n\nrun();\n\nrun();',
+      options: afterImports,
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    ...[
+      'require("a");',
+      'require("dotenv").config();',
+      'const debug = require("debug")("app");',
+      'const a = require("a") as A;',
+      'const a = require("a")?.x;',
+      'export const a = require("a");',
+      'export import a = require("a");',
+    ].map(statement => ({
+      code: `${statement}\n\nrun();`,
+      output: `${statement}\nrun();`,
+      options: noLinesAfterImports,
+      errors: [
+        getExpectedError(0),
+      ],
+    })),
+    {
+      code: 'function load() {\n  require("x");\n\n\n  run();\n}',
+      output: 'function load() {\n  require("x");\n\n  run();\n}',
+      options: afterImports,
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'import("a");\n\n\nrun();',
+      output: 'import("a");\n\nrun();',
+      options: afterImports,
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'import "a"; run();\n\n\nrun();',
+      output: 'import "a"; run();\n\nrun();',
+      options: afterImports,
+      errors: [
+        getExpectedError(1),
+      ],
+    },
+    {
+      code: 'import "a";\n\n',
+      output: 'import "a";\n',
+      options: [
+        { max: 1, maxAfterImports: 2, maxEOF: 0 },
+      ],
+      errors: [
+        getExpectedErrorEOF(0),
+      ],
+    },
     {
       code: '// invalid 1\nvar a = 5;\n\n\nvar b = 3;',
       output: '// invalid 1\nvar a = 5;\n\nvar b = 3;',
