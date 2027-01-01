@@ -232,6 +232,10 @@ run<RuleOptions, MessageIds>({
       },
     },
     {
+      filename: 'file.tsx',
+      code: 'const id = <T,>(x: T) => x;',
+    },
+    {
       code: 'const id = <T,R>(x: T) => x;',
       parserOptions: {
         ecmaFeatures: {

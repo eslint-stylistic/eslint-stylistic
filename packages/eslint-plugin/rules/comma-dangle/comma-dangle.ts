@@ -150,8 +150,8 @@ export default createRule<RuleOptions, MessageIds>({
     const ecmaVersion = context.languageOptions?.ecmaVersion ?? context.parserOptions?.ecmaVersion as EcmaVersion | undefined
     const normalizedOptions = normalizeOptions(options, ecmaVersion)
 
-    const isTSX = (context.languageOptions?.parserOptions?.ecmaFeatures?.jsx ?? context.parserOptions?.ecmaFeatures?.jsx)
-      && context.filename?.endsWith('.tsx')
+    // TypeScript parsers turn JSX on from the extension, so `ecmaFeatures.jsx` is often unset
+    const isTSX = context.filename?.endsWith('.tsx')
 
     const sourceCode = context.sourceCode
     const sourceText = sourceCode.text
