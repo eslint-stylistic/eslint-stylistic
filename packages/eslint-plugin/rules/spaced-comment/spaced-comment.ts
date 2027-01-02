@@ -9,7 +9,7 @@ import { isHashbangComment, isTripleSlashReference, LINEBREAKS } from '#utils/as
 import { createRule } from '#utils/create-rule'
 
 // Source map comments and bundler annotations stop working if a space is added.
-const TOOL_ANNOTATION_PATTERN = /^[#@](?: source(?:Mapping)?URL=|__(?:PURE|NO_SIDE_EFFECTS)__)/u
+const TOOL_ANNOTATION_PATTERN = /^[#@](?:\s*source(?:Mapping)?URL=|__(?:PURE|NO_SIDE_EFFECTS)__)/u
 
 /**
  * Escapes the control characters of a given string.

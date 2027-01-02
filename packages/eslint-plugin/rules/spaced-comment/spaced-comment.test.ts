@@ -568,6 +568,7 @@ run<RuleOptions, MessageIds>({
     // source map comments and bundler annotations
     ...[
       '//# sourceMappingURL=index.js.map',
+      '//#sourceMappingURL=index.js.map',
       '//@ sourceMappingURL=index.js.map',
       '//# sourceURL=foo.js',
       '/*# sourceMappingURL=index.css.map */',
@@ -1096,7 +1097,6 @@ run<RuleOptions, MessageIds>({
     },
     ...[
       ['//#foo', '// #foo'],
-      ['//#sourceMappingURL=index.js.map', '// #sourceMappingURL=index.js.map'],
       ['//# __PURE__', '// # __PURE__'],
     ].map(([code, output]) => ({
       code,
