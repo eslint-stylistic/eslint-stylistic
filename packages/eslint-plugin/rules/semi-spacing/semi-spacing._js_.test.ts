@@ -97,6 +97,18 @@ run<RuleOptions, MessageIds>({
       ],
     },
     {
+      code: 'foo()\n;[1, 2].forEach(bar)',
+      options: [
+        { before: true, after: true },
+      ],
+    },
+    {
+      code: 'foo()\n  ;[1, 2].forEach(bar)',
+      options: [
+        { before: true, after: true },
+      ],
+    },
+    {
       code: 'foo(); /* c */\nbar()',
       options: [
         { before: false, after: false },
@@ -125,6 +137,16 @@ run<RuleOptions, MessageIds>({
       errors: [
         { messageId: 'unexpectedWhitespaceBefore' },
         { messageId: 'missingWhitespaceAfter' },
+      ],
+    },
+    {
+      code: 'foo()\n/* c */;[1, 2].forEach(bar)',
+      output: 'foo()\n/* c */ ;[1, 2].forEach(bar)',
+      options: [
+        { before: true, after: true },
+      ],
+      errors: [
+        { messageId: 'missingWhitespaceBefore' },
       ],
     },
     {
