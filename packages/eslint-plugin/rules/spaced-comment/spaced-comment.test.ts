@@ -3,6 +3,7 @@
  * @author Gyandeep Singh
  */
 
+import type { ValidTestCase } from '#test'
 import type { MessageIds, RuleOptions } from './types'
 import { run } from '#test'
 import rule from './spaced-comment'
@@ -563,6 +564,41 @@ run<RuleOptions, MessageIds>({
       code: '/// <amd-module name="moduleName" />',
       options: ['always'],
     },
+
+    // source map comments and bundler annotations
+    ...[
+      '//# sourceMappingURL=index.js.map',
+      '//@ sourceMappingURL=index.js.map',
+      '//# sourceURL=foo.js',
+      '/*# sourceMappingURL=index.css.map */',
+      '//#__PURE__',
+      '/*#__PURE__*/',
+      '/*@__PURE__*/',
+      '/*#__NO_SIDE_EFFECTS__*/',
+      '//@__NO_SIDE_EFFECTS__',
+    ].flatMap(code => [
+      { code },
+      {
+        code,
+        options: [
+          'always',
+          {
+            markers: ['#', '@'],
+            block: { balanced: true },
+          },
+        ],
+      },
+      {
+        code,
+        options: [
+          'never',
+          {
+            markers: ['#', '@'],
+            block: { balanced: true },
+          },
+        ],
+      },
+    ] satisfies ValidTestCase<RuleOptions>[]),
   ],
 
   invalid: [
@@ -1058,6 +1094,20 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
+    ...[
+      ['//#foo', '// #foo'],
+      ['//#sourceMappingURL=index.js.map', '// #sourceMappingURL=index.js.map'],
+      ['//# __PURE__', '// # __PURE__'],
+    ].map(([code, output]) => ({
+      code,
+      output,
+      errors: [
+        {
+          messageId: 'expectedSpaceAfter' as const,
+          data: { refChar: '//' },
+        },
+      ],
+    })),
   ],
 
 })
