@@ -8,6 +8,9 @@ import escapeRegExp from 'escape-string-regexp'
 import { isHashbangComment, isTripleSlashReference, LINEBREAKS } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
+// Source map comments and bundler annotations stop working if a space is added.
+const TOOL_ANNOTATION_PATTERN = /^[#@](?:\s*source(?:Mapping)?URL=|__(?:PURE|NO_SIDE_EFFECTS)__)/u
+
 /**
  * Escapes the control characters of a given string.
  * @param s A string to escape.
@@ -390,7 +393,7 @@ export default createRule<RuleOptions, MessageIds>({
       // Ignores empty comments and comments that consist only of a marker.
       if (node.value.length === 0 || rule.markers.has(node.value))
         return
-      if (isTripleSlashReference(node))
+      if (isTripleSlashReference(node) || TOOL_ANNOTATION_PATTERN.test(node.value))
         return
 
       const beginMatch = rule.beginRegex.exec(node.value)
