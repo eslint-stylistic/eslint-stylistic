@@ -5,6 +5,13 @@ import type { Tree } from '#types'
  */
 const TRIPLE_SLASH_REFERENCE_PATTERN = /^\/\s*<(?:reference|amd-)/u
 
+/**
+ * @see https://tc39.es/ecma426/#sec-linking-generated-code
+ */
+const SOURCE_MAP_COMMENT_PATTERN = /^[#@][ \t]+source(?:Mapping)?URL=/u
+
+const BUNDLER_ANNOTATION_PATTERN = /^[#@]__(?:PURE|NO_SIDE_EFFECTS)__(?=\s|$)/u
+
 const COMMENT_DIRECTIVE_PATTERNS = [
   /^\s*eslint/u,
   /^\s*oxlint-(?:disable(?:-next-line|-line)?|enable)(?=\s|$)/u,
@@ -39,4 +46,18 @@ export function isDirectiveComment(comment: Tree.Comment): boolean {
  */
 export function isTripleSlashReference(comment: Tree.Comment): comment is Tree.LineComment {
   return comment.type === 'Line' && TRIPLE_SLASH_REFERENCE_PATTERN.test(comment.value)
+}
+
+/**
+ * Checks if a comment is a source map or source URL pragma (e.g., `//# sourceMappingURL=...`).
+ */
+export function isSourceMapComment(comment: Tree.Comment): boolean {
+  return SOURCE_MAP_COMMENT_PATTERN.test(comment.value)
+}
+
+/**
+ * Checks if a comment is a bundler tree-shaking annotation (e.g., `//#__PURE__`, `//#__NO_SIDE_EFFECTS__`).
+ */
+export function isBundlerAnnotationComment(comment: Tree.Comment): boolean {
+  return BUNDLER_ANNOTATION_PATTERN.test(comment.value)
 }
