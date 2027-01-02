@@ -5,7 +5,7 @@
 import type { Tree } from '#types'
 import type { MessageIds, RuleOptions } from './types'
 import escapeRegExp from 'escape-string-regexp'
-import { isHashbangComment, isTripleSlashReference, LINEBREAKS } from '#utils/ast'
+import { isBundlerAnnotationComment, isHashbangComment, isSourceMapComment, isTripleSlashReference, LINEBREAKS } from '#utils/ast'
 import { createRule } from '#utils/create-rule'
 
 /**
@@ -390,7 +390,7 @@ export default createRule<RuleOptions, MessageIds>({
       // Ignores empty comments and comments that consist only of a marker.
       if (node.value.length === 0 || rule.markers.has(node.value))
         return
-      if (isTripleSlashReference(node))
+      if (isTripleSlashReference(node) || isSourceMapComment(node) || isBundlerAnnotationComment(node))
         return
 
       const beginMatch = rule.beginRegex.exec(node.value)

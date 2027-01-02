@@ -563,6 +563,161 @@ run<RuleOptions, MessageIds>({
       code: '/// <amd-module name="moduleName" />',
       options: ['always'],
     },
+
+    // ignore source map / source URL comments
+    {
+      code: '//# sourceMappingURL=index.js.map',
+      options: ['always'],
+    },
+    {
+      code: '//# sourceMappingURL=index.js.map',
+      options: ['never'],
+    },
+    {
+      code: '//# sourceMappingURL=index.js.map',
+      options: [
+        'never',
+        {
+          line: {
+            markers: ['#'],
+          },
+        },
+      ],
+    },
+    {
+      code: '//@ sourceMappingURL=index.js.map',
+      options: ['always'],
+    },
+    {
+      code: '//# sourceURL=foo.js',
+      options: ['always'],
+    },
+    {
+      code: '//@ sourceURL=foo.js',
+      options: ['always'],
+    },
+    {
+      code: '/*# sourceMappingURL=index.js.map */',
+      options: [
+        'always',
+        {
+          block: { balanced: true },
+        },
+      ],
+    },
+    {
+      code: '/*# sourceMappingURL=index.js.map */',
+      options: [
+        'never',
+        {
+          block: {
+            balanced: true,
+            markers: ['#'],
+          },
+        },
+      ],
+    },
+    {
+      code: '/*@ sourceURL=foo.js */',
+      options: [
+        'always',
+        {
+          block: { balanced: true },
+        },
+      ],
+    },
+
+    // ignore bundler tree-shaking annotations
+    {
+      code: '//#__PURE__\nfoo()',
+      options: ['always'],
+    },
+    {
+      code: '//#__PURE__\nfoo()',
+      options: [
+        'always',
+        {
+          line: {
+            markers: ['#'],
+          },
+        },
+      ],
+    },
+    {
+      code: '//#__PURE__\nfoo()',
+      options: ['never'],
+    },
+    {
+      code: '//@__PURE__\nfoo()',
+      options: ['always'],
+    },
+    {
+      code: '//#__NO_SIDE_EFFECTS__\nfunction foo() {}',
+      options: ['always'],
+    },
+    {
+      code: '//#__NO_SIDE_EFFECTS__\nfunction foo() {}',
+      options: [
+        'always',
+        {
+          line: {
+            markers: ['#'],
+          },
+        },
+      ],
+    },
+    {
+      code: '//@__NO_SIDE_EFFECTS__\nfunction foo() {}',
+      options: ['always'],
+    },
+    {
+      code: '/*#__PURE__*/ foo()',
+      options: ['always'],
+    },
+    {
+      code: '/*#__PURE__*/ foo()',
+      options: [
+        'always',
+        {
+          block: { balanced: true },
+        },
+      ],
+    },
+    {
+      code: '/*#__PURE__ */ foo()',
+      options: [
+        'always',
+        {
+          block: { balanced: true },
+        },
+      ],
+    },
+    {
+      code: '/*@__PURE__*/ foo()',
+      options: [
+        'always',
+        {
+          block: { balanced: true },
+        },
+      ],
+    },
+    {
+      code: '/*#__NO_SIDE_EFFECTS__*/ function foo() {}',
+      options: [
+        'always',
+        {
+          block: { balanced: true },
+        },
+      ],
+    },
+    {
+      code: '/*@__NO_SIDE_EFFECTS__*/ function foo() {}',
+      options: ['always'],
+    },
+    {
+      code: '//#__PURE__ extra info\nfoo()',
+      options: ['always'],
+    },
   ],
 
   invalid: [
@@ -1055,6 +1210,74 @@ run<RuleOptions, MessageIds>({
         {
           messageId: 'unexpectedSpaceBefore',
           data: { refChar: '*/' },
+        },
+      ],
+    },
+
+    // non-directive comments resembling source map or bundler annotations are still checked
+    {
+      code: '//#sourceMappingURL=index.js.map',
+      output: '// #sourceMappingURL=index.js.map',
+      options: ['always'],
+      errors: [
+        {
+          messageId: 'expectedSpaceAfter',
+          data: { refChar: '//' },
+        },
+      ],
+    },
+    {
+      code: '//# sourceMappingURL',
+      output: '// # sourceMappingURL',
+      options: ['always'],
+      errors: [
+        {
+          messageId: 'expectedSpaceAfter',
+          data: { refChar: '//' },
+        },
+      ],
+    },
+    {
+      code: '//#__PURE__foo',
+      output: '// #__PURE__foo',
+      options: ['always'],
+      errors: [
+        {
+          messageId: 'expectedSpaceAfter',
+          data: { refChar: '//' },
+        },
+      ],
+    },
+    {
+      code: '//# __PURE__',
+      output: '// # __PURE__',
+      options: ['always'],
+      errors: [
+        {
+          messageId: 'expectedSpaceAfter',
+          data: { refChar: '//' },
+        },
+      ],
+    },
+    {
+      code: '/*#__PURE__foo*/',
+      output: '/* #__PURE__foo*/',
+      options: ['always'],
+      errors: [
+        {
+          messageId: 'expectedSpaceAfter',
+          data: { refChar: '/*' },
+        },
+      ],
+    },
+    {
+      code: '// # sourceMappingURL=index.js.map',
+      output: '//# sourceMappingURL=index.js.map',
+      options: ['never'],
+      errors: [
+        {
+          messageId: 'unexpectedSpaceAfter',
+          data: { refChar: '//' },
         },
       ],
     },
