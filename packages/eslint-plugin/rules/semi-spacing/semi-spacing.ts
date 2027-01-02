@@ -94,6 +94,17 @@ export default createRule<RuleOptions, MessageIds>({
     }
 
     /**
+     * Checks if nothing, not even a comment, comes before the given token in its line.
+     * @param token The token to check.
+     * @returns Whether or not the line starts with the token.
+     */
+    function isFirstInCurrentLine(token: Token) {
+      const tokenBefore = sourceCode.getTokenBefore(token, { includeComments: true })
+
+      return !(tokenBefore && isTokenOnSameLine(tokenBefore, token))
+    }
+
+    /**
      * Checks if the next token of a given token is a closing parenthesis.
      * @param token The token to check.
      * @returns Whether or not the next token of a given token is a closing parenthesis.
@@ -142,7 +153,7 @@ export default createRule<RuleOptions, MessageIds>({
           }
         }
         else {
-          if (requireSpaceBefore) {
+          if (requireSpaceBefore && !isFirstInCurrentLine(token)) {
             const loc = token.loc
 
             context.report({
