@@ -30,6 +30,7 @@ This rule accepts an object option:
   - [`"maxItems"`](#maxitems): Maximum number of elements allowed before auto-fixing to multi-line
 - [`"multiLine"`](#multiline): Options for when the node is multi-line
   - [`"minItems"`](#minitems): Minimum number of elements allowed before auto-fixing to single-line
+  - [`"closingWrap"`](#closingwrap): Whether the closing bracket may be on its own line after a single callback that starts on the opening bracket's line
 - [`"empty"`](#empty): How spacing and line breaks are handled for empty structures
 - [`"overrides"`](#overrides): Override options based on bracket type or node type
 
@@ -193,6 +194,44 @@ let [
   a,
   b
 ] = bar;
+```
+
+:::
+
+#### closingWrap
+
+`"never"` (default) disallows a line break before the closing bracket when the first item starts on the same line as the opening bracket. `"callback"` allows it when the only item is a function, so the closing bracket can be on its own line after an arrow function with an expression body.
+
+Examples of **incorrect** code for this rule with the `"callback"` option:
+
+::: incorrect
+
+```ts
+/* eslint @stylistic/list-style: ["error", { "multiLine": { "closingWrap": "callback" } }] */
+
+foo(bar
+);
+foo(a, b =>
+  c
+);
+```
+
+:::
+
+Examples of **correct** code for this rule with the `"callback"` option:
+
+::: correct
+
+```ts
+/* eslint @stylistic/list-style: ["error", { "multiLine": { "closingWrap": "callback" } }] */
+
+array.find(arrayItem =>
+  arrayItem.startsWith('bob')
+);
+foo(function () {
+  return 1;
+}
+);
 ```
 
 :::

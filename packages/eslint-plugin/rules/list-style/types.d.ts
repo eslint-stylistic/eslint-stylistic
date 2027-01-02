@@ -1,6 +1,6 @@
 /* GENERATED, DO NOT EDIT DIRECTLY */
 
-/* @checksum: aPUyl_hHy9tKpYY0CXQItQCWKTMQnkS395GsyYTMsws */
+/* @checksum: yBAG_5zSgdHqBILWTAj1GBuKC9pHiHrQ7guYN-fRW6Q */
 
 export type OverrideConfig = BaseConfig | 'off'
 
@@ -44,6 +44,7 @@ export interface SingleLineConfig {
 }
 export interface MultiLineConfig {
   minItems?: number
+  closingWrap?: 'never' | 'callback'
 }
 export interface BaseConfig {
   empty?: 'ignore' | 'always' | 'never'
