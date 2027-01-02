@@ -200,7 +200,7 @@ let [
 
 #### closingWrap
 
-`"never"` (default) disallows a line break before the closing bracket when the first item starts on the same line as the opening bracket. `"callback"` allows it when the only item is a function, so the closing bracket can be on its own line after an arrow function with an expression body.
+`"never"` (default) disallows a line break before the closing bracket when the first item starts on the same line as the opening bracket. `"callback"` allows it when the only item is a function so the closing bracket can be on its own line after an arrow function with an expression body.
 
 Examples of **incorrect** code for this rule with the `"callback"` option:
 
