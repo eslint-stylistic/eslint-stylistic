@@ -95,6 +95,31 @@ run<RuleOptions, MessageIds>({
         },
       ],
     },
+    // closingWrap
+    {
+      code: 'array.find(arrayItem =>\n  arrayItem.startsWith(\'bob\')\n)',
+      options: [
+        {
+          multiLine: { closingWrap: 'callback' },
+        },
+      ],
+    },
+    {
+      code: 'array.find(arrayItem => arrayItem.startsWith(\'bob\'))',
+      options: [
+        {
+          multiLine: { closingWrap: 'callback' },
+        },
+      ],
+    },
+    {
+      code: 'foo(function () {\n  return 1\n}\n)',
+      options: [
+        {
+          multiLine: { closingWrap: 'callback' },
+        },
+      ],
+    },
     // overrides
     {
       code: $`
@@ -277,6 +302,37 @@ run<RuleOptions, MessageIds>({
     },
   ],
   invalid: [
+    {
+      code: 'array.find(arrayItem =>\n  arrayItem.startsWith(\'bob\')\n)',
+      output: 'array.find(arrayItem =>\n  arrayItem.startsWith(\'bob\'))',
+      errors: [
+        { messageId: 'shouldNotWrap' },
+      ],
+    },
+    {
+      code: 'foo(bar\n)',
+      output: 'foo(bar)',
+      options: [
+        {
+          multiLine: { closingWrap: 'callback' },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotWrap' },
+      ],
+    },
+    {
+      code: 'foo(a, b =>\n  c\n)',
+      output: 'foo(a, b =>\n  c)',
+      options: [
+        {
+          multiLine: { closingWrap: 'callback' },
+        },
+      ],
+      errors: [
+        { messageId: 'shouldNotWrap' },
+      ],
+    },
     {
       code: 'foo(a,\n    (b),\n    c);',
       output: 'foo(a,(b),c);',

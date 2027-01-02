@@ -49,6 +49,10 @@ export default createRule<RuleOptions, MessageIds>({
                 type: 'integer',
                 minimum: 0,
               },
+              closingWrap: {
+                type: 'string',
+                enum: ['never', 'callback'],
+              },
             },
           },
           baseConfig: {
@@ -130,6 +134,7 @@ export default createRule<RuleOptions, MessageIds>({
         },
         multiLine: {
           minItems: 0,
+          closingWrap: 'never',
         },
       },
     ],
@@ -381,6 +386,12 @@ export default createRule<RuleOptions, MessageIds>({
 
         doCheck(tokens[itemStartIdx - 1], currentFirstToken)
       }
+
+      // `foo(bar =>\n  baz\n)`: the opening bracket hugs the callback but the closing one is on its own line
+      const isCallback = len === 1
+        && (items[0]?.type === AST_NODE_TYPES.ArrowFunctionExpression || items[0]?.type === AST_NODE_TYPES.FunctionExpression)
+      if (!needWrap && isCallback && config.multiLine!.closingWrap === 'callback')
+        return
 
       doCheck(
         tokenIndex.getTokenBefore(right)!,
